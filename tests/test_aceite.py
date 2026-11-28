@@ -335,5 +335,13 @@ def test_nenhuma_questao_gerada_aparece_como_oficial(telas):
     for endereco in com_gerada:
         html = telas[endereco]
         assert "🟣" in html and origem.FRASE_DA_QUESTAO_DE_IA in html, endereco
+        # Desde a PRF-63 a /revisao (Meus erros) mostra na mesma pagina as
+        # reais - que levam "Gabarito definitivo" com razao - e, num bloco
+        # proprio no fim, as geradas. Ali a gerada tem que morar so no bloco
+        # dela, e e so o bloco dela que nao pode ter o selo oficial.
+        bloco_da_ia = "Questões geradas por IA que errei"
+        if bloco_da_ia in html:
+            reais, html = html.split(bloco_da_ia, 1)
+            assert ENUNCIADO_DE_IA not in reais, endereco
         # E a resposta dela nunca leva o selo do gabarito oficial.
         assert "Gabarito definitivo" not in html, endereco
