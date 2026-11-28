@@ -982,6 +982,7 @@ def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
     from radar.servico import metricas
 
     escritas = servico_fichas.carregar()
+    lei = leis.da_materia(materia)
     ja_fiz = set(metricas.ultimas_das_geradas()) if novas is not None else set()
     textos: dict[str, dict] = {}
     pedidos, sem_ficha = [], []
@@ -1028,6 +1029,9 @@ def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
             "NOS (o `conteudo` de cada item e um destes, copiado igual):",
             *[f"  {n}" for n in nos],
             f"ONDE LER: {escrita.ler_exatamente}" if escrita.ler_exatamente else "",
+            # A ressalva do config/leis.yml, como no pedido de multipla escolha
+            # (_instrucao_com_escopo): a apreensao do veiculo no CTB (PRF-75).
+            f"ATENCAO: {lei.nota}" if lei is not None and lei.nota else "",
             f"QUANTOS: {quantas}",
         ]).strip()
         pedidos.append({

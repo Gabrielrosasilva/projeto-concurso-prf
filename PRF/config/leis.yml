@@ -178,6 +178,16 @@ materias:
   - materia: Legislacao de Transito
     lei: Código de Trânsito Brasileiro (Lei 9.503/1997)
     url: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+    # PRF-74/75 (28/11/2026, decisao do Gabriel: "letra da lei + aviso"). O
+    # art. 256, IV foi revogado pela Lei 13.281/2016, mas os artigos abaixo,
+    # conferidos na compilacao da Camara em leis/, ainda tem a apreensao na
+    # penalidade. A nota sai junto do link do CTB e vai no pedido da IA.
+    nota: >-
+      o art. 256, IV (apreensão do veículo como penalidade) foi revogado pela
+      Lei 13.281/2016, mas os arts. 173 a 175, 184, III, 210, 229, 230, I a VI,
+      231, VI, 234, 238, 239 e 253 ainda trazem a apreensão na penalidade.
+      Regra deste radar: o item sobre o artigo responde pela letra do artigo;
+      o item sobre o rol de penalidades responde pelo art. 256, sem a apreensão
 
   - materia: Legislacao Institucional
     assuntos:

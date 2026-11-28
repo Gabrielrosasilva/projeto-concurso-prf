@@ -160,6 +160,42 @@ def test_o_pedido_completa_a_aula_ate_o_numero_contando_as_geradas(banco_tempora
     assert manual.pedido_de_certo_errado(MATERIA, ate=5)["pedidos"] == []
 
 
+def test_o_pedido_leva_a_ressalva_da_lei(banco_temporario, tmp_path, monkeypatch):
+    """PRF-75: a nota do config/leis.yml (a apreensao do veiculo no CTB) vai no
+    pedido de Certo/Errado, como ja ia no de multipla escolha."""
+    import shutil
+    from datetime import date
+    from types import SimpleNamespace
+
+    from radar import config, leis
+
+    shutil.copy2(config.RAIZ / "data" / "fichas.json", tmp_path / "fichas.json")
+    aula = SimpleNamespace(tipo="teoria", materia=MATERIA, titulo="CTB, infrações 1 (arts. 161 a 190)",
+                           conteudo=f"{MATERIA} > Lei nº 9.503/1997")
+    monkeypatch.setattr(manual, "_aulas", lambda materia, temas=None: [(date(2027, 1, 11), aula)])
+    monkeypatch.setattr(leis, "da_materia",
+                        lambda materia: leis.Lei("CTB", "https://exemplo", "a nota de teste"))
+    (pedido,) = manual.pedido_de_certo_errado(MATERIA, ate=35)["pedidos"]
+    assert "ATENCAO: a nota de teste" in pedido["pedido"]
+
+    monkeypatch.setattr(leis, "da_materia", lambda materia: leis.Lei("CTB", "https://exemplo", None))
+    (pedido,) = manual.pedido_de_certo_errado(MATERIA, ate=35)["pedidos"]
+    assert "ATENCAO" not in pedido["pedido"]
+
+
+def test_o_ctb_da_prf_avisa_a_apreensao_do_veiculo():
+    """PRF-75 (decisao do Gabriel, "letra da lei + aviso"): o bloco do CTB no
+    PRF/config/leis.yml diz que o art. 256, IV caiu e qual e a regra."""
+    import yaml
+
+    from radar import config
+
+    dados = yaml.safe_load((config.RAIZ / "PRF" / "config" / "leis.yml").read_text(encoding="utf-8"))
+    (ctb,) = [b for b in dados["materias"] if b["materia"] == "Legislacao de Transito"]
+    assert "256, IV" in ctb["nota"] and "letra do artigo" in ctb["nota"]
+    assert "173 a 175" in ctb["nota"] and "253" in ctb["nota"]
+
+
 def test_a_rodada_da_faixa_traz_o_certo_errado_antes_da_multipla_escolha(banco_temporario):
     # PRF-41: o tema pode ter dezenas de geradas de multipla escolha herdadas da
     # PMSC; das nunca feitas, as de Certo/Errado vem primeiro.
