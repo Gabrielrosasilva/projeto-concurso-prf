@@ -79,6 +79,11 @@ def trechos(texto: str, termos: list[dict], vistos: set, protegido=None) -> list
     for termo in termos:
         chave = normalizar(termo["termo"])
         for forma in [termo["termo"]] + list(termo.get("variantes") or []):
+            # A regex so casa se o termo normalizado estiver no texto: o "in"
+            # descarta antes, e e bem mais rapido que rodar 1.000 regex em
+            # cada frase (PRF-76: era quase meio segundo da ficha).
+            if normalizar(forma) not in normal:
+                continue
             for m in palavra_inteira(forma).finditer(normal):
                 if m.end() > m.start():
                     inicio, fim = mapa[m.start()], mapa[m.end() - 1] + 1

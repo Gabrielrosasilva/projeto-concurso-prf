@@ -1102,6 +1102,9 @@ class Contexto:
     #: Os codigos citaveis ("2019-q51", "FEPESE-2024-q8") das questoes reais
     #: que eu ja respondi no radar (P05). Fora daqui, a letra fica escondida.
     respondidos: set = field(default_factory=set)
+    #: {materia: ocorrencias complementares dela}, feito na 1a ficha que pede
+    #: (`_complementares_da_materia`). None ate la; ninguem preenche a mao.
+    complementares_por_materia: dict | None = None
 
 
 @dataclass
@@ -1345,6 +1348,23 @@ def _ultima_pratica(desempenho) -> date | None:
     return max(dias) if dias else None
 
 
+def _raiz(caminho: str) -> str:
+    """A materia de um caminho: "Direito Penal > Crimes" -> "Direito Penal"."""
+    return caminho.split(arvore.SEPARADOR, 1)[0]
+
+
+def _complementares_da_materia(materia: str, ctx: Contexto) -> list:
+    """As ocorrencias complementares cujo conteudo e daquela materia. Separadas
+    uma vez por contexto e guardadas nele (`complementares_por_materia`)."""
+    if ctx.complementares_por_materia is None:
+        grupos: dict[str, list] = {}
+        for o in ctx.ocorrencias_complementares:
+            if o.conteudo:
+                grupos.setdefault(_raiz(o.conteudo), []).append(o)
+        ctx.complementares_por_materia = grupos
+    return ctx.complementares_por_materia.get(materia, [])
+
+
 def prioridade_de(escrita: FichaEscrita, ctx: Contexto):
     """A prioridade do tema, pela regra do config/prioridade.yml."""
     dentro = dentro_de(escrita.nos)
@@ -1352,11 +1372,16 @@ def prioridade_de(escrita: FichaEscrita, ctx: Contexto):
                           if dentro(o.conteudo)])
     alvo_na_materia = len([o for o in incidencia.validas(ctx.ocorrencias_alvo)
                            if o.materia == escrita.materia])
+    # So as complementares da materia de cada no: um no so contem caminho que
+    # comeca pela mesma materia. A conta e a mesma; a tela das fichas faz isto
+    # para as 272 e varria as milhares de complementares em cada uma (PRF-76).
+    das_materias = [o for m in dict.fromkeys(_raiz(no) for no in escrita.nos)
+                    for o in _complementares_da_materia(m, ctx)]
     compl_no_escopo = incidencia.complementar_do_escopo(
-        escrita.id, dentro, ctx.ocorrencias_complementares).questoes
+        escrita.id, dentro, das_materias).questoes
     compl_na_materia = incidencia.complementar_do_escopo(
         escrita.materia, dentro_de([escrita.materia]),
-        ctx.ocorrencias_complementares).questoes
+        _complementares_da_materia(escrita.materia, ctx)).questoes
     desempenho, estado = _desempenho(escrita, dentro, ctx)
     materia_do_edital = ctx.plano.materia(escrita.materia)
     motivos = []

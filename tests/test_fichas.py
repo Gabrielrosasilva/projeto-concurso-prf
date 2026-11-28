@@ -855,3 +855,18 @@ def test_a_prioridade_baixa_sai_do_selo_azul_e_vai_para_o_por_que_agora():
     assert caiu.classe == incidencia.BASICO
     assert "prioridade" not in caiu.frase and "base pequena" in caiu.frase
     assert any(item.texto.startswith("Prioridade baixa") for item in ficha.por_que_agora)
+
+
+def test_a_prioridade_conta_o_complementar_do_no_de_outra_materia():
+    """PRF-76: a prioridade separa as complementares por materia (a tela das
+    fichas faz a conta para todas). A ficha de uma materia com no de OUTRA
+    materia tem de contar as complementares daquele no, como antes."""
+    so_dc = fichas.prioridade_de(_escrita(), _contexto())
+    assert so_dc.complementar.valor > 0
+    contagem = [_oc("rl2024", 2024, 9, CONTAGEM, conferida=False, materia=RL)]
+    escrita = _escrita(nos=[VIDA, CASA, INTIMIDADE, CONTAGEM])
+    sem = fichas.prioridade_de(escrita, _contexto(escritas=[escrita]))
+    com = fichas.prioridade_de(escrita, _contexto(
+        escritas=[escrita], ocorrencias_complementares=list(COMPLEMENTAR) + contagem))
+    assert com.complementar.valor > sem.complementar.valor
+    assert ": 1 de 2 " in sem.complementar.texto and ": 2 de 2 " in com.complementar.texto
