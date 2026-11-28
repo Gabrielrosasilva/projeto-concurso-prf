@@ -130,7 +130,8 @@ def diz_o_tema(faixa) -> bool:
 #: afirma (regras inviolaveis 2 e 3).
 PREVISAO = re.compile(
     r"(?i)vai cair|certamente|com certeza|sempre cobra|cai sempre|caira\b|cairá"
-    r"|fepese\s+(sempre|costuma|adora|gosta|prefere|cobra muito)")
+    # A banca da PRF entrou na PRF-74: so "fepese" (a banca da PP) era recusada.
+    r"|\b(fepese|cebraspe|cespe)\s+(sempre|costuma|adora|gosta|prefere|cobra muito)")
 
 
 class FichaRecusada(ValueError):
@@ -342,7 +343,7 @@ def conferir_escrita(bruta: dict, *, tema: str, materia: str, caminhos,
         if achado:
             raise FichaRecusada(
                 f"texto com cara de previsão ou de costume da banca sem amostra "
-                f"({achado.group(0)!r}): o padrão da FEPESE sai do acervo, com o "
+                f"({achado.group(0)!r}): o padrão da banca sai do acervo, com o "
                 f"número")
     return escrita
 

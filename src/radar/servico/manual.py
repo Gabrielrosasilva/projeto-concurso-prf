@@ -88,29 +88,32 @@ Escreva macetes para estudar esta materia para a proxima prova da mesma banca.
 Regras:
 - cada macete e uma regra pratica curta, que ajuda a resolver questoes como
   estas - nao um resumo da materia;
-- diga a FONTE de cada macete: o artigo da lei, assim: "art. 112 da Lei
-  7.210/1984"; fora de Direito, a regra gramatical ou logica. Sem fonte
+- diga a FONTE de cada macete: o artigo da lei, assim: "art. 165 da Lei
+  9.503/1997"; fora de Direito, a regra gramatical ou logica. Sem fonte
   segura, nao escreva o macete;
 - a lei pode ter mudado depois da prova: cite o texto VIGENTE, e se a questao
   antiga ficou desatualizada, diga isso na regra;
-- se houver uma pegadinha recorrente (a alternativa errada que a banca usa
-  para enganar), descreva-a em "pegadinha"; se nao houver, responda "";
+- se houver uma pegadinha recorrente (a alternativa ou o item de Certo/Errado
+  que a banca usa para enganar), descreva-a em "pegadinha"; se nao houver,
+  responda "";
 - em "questoes", cite os CODIGOS (ex.: "2019-q66") das questoes reais em que o
   macete se apoia. So codigos que estao neste pedido;
 - no maximo %d macetes, os que mais ajudam.
 
 Responda SOMENTE um JSON, no formato:
-{"macetes": [{"assunto": "...", "regra": "...", "fonte": "art. 112 da Lei 7.210/1984", "pegadinha": "...", "questoes": ["2019-q66"]}]}""" % MACETES_POR_MATERIA
+{"macetes": [{"assunto": "...", "regra": "...", "fonte": "art. 165 da Lei 9.503/1997", "pegadinha": "...", "questoes": ["2019-q66"]}]}""" % MACETES_POR_MATERIA
 
 
-INSTRUCAO_EXPLICACAO = """Voce recebe UMA questao real de concurso publico brasileiro, da banca FEPESE, com o gabarito oficial ja conferido. Eu errei esta questao.
+# Sem a banca no texto (PRF-74): a multipla escolha que eu erro e quase
+# sempre de OUTRA banca (FCC, UECE...), e a banca de cada uma ja vai no pedido.
+INSTRUCAO_EXPLICACAO = """Voce recebe UMA questao real de concurso publico brasileiro, de multipla escolha, com o gabarito oficial ja conferido (a banca vem no pedido). Eu errei esta questao.
 
 Explique por que a alternativa do gabarito oficial e a correta.
 
 Regras:
 - o gabarito oficial manda: explique a alternativa dele, e repita a letra dele
   no campo "correta". Se voce discordar do gabarito, NAO responda este pedido;
-- diga a FONTE: o artigo da lei, assim: "art. 112 da Lei 7.210/1984"; fora de
+- diga a FONTE: o artigo da lei, assim: "art. 165 da Lei 9.503/1997"; fora de
   Direito, a regra gramatical ou logica. Sem fonte segura, nao responda;
 - a lei pode ter mudado depois da prova: se o texto vigente mudou o gabarito,
   diga isso na explicacao;
@@ -118,7 +121,7 @@ Regras:
 - curto: no maximo 5 frases.
 
 Responda SOMENTE um JSON, no formato:
-{"correta": "c", "explicacao": "...", "fonte": "art. 112 da Lei 7.210/1984"}"""
+{"correta": "c", "explicacao": "...", "fonte": "art. 165 da Lei 9.503/1997"}"""
 
 
 # A explicacao do item de Certo/Errado do Cebraspe (PRF-31): em partes, para
@@ -161,7 +164,7 @@ Explique onde estava a pegadinha: por que a alternativa do gabarito oficial e a 
 Regras:
 - o gabarito oficial manda: explique a alternativa dele, e repita a letra dele
   no campo "correta". Se voce discordar do gabarito, NAO responda este pedido;
-- diga a FONTE: o artigo da lei, assim: "art. 112 da Lei 7.210/1984"; nas
+- diga a FONTE: o artigo da lei, assim: "art. 165 da Lei 9.503/1997"; nas
   Regras de Mandela, "Regras de Mandela, regra 12.1"; fora de Direito, a regra
   gramatical ou logica. Sem fonte segura, nao responda;
 - a lei pode ter mudado depois da prova: se o texto vigente mudou o gabarito,
@@ -169,7 +172,7 @@ Regras:
 - curto: no maximo 5 frases.
 
 Responda SOMENTE um JSON, no formato:
-{"correta": "c", "explicacao": "...", "fonte": "art. 112 da Lei 7.210/1984"}"""
+{"correta": "c", "explicacao": "...", "fonte": "art. 165 da Lei 9.503/1997"}"""
 
 
 INSTRUCAO_EXPLICACAO_DO_COMPLEMENTAR = INSTRUCAO_EXPLICACAO_DO_TEMA.replace(
@@ -630,7 +633,7 @@ def _formato_das_respostas(tipo: str) -> dict:
                 "respostas": [{"id": "n1", "niveis": [item]}]}
     if tipo == "explicacoes":
         item = {"correta": "c", "explicacao": "...",
-                "fonte": "art. 112 da Lei 7.210/1984"}
+                "fonte": "art. 165 da Lei 9.503/1997"}
         item_ce = {"correta": "e", "veredito": "O item esta errado: ...",
                    "o_que_cobra": "...", "dispositivo": "CTB, art. 280",
                    "trecho_da_lei": "...", "pegadinha": "...",
@@ -657,7 +660,7 @@ def _formato_das_respostas(tipo: str) -> dict:
             "por_que_o_nivel": "a letra do art. 41, XV, com o prazo trocado"}
         return {"lote": "<o lote deste arquivo>",
                 "respostas": [{"id": "p1", "questoes": [item]}]}
-    item = {"assunto": "...", "regra": "...", "fonte": "art. 112 da Lei 7.210/1984",
+    item = {"assunto": "...", "regra": "...", "fonte": "art. 165 da Lei 9.503/1997",
             "pegadinha": "...", "questoes": ["2019-q66"]}
     return {"lote": "<o lote deste arquivo>",
             "respostas": [{"id": "m1", "macetes": [item]}]}
@@ -692,6 +695,9 @@ def _com_o_alvo(instrucao: str) -> str:
     bancas = alvo.bancas_do_principal()
     inteira = bancas[0] if bancas else banca
     trocas = [
+        # O codigo do complementar e a sigla em maiuscula ("CEBRASPE-2021-q103",
+        # fichas.CODIGO_DA_QUESTAO): "Cebraspe-2024-q8" nao seria reconhecido (PRF-74).
+        ("FEPESE-2024-q8", f"{banca.upper()}-2024-q8"),
         ("Policia Penal / Agente Penitenciario de SC, banca FEPESE", f"{nome}, banca {inteira}"),
         ("a Policia Penal SC (banca FEPESE)", f"a {nome} (banca {inteira})"),
         ("Policia Penal SC", nome),
@@ -1430,7 +1436,7 @@ def pedido_de_explicacoes(quais: str = "erradas", materia: str | None = None,
                 "formato": "certo_errado" if ce else "multipla_escolha",
                 "instrucao": INSTRUCAO_EXPLICACAO_CE if ce else INSTRUCAO_EXPLICACAO,
                 "pedido": (f"MATERIA: {q.materia or 'nao informada'}\n\n"
-                           f"QUESTAO ({q.banca or 'FEPESE'} {q.ano or ''})\n\n"
+                           f"QUESTAO ({q.banca or 'banca nao informada'} {q.ano or ''})\n\n"
                            f"{gerador._questao_por_extenso(q, inteira=True)}"),
             })
             if limite and len(pedidos) >= limite:
@@ -1479,7 +1485,7 @@ def pedido_de_explicacoes_dos_temas(desde=None) -> dict:
                 "codigo": f"{q.ano}-q{q.numero}", "temas": temas,
                 "instrucao": INSTRUCAO_EXPLICACAO_DO_TEMA,
                 "pedido": (f"TEMA: {'; '.join(temas)}\nMATERIA: {_materia_no_pedido(materia, q)}"
-                           f"\n\nQUESTAO {q.ano}-q{q.numero} ({q.banca or 'FEPESE'} {q.ano or ''})"
+                           f"\n\nQUESTAO {q.ano}-q{q.numero} ({q.banca or 'banca nao informada'} {q.ano or ''})"
                            f"\n\n{gerador._questao_por_extenso(q, inteira=True)}"),
             })
     return _novo_lote("explicacoes", pedidos)
@@ -1547,7 +1553,7 @@ def pedido_de_explicacoes_dos_resumos() -> dict:
                 "codigo": codigo, "temas": temas,
                 "instrucao": INSTRUCAO_EXPLICACAO_DO_COMPLEMENTAR,
                 "pedido": (f"TEMA: {'; '.join(temas)}\nMATERIA: {_materia_no_pedido(materia, q)}"
-                           f"\n\nQUESTAO {codigo} ({q.banca or 'FEPESE'} {q.ano or ''}, "
+                           f"\n\nQUESTAO {codigo} ({q.banca or 'banca nao informada'} {q.ano or ''}, "
                            f"{q.cargo or 'outro cargo'})"
                            f"\n\n{gerador._questao_por_extenso(q, inteira=True)}"),
             })

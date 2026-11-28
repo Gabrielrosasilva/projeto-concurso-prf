@@ -294,6 +294,22 @@ def test_o_pedido_a_ia_diz_o_alvo_do_arquivo(tmp_path, monkeypatch):
         "as provas do meu cargo (sem prova anterior pela AOCP).")
 
 
+def test_o_codigo_do_complementar_sai_em_maiuscula(tmp_path, monkeypatch):
+    """PRF-74: o exemplo "FEPESE-2024-q8" virava "Cebraspe-2024-q8", que o
+    fichas.CODIGO_DA_QUESTAO nao reconhece (a sigla e em maiuscula)."""
+    from radar import fichas
+    from radar.servico import manual
+
+    monkeypatch.setenv("RADAR_CONFIG_DIR", str(tmp_path))
+    (tmp_path / "alvo.yml").write_text(
+        "principal:\n  bancas: [Cebraspe]\n  banca_na_tela: Cebraspe\n"
+        "  nome_na_tela: PRF\n  provas_na_tela: 2013, 2019 e 2021\n", encoding="utf-8")
+    alvo.recarregar()
+    saida = manual._com_o_alvo('nas outras provas ("FEPESE-2024-q8", com o prefixo)')
+    assert saida == 'nas outras provas ("CEBRASPE-2024-q8", com o prefixo)'
+    assert fichas.CODIGO_DA_QUESTAO.search(saida).group(1) == "CEBRASPE-2024-q8"
+
+
 # --- a marca chega ao banco -------------------------------------------------
 # O modulo acima decide a marca; aqui a gente confere que ela e gravada, e que
 # `radar reclassificar` a recalcula - e assim que eu corrijo config/alvo.yml

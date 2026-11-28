@@ -470,6 +470,9 @@ def test_a_ficha_certa_passa_e_sai_sem_procedencia_ate_importar():
     ({"pegadinhas": ["este inciso vai cair na prova"]}, "previsão"),
     ({"entender": ["a FEPESE sempre cobra o inciso XI"]}, "previsão"),
     ({"memorizar": ["a fepese costuma trocar dia por noite"]}, "previsão"),
+    # PRF-74: a banca da PRF tambem (antes so "fepese" era recusada).
+    ({"pegadinhas": ["o Cebraspe costuma trocar o prazo"]}, "previsão"),
+    ({"entender": ["o CESPE adora o inciso XI"]}, "previsão"),
 ])
 def test_a_importacao_recusa(mudar, motivo):
     with pytest.raises(fichas.FichaRecusada, match=motivo):

@@ -93,6 +93,14 @@ def test_o_pedido_do_certo_errado_vai_em_partes_e_com_a_chave(banco_temporario):
     assert "como_ficaria_certo" in pedido["instrucao"]
 
 
+def test_a_explicacao_da_multipla_escolha_nao_afirma_a_banca():
+    """PRF-74: a multipla escolha que eu erro e de outra banca (FCC, UECE...);
+    a instrucao dizia "da banca FEPESE", que o alvo trocava por Cebraspe."""
+    instrucao = manual._com_o_alvo(manual.INSTRUCAO_EXPLICACAO)
+    assert "FEPESE" not in instrucao and "Cebraspe" not in instrucao
+    assert "7.210" not in instrucao
+
+
 def test_a_importacao_confere_o_trecho_e_guarda_as_partes(banco_temporario, leis_de_teste,
                                                            tmp_path):
     rodada = _rodada(_item(1, "e"))
