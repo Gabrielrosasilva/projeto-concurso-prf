@@ -159,6 +159,18 @@
     "criado_em": "2026-11-26T22:47:10.933922+00:00"
   },
   {
+    "termo": "acessório",
+    "variantes": [
+      "acessórios"
+    ],
+    "significado": "Peça ou equipamento que se põe na arma de fogo; a lei trata o acessório junto com a arma e a munição, e mexer com ele sem autorização também é crime.",
+    "fontes": [
+      "Lei 10.826/2003, art. 14"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
+  },
+  {
     "termo": "aclive",
     "variantes": [
       "aclives"
@@ -719,6 +731,16 @@
     ],
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 06/11/2026",
     "criado_em": "2026-11-07T00:45:05.601374+00:00"
+  },
+  {
+    "termo": "artefato",
+    "variantes": [],
+    "significado": "Objeto fabricado; na lei, é a arma ou o explosivo de que ela fala.",
+    "fontes": [
+      "Lei 10.826/2003, art. 16"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
   },
   {
     "termo": "artefato análogo",
@@ -1837,6 +1859,16 @@
     "criado_em": "2026-10-24T14:09:12.671562+00:00"
   },
   {
+    "termo": "clandestino",
+    "variantes": [],
+    "significado": "Escondido, feito às escondidas, sem a autorização de ninguém.",
+    "fontes": [
+      "Lei 10.826/2003, art. 17"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
+  },
+  {
     "termo": "cláusula pétrea",
     "variantes": [
       "cláusulas pétreas"
@@ -2242,6 +2274,16 @@
     ],
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
     "criado_em": "2026-11-27T13:11:41.576039+00:00"
+  },
+  {
+    "termo": "conduta criminal preexistente",
+    "variantes": [],
+    "significado": "O crime que a pessoa já vinha cometendo antes de aparecer o policial disfarçado; o policial não criou o crime.",
+    "fontes": [
+      "Lei 10.826/2003, art. 17"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
   },
   {
     "termo": "conexão",
@@ -3117,6 +3159,16 @@
     "criado_em": "2026-11-27T13:08:50.042730+00:00"
   },
   {
+    "termo": "dependência",
+    "variantes": [],
+    "significado": "A parte que pertence à casa, como a garagem, o quintal ou o quartinho dos fundos.",
+    "fontes": [
+      "Lei 10.826/2003, art. 12"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
+  },
+  {
     "termo": "depositário infiel",
     "variantes": [],
     "significado": "Quem recebeu um bem para guardar e não o devolve. O texto ainda cita a prisão dele, mas ela não é mais permitida.",
@@ -3758,6 +3810,16 @@
     "criado_em": "2026-10-24T13:55:47.014935+00:00"
   },
   {
+    "termo": "elementos probatórios razoáveis",
+    "variantes": [],
+    "significado": "Provas que já mostram, com boa dose de certeza, que a pessoa fazia aquilo antes.",
+    "fontes": [
+      "Lei 10.826/2003, art. 17"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
+  },
+  {
     "termo": "elide",
     "variantes": [
       "elidem",
@@ -3769,6 +3831,26 @@
     ],
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026",
     "criado_em": "2026-10-24T14:09:12.671562+00:00"
+  },
+  {
+    "termo": "em desacordo com determinação legal ou regulamentar",
+    "variantes": [],
+    "significado": "Fora do que a lei e o regulamento mandam: sem o registro, sem o porte ou com a papelada errada.",
+    "fontes": [
+      "Lei 10.826/2003, art. 12"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
+  },
+  {
+    "termo": "em proveito próprio ou alheio",
+    "variantes": [],
+    "significado": "Para ganhar alguma coisa, para si ou para outra pessoa.",
+    "fontes": [
+      "Lei 10.826/2003, art. 17"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
   },
   {
     "termo": "embarcador",
@@ -4475,6 +4557,16 @@
     ],
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 12/10/2026",
     "criado_em": "2026-10-12T17:28:51.237709+00:00"
+  },
+  {
+    "termo": "extravio",
+    "variantes": [],
+    "significado": "Qualquer jeito de a arma sumir das mãos de quem cuidava dela: perdeu, foi furtada, foi roubada.",
+    "fontes": [
+      "Lei 10.826/2003, art. 13"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
   },
   {
     "termo": "faixa de domínio",
@@ -6823,6 +6915,16 @@
     ],
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026",
     "criado_em": "2026-10-24T13:55:47.014935+00:00"
+  },
+  {
+    "termo": "mercancia",
+    "variantes": [],
+    "significado": "O ato de vender, o comércio; na lei de drogas, a venda da droga.",
+    "fontes": [
+      "Lei 10.826/2003, art. 21-A"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
   },
   {
     "termo": "mercantes",
@@ -10139,6 +10241,16 @@
     "criado_em": "2026-10-12T17:28:51.237709+00:00"
   },
   {
+    "termo": "ter em depósito",
+    "variantes": [],
+    "significado": "Guardar a coisa num lugar, como um estoque, mesmo sem estar usando.",
+    "fontes": [
+      "Lei 10.826/2003, art. 14"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
+  },
+  {
     "termo": "termo circunstanciado",
     "variantes": [],
     "significado": "Registro simplificado da ocorrência, que vai direto para o Juizado no lugar do inquérito.",
@@ -10211,6 +10323,16 @@
     ],
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
     "criado_em": "2026-11-27T13:08:24.201932+00:00"
+  },
+  {
+    "termo": "titular",
+    "variantes": [],
+    "significado": "O dono do negócio, quem responde por ele; o funcionário não é titular.",
+    "fontes": [
+      "Lei 10.826/2003, art. 12"
+    ],
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 28/11/2026",
+    "criado_em": "2026-11-28T16:49:24.475993+00:00"
   },
   {
     "termo": "título ao portador",

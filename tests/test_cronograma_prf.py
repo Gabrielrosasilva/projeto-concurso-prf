@@ -149,14 +149,15 @@ def test_o_sabado_mede_na_semana_1_e_na_16_e_treina_no_meio(plano):
 def test_toda_aula_do_ciclo_1_tem_ficha_com_resumo(plano):
     # PRF-39: a ficha e o resumo (o que mais caiu, como o Cebraspe cobra, as
     # pegadinhas) de cada aula do Ciclo 1. Le o data/fichas.json versionado. A Lei
-    # 10.826/2003 espera a copia do texto vigente (a Camara nao tem a compilacao).
+    # 10.826/2003, a ultima que faltava, entrou na PRF-73 (o texto compilado do
+    # Planalto, salvo a mao: a Camara nao tem a compilacao).
     import json
     from radar import fichas
     reais = json.loads((config.RAIZ / "data" / "fichas.json").read_text(encoding="utf-8"))
     com_resumo = {(fichas.chave_do_tema(f["tema"]), f["materia"]) for f in reais if f.get("resumo")}
     faltam = [f.titulo for f in _teorias(_uteis(plano, 1))
               if (fichas.chave_do_tema(f.titulo), f.materia) not in com_resumo]
-    assert faltam == ["Lei nº 10.826/2003 e suas alterações: Capítulo IV"]
+    assert faltam == []
 
 
 def test_toda_aula_do_ciclo_2_tem_ficha_com_resumo(plano):
