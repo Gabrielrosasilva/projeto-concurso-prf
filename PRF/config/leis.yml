@@ -272,12 +272,16 @@ mudancas:
 
   # --- Crime hediondo ---------------------------------------------------------
 
-  # 2019, q33 (anulada; o excerto 4 descreve a regra antiga).
+  # 2019, q33 (anulada; o excerto 4 descreve a regra antiga). Preso ao caderno
+  # (PRF-82): so pela marca "crime hediondo" o aviso caia tambem na PRF 2013
+  # q74, que e do homicidio culposo na direcao e nao fala de progressao.
   - tema: Progressão de regime no crime hediondo
     lei: Leis 13.964/2019, 14.843/2024 e 15.358/2026
     o_que_mudou: o § 2º do art. 2º da Lei 8.072 (2/5 e 3/5) foi revogado; os percentuais do hediondo estão no art. 112 da LEP (hoje de 70% a 85%), e o exame criminológico passou a ser exigido em toda progressão
     anos: [2013, 2019]
     marcas: [crime hediondo, delito tipificado como hediondo]
+    provas:
+      - https://sap.fepese.org.br/?go=download&path=2&inline=1&arquivo=AP.pdf
     fonte: https://www2.camara.leg.br/legin/fed/lei/1990/lei-8072-25-julho-1990-372192-normaatualizada-pl.html
     procedencia: Claude Code (claude-opus-5-5), 03/10/2026, pela compilação da Câmara
     conferida: false

@@ -246,6 +246,24 @@ def test_a_chave_provas_restringe_o_aviso_ao_caderno():
     assert leis.mudancas_da_questao(2022, "Direito Processual Penal", texto) == []
 
 
+def test_o_aviso_da_progressao_do_hediondo_fica_no_caderno_dele(monkeypatch):
+    """PRF-82: a marca "crime hediondo" pegava a PRF 2013 q74, que e do
+    homicidio culposo na direcao. O aviso fica so na q33 de 2019 (FEPESE).
+    Le o PRF/config/leis.yml, o que o radar da PRF usa (o config/ da raiz e
+    o da copia, parado desde a etapa 0)."""
+    from radar import config
+    monkeypatch.setenv("RADAR_CONFIG_DIR", str(config.RAIZ / "PRF" / "config"))
+    leis.recarregar()
+    prf_2013 = "https://cdn.cebraspe.org.br/concursos/DPRF_13/arquivos/DPRF13_001_01.pdf"
+    q74 = ("Considera-se crime hediondo o homicídio culposo na condução de "
+           "veículo automotor, quando comprovada a embriaguez do condutor.")
+    assert leis.mudancas_da_questao(2013, "Direito Penal", q74, prf_2013) == []
+    fepese = "https://sap.fepese.org.br/?go=download&path=2&inline=1&arquivo=AP.pdf"
+    q33 = "4. A progressão de regime no cumprimento de pena por crime hediondo."
+    temas = [m.tema for m in leis.mudancas_da_questao(2019, "Direitos Humanos", q33, fepese)]
+    assert temas == ["Progressão de regime no crime hediondo"]
+
+
 def test_o_item_sem_provas_continua_valendo_para_todo_caderno_do_ano(monkeypatch):
     monkeypatch.setattr(leis, "_arquivo", lambda: {"mudancas": [
         {"tema": "T", "lei": "L", "anos": [2019], "marcas": ["fiança"]},

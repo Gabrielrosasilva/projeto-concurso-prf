@@ -15742,35 +15742,9 @@
               "CF, art. 24, § 3º"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "O Poder Executivo é exercido pelo Presidente, auxiliado pelos Ministros de Estado; o mandato é de 4 anos, a partir de 5 de janeiro do ano seguinte ao da eleição (redação da EC 111/2021).",
-            "fontes": [
-              "CF, arts. 76 e 82"
-            ]
-          },
-          {
-            "texto": "É eleito quem obtiver a maioria absoluta dos votos, sem contar brancos e nulos; senão, há segundo turno entre os dois mais votados.",
-            "fontes": [
-              "CF, art. 77, §§ 2º e 3º"
-            ]
-          },
-          {
-            "texto": "O Vice substitui e sucede o Presidente; na falta dos dois, os Presidentes da Câmara, do Senado e do STF exercem a Presidência, em ordem, sem suceder.",
-            "fontes": [
-              "CF, arts. 79 e 80"
-            ]
-          },
-          {
-            "texto": "A União faz o que está no art. 21, legisla com exclusividade sobre o art. 22, divide tarefas com todos no art. 23 e legisla com Estados e DF no art. 24.",
-            "fontes": [
-              "CF, arts. 21 a 24"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -20391,37 +20365,9 @@
               "jurisprudência do STF (entendimento sumulado)"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Tempo do crime é o da conduta (ação ou omissão); lugar do crime é tanto o da conduta quanto o do resultado.",
-            "fontes": [
-              "CP, art. 4º",
-              "CP, art. 6º"
-            ]
-          },
-          {
-            "texto": "A lei penal mais benéfica retroage, mesmo depois do trânsito em julgado; a mais grave não.",
-            "fontes": [
-              "CF, art. 5º, XL",
-              "CP, art. 2º, parágrafo único"
-            ]
-          },
-          {
-            "texto": "A lei que deixa de considerar o fato crime apaga a execução e os efeitos penais da condenação, e não os civis.",
-            "fontes": [
-              "CP, art. 2º"
-            ]
-          },
-          {
-            "texto": "Fora do território, a lei brasileira alcança sem condições os crimes do art. 7º, I, e com as condições do § 2º os do inciso II.",
-            "fontes": [
-              "CP, art. 7º"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -24597,38 +24543,9 @@
               "CP, art. 181, I"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Patrimônio, numa linha cada: furto é subtrair coisa alheia móvel; roubo, subtrair com grave ameaça ou violência a pessoa; extorsão, constranger alguém a fazer, tolerar ou deixar de fazer algo para obter vantagem econômica; estelionato, obter vantagem ilícita induzindo ou mantendo alguém em erro; receptação, adquirir, receber, transportar, conduzir ou ocultar coisa que sabe ser produto de crime.",
-            "fontes": [
-              "CP, art. 155",
-              "CP, art. 157",
-              "CP, art. 158",
-              "CP, art. 171",
-              "CP, art. 180"
-            ]
-          },
-          {
-            "texto": "Incolumidade pública reúne crimes que expõem muita gente a perigo: incêndio e explosão com dinamite (reclusão de 3 a 6 anos, e multa), transporte de explosivo sem licença (detenção de 6 meses a 2 anos, e multa), expor a perigo meio de transporte público (detenção de 1 a 2 anos) e arremessar projetil contra veículo de transporte público em movimento (detenção de 1 a 6 meses).",
-            "fontes": [
-              "CP, art. 250",
-              "CP, art. 251",
-              "CP, art. 253",
-              "CP, art. 262",
-              "CP, art. 264"
-            ]
-          },
-          {
-            "texto": "Na rodovia: veículo automotor subtraído e transportado para outro Estado ou para o exterior torna o furto qualificado (reclusão de 4 a 10 anos, e multa) e aumenta de 1/3 até metade a pena do roubo.",
-            "fontes": [
-              "CP, art. 155, § 5º",
-              "CP, art. 157, § 2º, IV"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -26201,30 +26118,9 @@
               "CP, art. 4º"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Pela doutrina, crime é fato típico, ilícito e culpável, e a tipicidade é só indício da ilicitude, que cai nas quatro excludentes do art. 23.",
-            "fontes": [
-              "CP, art. 23",
-              "doutrina (conceito analítico de crime)"
-            ]
-          },
-          {
-            "texto": "A culpabilidade cai na inimputabilidade, no erro de proibição inevitável e na coação irresistível ou obediência hierárquica.",
-            "fontes": [
-              "CP, arts. 21, 22, 26 e 27"
-            ]
-          },
-          {
-            "texto": "Legítima defesa exige agressão injusta atual ou iminente; agressão já passada, revidada depois, é vingança.",
-            "fontes": [
-              "CP, art. 25"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -35468,30 +35364,9 @@
               "CP, art. 107, IV e V"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "O resultado só se imputa a quem lhe deu causa; a omissão é relevante quando o omitente devia e podia agir.",
-            "fontes": [
-              "CP, art. 13"
-            ]
-          },
-          {
-            "texto": "A tentativa tem pena reduzida de 1 a 2/3; a desistência voluntária e o arrependimento eficaz afastam a tentativa; no crime impossível nada se pune.",
-            "fontes": [
-              "CP, arts. 14, 15 e 17"
-            ]
-          },
-          {
-            "texto": "Crime culposo depende de previsão legal, e o erro sobre elemento do tipo exclui o dolo, deixando a punição por culpa quando houver.",
-            "fontes": [
-              "CP, art. 18, parágrafo único",
-              "CP, art. 20"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -36351,37 +36226,9 @@
               "CPP, art. 38"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "A ação penal é pública, salvo quando a lei a declara privativa do ofendido, e a pública é promovida privativamente pelo MP.",
-            "fontes": [
-              "CP, art. 100",
-              "CF, art. 129, I"
-            ]
-          },
-          {
-            "texto": "Na condicionada, o inquérito depende da representação; na privada, do requerimento de quem pode propor a queixa.",
-            "fontes": [
-              "CPP, art. 5º, §§ 4º e 5º"
-            ]
-          },
-          {
-            "texto": "Renúncia ao direito de queixa, perdão e perempção são institutos da ação privada; na pública, o MP não desiste.",
-            "fontes": [
-              "CPP, arts. 42, 49, 51 e 60"
-            ]
-          },
-          {
-            "texto": "O prazo para representar ou oferecer queixa é de 6 meses do dia em que se sabe quem é o autor, e de 12 meses na violência doméstica e familiar contra a mulher.",
-            "fontes": [
-              "CPP, art. 38",
-              "CP, art. 103"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -43163,34 +43010,9 @@
               "CF, art. 5º, LXVI"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Ninguém é preso senão em flagrante ou por ordem escrita e fundamentada do juiz competente; antes do trânsito em julgado, a prisão é sempre cautelar.",
-            "fontes": [
-              "CPP, art. 283",
-              "CF, art. 5º, LXI",
-              "CF, art. 5º, LVII"
-            ]
-          },
-          {
-            "texto": "A preventiva depende de requerimento (MP, querelante ou assistente) ou de representação do delegado, de prova do crime, de indício suficiente de autoria e de perigo concreto da liberdade, e é revista a cada 90 dias.",
-            "fontes": [
-              "CPP, art. 311",
-              "CPP, art. 312",
-              "CPP, art. 316"
-            ]
-          },
-          {
-            "texto": "A prisão especial é só o recolhimento em local distinto da prisão comum, e a domiciliar substitui a preventiva nos casos da lei.",
-            "fontes": [
-              "CPP, art. 295, § 1º",
-              "CPP, art. 318"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -44358,32 +44180,9 @@
               "sem questão real"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "O juiz aprecia livremente a prova feita em contraditório, mas não decide só com o que veio da investigação, salvo provas cautelares, não repetíveis e antecipadas; e a prova cabe a quem alega.",
-            "fontes": [
-              "CPP, art. 155",
-              "CPP, art. 156"
-            ]
-          },
-          {
-            "texto": "Provas ilícitas e as derivadas delas são inadmissíveis e desentranhadas, salvo sem nexo causal ou com fonte independente.",
-            "fontes": [
-              "CPP, art. 157",
-              "CF, art. 5º, LVI"
-            ]
-          },
-          {
-            "texto": "Ao saber do crime, a autoridade policial preserva o local até os peritos chegarem; a cadeia de custódia começa aí e acompanha o vestígio até o descarte.",
-            "fontes": [
-              "CPP, art. 6º, I e II",
-              "CPP, art. 158-A, § 1º"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -51529,9 +51328,9 @@
         ],
         "como_cobra": [
           {
-            "texto": "Não há evidência suficiente no acervo para afirmar isso.",
+            "texto": "Na PRF 2013, um item de conta direta: o carro de 1.000 kg a 72 km/h (20 m/s) tinha energia mecânica de 200.000 J antes de frear, pois Ec = 1.000 × 20² / 2 (2013-q116, gabarito C).",
             "fontes": [
-              "acervo"
+              "2013-q116 (gabarito C)"
             ]
           }
         ],
@@ -51545,7 +51344,7 @@
           {
             "texto": "Usar km/h em m·v²/2: converta para m/s antes.",
             "fontes": [
-              "sem questão real"
+              "2013-q116"
             ]
           },
           {
@@ -51560,29 +51359,9 @@
               "sem questão real"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Carro de 1.000 kg a 72 km/h (20 m/s) tem 200 kJ de energia cinética; a 36 km/h, 50 kJ.",
-            "fontes": [
-              "energia cinética - Os Fundamentos da Física, vol. 1 (Ramalho, Nicolau e Toledo)"
-            ]
-          },
-          {
-            "texto": "70 kg a 10 m do chão, com g = 10 m/s², têm 7.000 J de energia potencial em relação ao chão.",
-            "fontes": [
-              "energia potencial gravitacional - Os Fundamentos da Física, vol. 1 (Ramalho, Nicolau e Toledo)"
-            ]
-          },
-          {
-            "texto": "Na frenagem até parar, toda a energia cinética do carro vira calor nos freios e pneus.",
-            "fontes": [
-              "forças dissipativas - Os Fundamentos da Física, vol. 1 (Ramalho, Nicolau e Toledo)"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); o 'como cobra' refeito com a PRF 2013 q116 corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T14:28:42.637217+00:00",
       "conferido_em": null
     }
@@ -60433,7 +60212,14 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nenhum item nas provas da PRF. Nos 4 de outros concursos, o mais cobrado foi o crime e o conceito (2 itens): a autonomia do crime de integrar organização, que não é absorvido pela lavagem de dinheiro (CEBRASPE-2021-DEPEN-q78, gabarito E), e o requisito da pena máxima acima de 4 anos, aplicado ao comércio ilegal de arma (CEBRASPE-2021-DEPEN-q80, gabarito E).",
+            "texto": "Na PRF 2013, um item: a infiltração de agente policial em organização criminosa pede autorização judicial já no inquérito (2013-q90, gabarito C).",
+            "fontes": [
+              "2013-q90 (gabarito C)",
+              "Lei 12.850/2013, art. 10"
+            ]
+          },
+          {
+            "texto": "Nos 3 itens de outro concurso do Cebraspe, dois foram do crime e do conceito: a autonomia do crime de integrar organização, que não é absorvido pela lavagem de dinheiro (CEBRASPE-2021-DEPEN-q78, gabarito E), e o requisito da pena máxima acima de 4 anos, aplicado ao comércio ilegal de arma (CEBRASPE-2021-DEPEN-q80, gabarito E).",
             "fontes": [
               "CEBRASPE-2021-DEPEN-q78 (gabarito E)",
               "CEBRASPE-2021-DEPEN-q80 (gabarito E)",
@@ -60441,11 +60227,10 @@
             ]
           },
           {
-            "texto": "Os outros 2 foram de meios de prova: a letra do art. 10-B sobre quem acessa os autos da infiltração (CEBRASPE-2021-DEPEN-q73, gabarito C) e, em item sem ano, a captação ambiental pela autoridade policial sem autorização judicial 'em determinados casos', julgada certa (CEBRASPE-s/a-PCSEDELEGDE2-q106); a anotação desse item aponta regra mais recente em outra lei (Lei 9.296/1996), que não tem cópia local para conferir.",
+            "texto": "O terceiro foi a letra do art. 10-B sobre quem acessa os autos da infiltração (CEBRASPE-2021-DEPEN-q73, gabarito C).",
             "fontes": [
               "CEBRASPE-2021-DEPEN-q73 (gabarito C)",
-              "CEBRASPE-s/a-PCSEDELEGDE2-q106 (gabarito C)",
-              "Lei 12.850/2013, art. 3º, II, e art. 10-B"
+              "Lei 12.850/2013, art. 10-B"
             ]
           }
         ],
@@ -60472,10 +60257,10 @@
             ]
           },
           {
-            "texto": "Exigir sempre autorização judicial para a captação ambiental: o item sem ano de outro concurso a admitiu 'em determinados casos' (CEBRASPE-s/a-PCSEDELEGDE2-q106, gabarito C).",
+            "texto": "Achar que a autoridade policial faz a captação ambiental sem o juiz: desde a Lei 13.964/2019, ela é autorizada pelo juiz, a requerimento do delegado ou do MP, quando a prova não puder ser feita por outro meio e a pena máxima passar de 4 anos.",
             "fontes": [
-              "CEBRASPE-s/a-PCSEDELEGDE2-q106 (gabarito C)",
-              "Lei 12.850/2013, art. 3º, II"
+              "Lei 9.296/1996, art. 8º-A",
+              "sem questão real"
             ]
           },
           {
@@ -60493,35 +60278,9 @@
               "sem questão real"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Organização criminosa = 4 ou mais pessoas, estrutura com divisão de tarefas, vantagem de qualquer natureza, infrações com pena máxima acima de 4 anos ou transnacionais.",
-            "fontes": [
-              "Lei 12.850/2013, art. 1º, § 1º"
-            ]
-          },
-          {
-            "texto": "Integrar organização criminosa: reclusão de 3 a 8 anos e multa, somada às penas dos crimes do grupo.",
-            "fontes": [
-              "Lei 12.850/2013, art. 2º"
-            ]
-          },
-          {
-            "texto": "Meios de prova: colaboração premiada, captação ambiental, ação controlada, acesso a registros e dados cadastrais, interceptação, afastamento de sigilos, infiltração de policiais e cooperação entre órgãos.",
-            "fontes": [
-              "Lei 12.850/2013, art. 3º"
-            ]
-          },
-          {
-            "texto": "Ação controlada: comunicação prévia ao juiz. Infiltração: autorização judicial prévia, por até 6 meses renováveis (a virtual, no total até 720 dias).",
-            "fontes": [
-              "Lei 12.850/2013, art. 8º, § 1º, art. 10, § 3º, e art. 10-A, § 4º"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); o 'como cobra' refeito com a PRF 2013 q90, sem a PC/SE q106 (fora do treino), e a pegadinha da captação pela Lei 9.296, art. 8º-A, corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -60587,10 +60346,9 @@
             ]
           },
           "na_prova": {
-            "texto": "EM QUALQUER FASE da persecução penal. Interceptação e afastamento de sigilos seguem a LEGISLAÇÃO ESPECÍFICA. Na CEBRASPE-s/a-PCSEDELEGDE2-q106 (gabarito C), item sem ano, a captação ambiental sem autorização judicial \"em determinados casos\" foi julgada certa.",
+            "texto": "EM QUALQUER FASE da persecução penal. Interceptação e afastamento de sigilos seguem a LEGISLAÇÃO ESPECÍFICA.",
             "fontes": [
-              "Lei 12.850/2013, art. 3º",
-              "CEBRASPE-s/a-PCSEDELEGDE2-q106 (gabarito C)"
+              "Lei 12.850/2013, art. 3º"
             ]
           }
         },
@@ -61042,15 +60800,16 @@
           ]
         },
         {
-          "texto": "Nas provas da PRF de 2019 e 2021 o tema não caiu. Nos 4 itens de outros concursos, 2 foram do conceito e do crime (CEBRASPE-2021-DEPEN-q78 e CEBRASPE-2021-DEPEN-q80) e 2 dos meios de prova (CEBRASPE-2021-DEPEN-q73 e CEBRASPE-s/a-PCSEDELEGDE2-q106).",
+          "texto": "Na PRF 2013 caiu 1 item, a autorização judicial para a infiltração (2013-q90); nas de 2019 e 2021, nenhum. Nos 3 itens de outro concurso do Cebraspe, 2 foram do conceito e do crime (CEBRASPE-2021-DEPEN-q78 e CEBRASPE-2021-DEPEN-q80) e 1 dos meios de prova (CEBRASPE-2021-DEPEN-q73).",
           "fontes": [
             "Lei 12.850/2013, art. 1º",
             "Lei 12.850/2013, art. 2º",
+            "Lei 12.850/2013, art. 10",
             "Lei 12.850/2013, art. 10-B",
+            "2013-q90",
             "CEBRASPE-2021-DEPEN-q78",
             "CEBRASPE-2021-DEPEN-q80",
-            "CEBRASPE-2021-DEPEN-q73",
-            "CEBRASPE-s/a-PCSEDELEGDE2-q106"
+            "CEBRASPE-2021-DEPEN-q73"
           ]
         },
         {
@@ -61086,7 +60845,7 @@
           "do_que_trata": "associação criminosa, de 3 ou mais pessoas"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'na prova' do art. 3º sem a PC/SE q106 corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); o 'comece por aqui' com a PRF 2013 q90 e sem a PC/SE q106 corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:11:16.340705+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -61564,30 +61323,9 @@
               "sem questão real"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "O Susp une União, Estados, DF e Municípios numa atuação conjunta, coordenada e integrada para preservar a ordem pública e a incolumidade das pessoas e do patrimônio.",
-            "fontes": [
-              "Lei 13.675/2018, art. 1º"
-            ]
-          },
-          {
-            "texto": "Estratégicos: entes federados e conselhos. Operacionais: as polícias (a PRF inclusive), bombeiros, guardas municipais, sistema penitenciário, perícia, secretarias, agentes de trânsito, guarda portuária e polícia legislativa.",
-            "fontes": [
-              "Lei 13.675/2018, art. 9º, §§ 1º e 2º"
-            ]
-          },
-          {
-            "texto": "A PRF é órgão permanente, organizado e mantido pela União, estruturado em carreira, para o patrulhamento ostensivo das rodovias federais; os decretos detalham as competências, inclusive a lavratura de termo circunstanciado.",
-            "fontes": [
-              "CF, art. 144, § 2º",
-              "Decreto 11.348/2023, Anexo I, art. 58, XII"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -65833,36 +65571,9 @@
               "sem questão real"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Juizado Especial Criminal: contravenções e crimes com pena máxima até 2 anos, guiado por oralidade, simplicidade, informalidade, economia processual e celeridade.",
-            "fontes": [
-              "Lei 9.099/1995, arts. 61 e 62"
-            ]
-          },
-          {
-            "texto": "Termo circunstanciado no lugar do inquérito, sem flagrante nem fiança para quem vai ao Juizado ou assume o compromisso; a PRF também o lavra.",
-            "fontes": [
-              "Lei 9.099/1995, art. 69",
-              "Decreto 11.348/2023, Anexo I, art. 58, XII"
-            ]
-          },
-          {
-            "texto": "Composição civil (renúncia à queixa ou à representação), depois representação verbal e, por fim, transação penal com pena restritiva ou multa.",
-            "fontes": [
-              "Lei 9.099/1995, arts. 74 a 76"
-            ]
-          },
-          {
-            "texto": "Suspensão condicional do processo: pena mínima até 1 ano, 2 a 4 anos de prova, extinção da punibilidade ao fim sem revogação.",
-            "fontes": [
-              "Lei 9.099/1995, art. 89, caput e § 5º"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -100346,10 +100057,9 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nas provas da PRF de 2019 e 2021 não caiu item deste tema; os 2 itens do acervo são de outros concursos do Cebraspe.",
+            "texto": "Nas provas da PRF de 2013, 2019 e 2021 não caiu item deste tema; o item citável do acervo é de outra prova do Cebraspe.",
             "fontes": [
-              "CEBRASPE-2021-PRFCFP2-q38",
-              "CEBRASPE-2026-DETRANALANA3-q70"
+              "CEBRASPE-2021-PRFCFP2-q38"
             ]
           },
           {
@@ -100357,13 +100067,6 @@
             "fontes": [
               "CEBRASPE-2021-PRFCFP2-q38 (gabarito E)",
               "Res. CONTRAN 916/2022, art. 8º, I, b"
-            ]
-          },
-          {
-            "texto": "Em 2026, letra da norma citando a Res. 809/2020: com a ATPV-e assinada digitalmente por vendedor e comprador, a assinatura do vendedor já valia como comunicação de venda. A 809 foi revogada pela 1.027/2026, em que a comunicação sai automática depois de registradas as duas assinaturas.",
-            "fontes": [
-              "CEBRASPE-2026-DETRANALANA3-q70 (gabarito C)",
-              "Res. CONTRAN 1.027/2026, art. 28, § 4º"
             ]
           }
         ],
@@ -100376,10 +100079,10 @@
             ]
           },
           {
-            "texto": "Achar que, depois da ATPV-e assinada, falta um ato separado do vendedor para comunicar a venda: a comunicação é eletrônica e automática; pela 1.027/2026, depois das assinaturas do antigo e do novo proprietário (item de outro concurso do Cebraspe, feito pela 809/2020).",
+            "texto": "Achar que, depois da ATPV-e assinada, falta um ato separado do vendedor para comunicar a venda: pela 1.027/2026, a comunicação é eletrônica e automática, depois das assinaturas do antigo e do novo proprietário.",
             "fontes": [
-              "CEBRASPE-2026-DETRANALANA3-q70 (gabarito C)",
-              "Res. CONTRAN 1.027/2026, art. 27, § 3º, e art. 28, § 4º"
+              "Res. CONTRAN 1.027/2026, art. 27, § 3º, e art. 28, § 4º",
+              "sem questão real"
             ]
           },
           {
@@ -100426,7 +100129,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; sem a DETRAN/AL q70 (fora do treino: a 809/2020 foi revogada) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T21:59:13.496517+00:00",
       "conferido_em": null
     },
@@ -100730,10 +100433,9 @@
             ]
           },
           "na_prova": {
-            "texto": "Quem GERA a ATPV-e é SÓ o órgão máximo executivo de trânsito da União (§ 1º). UMA ativa por veículo (§ 5º). Sem as DUAS assinaturas registradas, nada de efeitos (§ 3º): a CEBRASPE-2026-DETRANALANA3-q70 (gabarito C), de outro concurso, foi julgada pela 809/2020, hoje revogada.",
+            "texto": "Quem GERA a ATPV-e é SÓ o órgão máximo executivo de trânsito da União (§ 1º). UMA ativa por veículo (§ 5º). Sem as DUAS assinaturas registradas, nada de efeitos (§ 3º).",
             "fontes": [
-              "Res. CONTRAN 1.027/2026, art. 27",
-              "CEBRASPE-2026-DETRANALANA3-q70 (gabarito C)"
+              "Res. CONTRAN 1.027/2026, art. 27"
             ]
           }
         },
@@ -100752,11 +100454,10 @@
             ]
           },
           "na_prova": {
-            "texto": "VEDADA a assinatura manuscrita (§ 1º); momentos DISTINTOS pode (§ 2º); comunicação AUTOMÁTICA só depois das DUAS assinaturas (§ 4º). Na CEBRASPE-2026-DETRANALANA3-q70 (gabarito C), de outro concurso e pela 809/2020, revogada, a assinatura do vendedor já valia como comunicação; pela 1.027, não basta.",
+            "texto": "VEDADA a assinatura manuscrita (§ 1º); momentos DISTINTOS pode (§ 2º); comunicação AUTOMÁTICA só depois das DUAS assinaturas (§ 4º).",
             "fontes": [
               "Res. CONTRAN 1.027/2026, art. 28",
-              "Res. CONTRAN 1.027/2026, art. 27, § 3º",
-              "CEBRASPE-2026-DETRANALANA3-q70 (gabarito C)"
+              "Res. CONTRAN 1.027/2026, art. 27, § 3º"
             ]
           }
         },
@@ -100823,8 +100524,7 @@
           "o_que_acontece": "Só assinatura eletrônica avançada ou qualificada; comunicação automática depois das duas assinaturas",
           "fontes": [
             "Res. CONTRAN 1.027/2026, art. 28, §§ 1º e 4º",
-            "Res. CONTRAN 1.027/2026, art. 27, § 3º",
-            "CEBRASPE-2026-DETRANALANA3-q70 (gabarito C)"
+            "Res. CONTRAN 1.027/2026, art. 27, § 3º"
           ]
         },
         {
@@ -100856,13 +100556,12 @@
           ]
         },
         {
-          "texto": "Por onde começar: o art. 8º da 916 (suspensão, os 100 mm) e os arts. 27 e 28 da 1.027 (ATPV-e). São os pontos dos 2 itens de outros concursos do Cebraspe no acervo; nas provas da PRF de 2019 e 2021, o tema não caiu.",
+          "texto": "Por onde começar: o art. 8º da 916 (suspensão, os 100 mm), ponto do item de outra prova do Cebraspe no acervo, e os arts. 27 e 28 da 1.027 (ATPV-e). Nas provas da PRF de 2013, 2019 e 2021, o tema não caiu.",
           "fontes": [
             "Res. CONTRAN 916/2022, art. 8º",
             "Res. CONTRAN 1.027/2026, art. 27",
             "Res. CONTRAN 1.027/2026, art. 28",
-            "CEBRASPE-2021-PRFCFP2-q38 (gabarito E)",
-            "CEBRASPE-2026-DETRANALANA3-q70 (gabarito C)"
+            "CEBRASPE-2021-PRFCFP2-q38 (gabarito E)"
           ]
         },
         {
@@ -100887,7 +100586,7 @@
           "do_que_trata": "documento digital e transferência do veículo"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'na prova' dos arts. 27 e 28 sem a DETRAN/AL q70 corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); o 'não confunda' da ATPV-e sem a DETRAN/AL q70 corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); o 'comece por aqui' sem a DETRAN/AL q70 corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:00:17.749062+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -111665,8 +111364,7 @@
           {
             "texto": "Verbo + pronome átono: sem o 'r', a forma que fica segue a regra das oxítonas - 'estudá-la', 'vendê-lo', 'compô-lo'; terminada em 'i', fica sem acento ('parti-lo').",
             "fontes": [
-              "regra de acentuação - Pestana",
-              "AOCP-2023-PMPE-q4 (gabarito E)"
+              "regra de acentuação - Pestana"
             ]
           },
           {
@@ -111678,8 +111376,7 @@
           {
             "texto": "Porquês: 'por que' na pergunta e quando equivale a 'pelo qual'; 'por quê' no fim da frase; 'porque' é conjunção (= pois); 'porquê' é substantivo, com artigo.",
             "fontes": [
-              "regra dos porquês - Pestana",
-              "AOCP-2023-PMPETEN-q9 (gabarito E)"
+              "regra dos porquês - Pestana"
             ]
           }
         ],
@@ -111687,8 +111384,7 @@
           {
             "texto": "'Porque', junto e sem acento, é a conjunção causal ou explicativa: 'A proposta é bem-vinda porque não é razoável [...]'.",
             "fontes": [
-              "regra dos porquês - Pestana",
-              "AOCP-2023-PMPETEN-q9 (gabarito E)"
+              "regra dos porquês - Pestana"
             ]
           },
           {
@@ -111718,49 +111414,36 @@
         ],
         "como_cobra": [
           {
-            "texto": "O 'porque' apareceu em duas provas de outros concursos da AOCP, com as quatro grafias nas alternativas: na PM-PE 2023 (2º Tenente), unir dois períodos com conjunção explicativa pedia 'porque', junto e sem acento (AOCP-2023-PMPETEN-q9, gabarito E); na SEJUSP-MG 2026 (Policial Penal), o 'por' causal de 'por medo de que' foi trocado por 'porque temos' (AOCP-2026-SEJUSPMG-q8, gabarito A), e não por 'por que', 'por quê' ou 'porquê'.",
+            "texto": "Na PRF 2013, o item perguntou se duas palavras se acentuam pela mesma regra: 'ciência' e 'transitório', paroxítonas terminadas em ditongo crescente, sim (2013-q7, gabarito C).",
             "fontes": [
-              "AOCP-2023-PMPETEN-q9 (gabarito E)",
-              "AOCP-2026-SEJUSPMG-q8 (gabarito A)"
+              "2013-q7 (gabarito C)"
             ]
           },
           {
-            "texto": "Em duas questões, o comando foi a regra que justifica o acento, e as erradas davam a regra errada: na SEJUSP-MG 2026, a certa foi o circunflexo de 'têm', do verbo 'ter' no plural (AOCP-2026-SEJUSPMG-q7, gabarito C), contra 'vêm' tratado como do verbo 'ver', 'dê' como preposição e 'vê' como paroxítona; na PM-PE 2023 (Soldado), o agudo de 'estudá-la', verbo terminado em 'a' tônico seguido de pronome átono (AOCP-2023-PMPE-q4, gabarito E), contra 'sexta-feira' como composto com advérbio, o til de 'missão' igualado ao agudo de 'permanecerá' e 'íons' como monossílabo.",
+            "texto": "Nos outros concursos do Cebraspe, o mesmo molde: 'número' e 'cerâmica', as duas proparoxítonas, mesma regra (CEBRASPE-2021-PMAL-q10, gabarito C); 'têm' e 'só', regras distintas: o circunflexo que marca o plural de 'ter' e o monossílabo tônico terminado em 'o' (CEBRASPE-2026-DETRANALANA2-q1, gabarito C).",
             "fontes": [
-              "AOCP-2026-SEJUSPMG-q7 (gabarito C)",
-              "AOCP-2023-PMPE-q4 (gabarito E)"
+              "CEBRASPE-2021-PMAL-q10 (gabarito C)",
+              "CEBRASPE-2026-DETRANALANA2-q1 (gabarito C)"
             ]
           },
           {
-            "texto": "Na PM-DF 2023 (Soldado), a AOCP-2023-PMDF-q1 (gabarito C) pediu o par de palavras acentuadas pela mesma regra: 'dúvida' e 'matemática', as duas proparoxítonas; nas erradas, os dois termos tinham acento, mas por regras diferentes ('até' e 'céticos'; 'indispensável' e 'seguirá'; 'genéricos' e 'terá').",
+            "texto": "'Dói', 'só' e 'nós' não seguem a mesma regra: 'dói' leva o acento do ditongo aberto 'oi' do monossílabo tônico; 'só' e 'nós', o dos monossílabos tônicos terminados em 'o(s)' (CEBRASPE-2018-PMALSOLDA-q9, gabarito E).",
             "fontes": [
-              "AOCP-2023-PMDF-q1 (gabarito C)"
-            ]
-          },
-          {
-            "texto": "Na Polícia Penal PR 2024 (Policial Penal), o 'mal' e o 'mau' vieram numa reescrita de sentido oposto: a certa trocou 'tão bem quanto' por 'tão mal quanto' (advérbio, o contrário de 'bem'), na AOCP-2024-DEPPENPR-q5 (gabarito C); a errada mais próxima invertia o sentido com 'tão mau' (adjetivo, o contrário de 'bom'), e as outras mantinham o sentido em vez de invertê-lo.",
-            "fontes": [
-              "AOCP-2024-DEPPENPR-q5 (gabarito C)"
+              "CEBRASPE-2018-PMALSOLDA-q9 (gabarito E)"
             ]
           }
         ],
         "pegadinhas": [
           {
-            "texto": "Usar 'por que', 'por quê' ou 'porquê' como conjunção explicativa: só 'porque'.",
+            "texto": "Juntar 'dói' com 'só' e 'nós' só por serem monossílabos: o acento de 'dói' vem do ditongo aberto 'oi'.",
             "fontes": [
-              "AOCP-2023-PMPETEN-q9"
+              "CEBRASPE-2018-PMALSOLDA-q9"
             ]
           },
           {
-            "texto": "Explicar um acento por regra parecida, mas errada: o til de 'missão' marca a nasalidade e não segue a regra do agudo da oxítona 'permanecerá'.",
+            "texto": "Explicar 'têm' pela regra dos monossílabos: 'tem', no singular, não leva acento; o circunflexo marca o plural.",
             "fontes": [
-              "AOCP-2023-PMPE-q4"
-            ]
-          },
-          {
-            "texto": "Contar 'íons' como monossílabo: tem duas sílabas (í-ons).",
-            "fontes": [
-              "AOCP-2023-PMPE-q4"
+              "CEBRASPE-2026-DETRANALANA2-q1"
             ]
           },
           {
@@ -111781,29 +111464,9 @@
               "sem questão real"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Classifique a palavra pela sílaba tônica antes de decidir o acento: proparoxítona leva sempre; paroxítona e oxítona, pela terminação.",
-            "fontes": [
-              "regra de acentuação - Pestana"
-            ]
-          },
-          {
-            "texto": "Pelo Acordo: 'ideia', 'heroico', 'voo', 'leem' e 'feiura' sem acento; 'papéis', 'herói', 'pôr', 'pôde' e 'têm' com acento.",
-            "fontes": [
-              "Acordo Ortográfico (Decreto 6.583/2008)"
-            ]
-          },
-          {
-            "texto": "Por que (pergunta), por quê (fim de frase), porque (= pois), porquê (o motivo).",
-            "fontes": [
-              "regra dos porquês - Pestana"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026; a prova ao lado do codigo que se repete entre provas do mesmo ano (24/10/2026); o como_cobra refeito com a PM-DF 2023 e a SEJUSP-MG 2026 em 24/10/2026 (claude-opus-5-5); a etiqueta da prova trocada pelo codigo com a sigla em 24/10/2026; o como_cobra refeito com a PR 2024 e os CBM de PE, GO e PA em 24/10/2026 (claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026; a prova ao lado do codigo que se repete entre provas do mesmo ano (24/10/2026); o como_cobra refeito com a PM-DF 2023 e a SEJUSP-MG 2026 em 24/10/2026 (claude-opus-5-5); a etiqueta da prova trocada pelo codigo com a sigla em 24/10/2026; o como_cobra refeito com a PR 2024 e os CBM de PE, GO e PA em 24/10/2026 (claude-opus-5-5); o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); o 'como cobra' e as pegadinhas refeitos com o Cebraspe (a AOCP herdada da PMSC não está no acervo) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-10-24T12:36:51.862919+00:00",
       "conferido_em": null
     }
@@ -116868,23 +116531,9 @@
               "CEBRASPE-2026-DETRANALANA2-q17"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Medidas de posição: média, mediana e moda. Medidas de dispersão: amplitude, variância e desvio-padrão.",
-            "fontes": [
-              "regra de estatística descritiva - Bussab e Morettin, Estatística Básica"
-            ]
-          },
-          {
-            "texto": "Dados 2, 3, 3, 5, 7: média 4, mediana 3, moda 3; desvio-padrão populacional ≈ 1,79.",
-            "fontes": [
-              "regra de estatística descritiva - Bussab e Morettin, Estatística Básica"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T14:28:42.637217+00:00",
       "conferido_em": null
     }
@@ -118544,23 +118193,9 @@
               "regra de porcentagem e juros simples - Iezzi, Hazzan e Degenszajn, FME vol. 11"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Porcentagem é fração de denominador 100: 15% = 0,15, e 15% de 240 = 36.",
-            "fontes": [
-              "regra de porcentagem e juros simples - Iezzi, Hazzan e Degenszajn, FME vol. 11"
-            ]
-          },
-          {
-            "texto": "Para aumentar ou descontar, use o fator: ×1,10 para +10%, ×0,90 para −10%; vários seguidos, multiplique os fatores.",
-            "fontes": [
-              "regra de porcentagem e juros simples - Iezzi, Hazzan e Degenszajn, FME vol. 11"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T14:28:42.637217+00:00",
       "conferido_em": null
     }
@@ -118812,8 +118447,7 @@
           {
             "texto": "Probabilidade clássica: casos favoráveis / casos possíveis, com resultados igualmente prováveis; vai de 0 (impossível) a 1 (certo).",
             "fontes": [
-              "regra de probabilidade - Carvalho e Campos",
-              "FEPESE-2024-q13 (gabarito B)"
+              "regra de probabilidade - Carvalho e Campos"
             ]
           },
           {
@@ -118837,9 +118471,7 @@
           {
             "texto": "Etapas em sequência ('e') se multiplicam, e caminhos alternativos ('ou') se somam; sem reposição, o total diminui a cada retirada (de 30 para 29).",
             "fontes": [
-              "regra de probabilidade - Carvalho e Campos",
-              "2019-q16",
-              "2019-q21"
+              "regra de probabilidade - Carvalho e Campos"
             ]
           }
         ],
@@ -118871,64 +118503,53 @@
           {
             "texto": "Com contagem: casos favoráveis e possíveis por combinação, por exemplo C(14,2) / C(30,2) = 91/435.",
             "fontes": [
-              "regra de probabilidade - Carvalho e Campos",
-              "2019-q21"
+              "regra de probabilidade - Carvalho e Campos"
             ]
           }
         ],
         "como_cobra": [
           {
-            "texto": "Na prova do cargo (2019), as duas questões deram a resposta em faixas de porcentagem: uma soma caminhos (não enviar 0,3 + enviar e cair no spam 0,7 × 0,6 = 0,42, total 0,72) e a outra é sorteio sem reposição (14/30 × 13/29 ≈ 20,9%).",
+            "texto": "Nas provas da PRF de 2013, 2019 e 2021 não caiu item deste tema; os itens citáveis são de outros concursos do Cebraspe, em Certo/Errado que compara a probabilidade com um limite ('inferior a', 'superior a', 'maior que'), como na CEBRASPE-s/a-ANSA-q25.",
             "fontes": [
-              "2019-q16 (gabarito D)",
-              "2019-q21 (gabarito B)"
+              "CEBRASPE-s/a-ANSA-q25"
             ]
           },
           {
-            "texto": "Em outros concursos da FEPESE, também em faixas: clássica direta (18/50 = 36%), dois dados com o menor valor maior que 4 (2/6 × 2/6 = 4/36 ≈ 11,1%) e tabela de dupla entrada (menina branca ou parda: 113 de 240 ≈ 47%).",
+            "texto": "União: 50 sacos com falha na vedação, 30 abaixo do peso e 10 com os dois problemas dão 50 + 30 − 10 = 70 com pelo menos um; 70/910 ≈ 7,7%, que não é superior a 8% (CEBRASPE-s/a-ANSA-q25, gabarito E).",
             "fontes": [
-              "FEPESE-2024-q13 (gabarito B)",
-              "FEPESE-2024-q22 (gabarito C)",
-              "FEPESE-2023-q10 (gabarito C)"
+              "CEBRASPE-s/a-ANSA-q25 (gabarito E)"
             ]
           },
           {
-            "texto": "Em outro concurso da FEPESE, a questão pede 'pelo menos dois pares' em três lançamentos; o cálculo direto dá 50%, fora de todas as faixas, e o gabarito oficial (D) não bate: confira se foi anulada antes de usá-la como modelo.",
+            "texto": "Condicional: dado que 180 papiloscopistas estão satisfeitos com pelo menos uma tarefa, os 30 igualmente satisfeitos com as duas dão 30/180 ≈ 0,167, que não é inferior a 0,15 (CEBRASPE-2018-PFPAP-q58, gabarito E).",
             "fontes": [
-              "FEPESE-2024-q21 (gabarito D)"
+              "CEBRASPE-2018-PFPAP-q58 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Complementar: 130 das 260 ações têm boa volatilidade, então 260 − 130 = 130 não têm; 50% contra 50%, e a primeira não é maior (CEBRASPE-2022-MJSPPSS-q44, gabarito E).",
+            "fontes": [
+              "CEBRASPE-2022-MJSPPSS-q44 (gabarito E)"
             ]
           }
         ],
         "pegadinhas": [
           {
-            "texto": "Somar 0,3 com 0,6 sem multiplicar o caminho 'enviou e foi para o spam' (0,7 × 0,6).",
+            "texto": "Somar os dois grupos sem tirar os que têm os dois problemas: 80/910 ≈ 8,8% em vez de 70/910 ≈ 7,7%.",
             "fontes": [
-              "2019-q16"
+              "CEBRASPE-s/a-ANSA-q25"
             ]
           },
           {
-            "texto": "Não reduzir o total na segunda retirada: 14/30 × 14/30 em vez de 14/30 × 13/29.",
+            "texto": "Na condicional, dividir pelo total (30/200 = 0,15) em vez de pelo grupo da condição (30/180).",
             "fontes": [
-              "2019-q21"
+              "CEBRASPE-2018-PFPAP-q58"
             ]
           },
           {
-            "texto": "Incluir o 4 quando o enunciado diz 'estritamente maior que 4', ou olhar um lançamento só.",
+            "texto": "Deixar os 45 não classificados mudarem o complemento: 'não ter boa volatilidade' é tudo o que sobra, 260 − 130.",
             "fontes": [
-              "FEPESE-2024-q22"
-            ]
-          },
-          {
-            "texto": "Na tabela, parar numa célula só: menina branca é 91/240 ≈ 38%, que é a alternativa A; o pedido soma branca e parda.",
-            "fontes": [
-              "FEPESE-2023-q10"
-            ]
-          },
-          {
-            "texto": "Somar P(A) + P(B) sem descontar a interseção quando os eventos podem ocorrer juntos.",
-            "fontes": [
-              "sem questão real",
-              "regra de probabilidade - Carvalho e Campos"
+              "CEBRASPE-2022-MJSPPSS-q44"
             ]
           },
           {
@@ -118938,9 +118559,23 @@
               "regra de probabilidade - Carvalho e Campos"
             ]
           }
+        ],
+        "basico": [
+          {
+            "texto": "Probabilidade é 'o que eu quero' sobre 'tudo o que pode sair', com os resultados igualmente prováveis: num dado, sair par é 3/6 = 1/2.",
+            "fontes": [
+              "regra de probabilidade - Carvalho e Campos"
+            ]
+          },
+          {
+            "texto": "'E' multiplica; 'ou' soma, descontando o que cai nos dois; e 'pelo menos um' sai mais rápido por 1 − P(nenhum).",
+            "fontes": [
+              "regra de probabilidade - Carvalho e Campos"
+            ]
+          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 05/10/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 05/10/2026; refeito com o Cebraspe (a FEPESE herdada da PMSC não está no acervo), com o 'básico' (o tema não caiu na PRF) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-10-05T21:52:53.181001+00:00",
       "conferido_em": null
     }
@@ -119740,23 +119375,9 @@
               "regra de razão, proporção e regra de três - Iezzi, Hazzan e Degenszajn, FME vol. 11"
             ]
           }
-        ],
-        "basico": [
-          {
-            "texto": "Razão compara por divisão (km/h, L/min); proporção é a igualdade de duas razões.",
-            "fontes": [
-              "regra de razão, proporção e regra de três - Iezzi, Hazzan e Degenszajn, FME vol. 11"
-            ]
-          },
-          {
-            "texto": "Monte a regra de três numa tabela, uma coluna por grandeza, e pergunte se aumentar uma aumenta ou diminui a outra.",
-            "fontes": [
-              "regra de razão, proporção e regra de três - Iezzi, Hazzan e Degenszajn, FME vol. 11"
-            ]
-          }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T14:28:42.637217+00:00",
       "conferido_em": null
     }
