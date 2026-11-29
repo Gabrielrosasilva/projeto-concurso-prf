@@ -294,6 +294,37 @@ def test_o_pedido_a_ia_diz_o_alvo_do_arquivo(tmp_path, monkeypatch):
         "as provas do meu cargo (sem prova anterior pela AOCP).")
 
 
+def test_a_banca_sai_com_o_artigo_do_arquivo(tmp_path, monkeypatch):
+    """PRF-83: "o Cebraspe", e nao "a Cebraspe". Sem a chave, o "a" da FEPESE."""
+    monkeypatch.setenv("RADAR_CONFIG_DIR", str(tmp_path))
+    arquivo = tmp_path / "alvo.yml"
+    arquivo.write_text("principal:\n  bancas: [Cebraspe]\n  artigo_da_banca: o\n",
+                       encoding="utf-8")
+    alvo.recarregar()
+    assert [alvo.banca_com_artigo(p) for p in ("", "de", "em", "por")] == [
+        "o Cebraspe", "do Cebraspe", "no Cebraspe", "pelo Cebraspe"]
+
+    arquivo.write_text("principal:\n  bancas: [FEPESE]\n", encoding="utf-8")
+    alvo.recarregar()
+    assert alvo.banca_com_artigo("de") == "da FEPESE"
+
+
+def test_o_pedido_a_ia_troca_o_artigo_junto_com_a_banca(tmp_path, monkeypatch):
+    """PRF-83: a troca automatica escrevia "OUTRO concurso da Cebraspe"."""
+    from radar.servico import manual
+
+    monkeypatch.setenv("RADAR_CONFIG_DIR", str(tmp_path))
+    (tmp_path / "alvo.yml").write_text(
+        "principal:\n  bancas: [Cebraspe]\n  banca_na_tela: Cebraspe\n"
+        "  artigo_da_banca: o\n  nome_na_tela: PRF\n", encoding="utf-8")
+    alvo.recarregar()
+    instrucao = ("OUTRO concurso da FEPESE; nao e a FEPESE; o que a FEPESE cobra; "
+                 "A FEPESE sempre; pela FEPESE; na FEPESE; o codigo FEPESE-2024-q8.")
+    assert manual._com_o_alvo(instrucao) == (
+        "OUTRO concurso do Cebraspe; nao e o Cebraspe; o que o Cebraspe cobra; "
+        "O Cebraspe sempre; pelo Cebraspe; no Cebraspe; o codigo CEBRASPE-2024-q8.")
+
+
 def test_o_codigo_do_complementar_sai_em_maiuscula(tmp_path, monkeypatch):
     """PRF-74: o exemplo "FEPESE-2024-q8" virava "Cebraspe-2024-q8", que o
     fichas.CODIGO_DA_QUESTAO nao reconhece (a sigla e em maiuscula)."""

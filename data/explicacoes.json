@@ -7815,9 +7815,9 @@
     "fonte": "art. 5º, II, do Decreto 9.203/2017",
     "impressao": "37143d849d8c0cf466840999dab9a980",
     "materia": "Ética e Cidadania",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "Os três mecanismos de governança pública do art. 5º do Decreto 9.203/2017: liderança (práticas de natureza humana ou comportamental: integridade, competência, responsabilidade e motivação), estratégia (diretrizes, objetivos, planos e ações) e controle (processos estruturados para mitigar riscos).",
-    "pegadinha": "O Cebraspe costuma trocar as definições entre liderança, estratégia e controle. Aqui a definição é mesmo a da estratégia, só resumida, e item incompleto não é item errado.",
+    "pegadinha": "A armadilha seria trocar as definições entre liderança, estratégia e controle. Aqui a definição é mesmo a da estratégia, só resumida, e item incompleto não é item errado.",
     "veredito": "O item está certo: o Decreto 9.203/2017 define a estratégia, um dos mecanismos da governança pública, como a definição de diretrizes, objetivos, planos e ações, além de critérios de priorização e alinhamento, para que os serviços e produtos da organização alcancem o resultado pretendido."
   },
   {
@@ -14372,9 +14372,9 @@
     "impressao": "66d8d09603229b90dda919325b41378b",
     "lei_do_trecho": "cf-1988-camara.html",
     "materia": "Direito Constitucional",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "O direito de reunião (art. 5º, XVI) e seus requisitos: pacífica, sem armas, local aberto ao público, sem frustrar reunião anterior e com prévio aviso (não autorização).",
-    "pegadinha": "A diferença entre aviso e autorização: o Cebraspe costuma trocar uma pela outra. Aqui o item usou as palavras certas.",
+    "pegadinha": "A diferença entre aviso e autorização: o item que troca uma pela outra fica errado. Aqui o item usou as palavras certas.",
     "trecho_da_lei": "XVI - todos podem reunir-se pacificamente, sem armas, em locais abertos ao público, independentemente de autorização, desde que não frustrem outra reunião anteriormente convocada para o mesmo local, sendo apenas exigido prévio aviso à autoridade competente",
     "veredito": "O item está certo: a reunião pacífica, sem armas, em local aberto ao público independe de autorização, desde que não frustre outra anteriormente convocada para o mesmo local, exigindo-se apenas prévio aviso à autoridade competente."
   },
@@ -16748,9 +16748,9 @@
     "impressao": "779fbdfb1ef80623d9e66e07c8c5c92d",
     "lei_do_trecho": "ctb-lei-9503-1997-camara.html",
     "materia": "Legislação de Trânsito",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "A hierarquia da sinalização: ordens do agente, depois semáforo, depois os demais sinais, depois as normas gerais de circulação.",
-    "pegadinha": "O Cebraspe costuma inverter um dos degraus (por exemplo, o semáforo acima do agente). Aqui a ordem está correta.",
+    "pegadinha": "A armadilha seria inverter um dos degraus (por exemplo, o semáforo acima do agente). Aqui a ordem está correta.",
     "trecho_da_lei": "I - as ordens do agente de trânsito sobre as normas de circulação e outros sinais; II - as indicações do semáforo sobre os demais sinais; III - as indicações dos sinais sobre as demais normas de trânsito.",
     "veredito": "O item está certo: reproduz a ordem de prevalência do art. 89 do CTB: agente sobre as normas de circulação e outros sinais; semáforo sobre os demais sinais; sinais sobre as demais normas de trânsito."
   },
@@ -22726,9 +22726,9 @@
     "fonte": "art. 4º, I, da Resolução CONTRAN 882/2021 e art. 99 do CTB",
     "impressao": "a2b1c309192cd15511c3f930f260112b",
     "materia": "Legislação de Trânsito",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "As dimensões regulamentares dos veículos: largura 2,60 m, altura 4,40 m e os comprimentos máximos, fixados pelo CONTRAN (art. 99 do CTB).",
-    "pegadinha": "O Cebraspe costuma trocar os números (2,60 m de largura e 4,40 m de altura); decore os dois juntos.",
+    "pegadinha": "A armadilha está nos números (2,60 m de largura e 4,40 m de altura): trocados, o item fica errado; decore os dois juntos.",
     "veredito": "O item está certo: a largura máxima regulamentar dos veículos, com ou sem carga, que não precisam de autorização especial é 2,60 m (hoje na Res. CONTRAN 882/2021, que manteve o limite; desde 2023 há exceção de 2,80 m só para certos tratores de máquinas)."
   },
   {
@@ -27264,9 +27264,9 @@
     "fonte": "Texto-base (The Economist, deforestation footprint)",
     "impressao": "c4a017243a90e185ebfa292028c50652",
     "materia": "Língua Estrangeira (Inglês ou Espanhol)",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "Compreensão de texto em inglês: fidelidade aos números e à referência (habitable land) do texto.",
-    "pegadinha": "A paráfrase parece fiel (agricultura, crescimento humano), mas mexe na quantidade e na base de cálculo, que é o que o Cebraspe costuma conferir.",
+    "pegadinha": "A paráfrase parece fiel (agricultura, crescimento humano), mas mexe na quantidade e na base de cálculo: confira sempre esses dois pontos.",
     "veredito": "O item está errado: o texto diz que um terço (\"one third\") das florestas que cobriam mais da metade das terras HABITÁVEIS foi derrubado; o item muda a informação ao falar em \"pelo menos um terço\" das árvores que cobriam \"o mundo\"."
   },
   {
@@ -29129,9 +29129,9 @@
     "impressao": "d4ab10366af4c31a1f2c8960ded961b4",
     "lei_do_trecho": "ctb-lei-9503-1997-camara.html",
     "materia": "Legislação de Trânsito",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "As competências do órgão máximo executivo de trânsito da União, em especial a de supervisionar projetos e programas de engenharia, educação, policiamento e fiscalização.",
-    "pegadinha": "O Cebraspe costuma trocar o órgão: supervisionar a implantação é do órgão executivo da União; estabelecer as normas da engenharia de tráfego é do CONTRAN (art. 91).",
+    "pegadinha": "A armadilha é trocar o órgão: supervisionar a implantação é do órgão executivo da União; estabelecer as normas da engenharia de tráfego é do CONTRAN (art. 91).",
     "trecho_da_lei": "supervisionar a implantação de projetos e programas relacionados com a engenharia, educação, administração, policiamento e fiscalização do trânsito e outros, visando à uniformidade de procedimento",
     "veredito": "O item está certo: é exatamente a competência do órgão máximo executivo de trânsito da União (hoje a Senatran) prevista no art. 19, V, do CTB."
   },
@@ -34433,9 +34433,9 @@
     "impressao": "f7907fec3a4452f2b3e85f9685216e4a",
     "lei_do_trecho": "ctb-lei-9503-1997-camara.html",
     "materia": "Legislação de Trânsito",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a pegadinha sem a previsão sobre a banca corrigida na PRF-83 em 29/11/2026 (Claude Code, claude-opus-5-5)",
     "o_que_cobra": "O rol de medidas administrativas que a autoridade de trânsito ou seus agentes adotam (art. 269).",
-    "pegadinha": "O Cebraspe gosta de misturar medida administrativa (art. 269) com penalidade (art. 256); aqui os quatro itens são de fato medidas administrativas.",
+    "pegadinha": "A armadilha é misturar medida administrativa (art. 269) com penalidade (art. 256); aqui os quatro itens são de fato medidas administrativas.",
     "trecho_da_lei": "A autoridade de trânsito ou seus agentes. na esfera das competências estabelecidas neste Código e dentro de sua circunscrição, deverá adotar as seguintes medidas administrativas",
     "veredito": "O item está certo: retenção do veículo, recolhimento da Permissão para Dirigir, recolhimento do Certificado de Licenciamento Anual e transbordo do excesso de carga estão todos no rol de medidas administrativas do art. 269 do CTB."
   },

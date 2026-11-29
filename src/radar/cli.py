@@ -3867,7 +3867,7 @@ def _mostrar_ficha(f) -> None:
         for texto in f.pegadinhas_escritas:
             console.print(f"     • {escape(texto)}")
 
-    titulo(f"Como a {alvos.banca_na_tela()} cobrou (acervo analisado)")
+    titulo(f"Como {alvos.banca_com_artigo()} cobrou (acervo analisado)")
     if f.sem_no:
         item("acervo", "Este tema não tem nó na árvore: nada do acervo é contado nele. "
              + f.vazio("padroes_do_alvo"))

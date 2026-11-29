@@ -27,7 +27,7 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-from radar import alvo, config, gerador, leis, niveis, questoes_certo_errado
+from radar import alvo, config, fichas, gerador, leis, niveis, questoes_certo_errado
 from radar.db import criar_tabelas, sessao
 from radar.models import agora
 from radar.origem import FRASE_SEM_EVIDENCIA, IA
@@ -703,11 +703,21 @@ def _com_o_alvo(instrucao: str) -> str:
         ("Policia Penal SC", nome),
         ("depois das provas de 2013 e 2019", "depois de cada prova"),
         ("(2013 e 2019)", f"({provas})"),
-        ("FEPESE", banca),
     ]
     for velho, novo in trocas:
         instrucao = instrucao.replace(velho, novo)
-    return instrucao
+    # O artigo vai junto com o nome: "da FEPESE" vira "do Cebraspe", e nao "da
+    # Cebraspe" (PRF-83). So o artigo e a preposicao colados no nome mudam.
+    contracoes = {"a": "", "da": "de", "na": "em", "pela": "por"}
+
+    def com_artigo(achado: re.Match) -> str:
+        palavra = achado.group(1)
+        novo = alvo.banca_com_artigo(contracoes[palavra.lower()])
+        return novo[0].upper() + novo[1:] if palavra[0].isupper() else novo
+
+    instrucao = re.sub(r"\b(a|da|na|pela)\s+FEPESE\b", com_artigo, instrucao,
+                       flags=re.IGNORECASE)
+    return instrucao.replace("FEPESE", banca)
 
 
 # --- montar o pedido --------------------------------------------------------
@@ -727,7 +737,7 @@ ESCOPO FECHADO - a regra mais importante deste pedido:
 - em cada questao, responda tambem:
     "conteudo": o caminho do conteudo, copiado igual ao que esta em CONTEUDO
                 (se CONTEUDO listar mais de um caminho, copie o da questao);
-    "artigo":   o dispositivo em que ela se apoia ("LEP, art. 112"), ou "" se
+    "artigo":   o dispositivo em que ela se apoia ("CTB, art. 165"), ou "" se
                 voce nao tiver certeza - artigo inventado e pior que nenhum;
 - se voce nao conseguir escrever a quantidade pedida SEM sair do escopo,
   escreva menos questoes. Faltar questao e um problema pequeno; questao de
@@ -1994,7 +2004,8 @@ def pedido_de_resumos(ids: list[str] | None = None, desde=None,
             corpo += [f"- {a.artigos}: {a.porque}" for a in ficha.artigos_chave]
         corpo += ["", f"QUESTÕES REAIS DO TEMA — {alvo.principal().get('nome') or 'o meu cargo'}"]
         corpo += [questao(q) for q in ficha.exemplos] or ["- nenhuma"]
-        corpo += ["", f"QUESTÕES DE OUTRAS PROVAS DA {alvo.banca_na_tela()} (complementar aceito; "
+        corpo += ["", f"QUESTÕES DE OUTRAS PROVAS {alvo.banca_com_artigo('de').upper()} "
+                  "(complementar aceito; "
                   "nunca somadas às do meu cargo)"]
         corpo += [questao(q) for q in compl] or ["- nenhuma"]
         corpo += ["", "CÓDIGOS QUE O RESUMO PODE CITAR: "
@@ -2637,6 +2648,13 @@ def _importar_explicacoes(lote: dict, respostas: list[dict], modelo: str) -> dic
             continue
         if not fonte_serve(fonte, pedido.get("materia")):
             recusas.append(f"{onde}: sem a fonte (o artigo da lei)")
+            continue
+        # "O Cebraspe costuma trocar..." e previsao: o padrao da banca sai do
+        # acervo, nao da IA (PRF-83; antes so a ficha e a traducao recusavam).
+        previsao = fichas.PREVISAO_DA_BANCA.search(
+            " ".join(_uma_linha(v) for v in item.values() if isinstance(v, str)))
+        if previsao:
+            recusas.append(f"{onde}: texto com cara de previsao ({previsao.group(0)!r})")
             continue
         identidade = pedido.get("chave") or pedido["impressao"]
         if identidade in ja:

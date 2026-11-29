@@ -146,6 +146,25 @@ def test_explicacao_que_contradiz_o_gabarito_do_item_e_recusada(banco_temporario
     assert resultado["gravadas"] == 0 and "gabarito oficial e c" in resultado["recusas"][0]
 
 
+def test_a_explicacao_que_preve_a_banca_e_recusada(banco_temporario, tmp_path):
+    """PRF-83: "o Cebraspe costuma trocar" e previsao - a ficha e a traducao
+    ja recusavam, e a explicacao passava. Citar o proprio item ("certamente")
+    continua valendo."""
+    rodada = _rodada(_item(1, "e"), _item(2, "e"))
+    primeiro, segundo = _ids(rodada)
+    _errar(rodada, primeiro, "c")
+    _errar(rodada, segundo, "c")
+    lote = manual.pedido_de_explicacoes()
+
+    resultado = _importar(tmp_path, lote, [
+        _explicacao("e", pegadinha="O Cebraspe costuma trocar 'sempre' por 'somente'."),
+        _explicacao("e", pegadinha="Se dissesse que 'certamente' lavra, estaria certo.")])
+
+    assert resultado["gravadas"] == 1
+    (recusa,) = resultado["recusas"]
+    assert "previsao" in recusa and "Cebraspe costuma" in recusa
+
+
 def test_a_explicacao_antiga_vale_pela_impressao(banco_temporario):
     questao = _item(1, "c")
     _rodada(questao)

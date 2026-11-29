@@ -16,6 +16,8 @@ principal:
   bancas:
     - Cebraspe
   banca_na_tela: Cebraspe
+  # "o Cebraspe" (o Centro); sem a chave, o texto herdado diz "a" (PRF-83).
+  artigo_da_banca: o
   nome_na_tela: PRF
   # A de 2013 entrou na PRF-68 (27/11/2026).
   provas_na_tela: 2013, 2019 e 2021

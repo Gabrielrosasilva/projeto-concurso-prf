@@ -200,6 +200,8 @@ templates.env.globals["FRASE_SEM_EVIDENCIA"] = origem.FRASE_SEM_EVIDENCIA
 templates.env.globals["FRASE_DA_QUESTAO_DE_IA"] = origem.FRASE_DA_QUESTAO_DE_IA
 # A banca do alvo no texto da tela: "AOCP" na PMSC, "FEPESE" na PP (o config).
 templates.env.globals["banca_do_alvo"] = alvo.banca_na_tela
+# "o Cebraspe", "do Cebraspe": o artigo certo da banca (PRF-83).
+templates.env.globals["banca_com_artigo"] = alvo.banca_com_artigo
 # O nome do alvo e as provas dele: "PMSC Soldado" na PMSC, "Polícia Penal SC
 # (2013 e 2019)" na PP.
 templates.env.globals["alvo_na_tela"] = alvo.nome_na_tela

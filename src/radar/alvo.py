@@ -290,6 +290,25 @@ def banca_na_tela() -> str:
     return bancas[0] if bancas else "FEPESE"
 
 
+#: A banca com o artigo e a preposicao contraidos: "do Cebraspe", "da FEPESE".
+_CONTRACOES = {"": "", "de": "d", "em": "n", "por": "pel"}
+
+
+def artigo_da_banca() -> str:
+    """O artigo da banca do alvo: "o" (o Cebraspe, um centro) ou "a" (a FEPESE,
+    uma fundacao). A chave `artigo_da_banca` do bloco principal; sem ela, o "a"
+    de antes - o texto veio da PP, escrito para a FEPESE (PRF-83)."""
+    artigo = str(principal().get("artigo_da_banca") or "a").strip().lower()
+    return artigo if artigo in ("o", "a") else "a"
+
+
+def banca_com_artigo(preposicao: str = "") -> str:
+    """A banca com o artigo certo, para a frase nao sair "a Cebraspe":
+    banca_com_artigo() = "o Cebraspe"; ("de") = "do Cebraspe"; ("em") = "no";
+    ("por") = "pelo". Com a FEPESE: "a", "da", "na", "pela"."""
+    return f"{_CONTRACOES[preposicao]}{artigo_da_banca()} {banca_na_tela()}"
+
+
 def nome_na_tela() -> str:
     """O nome curto do alvo, como a tela escreve ("Polícia Penal SC: 2 questões").
 

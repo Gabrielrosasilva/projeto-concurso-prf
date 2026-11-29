@@ -128,10 +128,15 @@ def diz_o_tema(faixa) -> bool:
 #: Texto escrito que fala como previsao, ou que afirma costume da banca sem a
 #: amostra. O padrao da banca sai do ACERVO, com o numero; texto de IA nao o
 #: afirma (regras inviolaveis 2 e 3).
+#: So a parte da banca ("o Cebraspe costuma..."). A explicacao do item usa esta,
+#: e nao a PREVISAO inteira: ela cita o proprio item ("certamente serao",
+#: "cairá"), e isso nao e previsao (PRF-83).
+PREVISAO_DA_BANCA = re.compile(
+    # A banca da PRF entrou na PRF-74: so "fepese" (a banca da PP) era recusada.
+    r"(?i)\b(fepese|cebraspe|cespe)\s+(sempre|costuma|adora|gosta|prefere|cobra muito)")
 PREVISAO = re.compile(
     r"(?i)vai cair|certamente|com certeza|sempre cobra|cai sempre|caira\b|cairá"
-    # A banca da PRF entrou na PRF-74: so "fepese" (a banca da PP) era recusada.
-    r"|\b(fepese|cebraspe|cespe)\s+(sempre|costuma|adora|gosta|prefere|cobra muito)")
+    rf"|{PREVISAO_DA_BANCA.pattern[4:]}")
 
 
 class FichaRecusada(ValueError):
