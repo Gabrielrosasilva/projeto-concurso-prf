@@ -4606,18 +4606,18 @@
   },
   {
     "chave": "0a0240451d83a3bd2e322f62825d3148",
-    "classificada_em": "2026-11-25T03:07:12.079170+00:00",
+    "classificada_em": "2026-11-29T15:16:01.007626+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XV - Das infrações (arts. 161 a 255)",
     "dispositivo": "art. 4º e Anexo I do CTB (luz de posição)",
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações: 227/2007, exceto os anexos",
     "pegadinha": "E: lanternas de posição indicam presença e largura do veículo também em movimento; desligadas ou sem retrorrefletores, há infração.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 227/2007, exceto os anexos; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XV - Das infrações (arts. 161 a 255)"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XV - Das infrações (arts. 161 a 255) > CTB, art. 230; antes Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 227/2007, exceto os anexos / Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XV - Das infrações (arts. 161 a 255). Motivo da terceira: Lanternas e retrorrefletores são equipamentos obrigatórios; transitar sem eles ou inoperantes é infração."
   },
   {
     "chave": "0a0fa77e9468520108e7210b5dc17dc3",
@@ -30886,18 +30886,18 @@
   },
   {
     "chave": "420064e930e6271c8177e4a75e89aba4",
-    "classificada_em": "2026-11-25T03:06:54.744635+00:00",
+    "classificada_em": "2026-11-29T15:16:00.762047+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Reconhecimento de tipos e gêneros textuais",
     "dispositivo": "",
     "item_do_edital": "Reescrita de textos de diferentes gêneros e níveis de formalidade",
     "pegadinha": "O texto já usa linguagem figurada e o gênero a admite; a inserção fecharia a enumeração sem quebrar a coerência.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reescrita de textos de diferentes gêneros e níveis de formalidade; segunda, às cegas, Língua Portuguesa > Reconhecimento de tipos e gêneros textuais"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Reconhecimento de tipos e gêneros textuais; antes Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reescrita de textos de diferentes gêneros e níveis de formalidade / Língua Portuguesa > Reconhecimento de tipos e gêneros textuais. Motivo da terceira: A linguagem figurada não é incompatível com o gênero do texto, logo a justificativa do item é falsa."
   },
   {
     "chave": "4204526dba52dd04c9d15b2f1d9b1f05",
@@ -31381,18 +31381,18 @@
   },
   {
     "chave": "4302048d1f696cafd94afe03524e37c9",
-    "classificada_em": "2026-11-25T03:02:16.812668+00:00",
+    "classificada_em": "2026-11-29T15:16:00.687046+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Raciocínio Lógico-Matemático",
+    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica",
     "dispositivo": "E = k × p × (1 - p); com k = 1 e p = 0,3: E = 0,21",
     "item_do_edital": "Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares",
     "pegadinha": "Exige montar o modelo: espalhamento = k × (quem conhece) × (quem não conhece) = 0,30 × 0,70 = 0,21 = 21%. Quem esquece o fator de quem ainda não conhece, ou multiplica os percentuais como números inteiros, erra.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "cálculo",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Raciocínio Lógico-Matemático > Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares; segunda, às cegas, Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica; antes Raciocínio Lógico-Matemático > Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares / Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica. Motivo da terceira: Avaliar o modelo quadrático p(1-p) com k=1: 0,3 x 0,7 = 0,21, acima de 20%."
   },
   {
     "chave": "430e8e1bc430bf634d3407406c467747",
@@ -32026,18 +32026,18 @@
   },
   {
     "chave": "4420a06e8ac40af2f545fe35c86b6550",
-    "classificada_em": "2026-11-25T03:06:50.615266+00:00",
+    "classificada_em": "2026-11-29T15:16:00.950496+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Correspondência oficial (conforme Manual de Redação da Presidência da República)",
     "dispositivo": "Manual de Redação da Presidência da República: ofício para comunicação com outros órgãos",
     "item_do_edital": "Adequação da linguagem ao tipo de documento",
     "pegadinha": "Pode-se estranhar a escolha do ofício ou o discurso indireto, mas ambos atendem ao Manual.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Correspondência oficial (conforme Manual de Redação da Presidência da República) > Adequação da linguagem ao tipo de documento; segunda, às cegas, Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reescrita de textos de diferentes gêneros e níveis de formalidade"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Língua Portuguesa > Correspondência oficial (conforme Manual de Redação da Presidência da República); antes Língua Portuguesa > Correspondência oficial (conforme Manual de Redação da Presidência da República) > Adequação da linguagem ao tipo de documento / Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reescrita de textos de diferentes gêneros e níveis de formalidade. Motivo da terceira: Ofício como expediente adequado ao MP e trecho reescrito com correção e linguagem oficial."
   },
   {
     "chave": "442d3b34beac0b581d03b4da6050b025",
@@ -33826,18 +33826,18 @@
   },
   {
     "chave": "48b9a4d3cc32ff83f3f96a9ed4886be2",
-    "classificada_em": "2026-11-25T03:07:01.959015+00:00",
+    "classificada_em": "2026-11-29T15:16:00.702249+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Constitucional",
+    "conteudo": "Direito Constitucional > Fundamentos constitucionais dos direitos e deveres fundamentais > Direitos sociais, nacionalidade, cidadania e direitos políticos",
     "dispositivo": "art. 208, I e IV, da CF",
     "item_do_edital": "Direitos sociais, nacionalidade, cidadania e direitos políticos",
     "pegadinha": "O corte etário parece restringir o direito à educação, mas o STF o julgou constitucional.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Constitucional > Fundamentos constitucionais dos direitos e deveres fundamentais > Direitos sociais, nacionalidade, cidadania e direitos políticos; segunda, às cegas, Direito Constitucional > Ordem social > Educação"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Direito Constitucional > Fundamentos constitucionais dos direitos e deveres fundamentais > Direitos sociais, nacionalidade, cidadania e direitos políticos; antes Direito Constitucional > Fundamentos constitucionais dos direitos e deveres fundamentais > Direitos sociais, nacionalidade, cidadania e direitos políticos / Direito Constitucional > Ordem social > Educação. Motivo da terceira: Decide o entendimento do STF sobre o direito social a educacao (idade minima e data de corte constitucionais)."
   },
   {
     "chave": "48cd21cf273a6bbed178b448e54c2da8",
@@ -38146,18 +38146,18 @@
   },
   {
     "chave": "512703404d3e8f202a9cae36e77afe8a",
-    "classificada_em": "2026-11-25T03:07:11.281932+00:00",
+    "classificada_em": "2026-11-29T15:16:00.978806+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações",
     "dispositivo": "art. 99 do CTB",
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações: 210/2011",
     "pegadinha": "E: o limite legal de peso é o fixado pelo CONTRAN (ligado ao pavimento); o do fabricante é limite técnico.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 210/2011; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo IX - Dos veículos (arts. 96 a 117) > CTB, art. 99"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações; antes Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 210/2011 / Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo IX - Dos veículos (arts. 96 a 117) > CTB, art. 99. Motivo da terceira: O limite legal de peso é fixado pela regulamentação do CONTRAN (ligado ao pavimento), não pelo fabricante."
   },
   {
     "chave": "5127729f687917a30764119bf4e40aa6",
@@ -39196,18 +39196,18 @@
   },
   {
     "chave": "53287ace44897156703b3ebf37a5131d",
-    "classificada_em": "2026-11-25T03:07:04.955578+00:00",
+    "classificada_em": "2026-11-29T15:16:00.746562+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Raciocínio Lógico-Matemático",
+    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Aplicações",
     "dispositivo": "trigonometria no triângulo retângulo: tg 60° = √3",
     "item_do_edital": "Métrica",
     "pegadinha": "Com 60° em A e cateto vertical de 3 m, a distância no chão é 3·tg 60° ≈ 5,2 m, acima de 5 m.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "cálculo",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Raciocínio Lógico-Matemático > Métrica > Aplicações; segunda, às cegas, pendente (trigonometria no triângulo retângulo (razões do ângulo de 60°) não consta do edital da PRF)"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Raciocínio Lógico-Matemático > Métrica > Aplicações; antes Raciocínio Lógico-Matemático > Métrica > Aplicações / Raciocínio Lógico-Matemático > pendente (trigonometria no triângulo retângulo (razões do ângulo de 60°) não consta do edital da PRF). Motivo da terceira: Trigonometria no triângulo retângulo: distância horizontal 3·tg60° ≈ 5,2 m, não inferior a 5 m."
   },
   {
     "chave": "532a965247838ee79c83c569e1322552",
@@ -41686,18 +41686,18 @@
   },
   {
     "chave": "5848b5fa148b7480b97001ea16e78603",
-    "classificada_em": "2026-11-25T03:06:56.657092+00:00",
+    "classificada_em": "2026-11-29T15:16:00.936362+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto",
     "dispositivo": "'apenas' e 'somente' são palavras denotativas de restrição",
     "item_do_edital": "Substituição de palavras ou de trechos de texto",
     "pegadinha": "Pode-se achar que 'apenas' minimiza as mortes; ele restringe o período (2021).",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "interpretação de texto",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto; segunda, às cegas, Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Língua Portuguesa > Reescrita de frases e parágrafos do texto > Significação das palavras; antes Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto / Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras. Motivo da terceira: \"Apenas\" com valor restritivo equivale a \"somente\"."
   },
   {
     "chave": "584c9871114d9115ff558600dc7d665c",
@@ -43546,18 +43546,18 @@
   },
   {
     "chave": "5c9f33effdf8ec057952e18ecd773cf2",
-    "classificada_em": "2026-11-25T03:07:10.310897+00:00",
+    "classificada_em": "2026-11-29T15:16:00.964576+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Ética e Cidadania",
+    "conteudo": "Ética e Cidadania > Ética no setor público > Promoção da ética e de regras de conduta para servidores",
     "dispositivo": "",
     "item_do_edital": "Promoção da ética e de regras de conduta para servidores",
     "pegadinha": "E: denunciou, mas só um mês depois; o dever ético é comunicar a irregularidade de imediato.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Ética e Cidadania > Ética no setor público > Promoção da ética e de regras de conduta para servidores; segunda, às cegas, Ética e Cidadania > Ética e função pública: integridade"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Ética e Cidadania > Ética no setor público > Promoção da ética e de regras de conduta para servidores > Decreto 1.171/1994, Anexo, Seção II, inciso XIV; antes Ética e Cidadania > Ética no setor público > Promoção da ética e de regras de conduta para servidores / Ética e Cidadania > Ética e função pública: integridade. Motivo da terceira: Dever de comunicar imediatamente ato contrário ao interesse público; esperar um mês não é conduta integralmente ética."
   },
   {
     "chave": "5ca1a404986ad9e4d0c87bb8e0dfbde2",
@@ -45931,18 +45931,18 @@
   },
   {
     "chave": "61b135313dc49fe32d811b34a2bea0fc",
-    "classificada_em": "2026-11-25T03:06:59.414219+00:00",
+    "classificada_em": "2026-11-29T15:16:00.804734+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Administrativo",
+    "conteudo": "Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública",
     "dispositivo": "art. 53 da Lei 9.784/1999; Súmula 473 do STF",
     "item_do_edital": "Controle exercido pela Administração Pública",
     "pegadinha": "Pode-se achar que a autotutela só alcança a legalidade; ela também alcança o mérito (revogação).",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Administrativo > Controle da Administração Pública > Controle exercido pela Administração Pública; segunda, às cegas, Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública; antes Direito Administrativo > Controle da Administração Pública > Controle exercido pela Administração Pública / Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública. Motivo da terceira: Pela autotutela a Administracao anula por ilegalidade e revoga por merito seus atos."
   },
   {
     "chave": "61b3ab7455bf9e480c12272b6872c13d",
@@ -51166,18 +51166,18 @@
   },
   {
     "chave": "6c17cdf71cd143a06c89095912db1a53",
-    "classificada_em": "2026-11-25T03:07:11.869563+00:00",
+    "classificada_em": "2026-11-29T15:16:00.993054+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações",
     "dispositivo": "art. 99, § 1º, do CTB",
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações: 210/2011",
     "pegadinha": "C: a balança é a regra; o documento fiscal só entra na impossibilidade de pesar.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "literalidade da lei",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 210/2011; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo IX - Dos veículos (arts. 96 a 117) > CTB, art. 99"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações; antes Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 210/2011 / Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo IX - Dos veículos (arts. 96 a 117) > CTB, art. 99. Motivo da terceira: A aferição de peso por nota fiscal/documento é subsidiária à pesagem por balança, conforme a resolução do CONTRAN de fiscalização de peso."
   },
   {
     "chave": "6c1bebb5cf34739759e14d956c5f699e",
@@ -61741,33 +61741,33 @@
   },
   {
     "chave": "82c069a3cadc0c840809838f1741a30f",
-    "classificada_em": "2026-11-25T03:06:58.192581+00:00",
+    "classificada_em": "2026-11-29T15:16:00.790596+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Administrativo",
+    "conteudo": "Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública",
     "dispositivo": "",
     "item_do_edital": "Controle exercido pela Administração Pública",
     "pegadinha": "Autotutela é o controle da própria Administração; a atuação do Judiciário é controle judicial.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Administrativo > Controle da Administração Pública > Controle exercido pela Administração Pública; segunda, às cegas, Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública; antes Direito Administrativo > Controle da Administração Pública > Controle exercido pela Administração Pública / Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública. Motivo da terceira: Autotutela e a propria Administracao revendo seus atos, nao o Judiciario (controle judicial)."
   },
   {
     "chave": "82d1f9748c545103aa634388866d634d",
-    "classificada_em": "2026-11-25T03:06:55.108734+00:00",
+    "classificada_em": "2026-11-29T15:16:00.906662+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras",
     "dispositivo": "",
     "item_do_edital": "Emprego das classes de palavras",
     "pegadinha": "'É... que' só realça; sem ela fica 'A persistência do mistério nos inspira a criar', correto e claro.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras; segunda, às cegas, Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras; antes Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras / Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto. Motivo da terceira: \"É ... que\" é expressão expletiva de realce e pode ser suprimida."
   },
   {
     "chave": "82e2b92536687b0b38d308a3fcd15a9f",
@@ -68401,18 +68401,18 @@
   },
   {
     "chave": "9121f5ad8d85c6d004bead870a08be14",
-    "classificada_em": "2026-11-25T03:06:59.160296+00:00",
+    "classificada_em": "2026-11-29T15:16:01.022393+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Administrativo",
+    "conteudo": "Direito Administrativo > Ato administrativo > Extinção do ato administrativo",
     "dispositivo": "",
     "item_do_edital": "Poderes administrativos",
     "pegadinha": "Pode-se achar que só se revoga ato viciado; revoga-se ato válido, por conveniência e oportunidade.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Administrativo > Poderes administrativos; segunda, às cegas, Direito Administrativo > Ato administrativo > Extinção do ato administrativo"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Direito Administrativo > Ato administrativo > Extinção do ato administrativo > Lei 9.784/1999, art. 53; antes Direito Administrativo > Poderes administrativos / Direito Administrativo > Ato administrativo > Extinção do ato administrativo. Motivo da terceira: Revogacao recai sobre ato valido por conveniencia e oportunidade (juizo discricionario)."
   },
   {
     "chave": "9122cae3ff397a99f48bb22558a0df97",
@@ -71776,18 +71776,18 @@
   },
   {
     "chave": "98491171985a3cb9fd39c331277a432b",
-    "classificada_em": "2026-11-25T03:07:09.174436+00:00",
+    "classificada_em": "2026-11-29T15:16:00.716883+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Penal",
+    "conteudo": "Direito Penal > Princípios básicos > Princípio da insignificância",
     "dispositivo": "art. 155, § 4º, II, do CP",
     "item_do_edital": "Crimes contra o patrimônio",
     "pegadinha": "C: o valor ínfimo (carregador) atrai a insignificância, mas a escalada (qualificadora) revela maior reprovabilidade e afasta o princípio (STJ).",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Penal > Crimes > Crimes contra o patrimônio > CP, art. 155; segunda, às cegas, Direito Penal > Princípios básicos > Princípio da insignificância"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Direito Penal > Princípios básicos > Princípio da insignificância; antes Direito Penal > Crimes > Crimes contra o patrimônio > CP, art. 155 / Direito Penal > Princípios básicos > Princípio da insignificância. Motivo da terceira: Aplicacao do principio da insignificancia ao furto qualificado por escalada."
   },
   {
     "chave": "984f5def4abb92981a972a12332c6a2f",
@@ -72061,18 +72061,18 @@
   },
   {
     "chave": "98f0c2e3bda70efb8d11cdeddbdb3df2",
-    "classificada_em": "2026-11-25T03:07:11.814446+00:00",
+    "classificada_em": "2026-11-29T15:16:00.833778+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 561/2015, exceto as fichas",
     "dispositivo": "art. 269, § 2º, do CTB",
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações: 561/2015, exceto as fichas",
     "pegadinha": "E: o MBFT diz que as medidas são, em grande parte (não em sua totalidade), de aplicação momentânea.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "literalidade da lei",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 561/2015, exceto as fichas; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XVII - Das medidas administrativas (arts. 269 a 279-A)"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 561/2015, exceto as fichas; antes Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 561/2015, exceto as fichas / Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XVII - Das medidas administrativas (arts. 269 a 279-A). Motivo da terceira: Pelo MBFT as medidas administrativas são, em grande parte (não na totalidade), de aplicação momentânea."
   },
   {
     "chave": "98f91bc7d2bbba10910d61a933367f35",
@@ -73021,18 +73021,18 @@
   },
   {
     "chave": "9acdc24a8e6c1bf8d96e9e1527a115b1",
-    "classificada_em": "2026-11-25T03:02:18.769776+00:00",
+    "classificada_em": "2026-11-29T15:16:01.075205+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações",
     "dispositivo": "art. 230, XIV, do CTB",
     "item_do_edital": "Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020",
     "pegadinha": "Parece razoável dispensar a penalidade porque o tempo de direção pôde ser conferido pela ficha do autônomo; mas o registrador cujo disco não se presta a exame é tratado como viciado ou defeituoso, e isso é infração própria (art. 230, XIV), independente de haver outro meio de fiscalizar a jornada.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XV - Das infrações (arts. 161 a 255) > CTB, art. 230; segunda, às cegas, Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 525/2015"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 92/1998, exceto os anexos; antes Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XV - Das infrações (arts. 161 a 255) > CTB, art. 230 / Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 525/2015. Motivo da terceira: Disco-diagrama que não permite leitura configura irregularidade do registrador, punível independentemente da ficha de trabalho."
   },
   {
     "chave": "9ad16834e37dee25c19b4d232cd7d4de",
@@ -74071,18 +74071,18 @@
   },
   {
     "chave": "9cfc94a5c16c9c45f1c9c8f650b0dc75",
-    "classificada_em": "2026-11-25T03:07:02.084470+00:00",
+    "classificada_em": "2026-11-29T15:16:00.731662+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Constitucional",
+    "conteudo": "Direito Constitucional > Poder Executivo > Da União: bens e competências (arts. 20 a 24 da CF) > CF, art. 24",
     "dispositivo": "art. 24, XVI e § 1º, da CF",
     "item_do_edital": "Organização da segurança pública",
     "pegadinha": "Achar que organizar a polícia civil é tema só estadual; é competência concorrente, com normas gerais da União.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "literalidade da lei",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Constitucional > Defesa do Estado e das instituições democráticas > Organização da segurança pública > CF, art. 24; segunda, às cegas, Direito Constitucional > Poder Executivo > Da União: bens e competências (arts. 20 a 24 da CF) > CF, art. 24"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Direito Constitucional > Poder Executivo > Da União: bens e competências (arts. 20 a 24 da CF) > CF, art. 24; antes Direito Constitucional > Defesa do Estado e das instituições democráticas > Organização da segurança pública > CF, art. 24 / Direito Constitucional > Poder Executivo > Da União: bens e competências (arts. 20 a 24 da CF) > CF, art. 24. Motivo da terceira: Decide a competencia concorrente sobre organizacao das policias civis, cabendo a Uniao as normas gerais."
   },
   {
     "chave": "9d0285107826cdcde6670eec28ffb718",
@@ -74146,18 +74146,18 @@
   },
   {
     "chave": "9d2140a7becc26fdd29c16ece0f24293",
-    "classificada_em": "2026-11-27T19:31:26.952304+00:00",
+    "classificada_em": "2026-11-29T15:16:00.921139+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de subordinação entre orações e entre termos da oração",
     "dispositivo": null,
     "item_do_edital": null,
     "pegadinha": null,
     "principal": true,
-    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": null,
-    "trecho": "pendente: duas leituras as cegas: (A) A: Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual | (B) B: Domínio da estrutura morfossintática do período > Relações de subordinação entre orações e entre termos da oração"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de subordinação entre orações e entre termos da oração; antes Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual / Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de subordinação entre orações e entre termos da oração. Motivo da terceira: A oração com \"porque\" é adverbial causal: dá a razão de as bombas serem sujas."
   },
   {
     "chave": "9d2b40aa6d9ca6548b48498a368429a9",
@@ -74761,18 +74761,18 @@
   },
   {
     "chave": "9e4d8f315e8ddcd0a4f8e7d93cfe9149",
-    "classificada_em": "2026-11-25T03:07:08.453422+00:00",
+    "classificada_em": "2026-11-29T15:16:01.041309+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Penal",
+    "conteudo": "Direito Penal > Crimes > Crimes contra a Administração Pública",
     "dispositivo": "art. 14, parágrafo único, e art. 352 do CP",
     "item_do_edital": "Crime consumado e tentado",
     "pegadinha": "Achar que a tentativa sempre tem pena reduzida; nos crimes de atentado, como a evasão do art. 352, a pena é a mesma.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "exceção ou pegadinha",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Direito Penal > Tipicidade > Crime consumado e tentado > CP, art. 14; segunda, às cegas, Direito Penal > Crimes > Crimes contra a Administração Pública"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Direito Penal > Crimes > Crimes contra a Administração Pública > CP, art. 352; antes Direito Penal > Tipicidade > Crime consumado e tentado > CP, art. 14 / Direito Penal > Crimes > Crimes contra a Administração Pública. Motivo da terceira: Ha crime de atentado contra a administracao da justica (evasao mediante violencia, CP, art. 352) punindo igual tentar e consumar."
   },
   {
     "chave": "9e6ac9f00759eaada3c77d6cd53a48ed",
@@ -76891,18 +76891,18 @@
   },
   {
     "chave": "a38407950b12ee4a40f847233aaa8de8",
-    "classificada_em": "2026-11-25T03:06:51.628874+00:00",
+    "classificada_em": "2026-11-29T15:16:00.878149+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração",
     "dispositivo": "'seja... seja' conjunção coordenativa alternativa",
     "item_do_edital": "Relações de coordenação entre orações e entre termos da oração",
     "pegadinha": "'Seja... seja' é conjunção alternativa correlata, não condicional.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração; segunda, às cegas, Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração; antes Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração / Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. Motivo da terceira: \"Seja... seja\" é coordenação alternativa, não condição."
   },
   {
     "chave": "a38d4fef9b29b3cffd84a41d4661ea0d",
@@ -79321,18 +79321,18 @@
   },
   {
     "chave": "a92af5b1521a7d1a02454b4cc80eac33",
-    "classificada_em": "2026-11-25T03:06:51.005915+00:00",
+    "classificada_em": "2026-11-29T15:16:00.862441+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração",
     "dispositivo": "'tanto... quanto' conjunção coordenativa aditiva correlativa",
     "item_do_edital": "Relações de coordenação entre orações e entre termos da oração",
     "pegadinha": "'Tanto... quanto' pode parecer comparativo, mas é correlação aditiva entre termos.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração; segunda, às cegas, Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração; antes Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações e entre termos da oração / Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. Motivo da terceira: Correlação aditiva \"tanto... quanto\" liga dois aspectos distintos do campo de atuação."
   },
   {
     "chave": "a92df9fa73711e46b930814895153c36",
@@ -86701,18 +86701,18 @@
   },
   {
     "chave": "b8fed364e2072a8283c8fa942dc768b3",
-    "classificada_em": "2026-11-25T03:07:10.669511+00:00",
+    "classificada_em": "2026-11-29T15:16:00.818884+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004",
     "dispositivo": "",
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações: 160/2004",
     "pegadinha": "E: alterar o pavimento para reduzir velocidade é previsto, mas tachões são delimitadores e não se implantam transversalmente à via.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo VIII - Da engenharia de tráfego, da operação, da fiscalização e do policiamento ostensivo de trânsito (arts. 91 a 95)"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004; antes Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004 / Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo VIII - Da engenharia de tráfego, da operação, da fiscalização e do policiamento ostensivo de trânsito (arts. 91 a 95). Motivo da terceira: Tachões são dispositivos delimitadores longitudinais (Anexo II do CTB), não dispositivo transversal redutor de velocidade."
   },
   {
     "chave": "b901587326df01a3478a621a53f9f4d0",
@@ -93061,18 +93061,18 @@
   },
   {
     "chave": "c593faacd437846daf1ae45a0512c47c",
-    "classificada_em": "2026-11-25T03:07:10.583141+00:00",
+    "classificada_em": "2026-11-29T15:16:00.847636+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
+    "conteudo": "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004",
     "dispositivo": "",
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações: 160/2004",
     "pegadinha": "C: quem marca E confunde dispositivos delimitadores com os de canalização ou de alerta.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo VII - Da sinalização de trânsito (arts. 80 a 90)"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004; antes Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 160/2004 / Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo VII - Da sinalização de trânsito (arts. 80 a 90). Motivo da terceira: O Anexo II do CTB classifica balizadores e tachas como dispositivos delimitadores."
   },
   {
     "chave": "c5a025b1608bb0c37f7f3ae356ae9ba1",
@@ -93586,18 +93586,18 @@
   },
   {
     "chave": "c6f5349ad7df13c4f47ff63df0e5f70c",
-    "classificada_em": "2026-11-25T03:06:54.932891+00:00",
+    "classificada_em": "2026-11-29T15:16:00.777452+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
     "dispositivo": "",
     "item_do_edital": "Compreensão e interpretação de textos de gêneros variados",
     "pegadinha": "'A despeito de' é concessivo: as fogueiras são ressalva à extinção do suplício, não indício dela.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "interpretação de texto",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Compreensão e interpretação de textos de gêneros variados; segunda, às cegas, Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual; antes Língua Portuguesa > Compreensão e interpretação de textos de gêneros variados / Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. Motivo da terceira: \"A despeito de\" é conector concessivo (apesar de), não indica que as fogueiras eram poucas."
   },
   {
     "chave": "c6f8679be887e0d7d22560575b78bd65",
@@ -97726,18 +97726,18 @@
   },
   {
     "chave": "cf1613c24424aa31c87d36efd58ec197",
-    "classificada_em": "2026-11-27T19:31:31.199628+00:00",
+    "classificada_em": "2026-11-29T15:16:01.089752+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Direito Administrativo",
+    "conteudo": "Direito Administrativo > Regime jurídico-administrativo",
     "dispositivo": null,
     "item_do_edital": null,
     "pegadinha": null,
     "principal": true,
-    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": null,
-    "trecho": "pendente: duas leituras as cegas: (A) A: Ato administrativo > Conceito, requisitos, atributos, classificação e espécies | (B) B: Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Direito Administrativo > Regime jurídico-administrativo > Conceito; antes Direito Administrativo > Ato administrativo > Conceito, requisitos, atributos, classificação e espécies / Direito Administrativo > Regime jurídico-administrativo > Princípios expressos e implícitos da Administração Pública. Motivo da terceira: Prerrogativa do regime juridico-administrativo (imperatividade) permite impor obrigacoes unilaterais a particulares."
   },
   {
     "chave": "cf20933d235727ae1e45129276666d50",
@@ -102301,18 +102301,18 @@
   },
   {
     "chave": "d86df9e60f9becbe7ecf230a9b02e4a1",
-    "classificada_em": "2026-11-25T03:02:16.400818+00:00",
+    "classificada_em": "2026-11-29T15:16:00.666493+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto",
     "dispositivo": "'o que' (com antecedente oracional) liga-se à oração anterior (', o que...'); não inicia período depois de ponto",
     "item_do_edital": "Substituição de palavras ou de trechos de texto",
     "pegadinha": "'O que' também retoma a ideia anterior (como em '..., o que acabou redundando...'), por isso parece equivalente a 'Isso'; mas, como relativo, precisa ligar-se à oração anterior: não pode abrir período novo depois de ponto.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "completa",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto; segunda, às cegas, Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto; antes Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto / Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. Motivo da terceira: A troca do demonstrativo \"Isso\", que abre período e retoma o anterior, pelo relativo \"O que\" não se sustenta gramaticalmente."
   },
   {
     "chave": "d870332d7af6fa442fa6f231610972a4",
@@ -106006,18 +106006,18 @@
   },
   {
     "chave": "e05118dfb5c5e371d1fa2825ab60aefa",
-    "classificada_em": "2026-11-25T03:06:54.124903+00:00",
+    "classificada_em": "2026-11-29T15:16:00.892654+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período",
     "dispositivo": "",
     "item_do_edital": "Domínio da estrutura morfossintática do período",
     "pegadinha": "Período correto: 'procura-se' fica no singular (o sujeito é 'utilizar...') e 'Nessas situações' retoma os casos anteriores.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "caso prático",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Domínio da estrutura morfossintática do período; segunda, às cegas, Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Língua Portuguesa > Domínio da estrutura morfossintática do período; antes Língua Portuguesa > Domínio da estrutura morfossintática do período / Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. Motivo da terceira: Julgamento da correção gramatical do período (\"procura-se utilizar...\")."
   },
   {
     "chave": "e053622fce696fe884d53a8c9a5aee20",
@@ -116911,18 +116911,18 @@
   },
   {
     "chave": "f7810d28c4167964133dedab02e3cc6a",
-    "classificada_em": "2026-11-25T03:06:52.637385+00:00",
+    "classificada_em": "2026-11-29T15:16:01.060514+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Língua Portuguesa",
+    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto",
     "dispositivo": "",
     "item_do_edital": "Substituição de palavras ou de trechos de texto",
     "pegadinha": "Achar “o de” indispensável; o pronome “o” só retoma “papel” e pode ser suprimido.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
+    "status": "parcial",
     "tipo_de_questao": "conceito",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto; segunda, às cegas, Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual"
+    "trecho": "desempate pela terceira leitura às cegas (PRF-89, o nó em comum com uma das leituras): terceira Língua Portuguesa > Reescrita de frases e parágrafos do texto; antes Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto / Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual. Motivo da terceira: Supressão de \"o de\" em \"o papel ... é o de ajudar\" mantém correção e sentido."
   },
   {
     "chave": "f78454c7c606e073a8163e5bf057a25f",
