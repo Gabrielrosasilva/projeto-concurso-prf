@@ -2045,13 +2045,15 @@ fronteira:
     procedencia: Claude Code (claude-opus-5-5), 03/10/2026, conferido na lista de leis alteradas (docs/leis_alteradas.md)
     conferida: false
 
-  # 2019 q64.
+  # 2019 q64 (a da PMSC). O no era o da arvore da PMSC ("Estatuto do
+  # Desarmamento > Crimes do Estatuto"), que a da PRF nao tem: trocado pelo da
+  # PRF e conferido na Lei 10.826 de leis/ (PRF-84).
   - tema: Arma de fogo e tráfico (Lei 10.826/2003, art. 21-A)
     lei: Lei 15.358/2026
-    o_que_mudou: aumento de pena de 2/3 quando o crime do Estatuto se liga ao tráfico (art. 21-A); a pena do art. 12 não mudou
+    o_que_mudou: aumento de pena de 2/3 nos crimes dos arts. 12, 14 e 16 quando praticados em concurso com crime da Lei 11.343, ligados ao comércio ilícito de entorpecentes ou quando a arma assegura a mercancia (art. 21-A)
     materias: [Legislação Especial]
-    nos: [Legislação Especial > Estatuto do Desarmamento (Lei nº 10.826 de 22 de dezembro de 2003) > Crimes do Estatuto]
-    marcas: [desarmamento]
+    nos: ["Legislação Especial > Lei nº 10.826/2003 e suas alterações: Capítulo IV"]
+    marcas: [desarmamento, "10.826"]
     fonte: https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm
     procedencia: Claude Code (claude-opus-5-5), 03/10/2026, conferido na lista de leis alteradas (docs/leis_alteradas.md)
     conferida: false
