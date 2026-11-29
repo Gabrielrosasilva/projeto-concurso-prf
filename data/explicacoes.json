@@ -996,20 +996,6 @@
     "veredito": "O item está certo: os serviços são o maior setor do PIB brasileiro e ampliaram sua participação, e a modernização do agronegócio criou demanda por serviços de tecnologia, transporte, armazenagem e crédito ao longo da cadeia produtiva."
   },
   {
-    "chave": "9d9a837d1b9eafbe1550bbcdf49ae9b6",
-    "correta": "c",
-    "criado_em": "2026-11-27T13:12:09.648022+00:00",
-    "dispositivo": "Regra: “porquanto”, “uma vez que”, “visto que”, “já que” introduzem causa ou explicação.",
-    "explicacao": "O item está certo: o terceiro parágrafo explica por que o estudo do seio frontal identifica a pessoa (os padrões são únicos, como as impressões digitais); “porquanto” e “uma vez que” expressam essa causa corretamente. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
-    "fonte": "Coesão textual: conjunções causais (texto sobre os seios frontais, PF 2018, Papiloscopista)",
-    "impressao": "07df2e70d3f1a759a4bee020977c508f",
-    "materia": "Língua Portuguesa",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Coesão: união de parágrafos por conjunção causal/explicativa adequada à relação lógica.",
-    "pegadinha": "“Porquanto” é palavra pouco usada e parece estranha, mas é conjunção causal/explicativa equivalente a “porque”.",
-    "veredito": "O item está certo: o terceiro parágrafo explica por que o estudo do seio frontal identifica a pessoa (os padrões são únicos, como as impressões digitais); “porquanto” e “uma vez que” expressam essa causa corretamente. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
-  },
-  {
     "chave": "62ccbd50f1bf98d592e1264e476cb7ef",
     "correta": "c",
     "criado_em": "2026-11-27T13:10:39.840961+00:00",
@@ -1439,6 +1425,21 @@
     "o_que_cobra": "O uso de dados de redes sociais em big data e análise preditiva.",
     "pegadinha": "O verbo \"expostos\" pode parecer falar de vazamento de dados, mas aqui é exibir os resultados da análise.",
     "veredito": "O item está certo: dados de redes sociais podem ser armazenados, correlacionados e analisados com técnicas de análise preditiva, que expõem padrões e tendências."
+  },
+  {
+    "chave": "61c4d730a5ba89700ff3cd80992460b0",
+    "como_ficaria_certo": "A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se o trecho fosse reescrito da seguinte forma: afetados por patologias agudas ou crônicas, como inflamações, displasias endócrinas e osteíte, e por traumas.",
+    "correta": "e",
+    "criado_em": "2026-11-27T13:12:09.648022+00:00",
+    "dispositivo": "Regra: “como” introduzindo exemplos abrange só os itens que vêm depois dele; incluir um termo na lista o transforma em exemplo da categoria.",
+    "explicacao": "O item está errado: na reescrita, “traumas” vira exemplo de patologia aguda ou crônica, ao lado de inflamações e osteíte; no original, traumas e patologias são causas distintas, e o sentido muda. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
+    "fonte": "Reescrita de frases (texto sobre os seios frontais, PF 2018, Papiloscopista)",
+    "impressao": "0ad4e7ec7791317c865f9b28d3f32194",
+    "materia": "Língua Portuguesa",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Reescrita com manutenção de sentido: o que a enumeração exemplifica.",
+    "pegadinha": "As palavras são as mesmas, só mudou a ordem; mas a mudança de lugar de “traumas” altera a relação lógica.",
+    "veredito": "O item está errado: na reescrita, “traumas” vira exemplo de patologia aguda ou crônica, ao lado de inflamações e osteíte; no original, traumas e patologias são causas distintas, e o sentido muda. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
   },
   {
     "chave": "74fd54098aafd4cc425030dac682dd87",
@@ -1932,6 +1933,23 @@
     "impressao": "0f0f28a2fcab5f42323b36dd717e3b91",
     "materia": "Direito Processual Penal",
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026"
+  },
+  {
+    "chave": "fc1537c20403d1443c6a6f57f94af70e",
+    "como_ficaria_certo": "A liberdade de expressão é garantida pela Constituição Federal de 1988, que assegura a livre manifestação do pensamento e veda o anonimato.",
+    "correta": "e",
+    "criado_em": "2026-11-27T13:13:49.101616+00:00",
+    "dispositivo": "CF, art. 5º, IV",
+    "explicacao": "O item está errado: a Constituição assegura a livre manifestação do pensamento, mas veda o anonimato, justamente para permitir a responsabilização por abusos.",
+    "fonte": "art. 5º, IV, da CF",
+    "impressao": "0f330f912e14ce264a179de351c7bad0",
+    "lei_do_trecho": "cf-1988-camara.html",
+    "materia": "Direito Constitucional",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "A liberdade de manifestação do pensamento e seu limite constitucional: a vedação ao anonimato, ligada ao direito de resposta e à indenização.",
+    "pegadinha": "Trocar 'veda' por 'protege' o anonimato.",
+    "trecho_da_lei": "IV - é livre a manifestação do pensamento, sendo vedado o anonimato",
+    "veredito": "O item está errado: a Constituição assegura a livre manifestação do pensamento, mas veda o anonimato, justamente para permitir a responsabilização por abusos."
   },
   {
     "correta": "c",
@@ -2656,21 +2674,6 @@
     "o_que_cobra": "Volume da esfera e a passagem de diâmetro para raio.",
     "pegadinha": "Usar o diâmetro (20) como raio ou esquecer o fator 4/3.",
     "veredito": "O item está errado: com raio de 10 cm, V = (4/3) × 3,14 × 10³ ≈ 4.186,7 cm³, mais de 4.000 cm³."
-  },
-  {
-    "chave": "5932f8b9598ab64463c4fe54364668a8",
-    "como_ficaria_certo": "A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se o trecho fosse reescrito da seguinte forma: afetados por patologias agudas ou crônicas, como inflamações, displasias endócrinas e osteíte, e por traumas.",
-    "correta": "e",
-    "criado_em": "2026-11-27T13:12:09.648022+00:00",
-    "dispositivo": "Regra: “como” introduzindo exemplos abrange só os itens que vêm depois dele; incluir um termo na lista o transforma em exemplo da categoria.",
-    "explicacao": "O item está errado: na reescrita, “traumas” vira exemplo de patologia aguda ou crônica, ao lado de inflamações e osteíte; no original, traumas e patologias são causas distintas, e o sentido muda. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
-    "fonte": "Reescrita de frases (texto sobre os seios frontais, PF 2018, Papiloscopista)",
-    "impressao": "14884b2ed51d98ccf74d36f77beb34c1",
-    "materia": "Língua Portuguesa",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Reescrita com manutenção de sentido: o que a enumeração exemplifica.",
-    "pegadinha": "As palavras são as mesmas, só mudou a ordem; mas a mudança de lugar de “traumas” altera a relação lógica.",
-    "veredito": "O item está errado: na reescrita, “traumas” vira exemplo de patologia aguda ou crônica, ao lado de inflamações e osteíte; no original, traumas e patologias são causas distintas, e o sentido muda. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
   },
   {
     "chave": "21b363e0078fc1fe0d47eb9d384f3ae1",
@@ -3685,22 +3688,6 @@
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 05/10/2026"
   },
   {
-    "chave": "6ff86584d3eae08f495740477b53951d",
-    "correta": "c",
-    "criado_em": "2026-11-27T13:17:12.933014+00:00",
-    "dispositivo": "Lei 9.605/1998, arts. 34 e 36",
-    "explicacao": "O item está certo: para a Lei de Crimes Ambientais, pesca é todo ato tendente a retirar ou capturar peixes; tentar pescar em lugar interditado por órgão competente já consuma o crime do art. 34, mesmo sem capturar nada.",
-    "fonte": "Lei 9.605/1998, arts. 34 e 36",
-    "impressao": "1aad0ddb90a1b2bb6c7bff233cf106b1",
-    "lei_do_trecho": "lei-9605-1998-camara.html",
-    "materia": "Direito Penal",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "O conceito legal de pesca (art. 36 da Lei 9.605/1998), que torna o crime do art. 34 consumado com o simples ato tendente à captura (crime de atentado).",
-    "pegadinha": "O pescador alega que não pegou nada, o que faz pensar em tentativa ou fato atípico. A lei define pesca pelo ato tendente, não pelo resultado.",
-    "trecho_da_lei": "considera-se pesca todo ato tendente a retirar, extrair, coletar, apanhar, apreender ou capturar espécimes dos grupos dos peixes, crustáceos, moluscos e vegetais hidróbios",
-    "veredito": "O item está certo: para a Lei de Crimes Ambientais, pesca é todo ato tendente a retirar ou capturar peixes; tentar pescar em lugar interditado por órgão competente já consuma o crime do art. 34, mesmo sem capturar nada."
-  },
-  {
     "chave": "f218d8bb16b2520968c18897a0158e43",
     "correta": "c",
     "criado_em": "2026-11-27T13:10:39.840961+00:00",
@@ -3713,20 +3700,6 @@
     "o_que_cobra": "Colocação pronominal: palavras atrativas (pronome relativo, conjunção subordinativa e advérbio anteposto ao verbo) exigem próclise.",
     "pegadinha": "O item cita “dois motivos”, e quem encontra só um (o relativo “que”) desconfia; os dois existem.",
     "veredito": "O item está certo: em “que às vezes nos sufoca”, há dois fatores de próclise: a oração é subordinada adjetiva iniciada pelo relativo “que” e o verbo vem precedido da expressão adverbial “às vezes”."
-  },
-  {
-    "chave": "506697aa8a5f3acdfeeff7c5edf4317d",
-    "correta": "c",
-    "criado_em": "2026-11-27T13:12:09.648022+00:00",
-    "dispositivo": "Regra: “contudo”, “todavia”, “porém”, “entretanto”, “no entanto” são conjunções adversativas (oposição, ressalva).",
-    "explicacao": "O item está certo: o terceiro parágrafo diz que a identificação pelo seio frontal é muito segura, e o quarto mostra que ela pode se inviabilizar em algumas situações; há contraste, e “Contudo” ou “Todavia” o expressam bem. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
-    "fonte": "Coesão textual: conjunções adversativas (texto sobre os seios frontais, PF 2018, Papiloscopista)",
-    "impressao": "1aeb4a8842f04ed74a692a0302b7c6e1",
-    "materia": "Língua Portuguesa",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Coesão: escolha de conectivo adversativo para unir parágrafos em relação de contraste.",
-    "pegadinha": "O quarto parágrafo começa com “À semelhança do que ocorre...”, que parece semelhança, não oposição; mas a ideia central dele (a identificação pode falhar) se opõe à segurança afirmada antes.",
-    "veredito": "O item está certo: o terceiro parágrafo diz que a identificação pelo seio frontal é muito segura, e o quarto mostra que ela pode se inviabilizar em algumas situações; há contraste, e “Contudo” ou “Todavia” o expressam bem. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
   },
   {
     "chave": "62736e09a34abbb61313ee7a260e7b51",
@@ -3892,6 +3865,21 @@
     "pegadinha": "A motocicleta parece ter limite menor, mas está no mesmo grupo dos automóveis e camionetas; só os demais veículos ficam em 90 km/h.",
     "trecho_da_lei": "1. 110 km/h (cento e dez quilômetros por hora) para automóveis, camionetas, caminhonetes e motocicletas;",
     "veredito": "O item está certo: sem sinalização regulamentadora, nas rodovias de pista dupla o limite é de 110 km/h, o mesmo para automóveis, camionetas, caminhonetes e motocicletas (art. 61, § 1º, II, a, 1, do CTB)."
+  },
+  {
+    "chave": "7b2be1c9f0055f9e706380d69fa6e384",
+    "como_ficaria_certo": "A coerência do texto não seria preservada se a forma verbal “conhecidos” e a expressão “os seios paranasais”, no primeiro período do texto, fossem substituídos, respectivamente, por conhecidas e por cavidades paralelas ao nariz.",
+    "correta": "e",
+    "criado_em": "2026-11-27T13:12:09.648022+00:00",
+    "dispositivo": "Regra: a substituição só preserva o texto se mantiver o sentido do termo original e as retomadas que dependem dele.",
+    "explicacao": "O item está errado: em “paranasais”, o prefixo “para-” significa ao lado de, junto a; “cavidades paralelas ao nariz” diz outra coisa, e a troca ainda enfraquece a retomada em “desses seios”, no período seguinte. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
+    "fonte": "Semântica: formação de palavras (prefixo para-) e coesão (texto sobre os seios frontais, PF 2018, Papiloscopista)",
+    "impressao": "1c5516463e574717e47632a563a95d61",
+    "materia": "Língua Portuguesa",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Substituição vocabular e manutenção de sentido e coesão.",
+    "pegadinha": "A troca de “conhecidos” por “conhecidas” concorda certinho com “cavidades” e distrai; o problema está no sentido de “paralelas”.",
+    "veredito": "O item está errado: em “paranasais”, o prefixo “para-” significa ao lado de, junto a; “cavidades paralelas ao nariz” diz outra coisa, e a troca ainda enfraquece a retomada em “desses seios”, no período seguinte. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
   },
   {
     "chave": "bbda688da8b6adbff28417385f1b22b3",
@@ -5074,6 +5062,21 @@
     "pegadinha": "O item é longo e parece descrever regra complicada. O ponto decisivo: no discricionário, o juiz não decide o mérito, só manda a administração decidir (ou fixa prazo).",
     "trecho_da_lei": "A Administração tem o dever de explicitamente emitir decisão nos processos administrativos e sobre solicitações ou reclamações, em matéria de sua competência.",
     "veredito": "O item está certo: diante do silêncio da administração, no ato vinculado aplica-se o que a lei determina; no discricionário, o interessado pode pedir ao Judiciário que obrigue a administração a decidir ou que fixe prazo para isso, sem que o juiz decida o mérito em seu lugar."
+  },
+  {
+    "chave": "35f2ed932c54bd0e5bc60ea6824c8017",
+    "como_ficaria_certo": "A probabilidade de que um papiloscopista, escolhido ao acaso, tenha se dito igualmente satisfeito ao executar qualquer uma entre as duas tarefas mencionadas, dado que se sente satisfeito ao executar pelo menos uma das duas tarefas, é superior a 0,15.",
+    "correta": "e",
+    "criado_em": "2026-11-27T13:10:39.840961+00:00",
+    "dispositivo": "Regra: P(A ∩ B | A ∪ B) = n(A ∩ B)/n(A ∪ B).",
+    "explicacao": "O item está errado: dado que o papiloscopista se satisfaz com pelo menos uma tarefa (180), a chance de se satisfazer igualmente com as duas (30) é 30/180 = 1/6 ≈ 0,167, maior que 0,15.",
+    "fonte": "Raciocínio lógico-matemático: probabilidade condicional (conta refeita: 30/180 ≈ 0,1667)",
+    "impressao": "242b34607bf8a88e5279029299cb66ce",
+    "materia": "Raciocínio Lógico-Matemático",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Probabilidade condicional com o espaço amostral restrito aos 180.",
+    "pegadinha": "Usar 200 no denominador (30/200 = 0,15, que não é inferior a 0,15) — a condição “dado que” troca o denominador.",
+    "veredito": "O item está errado: dado que o papiloscopista se satisfaz com pelo menos uma tarefa (180), a chance de se satisfazer igualmente com as duas (30) é 30/180 = 1/6 ≈ 0,167, maior que 0,15."
   },
   {
     "correta": "c",
@@ -9083,6 +9086,20 @@
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026"
   },
   {
+    "chave": "cbf93ab3b20017c20c0e51979081b01f",
+    "correta": "c",
+    "criado_em": "2026-11-27T13:12:09.648022+00:00",
+    "dispositivo": "Regra: “porquanto”, “uma vez que”, “visto que”, “já que” introduzem causa ou explicação.",
+    "explicacao": "O item está certo: o terceiro parágrafo explica por que o estudo do seio frontal identifica a pessoa (os padrões são únicos, como as impressões digitais); “porquanto” e “uma vez que” expressam essa causa corretamente. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
+    "fonte": "Coesão textual: conjunções causais (texto sobre os seios frontais, PF 2018, Papiloscopista)",
+    "impressao": "3e77b720c1205de6f2e4570c1c31e6e3",
+    "materia": "Língua Portuguesa",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Coesão: união de parágrafos por conjunção causal/explicativa adequada à relação lógica.",
+    "pegadinha": "“Porquanto” é palavra pouco usada e parece estranha, mas é conjunção causal/explicativa equivalente a “porque”.",
+    "veredito": "O item está certo: o terceiro parágrafo explica por que o estudo do seio frontal identifica a pessoa (os padrões são únicos, como as impressões digitais); “porquanto” e “uma vez que” expressam essa causa corretamente. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
+  },
+  {
     "chave": "8d40b7f6b4e3d0c1eaf02ad901ffb27f",
     "correta": "c",
     "criado_em": "2026-11-27T13:13:32.819837+00:00",
@@ -9152,20 +9169,6 @@
     "o_que_cobra": "Referência pronominal (coesão).",
     "pegadinha": "“Todos” está mais perto dos pronomes; o sentido aponta para “os espectadores”.",
     "veredito": "O item está errado: em “acostumando os espectadores a uma ferocidade de que todos queriam vê-los afastados, mostrando-lhes a frequência dos crimes”, “los” e “lhes” retomam “os espectadores”; “todos” é o sujeito de “queriam” (todos queriam ver os espectadores longe da ferocidade)."
-  },
-  {
-    "chave": "c5ea25e6ae47089d6eb21a21de669e77",
-    "correta": "c",
-    "criado_em": "2026-11-27T13:11:01.210588+00:00",
-    "dispositivo": "Regra: a superexposição de dados pessoais facilita o furto de identidade e golpes.",
-    "explicacao": "O item está certo: dados pessoais expostos demais nas redes sociais facilitam o furto de identidade e a criação de perfis falsos, usados em fraudes financeiras, na disseminação de códigos maliciosos e no envio de mensagens falsas.",
-    "fonte": "Cartilha de Segurança para Internet (CERT.br): redes sociais e furto de identidade.",
-    "impressao": "3f676e7408627ac0d2a2262bec2c6fdd",
-    "materia": "Informática",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Os riscos da superexposição nas redes sociais: furto de identidade e uso dos dados em golpes.",
-    "pegadinha": "O texto que vem depois do item (sobre computação em nuvem) é o enunciado dos itens seguintes, que entrou no mesmo trecho do caderno. O item é só o da superexposição.",
-    "veredito": "O item está certo: dados pessoais expostos demais nas redes sociais facilitam o furto de identidade e a criação de perfis falsos, usados em fraudes financeiras, na disseminação de códigos maliciosos e no envio de mensagens falsas."
   },
   {
     "chave": "ca7792b3d9b8c7a6aa716232e6654bf0",
@@ -12613,6 +12616,21 @@
     "veredito": "O item está certo: a corrupção ativa se consuma com o simples oferecimento ou promessa de vantagem indevida ao funcionário, para que ele pratique, omita ou retarde ato de ofício; a aceitação é irrelevante."
   },
   {
+    "chave": "6042e7ef298a859a59535b4c252c60d5",
+    "como_ficaria_certo": "A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se o trecho fosse assim reescrito: a literatura anatômica, em sua maior parte, sugere que eles aliviam o crânio e acrescentam ressonância à voz.",
+    "correta": "e",
+    "criado_em": "2026-11-27T13:12:09.648022+00:00",
+    "dispositivo": "Regra: a reescrita só é válida se mantiver o sentido e as relações sintáticas do original (quem faz o quê).",
+    "explicacao": "O item está errado: no original, a literatura sugere que os seios aliviam (tornam mais leve) o crânio e acrescentam ressonância à voz; na reescrita, ela passa a sugerir que se reduza a pressão sobre o cérebro, outra ideia, e some o sujeito “eles” (os seios). (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
+    "fonte": "Reescrita de frases (texto sobre os seios frontais, PF 2018, Papiloscopista)",
+    "impressao": "5988ee76b5b14a0563f18927874bc249",
+    "materia": "Língua Portuguesa",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Reescrita com manutenção de sentido e de coesão.",
+    "pegadinha": "“Em sua maior parte” por “a grande maioria” está bem; o erro está em “reduzir a pressão sobre o cérebro”, que não é “aliviar o crânio”.",
+    "veredito": "O item está errado: no original, a literatura sugere que os seios aliviam (tornam mais leve) o crânio e acrescentam ressonância à voz; na reescrita, ela passa a sugerir que se reduza a pressão sobre o cérebro, outra ideia, e some o sujeito “eles” (os seios). (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
+  },
+  {
     "chave": "a89e3a047053c2960c76d767ba77237a",
     "como_ficaria_certo": "Para que autoridade ou agente policial possa autorizar a remoção de veículos envolvidos em acidente de trânsito ocorrido em leito de via pública que tenha causado lesão em pessoas e dano aos veículos envolvidos, não é necessária a prévia realização da perícia no local.",
     "correta": "e",
@@ -13491,6 +13509,22 @@
     "impressao": "60b655edddefe2ffd9b70bc8cf18c6ee",
     "materia": "Língua Portuguesa",
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 06/10/2026"
+  },
+  {
+    "chave": "6645d0882b43d47104c7a09908fce3c4",
+    "correta": "c",
+    "criado_em": "2026-11-27T13:17:12.933014+00:00",
+    "dispositivo": "Lei 9.605/1998, arts. 34 e 36",
+    "explicacao": "O item está certo: para a Lei de Crimes Ambientais, pesca é todo ato tendente a retirar ou capturar peixes; tentar pescar em lugar interditado por órgão competente já consuma o crime do art. 34, mesmo sem capturar nada.",
+    "fonte": "Lei 9.605/1998, arts. 34 e 36",
+    "impressao": "60c17341815f9c163fc1f44476a5712b",
+    "lei_do_trecho": "lei-9605-1998-camara.html",
+    "materia": "Direito Penal",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "O conceito legal de pesca (art. 36 da Lei 9.605/1998), que torna o crime do art. 34 consumado com o simples ato tendente à captura (crime de atentado).",
+    "pegadinha": "O pescador alega que não pegou nada, o que faz pensar em tentativa ou fato atípico. A lei define pesca pelo ato tendente, não pelo resultado.",
+    "trecho_da_lei": "considera-se pesca todo ato tendente a retirar, extrair, coletar, apanhar, apreender ou capturar espécimes dos grupos dos peixes, crustáceos, moluscos e vegetais hidróbios",
+    "veredito": "O item está certo: para a Lei de Crimes Ambientais, pesca é todo ato tendente a retirar ou capturar peixes; tentar pescar em lugar interditado por órgão competente já consuma o crime do art. 34, mesmo sem capturar nada."
   },
   {
     "chave": "4aa9a167a888802dee1ee485dbeb327a",
@@ -15066,6 +15100,20 @@
     "impressao": "6c15e5605ce1927da4ab9548328c300c",
     "materia": "Direito Processual Penal",
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 06/11/2026"
+  },
+  {
+    "chave": "404803869fede91124821f818fc941a4",
+    "correta": "c",
+    "criado_em": "2026-11-27T13:11:01.210588+00:00",
+    "dispositivo": "Regra: a superexposição de dados pessoais facilita o furto de identidade e golpes.",
+    "explicacao": "O item está certo: dados pessoais expostos demais nas redes sociais facilitam o furto de identidade e a criação de perfis falsos, usados em fraudes financeiras, na disseminação de códigos maliciosos e no envio de mensagens falsas.",
+    "fonte": "Cartilha de Segurança para Internet (CERT.br): redes sociais e furto de identidade.",
+    "impressao": "6c6345cfca70a64b83e8f77ca941e8cd",
+    "materia": "Informática",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Os riscos da superexposição nas redes sociais: furto de identidade e uso dos dados em golpes.",
+    "pegadinha": "O texto que vem depois do item (sobre computação em nuvem) é o enunciado dos itens seguintes, que entrou no mesmo trecho do caderno. O item é só o da superexposição.",
+    "veredito": "O item está certo: dados pessoais expostos demais nas redes sociais facilitam o furto de identidade e a criação de perfis falsos, usados em fraudes financeiras, na disseminação de códigos maliciosos e no envio de mensagens falsas."
   },
   {
     "chave": "83dce02c8c171e90d5f237de4ce94ecd",
@@ -17834,21 +17882,6 @@
     "pegadinha": "O \"no máximo\" parece limitar indevidamente, mas é a regra do art. 37, 2.",
     "trecho_da_lei": "Não pode fazer parte da Comissão mais de um nacional de um mesmo Estado",
     "veredito": "O item está certo: a Comissão promove a observância e a defesa dos direitos humanos, representa todos os membros da OEA e não pode ter mais de um nacional de um mesmo Estado."
-  },
-  {
-    "chave": "643dc71613068f6c9024bdde8d915939",
-    "como_ficaria_certo": "A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se o trecho fosse assim reescrito: a literatura anatômica, em sua maior parte, sugere que eles aliviam o crânio e acrescentam ressonância à voz.",
-    "correta": "e",
-    "criado_em": "2026-11-27T13:12:09.648022+00:00",
-    "dispositivo": "Regra: a reescrita só é válida se mantiver o sentido e as relações sintáticas do original (quem faz o quê).",
-    "explicacao": "O item está errado: no original, a literatura sugere que os seios aliviam (tornam mais leve) o crânio e acrescentam ressonância à voz; na reescrita, ela passa a sugerir que se reduza a pressão sobre o cérebro, outra ideia, e some o sujeito “eles” (os seios). (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
-    "fonte": "Reescrita de frases (texto sobre os seios frontais, PF 2018, Papiloscopista)",
-    "impressao": "7f0f315c2040b74d26835610d17786a2",
-    "materia": "Língua Portuguesa",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Reescrita com manutenção de sentido e de coesão.",
-    "pegadinha": "“Em sua maior parte” por “a grande maioria” está bem; o erro está em “reduzir a pressão sobre o cérebro”, que não é “aliviar o crânio”.",
-    "veredito": "O item está errado: no original, a literatura sugere que os seios aliviam (tornam mais leve) o crânio e acrescentam ressonância à voz; na reescrita, ela passa a sugerir que se reduza a pressão sobre o cérebro, outra ideia, e some o sujeito “eles” (os seios). (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
   },
   {
     "chave": "5b8f2ed168a19d0111c50d957841e8c2",
@@ -21731,22 +21764,6 @@
     "veredito": "O item está errado: cumpridos os requisitos, a combinação de veículos de carga com mais de duas unidades, incluída a unidade tratora, pode ter peso bruto total de até 57 toneladas, e não 60."
   },
   {
-    "chave": "ae4e63a1d2b9adfce6110580e1f56e64",
-    "correta": "c",
-    "criado_em": "2026-11-27T13:13:49.101616+00:00",
-    "dispositivo": "CF, art. 144, § 1º, IV",
-    "explicacao": "O item está certo: compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União.",
-    "fonte": "art. 144, § 1º, IV, da CF",
-    "impressao": "9d3b0c25946ea427d1193810c4d86ec2",
-    "lei_do_trecho": "cf-1988-camara.html",
-    "materia": "Direito Constitucional",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "As atribuições da Polícia Federal no art. 144, § 1º, entre elas a exclusividade da polícia judiciária da União.",
-    "pegadinha": "Desconfiar do 'com exclusividade'. Aqui ele é literal da Constituição.",
-    "trecho_da_lei": "IV - exercer, com exclusividade, as funções de polícia judiciária da União",
-    "veredito": "O item está certo: compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União."
-  },
-  {
     "chave": "7aab230639e846fdc000e81d404e2ff5",
     "como_ficaria_certo": "Nessa situação, a configuração do tráfico transnacional não depende da comprovação da transposição da fronteira, bastando a prova da destinação internacional da droga, hipótese em que a pena poderá aumentar.",
     "correta": "e",
@@ -24496,6 +24513,20 @@
     "veredito": "O item está errado: o STF (Tema 362) fixou que o Estado não responde objetivamente por crime praticado por foragido quando não há nexo causal direto entre o momento da fuga e a conduta. Crime cometido meses depois, em regra, rompe esse nexo."
   },
   {
+    "chave": "f9eeeb30b0dc0f84b153e4addfcba523",
+    "correta": "c",
+    "criado_em": "2026-11-27T13:12:09.648022+00:00",
+    "dispositivo": "Regra: “contudo”, “todavia”, “porém”, “entretanto”, “no entanto” são conjunções adversativas (oposição, ressalva).",
+    "explicacao": "O item está certo: o terceiro parágrafo diz que a identificação pelo seio frontal é muito segura, e o quarto mostra que ela pode se inviabilizar em algumas situações; há contraste, e “Contudo” ou “Todavia” o expressam bem. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
+    "fonte": "Coesão textual: conjunções adversativas (texto sobre os seios frontais, PF 2018, Papiloscopista)",
+    "impressao": "af5b72241d1c624463d8ec29293d5d6c",
+    "materia": "Língua Portuguesa",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Coesão: escolha de conectivo adversativo para unir parágrafos em relação de contraste.",
+    "pegadinha": "O quarto parágrafo começa com “À semelhança do que ocorre...”, que parece semelhança, não oposição; mas a ideia central dele (a identificação pode falhar) se opõe à segurança afirmada antes.",
+    "veredito": "O item está certo: o terceiro parágrafo diz que a identificação pelo seio frontal é muito segura, e o quarto mostra que ela pode se inviabilizar em algumas situações; há contraste, e “Contudo” ou “Todavia” o expressam bem. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
+  },
+  {
     "chave": "b02de58084b412810fec647378e02142",
     "correta": "c",
     "criado_em": "2026-11-26T00:15:44.265156+00:00",
@@ -25938,23 +25969,6 @@
     "veredito": "O item está certo: o genocídio cometido no estrangeiro fica sujeito à lei brasileira quando o agente for brasileiro ou domiciliado no Brasil, em hipótese de extraterritorialidade incondicionada."
   },
   {
-    "chave": "13bd360b3729bea6ffd35f6f0ed1fd73",
-    "como_ficaria_certo": "A liberdade de expressão é garantida pela Constituição Federal de 1988, que assegura a livre manifestação do pensamento e veda o anonimato.",
-    "correta": "e",
-    "criado_em": "2026-11-27T13:13:49.101616+00:00",
-    "dispositivo": "CF, art. 5º, IV",
-    "explicacao": "O item está errado: a Constituição assegura a livre manifestação do pensamento, mas veda o anonimato, justamente para permitir a responsabilização por abusos.",
-    "fonte": "art. 5º, IV, da CF",
-    "impressao": "b87d3af88c2d622a16d0bb718bf41d87",
-    "lei_do_trecho": "cf-1988-camara.html",
-    "materia": "Direito Constitucional",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "A liberdade de manifestação do pensamento e seu limite constitucional: a vedação ao anonimato, ligada ao direito de resposta e à indenização.",
-    "pegadinha": "Trocar 'veda' por 'protege' o anonimato.",
-    "trecho_da_lei": "IV - é livre a manifestação do pensamento, sendo vedado o anonimato",
-    "veredito": "O item está errado: a Constituição assegura a livre manifestação do pensamento, mas veda o anonimato, justamente para permitir a responsabilização por abusos."
-  },
-  {
     "correta": "a",
     "criado_em": "2026-10-24T21:56:13.639093+00:00",
     "explicacao": "O concurso público (CF, art. 37, II) abre o cargo a todos que preencham os requisitos e escolhe pelo mérito, em igualdade de condições, que é a isonomia (art. 5º, caput, e art. 37, I), e impede que o administrador escolha por preferência pessoal, favorecendo ou perseguindo alguém, que é a impessoalidade (art. 37, caput). A errada mais tentadora é a e, porque a moralidade está no art. 37, caput, mas 'economia' não está entre os princípios listados ali, e o par precisa estar todo certo. A b é o oposto do concurso: discricionariedade é margem de escolha do administrador, exatamente o que o concurso afasta; e na c e na d, transparência e privacidade não são os princípios que fundamentam a exigência (privacidade nem é princípio da administração).",
@@ -27225,21 +27239,6 @@
     "o_que_cobra": "Inferência a partir da articulação de dois trechos do texto (soluções conhecidas x ritmo insuficiente).",
     "pegadinha": "O texto não diz isso numa frase só; é preciso juntar o quarto parágrafo (ritmo insuficiente) com o quinto (soluções já conhecidas).",
     "veredito": "O item está certo: o texto afirma que as soluções “já são conhecidas” e, ao mesmo tempo, que a queda de 9,37% nas mortes “não é suficiente para atingir as metas da ONU”; logo, conhecer as soluções não garante o ritmo necessário."
-  },
-  {
-    "chave": "0d3099ee1ecbd5c6548b909cab58507d",
-    "como_ficaria_certo": "A probabilidade de que um papiloscopista, escolhido ao acaso, tenha se dito igualmente satisfeito ao executar qualquer uma entre as duas tarefas mencionadas, dado que se sente satisfeito ao executar pelo menos uma das duas tarefas, é superior a 0,15.",
-    "correta": "e",
-    "criado_em": "2026-11-27T13:10:39.840961+00:00",
-    "dispositivo": "Regra: P(A ∩ B | A ∪ B) = n(A ∩ B)/n(A ∪ B).",
-    "explicacao": "O item está errado: dado que o papiloscopista se satisfaz com pelo menos uma tarefa (180), a chance de se satisfazer igualmente com as duas (30) é 30/180 = 1/6 ≈ 0,167, maior que 0,15.",
-    "fonte": "Raciocínio lógico-matemático: probabilidade condicional (conta refeita: 30/180 ≈ 0,1667)",
-    "impressao": "c44a970950bdbda800911d085ba04c83",
-    "materia": "Raciocínio Lógico-Matemático",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Probabilidade condicional com o espaço amostral restrito aos 180.",
-    "pegadinha": "Usar 200 no denominador (30/200 = 0,15, que não é inferior a 0,15) — a condição “dado que” troca o denominador.",
-    "veredito": "O item está errado: dado que o papiloscopista se satisfaz com pelo menos uma tarefa (180), a chance de se satisfazer igualmente com as duas (30) é 30/180 = 1/6 ≈ 0,167, maior que 0,15."
   },
   {
     "chave": "f92a6f0ad6951c2e077235e9056648c3",
@@ -30460,21 +30459,6 @@
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026"
   },
   {
-    "chave": "6879289d23a93c7bb26ad0c4e5de1e09",
-    "como_ficaria_certo": "O emprego do sinal indicativo de crase em “a uma paleta” (R.20) prejudicaria a correção gramatical do texto, uma vez que não há crase antes do artigo indefinido “uma”.",
-    "correta": "e",
-    "criado_em": "2026-11-27T13:12:09.648022+00:00",
-    "dispositivo": "Regra: não ocorre crase antes de artigo indefinido (um, uma), porque não há o artigo definido “a” para se fundir com a preposição.",
-    "explicacao": "O item está errado: não há crase antes do artigo indefinido “uma” (“calibrados a uma paleta”); o “a” ali é só preposição, pois “uma” não admite o artigo definido “a”. (O trecho do Manual de Redação colado ao fim do enunciado é o texto do item seguinte e não interfere.)",
-    "fonte": "Norma-padrão: crase (proibida antes de artigo indefinido)",
-    "impressao": "de898ed295fa6fd157ada78603515bd8",
-    "materia": "Língua Portuguesa",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Crase: casos em que é proibida.",
-    "pegadinha": "A justificativa “antecede palavras no feminino” parece suficiente, mas palavra feminina não basta: é preciso haver o artigo “a”.",
-    "veredito": "O item está errado: não há crase antes do artigo indefinido “uma” (“calibrados a uma paleta”); o “a” ali é só preposição, pois “uma” não admite o artigo definido “a”. (O trecho do Manual de Redação colado ao fim do enunciado é o texto do item seguinte e não interfere.)"
-  },
-  {
     "correta": "b",
     "criado_em": "2026-10-24T17:11:38.434612+00:00",
     "explicacao": "Em b, “nesse ponto” é anafórico: retoma a ideia que acabou de ser dita, a de que o comando por trás de toda resposta parte da mente humana, ou seja, a ação humana que o texto repete como indispensável para usar as IAs. A errada mais tentadora é a a: passar “você foi impactado por diversos conteúdos” para “diversos conteúdos impactaram você” mantém o sentido, mas troca a voz passiva pela ativa, e o sujeito “você” vira objeto, o que é mudança sintática. Na c, “aplicar” está no futuro do subjuntivo e, com o “se”, indica hipótese, não certeza; na d, pelo contexto, “sua” só pode ser a base de dados da plataforma; na e, o sujeito de “Serão” é “as novas IAs”, oculto, e “ferramentas” é predicativo.",
@@ -31227,6 +31211,22 @@
     "impressao": "e3272c54786d35bf1bba3496c406f790",
     "materia": "Direito Constitucional",
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 06/10/2026"
+  },
+  {
+    "chave": "0119894d4306f6d3ba6ebbcf6a82b370",
+    "correta": "c",
+    "criado_em": "2026-11-27T13:13:49.101616+00:00",
+    "dispositivo": "CF, art. 144, § 1º, IV",
+    "explicacao": "O item está certo: compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União.",
+    "fonte": "art. 144, § 1º, IV, da CF",
+    "impressao": "e334cad3cffd6d14137302676de42a98",
+    "lei_do_trecho": "cf-1988-camara.html",
+    "materia": "Direito Constitucional",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "As atribuições da Polícia Federal no art. 144, § 1º, entre elas a exclusividade da polícia judiciária da União.",
+    "pegadinha": "Desconfiar do 'com exclusividade'. Aqui ele é literal da Constituição.",
+    "trecho_da_lei": "IV - exercer, com exclusividade, as funções de polícia judiciária da União",
+    "veredito": "O item está certo: compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União."
   },
   {
     "chave": "229c93049c193ce04c512a02c7700457",
@@ -32483,21 +32483,6 @@
     "impressao": "eb0dd107217bfef1bf252c179e5c8be0",
     "materia": "Direito Processual Penal",
     "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 24/10/2026"
-  },
-  {
-    "chave": "d7f615e6e5e1ae96c550cbc414a01138",
-    "como_ficaria_certo": "A coerência do texto não seria preservada se a forma verbal “conhecidos” e a expressão “os seios paranasais”, no primeiro período do texto, fossem substituídos, respectivamente, por conhecidas e por cavidades paralelas ao nariz.",
-    "correta": "e",
-    "criado_em": "2026-11-27T13:12:09.648022+00:00",
-    "dispositivo": "Regra: a substituição só preserva o texto se mantiver o sentido do termo original e as retomadas que dependem dele.",
-    "explicacao": "O item está errado: em “paranasais”, o prefixo “para-” significa ao lado de, junto a; “cavidades paralelas ao nariz” diz outra coisa, e a troca ainda enfraquece a retomada em “desses seios”, no período seguinte. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)",
-    "fonte": "Semântica: formação de palavras (prefixo para-) e coesão (texto sobre os seios frontais, PF 2018, Papiloscopista)",
-    "impressao": "eb17548215bb40a21b96684fceb78ca4",
-    "materia": "Língua Portuguesa",
-    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
-    "o_que_cobra": "Substituição vocabular e manutenção de sentido e coesão.",
-    "pegadinha": "A troca de “conhecidos” por “conhecidas” concorda certinho com “cavidades” e distrai; o problema está no sentido de “paralelas”.",
-    "veredito": "O item está errado: em “paranasais”, o prefixo “para-” significa ao lado de, junto a; “cavidades paralelas ao nariz” diz outra coisa, e a troca ainda enfraquece a retomada em “desses seios”, no período seguinte. (O item completa o comando da prova: “A correção gramatical do texto, assim como sua coerência e sua coesão, seriam preservadas se”.)"
   },
   {
     "correta": "e",
@@ -35012,6 +34997,21 @@
     "o_que_cobra": "Vocabulário em contexto: o sentido de \"canon\".",
     "pegadinha": "Em português \"cânone\" também lembra a lista de obras consagradas; no texto, o sentido é o de norma social estabelecida, como diz o item.",
     "veredito": "O item está certo: em \"un canon cultural y social establecido\", \"canon\" é a regra ou o modelo de referência fixado pelo uso social, contra o qual se mede a marginação do analfabeto cultural."
+  },
+  {
+    "chave": "41ebc4eb03d91110d47066458daa828d",
+    "como_ficaria_certo": "O emprego do sinal indicativo de crase em “a uma paleta” (R.20) prejudicaria a correção gramatical do texto, uma vez que não há crase antes do artigo indefinido “uma”.",
+    "correta": "e",
+    "criado_em": "2026-11-27T13:12:09.648022+00:00",
+    "dispositivo": "Regra: não ocorre crase antes de artigo indefinido (um, uma), porque não há o artigo definido “a” para se fundir com a preposição.",
+    "explicacao": "O item está errado: não há crase antes do artigo indefinido “uma” (“calibrados a uma paleta”); o “a” ali é só preposição, pois “uma” não admite o artigo definido “a”. (O trecho do Manual de Redação colado ao fim do enunciado é o texto do item seguinte e não interfere.)",
+    "fonte": "Norma-padrão: crase (proibida antes de artigo indefinido)",
+    "impressao": "fbb1ef984c316b6137cbbf8e25fde8fd",
+    "materia": "Língua Portuguesa",
+    "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+    "o_que_cobra": "Crase: casos em que é proibida.",
+    "pegadinha": "A justificativa “antecede palavras no feminino” parece suficiente, mas palavra feminina não basta: é preciso haver o artigo “a”.",
+    "veredito": "O item está errado: não há crase antes do artigo indefinido “uma” (“calibrados a uma paleta”); o “a” ali é só preposição, pois “uma” não admite o artigo definido “a”. (O trecho do Manual de Redação colado ao fim do enunciado é o texto do item seguinte e não interfere.)"
   },
   {
     "chave": "07b2e9ed60ce88824ee4a8e345172813",

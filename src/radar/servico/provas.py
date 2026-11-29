@@ -767,6 +767,7 @@ class ResultadoExtracao:
     #: Questoes cujo texto mudou na releitura, e o que acompanhou a mudanca.
     texto_mudou: int = 0
     classificacoes_levadas: int = 0
+    explicacoes_levadas: int = 0
     geradas_religadas: int = 0
     #: O numero passou a ser de OUTRA questao: a classificacao nao vai junto.
     conteudo_trocado: int = 0
@@ -780,7 +781,8 @@ class ResultadoExtracao:
         if self.texto_mudou:
             texto += (f", {self.texto_mudou} com o texto mudado "
                       f"({self.classificacoes_levadas} classificação(ões) levada(s) "
-                      f"para a chave nova, {self.geradas_religadas} gerada(s) religada(s))")
+                      f"para a chave nova, {self.explicacoes_levadas} explicação(ões) levada(s), "
+                      f"{self.geradas_religadas} gerada(s) religada(s))")
         if self.conteudo_trocado:
             texto += (f", {self.conteudo_trocado} com outra questão no mesmo número "
                       f"(a classificação ficou na chave antiga)")
@@ -792,12 +794,15 @@ class ResultadoExtracao:
 
 
 def _provas_por_ler(limite: int, refazer: bool = False,
-                    banca: str | None = None) -> list[dict]:
+                    banca: str | None = None,
+                    cadernos: list[str] | None = None) -> list[dict]:
     """Provas do manifesto que ainda nao viraram questao no banco.
 
     Com `refazer`, devolve todas de novo: e o que permite passar um parser
     melhorado por cima do acervo inteiro. Com `banca`, so as dela: o leitor de
-    uma banca consertado nao precisa reler o caderno das outras.
+    uma banca consertado nao precisa reler o caderno das outras. Com
+    `cadernos`, so as que tem um desses pedacos no link (PRF-80: reler todo o
+    Cebraspe levaria junto mudancas que ninguem conferiu).
     """
     with sessao() as s:
         ja_lidas = (
@@ -811,6 +816,7 @@ def _provas_por_ler(limite: int, refazer: bool = False,
         and registro.get("caminho")
         and registro["url"] not in ja_lidas
         and (banca is None or (registro.get("banca") or "").upper() == banca.upper())
+        and (not cadernos or any(pedaco in registro["url"] for pedaco in cadernos))
     ]
     return pendentes[:limite]
 
@@ -945,16 +951,18 @@ def _ler_caderno(registro: dict, caminho: Path) -> list:
 
 
 def extrair_questoes(limite: int = 30, refazer: bool = False,
-                     banca: str | None = None) -> ResultadoExtracao:
+                     banca: str | None = None,
+                     cadernos: list[str] | None = None) -> ResultadoExtracao:
     """Le os cadernos do acervo e guarda as questoes.
 
     Nao vai a internet: trabalha em cima dos PDFs que `radar provas` ja baixou.
-    `banca` limita aos cadernos dela.
+    `banca` limita aos cadernos dela; `cadernos`, aos que tem um desses
+    pedacos no link.
     """
     criar_tabelas()
     resultado = ResultadoExtracao()
 
-    pendentes = _provas_por_ler(limite, refazer, banca)
+    pendentes = _provas_por_ler(limite, refazer, banca, cadernos)
     if not pendentes:
         return resultado
     lidas_agora: set[str] = set()
@@ -1295,16 +1303,19 @@ def _mesma_questao(antes: str, depois: str) -> bool:
 
 def _acompanhar_a_releitura(resultado: ResultadoExtracao, trocas_de_chave: dict,
                             trocas_de_impressao: dict) -> None:
-    """Leva a classificacao e a base das geradas para o texto relido, e grava
-    os dois arquivos versionados de onde o banco e reconstruido."""
+    """Leva a classificacao, a explicacao e a base das geradas para o texto
+    relido, e grava os arquivos versionados de onde o banco e reconstruido."""
     from radar import acervo
-    from radar.servico import classificacoes, geradas
+    from radar.servico import classificacoes, explicacoes, geradas
 
     with sessao() as s:
         em_uso = {leitor_de_questoes.chave_da_questao(q.enunciado, q.alternativas)
                   for q in s.scalars(select(QuestaoDeProva))}
     levadas = classificacoes.rechavear(trocas_de_chave, em_uso)
     resultado.classificacoes_levadas = levadas["levadas"] + levadas["juntadas"]
+    # PRF-80: a explicacao tambem e guardada pela chave, e ficava para tras.
+    resultado.explicacoes_levadas = explicacoes.rechavear(
+        trocas_de_chave, trocas_de_impressao, em_uso)
     resultado.geradas_religadas = geradas.rechavear(trocas_de_chave, trocas_de_impressao)
     if resultado.geradas_religadas:
         acervo.exportar_geradas()

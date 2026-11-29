@@ -405,6 +405,21 @@
     "trecho": "Administração direta remete à ideia de administração centralizada"
   },
   {
+    "chave": "0119894d4306f6d3ba6ebbcf6a82b370",
+    "classificada_em": "2026-11-25T03:05:58.034389+00:00",
+    "conferida_em": "2026-11-25T03:07:02.528727+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Direito Constitucional > Defesa do Estado e das instituições democráticas > Organização da segurança pública > CF, art. 144",
+    "dispositivo": "art. 144, § 1º, IV, da CF",
+    "item_do_edital": "Organização da segurança pública",
+    "pegadinha": "Achar que não há exclusividade porque outras polícias também investigam.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "literalidade da lei",
+    "trecho": "Compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União"
+  },
+  {
     "chave": "011e49bb125e1754a8ddd994d1126df2",
     "classificada_em": "2026-11-27T19:31:26.911636+00:00",
     "conferida_em": "2026-11-27T19:31:56.779033+00:00",
@@ -5790,21 +5805,6 @@
     "trecho": null
   },
   {
-    "chave": "0d3099ee1ecbd5c6548b909cab58507d",
-    "classificada_em": "2026-11-25T03:06:03.687820+00:00",
-    "conferida_em": "2026-11-25T03:07:05.207823+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noções básicas de contagem, probabilidade e estatística > Probabilidade",
-    "dispositivo": "P(A∩B | A∪B) = n(A∩B)/n(A∪B)",
-    "item_do_edital": "Noções básicas de contagem, probabilidade e estatística",
-    "pegadinha": "É probabilidade condicional: divide-se a interseção pela união (satisfeitos com ao menos uma), não pelos 200.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "cálculo",
-    "trecho": "dado que se sente satisfeito ao executar pelo menos uma das duas tarefas, é inferior a 0,15"
-  },
-  {
     "chave": "0d317390b47500bf1a1b0386f2012bc4",
     "classificada_em": "2026-11-25T23:01:39.602016+00:00",
     "conferida_em": "2026-11-25T23:01:39.591729+00:00",
@@ -8848,21 +8848,6 @@
     "status": "parcial",
     "tipo_de_questao": "caso prático",
     "trecho": "A punição por ato infracional praticado por servidor público configura exercício do poder de polícia administrativo"
-  },
-  {
-    "chave": "13bd360b3729bea6ffd35f6f0ed1fd73",
-    "classificada_em": "2026-11-25T03:05:58.130884+00:00",
-    "conferida_em": "2026-11-25T03:07:02.560039+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Direito Constitucional > Fundamentos constitucionais dos direitos e deveres fundamentais > Direito à vida, à liberdade, à igualdade, à segurança e à propriedade > CF, art. 5º",
-    "dispositivo": "art. 5º, IV, da CF",
-    "item_do_edital": "Direito à vida, à liberdade, à igualdade, à segurança e à propriedade",
-    "pegadinha": "A CF assegura a livre manifestação do pensamento, mas veda o anonimato.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "literalidade da lei",
-    "trecho": "que assegura a livre manifestação do pensamento e protege o anonimato"
   },
   {
     "chave": "13d110bb72d3ddf0789b96130981054f",
@@ -14278,21 +14263,6 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "1e5da0862eebc16b9405494a92ca0b6e",
-    "classificada_em": "2026-11-27T19:31:34.303365+00:00",
-    "conferida_em": null,
-    "conferida_por": null,
-    "conteudo": "Física",
-    "dispositivo": null,
-    "item_do_edital": null,
-    "pegadinha": null,
-    "principal": true,
-    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
-    "status": "pendente",
-    "tipo_de_questao": null,
-    "trecho": "pendente: duas leituras as cegas: (A) Efeito Doppler (ondulatória/acústica) não está em nenhum assunto de Física do edital de 2021. | (B) Efeito Doppler (ondulatória/acústica) não está entre os assuntos de Física do edital de 2021."
   },
   {
     "chave": "1e6131c1df9decf582de95e2f76a99fd",
@@ -24615,6 +24585,21 @@
     "trecho": "o ideal é que o indivíduo inicie o tratamento preventivo com aproximadamente trinta anos"
   },
   {
+    "chave": "35f2ed932c54bd0e5bc60ea6824c8017",
+    "classificada_em": "2026-11-25T03:06:03.687820+00:00",
+    "conferida_em": "2026-11-25T03:07:05.207823+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Raciocínio Lógico-Matemático > Noções básicas de contagem, probabilidade e estatística > Probabilidade",
+    "dispositivo": "P(A∩B | A∪B) = n(A∩B)/n(A∪B)",
+    "item_do_edital": "Noções básicas de contagem, probabilidade e estatística",
+    "pegadinha": "É probabilidade condicional: divide-se a interseção pela união (satisfeitos com ao menos uma), não pelos 200.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "cálculo",
+    "trecho": "dado que se sente satisfeito ao executar pelo menos uma das duas tarefas, é inferior a 0,15"
+  },
+  {
     "chave": "35fb52ff97fb43d7de74578521e7bcf8",
     "classificada_em": "2026-11-25T03:05:19.923686+00:00",
     "conferida_em": "2026-11-25T03:07:12.399916+00:00",
@@ -29070,6 +29055,21 @@
     "trecho": null
   },
   {
+    "chave": "404803869fede91124821f818fc941a4",
+    "classificada_em": "2026-11-25T03:07:00.386590+00:00",
+    "conferida_em": "2026-11-25T03:07:00.377461+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
+    "conteudo": "Informática > Conceitos de proteção e segurança",
+    "dispositivo": "",
+    "item_do_edital": "Conceitos de proteção e segurança",
+    "pegadinha": "A lista de usos maliciosos parece exagerada, mas todos decorrem do furto de identidade.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
+    "status": "parcial",
+    "tipo_de_questao": "conceito",
+    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Informática > Conceitos de proteção e segurança; segunda, às cegas, Informática > Conceitos de proteção e segurança > Noções de vírus, worms, phishing e pragas virtuais"
+  },
+  {
     "chave": "404e2cc9d3c28455bb00cd067f215807",
     "classificada_em": "2026-11-25T13:36:36.197841+00:00",
     "conferida_em": null,
@@ -29563,6 +29563,21 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "41ebc4eb03d91110d47066458daa828d",
+    "classificada_em": "2026-11-25T03:05:36.625062+00:00",
+    "conferida_em": "2026-11-25T03:06:54.018180+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego do sinal indicativo de crase",
+    "dispositivo": "",
+    "item_do_edital": "Emprego do sinal indicativo de crase",
+    "pegadinha": "Antes do artigo indefinido 'uma' não há crase; ser palavra feminina não basta.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "parcial",
+    "tipo_de_questao": "caso prático",
+    "trecho": "O emprego do sinal indicativo de crase em “a uma paleta” (R.20) manteria a correção gramatical do texto"
   },
   {
     "chave": "420064e930e6271c8177e4a75e89aba4",
@@ -32743,21 +32758,6 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "49875f0085f52f2692a25123697e07dd",
-    "classificada_em": "2026-11-25T03:06:03.879252+00:00",
-    "conferida_em": "2026-11-25T03:07:05.303070+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noções básicas de teoria dos conjuntos",
-    "dispositivo": "elementos da interseção contam em dois grupos",
-    "item_do_edital": "Noções básicas de teoria dos conjuntos",
-    "pegadinha": "Quem esteve em A e em B pode contar como homem nos dois grupos, o que permite mais de 14 mulheres no total.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "cálculo",
-    "trecho": "conclui-se que o grupo de 30 passageiros selecionados tem, no máximo, 14 mulheres"
   },
   {
     "chave": "498ade79506e399040e6fac807b04459",
@@ -36223,21 +36223,6 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "506697aa8a5f3acdfeeff7c5edf4317d",
-    "classificada_em": "2026-11-25T03:09:32.458760+00:00",
-    "conferida_em": "2026-11-25T03:09:35.583213+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
-    "dispositivo": "",
-    "item_do_edital": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
-    "pegadinha": "Duvidar que a relacao entre os paragrafos seja de oposicao, exigida por \"Contudo\" e \"Todavia\".",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "conceito",
-    "trecho": "mediante a introdução, entre eles, da conjunção Contudo ou da conjunção Todavia"
   },
   {
     "chave": "506c3c20a09ffe87612243f77b5774e8",
@@ -40215,21 +40200,6 @@
     "trecho": null
   },
   {
-    "chave": "5932f8b9598ab64463c4fe54364668a8",
-    "classificada_em": "2026-11-25T03:09:32.381543+00:00",
-    "conferida_em": "2026-11-25T03:09:35.550066+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto",
-    "dispositivo": "",
-    "item_do_edital": "Reorganização da estrutura de orações e de períodos do texto",
-    "pegadinha": "Ao deslocar \"traumas\" para a enumeracao, eles passam a ser exemplos de patologias, o que muda o sentido.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "interpretação de texto",
-    "trecho": "afetados por patologias agudas ou crônicas como inflamações, displasias endócrinas, osteíte e traumas"
-  },
-  {
     "chave": "5933ac0a34a6326c792a6f3bfbf6d28b",
     "classificada_em": "2026-11-25T13:36:12.340273+00:00",
     "conferida_em": null,
@@ -43140,6 +43110,21 @@
     "trecho": "a associação de “As grades do condomínio” ( v.5) com as palavras “proteção” ( v.6) e “prisão” ( v.8)"
   },
   {
+    "chave": "6042e7ef298a859a59535b4c252c60d5",
+    "classificada_em": "2026-11-25T03:09:35.640258+00:00",
+    "conferida_em": "2026-11-25T03:09:35.612841+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
+    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto",
+    "dispositivo": "",
+    "item_do_edital": "Substituição de palavras ou de trechos de texto",
+    "pegadinha": "A reescrita troca \"aliviam o crânio\" e \"adicionam ressonância\" por ideias diferentes e altera o que a literatura sugere.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
+    "status": "parcial",
+    "tipo_de_questao": "interpretação de texto",
+    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto; segunda, às cegas, Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto"
+  },
+  {
     "chave": "60441cb0eef27f4188938a674ea72901",
     "classificada_em": "2026-11-25T14:32:28.384802+00:00",
     "conferida_em": "2026-11-25T14:32:28.405006+00:00",
@@ -43888,6 +43873,21 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "61c4d730a5ba89700ff3cd80992460b0",
+    "classificada_em": "2026-11-25T03:09:32.381543+00:00",
+    "conferida_em": "2026-11-25T03:09:35.550066+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto",
+    "dispositivo": "",
+    "item_do_edital": "Reorganização da estrutura de orações e de períodos do texto",
+    "pegadinha": "Ao deslocar \"traumas\" para a enumeracao, eles passam a ser exemplos de patologias, o que muda o sentido.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "interpretação de texto",
+    "trecho": "afetados por patologias agudas ou crônicas como inflamações, displasias endócrinas, osteíte e traumas"
   },
   {
     "chave": "61d00e0eb36e99da60a14d300e4d732a",
@@ -45060,21 +45060,6 @@
     "trecho": "o nó em comum das duas leituras (decisão 171): primeira Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo II - Do Sistema Nacional de Trânsito (arts. 5º a 25-A) > CTB, art. 24; segunda, às cegas, Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo II - Do Sistema Nacional de Trânsito (arts. 5º a 25-A)"
   },
   {
-    "chave": "643dc71613068f6c9024bdde8d915939",
-    "classificada_em": "2026-11-25T03:09:35.640258+00:00",
-    "conferida_em": "2026-11-25T03:09:35.612841+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
-    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto",
-    "dispositivo": "",
-    "item_do_edital": "Substituição de palavras ou de trechos de texto",
-    "pegadinha": "A reescrita troca \"aliviam o crânio\" e \"adicionam ressonância\" por ideias diferentes e altera o que a literatura sugere.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "parcial",
-    "tipo_de_questao": "interpretação de texto",
-    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto; segunda, às cegas, Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto"
-  },
-  {
     "chave": "6448096bf6791905370806b36fafdafc",
     "classificada_em": "2026-11-25T13:37:07.092221+00:00",
     "conferida_em": null,
@@ -46018,6 +46003,21 @@
     "status": "completa",
     "tipo_de_questao": "caso prático",
     "trecho": "O servidor, em razão do seu ato, está sujeito à pena de demissão."
+  },
+  {
+    "chave": "6645d0882b43d47104c7a09908fce3c4",
+    "classificada_em": "2026-11-25T03:05:12.409357+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Direito Penal",
+    "dispositivo": "",
+    "item_do_edital": null,
+    "pegadinha": "Para a lei ambiental, pesca é todo ato tendente a capturar espécimes; a tentativa frustrada já configura o crime.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "pendente",
+    "tipo_de_questao": "caso prático",
+    "trecho": "pendente: Conteúdo de Legislação Especial (Lei 9.605/1998, crimes ambientais: pesca em local interditado), não do Código Penal: não cabe em nenhum assunto deste pedido."
   },
   {
     "chave": "6650a41029b7b938643cce49dc776759",
@@ -47203,21 +47203,6 @@
     "status": "parcial",
     "tipo_de_questao": "conceito",
     "trecho": "a partícula “se” classifica-se como partícula apassivadora"
-  },
-  {
-    "chave": "6879289d23a93c7bb26ad0c4e5de1e09",
-    "classificada_em": "2026-11-25T03:05:36.625062+00:00",
-    "conferida_em": "2026-11-25T03:06:54.018180+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego do sinal indicativo de crase",
-    "dispositivo": "",
-    "item_do_edital": "Emprego do sinal indicativo de crase",
-    "pegadinha": "Antes do artigo indefinido 'uma' não há crase; ser palavra feminina não basta.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
-    "tipo_de_questao": "caso prático",
-    "trecho": "O emprego do sinal indicativo de crase em “a uma paleta” (R.20) manteria a correção gramatical do texto"
   },
   {
     "chave": "687a541b8d2b176af29e2d634aef6ce2",
@@ -50683,21 +50668,6 @@
     "status": "completa",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "6ff86584d3eae08f495740477b53951d",
-    "classificada_em": "2026-11-25T03:05:12.409357+00:00",
-    "conferida_em": null,
-    "conferida_por": null,
-    "conteudo": "Direito Penal",
-    "dispositivo": "",
-    "item_do_edital": null,
-    "pegadinha": "Para a lei ambiental, pesca é todo ato tendente a capturar espécimes; a tentativa frustrada já configura o crime.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "pendente",
-    "tipo_de_questao": "caso prático",
-    "trecho": "pendente: Conteúdo de Legislação Especial (Lei 9.605/1998, crimes ambientais: pesca em local interditado), não do Código Penal: não cabe em nenhum assunto deste pedido."
   },
   {
     "chave": "700199ba2d74b9e7e6a6da9f8a1eb6f2",
@@ -55693,6 +55663,21 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "7b2be1c9f0055f9e706380d69fa6e384",
+    "classificada_em": "2026-11-25T03:09:32.540311+00:00",
+    "conferida_em": "2026-11-25T03:09:35.670870+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto",
+    "dispositivo": "",
+    "item_do_edital": "Substituição de palavras ou de trechos de texto",
+    "pegadinha": "A concordancia \"conhecidas\" parece resolver a troca, mas \"cavidades paralelas ao nariz\" nao equivale a \"seios paranasais\".",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "interpretação de texto",
+    "trecho": "fossem substituídos, respectivamente, por conhecidas e por cavidades paralelas ao nariz"
   },
   {
     "chave": "7b2d7210ce9a8dffcfe79b7348f2b03a",
@@ -70500,6 +70485,21 @@
     "trecho": null
   },
   {
+    "chave": "9d0ee6dd24406d82339bc76acfdb4e69",
+    "classificada_em": "2026-11-25T03:06:03.879252+00:00",
+    "conferida_em": "2026-11-25T03:07:05.303070+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Raciocínio Lógico-Matemático > Noções básicas de teoria dos conjuntos",
+    "dispositivo": "elementos da interseção contam em dois grupos",
+    "item_do_edital": "Noções básicas de teoria dos conjuntos",
+    "pegadinha": "Quem esteve em A e em B pode contar como homem nos dois grupos, o que permite mais de 14 mulheres no total.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "cálculo",
+    "trecho": "conclui-se que o grupo de 30 passageiros selecionados tem, no máximo, 14 mulheres"
+  },
+  {
     "chave": "9d163ba4cd80504803a6651a3f9b84fc",
     "classificada_em": "2026-11-25T03:06:02.697627+00:00",
     "conferida_em": "2026-11-25T03:07:04.662898+00:00",
@@ -70798,21 +70798,6 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "9d9a837d1b9eafbe1550bbcdf49ae9b6",
-    "classificada_em": "2026-11-25T03:09:32.418940+00:00",
-    "conferida_em": "2026-11-25T03:09:35.567266+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
-    "dispositivo": "",
-    "item_do_edital": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
-    "pegadinha": "\"porquanto\" pouco usual pode parecer inadequado, mas equivale a \"uma vez que\" (causa/explicacao).",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "conceito",
-    "trecho": "da identificação do indivíduo sob exame, porquanto, como as impressões digitais, (...) ou (...) uma vez que"
   },
   {
     "chave": "9d9ab17017033afe558812fef4a1be49",
@@ -72913,6 +72898,21 @@
     "status": "completa",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "a2d8223ef2efca765a8de3ca5f052928",
+    "classificada_em": "2026-11-27T19:31:34.303365+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Física",
+    "dispositivo": null,
+    "item_do_edital": null,
+    "pegadinha": null,
+    "principal": true,
+    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
+    "status": "pendente",
+    "tipo_de_questao": null,
+    "trecho": "pendente: duas leituras as cegas: (A) Efeito Doppler (ondulatória/acústica) não está em nenhum assunto de Física do edital de 2021. | (B) Efeito Doppler (ondulatória/acústica) não está entre os assuntos de Física do edital de 2021."
   },
   {
     "chave": "a2e34ac7cfbc1f4d0bcab1f2508fe5e6",
@@ -77833,21 +77833,6 @@
     "status": "completa",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "ae4e63a1d2b9adfce6110580e1f56e64",
-    "classificada_em": "2026-11-25T03:05:58.034389+00:00",
-    "conferida_em": "2026-11-25T03:07:02.528727+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Direito Constitucional > Defesa do Estado e das instituições democráticas > Organização da segurança pública > CF, art. 144",
-    "dispositivo": "art. 144, § 1º, IV, da CF",
-    "item_do_edital": "Organização da segurança pública",
-    "pegadinha": "Achar que não há exclusividade porque outras polícias também investigam.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "literalidade da lei",
-    "trecho": "Compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União"
   },
   {
     "chave": "ae4e76288101ee8af3b1f36e6ef8925c",
@@ -88605,21 +88590,6 @@
     "trecho": null
   },
   {
-    "chave": "c5ea25e6ae47089d6eb21a21de669e77",
-    "classificada_em": "2026-11-25T03:07:00.386590+00:00",
-    "conferida_em": "2026-11-25T03:07:00.377461+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
-    "conteudo": "Informática > Conceitos de proteção e segurança",
-    "dispositivo": "",
-    "item_do_edital": "Conceitos de proteção e segurança",
-    "pegadinha": "A lista de usos maliciosos parece exagerada, mas todos decorrem do furto de identidade.",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "parcial",
-    "tipo_de_questao": "conceito",
-    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Informática > Conceitos de proteção e segurança; segunda, às cegas, Informática > Conceitos de proteção e segurança > Noções de vírus, worms, phishing e pragas virtuais"
-  },
-  {
     "chave": "c5ebcccc8b94098b8fc30447b3dd959a",
     "classificada_em": "2026-11-27T21:21:39.542282+00:00",
     "conferida_em": "2026-11-27T21:22:00.868200+00:00",
@@ -91363,6 +91333,21 @@
     "status": "completa",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "cbf93ab3b20017c20c0e51979081b01f",
+    "classificada_em": "2026-11-25T03:09:32.418940+00:00",
+    "conferida_em": "2026-11-25T03:09:35.567266+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
+    "dispositivo": "",
+    "item_do_edital": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
+    "pegadinha": "\"porquanto\" pouco usual pode parecer inadequado, mas equivale a \"uma vez que\" (causa/explicacao).",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "conceito",
+    "trecho": "da identificação do indivíduo sob exame, porquanto, como as impressões digitais, (...) ou (...) uma vez que"
   },
   {
     "chave": "cbfb842e17d5cbb05bb5be40fb785534",
@@ -97108,21 +97093,6 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": "o nó em comum das duas leituras (decisão 171): primeira Direito Constitucional > Defesa do Estado e das instituições democráticas > Organização da segurança pública > CF, art. 144; segunda, às cegas, Direito Constitucional > Defesa do Estado e das instituições democráticas > Segurança pública (art. 144 da CF) > CF, art. 144"
-  },
-  {
-    "chave": "d7f615e6e5e1ae96c550cbc414a01138",
-    "classificada_em": "2026-11-25T03:09:32.540311+00:00",
-    "conferida_em": "2026-11-25T03:09:35.670870+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto",
-    "dispositivo": "",
-    "item_do_edital": "Substituição de palavras ou de trechos de texto",
-    "pegadinha": "A concordancia \"conhecidas\" parece resolver a troca, mas \"cavidades paralelas ao nariz\" nao equivale a \"seios paranasais\".",
-    "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "interpretação de texto",
-    "trecho": "fossem substituídos, respectivamente, por conhecidas e por cavidades paralelas ao nariz"
   },
   {
     "chave": "d7f923c33700e1dac939f2be0fd1dfa4",
@@ -112485,6 +112455,21 @@
     "trecho": "pendente: Item de matemática (economia mensal), não de Língua Portuguesa: entrou neste pedido por erro de leitura do caderno; nenhum assunto da lista cabe."
   },
   {
+    "chave": "f9eeeb30b0dc0f84b153e4addfcba523",
+    "classificada_em": "2026-11-25T03:09:32.458760+00:00",
+    "conferida_em": "2026-11-25T03:09:35.583213+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Língua Portuguesa > Domínio dos mecanismos de coesão textual > Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
+    "dispositivo": "",
+    "item_do_edital": "Emprego de elementos de referenciação, substituição e repetição, de conectores e de outros elementos de sequenciação textual",
+    "pegadinha": "Duvidar que a relacao entre os paragrafos seja de oposicao, exigida por \"Contudo\" e \"Todavia\".",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "conceito",
+    "trecho": "mediante a introdução, entre eles, da conjunção Contudo ou da conjunção Todavia"
+  },
+  {
     "chave": "f9f4de82b614a3971ebe49db0b9b3c3a",
     "classificada_em": "2026-11-25T13:37:07.365026+00:00",
     "conferida_em": null,
@@ -113608,6 +113593,21 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "fc1537c20403d1443c6a6f57f94af70e",
+    "classificada_em": "2026-11-25T03:05:58.130884+00:00",
+    "conferida_em": "2026-11-25T03:07:02.560039+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Direito Constitucional > Fundamentos constitucionais dos direitos e deveres fundamentais > Direito à vida, à liberdade, à igualdade, à segurança e à propriedade > CF, art. 5º",
+    "dispositivo": "art. 5º, IV, da CF",
+    "item_do_edital": "Direito à vida, à liberdade, à igualdade, à segurança e à propriedade",
+    "pegadinha": "A CF assegura a livre manifestação do pensamento, mas veda o anonimato.",
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "literalidade da lei",
+    "trecho": "que assegura a livre manifestação do pensamento e protege o anonimato"
   },
   {
     "chave": "fc1eba4de8e0ad67eb7635963692b774",

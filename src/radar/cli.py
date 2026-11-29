@@ -435,6 +435,9 @@ def questoes(
              "aceito, e completa o que falta no Certo/Errado do Cebraspe"),
     banca: str = typer.Option(
         None, "--banca", help="Só os cadernos desta banca (ex.: IESES)"),
+    caderno: list[str] = typer.Option(
+        None, "--caderno",
+        help="Só os cadernos com este pedaço no link (ex.: PF_18); pode repetir"),
     destaques: bool = typer.Option(
         False, "--destaques",
         help="Só lê o sublinhado e o negrito de cada questão, em todos os cadernos"),
@@ -484,7 +487,8 @@ def questoes(
                       f"texto do grupo[/], de {completado.provas} caderno(s) do Cebraspe.")
         return
     with console.status("Lendo os cadernos..."):
-        resultado = servico.extrair_questoes(limite=limite, refazer=refazer, banca=banca)
+        resultado = servico.extrair_questoes(limite=limite, refazer=refazer, banca=banca,
+                                             cadernos=caderno or None)
 
     console.print(f"[green]{resultado}[/]")
     total = servico.contar_questoes()

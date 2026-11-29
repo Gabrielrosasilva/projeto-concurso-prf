@@ -373,3 +373,80 @@ def test_numero_que_passou_a_ser_de_outra_questao_nao_leva_a_classificacao(
 
     assert (resultado.conteudo_trocado, resultado.classificacoes_levadas) == (1, 0)
     assert set(_linhas(velha)) == {IMPUTABILIDADE}
+
+
+# --- a explicacao vai junto (PRF-80) ------------------------------------------------
+
+def _explicacao(chave, impressao, texto="O item está certo pela lei."):
+    return {"chave": chave, "impressao": impressao, "correta": "c", "explicacao": texto,
+            "veredito": texto, "fonte": "CF, art. 144", "modelo": "claude-x",
+            "criado_em": "2026-11-27T13:00:00+00:00"}
+
+
+def test_a_explicacao_vai_para_a_chave_nova(tmp_path):
+    import json
+
+    from radar.servico import explicacoes
+
+    arquivo = tmp_path / "explicacoes.json"
+    arquivo.write_text(json.dumps([
+        _explicacao("velha", "imp-velha"), _explicacao("em-uso", "imp-em-uso"),
+        _explicacao("dupla", "imp-dupla"), _explicacao("ja-tem", "imp-ja-tem"),
+        _explicacao("nova-ja", "imp-nova-ja", "A da chave nova."),
+    ]), encoding="utf-8")
+
+    levadas = explicacoes.rechavear(
+        {"velha": {"nova"}, "em-uso": {"nova-do-uso"}, "dupla": {"n1", "n2"},
+         "ja-tem": {"nova-ja"}},
+        {"imp-velha": {"imp-nova"}}, em_uso={"em-uso", "nova", "nova-do-uso"},
+        caminho=arquivo)
+
+    por_chave, _ = explicacoes.carregar(arquivo)
+    assert levadas == 2
+    # Levada, com a impressao nova junto.
+    assert "velha" not in por_chave and por_chave["nova"].impressao == "imp-nova"
+    # A chave antiga ainda em uso (outro caderno) e copiada, e nao levada.
+    assert por_chave["em-uso"].veredito == por_chave["nova-do-uso"].veredito
+    # Duas chaves novas: nao ha como saber qual, e fica onde estava.
+    assert "dupla" in por_chave and "n1" not in por_chave
+    # A chave nova que ja tinha explicacao fica com a dela.
+    assert por_chave["nova-ja"].veredito == "A da chave nova."
+
+
+def test_releer_o_caderno_leva_a_explicacao_junto(banco_temporario, monkeypatch):
+    import json
+
+    from radar import provas, servico
+    from radar.servico import explicacoes
+
+    (config.diretorio_dados() / "p.pdf").write_bytes(b"%PDF-1.4 fingindo")
+    (config.diretorio_dados() / "outra.pdf").write_bytes(b"%PDF-1.4 fingindo")
+    registro = {"tipo": "prova", "banca": "FEPESE", "ano": 2024, "municipio": "Palhoca",
+                "cargo": "Guarda Patrimonial", "concurso_url": "https://x.test/c"}
+    provas.gravar_manifesto(provas.carregar_manifesto() + [
+        {**registro, "url": "https://x.test/p.pdf", "arquivo": "p.pdf", "caminho": "p.pdf"},
+        {**registro, "url": "https://x.test/outra.pdf", "arquivo": "outra.pdf",
+         "caminho": "outra.pdf"}])
+    alternativas = {"a": "Primeira.", "b": "Segunda.", "c": "Terceira.", "d": "Quarta.",
+                    "e": "Quinta. Direitos Humanos 1 questões"}
+    with sessao() as s:
+        s.add(QuestaoDeProva(
+            prova_url="https://x.test/p.pdf", numero=1, banca="FEPESE", ano=2024,
+            materia="Direito Penal", enunciado="Qual é a pena?", alternativas=alternativas,
+            resposta="b", impressao=questoes.impressao_de("Qual é a pena?")))
+    velha = questoes.chave_da_questao("Qual é a pena?", alternativas)
+    (config.diretorio_dados() / "explicacoes.json").write_text(
+        json.dumps([_explicacao(velha, questoes.impressao_de("Qual é a pena?"))]),
+        encoding="utf-8")
+    monkeypatch.setattr(questoes, "extrair_texto", lambda caminho: (
+        "Direito Penal 1 questões\n" + _questao(1, "Qual é a pena?")
+        + "Direitos Humanos 1 questões\n" + _questao(2, "O que diz o texto?")))
+
+    # So o caderno pedido e relido: o outro, do mesmo manifesto, fica de fora.
+    resultado = servico.extrair_questoes(limite=5, refazer=True, cadernos=["x.test/p.pdf"])
+
+    nova = questoes.chave_da_questao("Qual é a pena?", {**alternativas, "e": "Quinta."})
+    por_chave, _ = explicacoes.carregar()
+    assert (resultado.provas, resultado.explicacoes_levadas) == (1, 1)
+    assert velha not in por_chave and nova in por_chave
+    assert "1 explicação(ões) levada(s)" in str(resultado)

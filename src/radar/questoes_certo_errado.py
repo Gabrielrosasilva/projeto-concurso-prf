@@ -154,10 +154,12 @@ MOBILIA_DO_CADERNO = re.compile(
     r"(?:CESPE\s*\|\s*)?(?:CEBRASPE|CESPE\s*/\s*UnB)\s*(?:\|\s*[^–\-|]{1,30}?\s*)?[–-]"
     r"|Cargo:\s+[^–]+?\s+–\s*\d+\s*–"
     r"|Bloco\s+[IVX]+\s*$"
-    r"|[A-ZÁÉÍÓÚÂÊÔÃÕÇ]+(?: [A-ZÁÉÍÓÚÂÊÔÃÕÇ]+)*\s*$)")
+    r"|(?!PROVA\s+DISCURSIVA\s*$)[A-ZÁÉÍÓÚÂÊÔÃÕÇ]+(?: [A-ZÁÉÍÓÚÂÊÔÃÕÇ]+)*\s*$)")
 # O titulo da parte nao so sai: ele fecha o item de antes. Depois de "-- PROVA
-# DISCURSIVA --" vem a instrucao da redacao, que grudava no ultimo item.
-TITULO_DA_PARTE = re.compile(r"^\s*-{2,}\s*[^-]+?\s*-{2,}\s*$")
+# DISCURSIVA --" vem a instrucao da redacao, que grudava no ultimo item. PRF-80:
+# na PRF de 2013 o titulo vem sem os tracos ("PROVA DISCURSIVA"), e a proposta
+# da redacao inteira grudava no item 120.
+TITULO_DA_PARTE = re.compile(r"^\s*(?:-{2,}\s*[^-]+?\s*-{2,}|PROVA\s+DISCURSIVA)\s*$")
 # O nome da materia sozinho na linha, abrindo a secao ("Língua Portuguesa",
 # "Matemática" no CBM/AL 2021): entre uma frase fechada e o paragrafo, e titulo.
 TITULO_DA_MATERIA = re.compile(
@@ -284,6 +286,11 @@ def _marcar_paragrafos(linhas: list[str], inicios: set[str]) -> list[str]:
             continue
         for distancia, seguinte in enumerate(linhas[indice:]):
             if distancia and NUMERO_DO_ITEM.match(seguinte):
+                # O comando que o item completa ("... seriam preservadas se")
+                # nao tem "julgue", e acaba aberto logo antes do item: tambem
+                # e comando (PF 2018 Papiloscopista, itens 1 a 5).
+                if distancia > 1 and not FIM_DE_FRASE.search(linhas[indice + distancia - 1]):
+                    saida[indice] = "  " + linha
                 break
             if JULGUE.search(seguinte):
                 saida[indice] = "  " + linha
@@ -474,12 +481,19 @@ def _lixo_da_capa(linha: str) -> bool:
 
 
 def _ler_cabecalho(linhas: list[str], textos: dict[str, str],
-                   palavras: set[str]) -> tuple[str | None, str | None]:
+                   palavras: set[str], na_capa: bool = False) -> tuple[str | None, str | None]:
     """(comando, texto do grupo) de um cabecalho. O texto comeca no rotulo ou
     no primeiro paragrafo de dois espacos (a instrucao do caderno, antes, fica
     de fora); o texto com rotulo e guardado em `textos`, para o grupo que so o
     cita ("Considerando ... o texto 1A18-I, julgue")."""
     inicio_do_comando = _comeco_do_comando(linhas)
+    if inicio_do_comando is None and na_capa and linhas and not FIM_DE_FRASE.search(linhas[-1]):
+        # Na capa da PF de 2018 (Papiloscopista) o "julgue" das instrucoes fica
+        # no meio da frase do marcador "•", que sai como lixo: sem frase nenhuma
+        # com "julgue", o comando aberto do 1º grupo ("... seriam preservadas
+        # se") era perdido, e o texto junto. So na capa: entre dois itens, o
+        # trecho sem "julgue" e o cabecalho da pagina, e o grupo continua.
+        inicio_do_comando = _comeco_da_ultima_frase(linhas)
     if inicio_do_comando is not None and not FIM_DE_FRASE.search(linhas[-1]):
         # O comando que o item completa nao tem "julgue" ("A correcao do texto
         # seria preservada se" / "1 o trecho ... fosse reescrito"): e a ultima
@@ -540,7 +554,7 @@ def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
     # A capa vem antes do primeiro item: a linha embaralhada dela virava o
     # texto-base do primeiro grupo (PRF-45).
     capa = [linha for linha in linhas[:inicios[0]] if not _lixo_da_capa(linha)]
-    comando, texto_base = _ler_cabecalho(capa, textos, palavras)
+    comando, texto_base = _ler_cabecalho(capa, textos, palavras, na_capa=True)
     itens = []
     for posicao, inicio in enumerate(inicios):
         fim = inicios[posicao + 1] if posicao + 1 < len(inicios) else len(linhas)

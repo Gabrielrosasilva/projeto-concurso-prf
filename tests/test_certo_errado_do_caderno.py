@@ -650,3 +650,37 @@ def test_o_fim_do_item_partido_pelo_pdfminer_nao_vira_paragrafo():
                                                        paragrafos=inicios)}
     assert itens[30].afirmacao == "É legal a prisão sem autorização do Poder Judiciário."
     assert itens[31].texto_base is None
+
+
+def test_o_comando_aberto_da_capa_sem_julgue_nenhum_abre_o_primeiro_grupo():
+    # PF 2018 Papiloscopista (PRF-80): o "julgue" da capa fica no meio da
+    # instrucao com "•", que sai como lixo; o comando do 1º grupo nao tem
+    # "julgue" e o caderno nao tem recuo (o paragrafo vem do pdfminer).
+    caderno = ("• Cada um dos itens está vinculado ao comando que o antecede. Marque o campo\n"
+               "C, caso julgue o item CERTO; ou o campo E, caso julgue o item ERRADO.\n"
+               "O farol da ilha acende quando a tarde cai.\n"
+               "Fulano. Revista de Teste, 2019.\n"
+               "A correção gramatical do texto seria mantida se\n"
+               "1 o termo “quando” fosse substituído por assim que.\n"
+               "2 a vírgula fosse posta depois de “farol”.\n"
+               "Acerca dos poderes, julgue os itens a seguir.\n"
+               "3 O poder de polícia é delegável.\n")
+    inicios = {ce._chave_da_linha("O farol da ilha acende quando a tarde cai."),
+               ce._chave_da_linha("Acerca dos poderes, julgue os itens a seguir.")}
+    itens = {i.numero: i for i in ce.itens_do_caderno(caderno, PALAVRAS, paragrafos=inicios)}
+    assert itens[1].comando == itens[2].comando == "A correção gramatical do texto seria mantida se"
+    assert itens[1].texto_base == "O farol da ilha acende quando a tarde cai. Fulano. Revista de Teste, 2019."
+    assert itens[2].afirmacao == "a vírgula fosse posta depois de “farol”."
+    assert itens[3].comando == "Acerca dos poderes, julgue os itens a seguir."
+
+
+def test_a_prova_discursiva_sem_tracos_fecha_o_ultimo_item():
+    # PRF 2013 (PRF-80): a proposta da redacao grudava no item 120.
+    caderno = ("Acerca do efeito Doppler, julgue o item abaixo.\n"
+               "1 A frequência ouvida será superior a 1.025 Hz.\n"
+               "PROVA DISCURSIVA\n"
+               "• Nesta prova, faça o que se pede, usando o espaço para rascunho.\n"
+               "Nas regiões de fronteira, o contrabando é o crime que mais importuna.\n"
+               "Redija um texto dissertativo que atenda ao que se pede a seguir:\n")
+    itens = ce.itens_do_caderno(caderno, PALAVRAS)
+    assert [i.afirmacao for i in itens] == ["A frequência ouvida será superior a 1.025 Hz."]

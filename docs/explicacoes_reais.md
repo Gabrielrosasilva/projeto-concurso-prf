@@ -34,9 +34,9 @@ montado de memoria). O que os agentes acharam e precisa de conferencia:
 - id 23186 (Agente de Policia Judiciaria 2021 q32): lei estadual 2.148/1977, que nao esta em `leis/`.
 
 ## Dados das questoes que estao errados no banco
-- Texto-base "trocado" (PRF-57: era texto que faltava, o agente leu o PDF ao lado): as do Nudetective e os grupos que so citavam "texto 12A1AAA"/"14A15AAA"/"13A1AAA" ficaram sem texto no banco. Consertado o leitor, 101 itens ganharam o texto. Ficam a PF 2018 Papiloscopista q1 a q5 sem o texto e sem o comando "seriam preservadas se" (o enunciado muda; ver a PRF-57).
+- Texto-base "trocado" (PRF-57: era texto que faltava, o agente leu o PDF ao lado): as do Nudetective e os grupos que so citavam "texto 12A1AAA"/"14A15AAA"/"13A1AAA" ficaram sem texto no banco. Consertado o leitor, 101 itens ganharam o texto. A PF 2018 Papiloscopista q1 a q5 ganhou o texto e o comando "seriam preservadas se" na PRF-80, com a explicacao levada junto.
 - Sem texto-base: varias da PF 2018 (Raciocinio e Portugues), PM/AL 2017 e 2021, CBM/AL 2017 e 2021, TRF1 2017, DETRAN/AL 2026 (tabela), PF 2021 (o conjunto P). O caderno da PF 2018 Agente de Raciocinio nao esta no projeto: 8 itens ficaram sem explicacao.
-- Texto de outra questao colado no enunciado (PF 2018 Agente q8, 32, 40, 60 e 69: o leitor ja separa, falta reler levando a explicacao junto): ids das provas da PCDF 2021 (cabecalho "Matriz_CE PCDF-ESC 2021"), Lei estadual 6.754/2006, um trecho do Manual de Redacao, um de estatistica.
+- Texto de outra questao colado no enunciado (PF 2018 Agente q8, 32, 40, 60 e 69, e Papiloscopista q32 e q58: relidos na PRF-80, com a explicacao levada junto): ids das provas da PCDF 2021 (cabecalho "Matriz_CE PCDF-ESC 2021"), Lei estadual 6.754/2006, um trecho do Manual de Redacao, um de estatistica.
 - Materia errada: 5 de Raciocinio gravadas como Portugues; 7 de Penal/Processo Penal como Constitucional.
 - 28 itens de INGLES em "Lingua Estrangeira" (o radar treina espanhol): fora do treino (PRF-57).
 - Itens repetidos (o mesmo item duas vezes): 4 pares em Informatica e Portugues.

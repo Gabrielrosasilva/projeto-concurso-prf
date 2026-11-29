@@ -126,6 +126,49 @@ def carregar(caminho: Path | None = None) -> tuple[dict[str, Explicacao], dict[s
     return por_chave, por_impressao
 
 
+def rechavear(trocas_de_chave: dict[str, set[str]], trocas_de_impressao: dict[str, set[str]],
+              em_uso: set[str], caminho: Path | None = None) -> int:
+    """Leva a explicacao para o texto relido (PRF-80), como a classificacao.
+
+    A explicacao e achada pela chave, e o `radar questoes --refazer` com o
+    leitor consertado muda a chave: sem isto, a explicacao ficava presa ao
+    texto antigo e o painel da questao aparecia vazio. Com uma chave nova so,
+    ela vai junto; com mais de uma (a mesma questao lida diferente em dois
+    cadernos), nao ha como saber qual, e fica onde estava (como a gerada). A
+    chave antiga ainda em uso (`em_uso`: outro caderno, que nao mudou) e
+    COPIADA, e nao levada. A chave nova que ja tem explicacao fica com a dela.
+    Devolve quantas foram levadas ou copiadas."""
+    origem = caminho or _caminho()
+    if not trocas_de_chave or not origem.exists():
+        return 0
+    linhas = json.loads(origem.read_text(encoding="utf-8")) or []
+    com_explicacao = {linha["chave"] for linha in linhas if linha.get("chave")}
+    levadas = 0
+    for linha in list(linhas):
+        novas = trocas_de_chave.get(linha.get("chave") or "")
+        if not novas or len(novas) != 1:
+            continue
+        nova = next(iter(novas))
+        if nova in com_explicacao:
+            continue
+        impressoes = trocas_de_impressao.get(linha.get("impressao") or "")
+        destino = dict(linha) if linha["chave"] in em_uso else linha
+        if destino is not linha:
+            linhas.append(destino)
+        destino["chave"] = nova
+        if impressoes and len(impressoes) == 1:
+            destino["impressao"] = next(iter(impressoes))
+        com_explicacao.add(nova)
+        levadas += 1
+    if levadas:
+        # A mesma ordem e o mesmo formato da importacao (manual._importar_explicacoes):
+        # o diff do arquivo versionado mostra so o que mudou.
+        linhas.sort(key=lambda e: (e.get("impressao") or "", e.get("chave") or ""))
+        origem.write_text(json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                          encoding="utf-8")
+    return levadas
+
+
 def da_questao(questao, explicacoes=None) -> Explicacao | None:
     """A explicacao desta questao: pela chave e, nas antigas, pela impressao."""
     from radar.servico.classificacoes import chave_de
