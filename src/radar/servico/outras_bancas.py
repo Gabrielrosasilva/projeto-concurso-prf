@@ -12,6 +12,9 @@ O que vale, e por que:
   outras. O estoque daqui nao mistura com o da FEPESE: as reais da FEPESE
   ficam para a faixa de Portugues do radar (decisao 107) e para as rodadas que
   medem, que nao repetem questao (decisao 145);
+- **e a multipla escolha do Cebraspe que o complementar nao aceitou** (PRF-81:
+  PC/RO, PC/PB, MPs): so treina aqui, e o numero dela e o da multipla escolha,
+  ao lado da nota liquida do Certo/Errado e nunca somado;
 - **o que eu respondo aqui mede o MEU acerto no no**: a resposta e de questao
   real, e entra no `metricas` e no `desempenho_por_conteudo` como as outras,
   com a origem ao lado. **E nunca entra no que a FEPESE cobra**: a incidencia,
@@ -90,6 +93,27 @@ def _dentro(conteudo: str, nos: list[str]) -> bool:
     return any(conteudo == no or conteudo.startswith(no + arvore.SEPARADOR) for no in nos)
 
 
+def _questoes_do_treino(s, ids: set[int] | None = None) -> list[QuestaoDeProva]:
+    """As questoes que este treino usa (so as de `ids`, quando vem), na ordem
+    do id: as de outra banca
+    (`fora`) e, PRF-81, as do complementar que o acervo nao aceitou - a
+    multipla escolha do proprio Cebraspe (PC/RO, PC/PB, MPs...). Pela regra do
+    CLAUDE.md ela treina o conteudo e nao mede o padrao do Cebraspe: aqui ela
+    treina, com o numero da multipla escolha separado (`metricas`), e fica
+    fora do botao CEBRASPE, do simulado e da incidencia, que so leem as
+    aceitas. O Certo/Errado nao aceito nao entra: `serve` pede alternativas."""
+    from radar.servico import complementar
+
+    aceitas = complementar.provas_aceitas()
+    consulta = (select(QuestaoDeProva)
+                .where(QuestaoDeProva.evidencia.in_((evidencia.FORA, evidencia.COMPLEMENTAR)))
+                .order_by(QuestaoDeProva.id))
+    if ids is not None:
+        consulta = consulta.where(QuestaoDeProva.id.in_(ids))
+    questoes = s.scalars(consulta)
+    return [q for q in questoes if q.evidencia == evidencia.FORA or q.prova_url not in aceitas]
+
+
 def serve(questao: QuestaoDeProva) -> bool:
     """A questao pode ser respondida e corrigida: tem gabarito entre as
     alternativas, nao foi anulada e tem as alternativas inteiras."""
@@ -125,9 +149,7 @@ def _todas_que_servem() -> list[Candidata]:
         principais = {c.chave: c.conteudo for c in s.scalars(
             select(Classificacao).where(Classificacao.principal.is_(True))
             .where(Classificacao.status != PENDENTE))}
-        questoes = list(s.scalars(
-            select(QuestaoDeProva).where(QuestaoDeProva.evidencia == evidencia.FORA)
-            .order_by(QuestaoDeProva.id)))
+        questoes = _questoes_do_treino(s)
     saida = []
     for q in questoes:
         chave = chave_de(q)
@@ -147,9 +169,7 @@ def respondidas() -> set[str]:
         ids = set(metricas.ultimas_respostas_reais(s))
         if not ids:
             return set()
-        return {mesma_questao(q) for q in s.scalars(
-            select(QuestaoDeProva).where(QuestaoDeProva.id.in_(ids))
-            .where(QuestaoDeProva.evidencia == evidencia.FORA))}
+        return {mesma_questao(q) for q in _questoes_do_treino(s, ids)}
 
 
 def escolher(candidatas: list[Candidata], feitas_antes: set[str], quantidade: int,

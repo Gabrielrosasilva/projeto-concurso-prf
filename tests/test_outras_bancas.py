@@ -433,3 +433,73 @@ def test_com_o_que_falta_da_faixa_a_rodada_traz_so_isso(acervo):
                                       {("manha", 0): PedidasDaFaixa(2, so_o_que_falta=True)})
     assert (resumo[("manha", 0)].sugeridas, resumo[("manha", 0)].no_acervo) == (2, 3)
     assert outras_bancas.das_faixas({("manha", 0): com})[("manha", 0)].sugeridas == 3
+
+
+# --- a multipla escolha do Cebraspe que o complementar nao aceitou (PRF-81) ----
+
+PROVA_PC_RO = "https://cebraspe.test/PC_RO_22/agente.pdf"
+PROVA_ACEITA = "https://cebraspe.test/aceita.pdf"
+
+
+def _do_complementar(numero, prova, alternativas=None):
+    with sessao() as s:
+        q = QuestaoDeProva(
+            prova_url=prova, banca="CEBRASPE", ano=2022, numero=numero, materia=PORTUGUES,
+            enunciado=f"Questão do Cebraspe {numero}?",
+            alternativas=dict(QUATRO if alternativas is None else alternativas),
+            resposta="c" if alternativas else "a", impressao=f"cebraspe-{numero}",
+            evidencia="complementar")
+        s.add(q)
+        s.flush()
+        chave, ident = classificacoes.chave_de(q), q.id
+    classificacoes.classificar(chave, INTERPRETACAO, "manual")
+    return ident
+
+
+@pytest.fixture
+def com_o_complementar(acervo, monkeypatch):
+    from radar.servico import complementar
+
+    monkeypatch.setattr(complementar, "provas_aceitas", lambda: {PROVA_ACEITA})
+    return {"nao_aceita": _do_complementar(21, PROVA_PC_RO),
+            "aceita": _do_complementar(22, PROVA_ACEITA),
+            "certo_errado": _do_complementar(23, PROVA_PC_RO,
+                                             alternativas={"c": "Certo", "e": "Errado"})}
+
+
+def test_a_multipla_escolha_nao_aceita_do_complementar_treina_em_outras_bancas(
+        com_o_complementar):
+    ids = {c.id for c in outras_bancas.estoque([INTERPRETACAO])}
+    assert com_o_complementar["nao_aceita"] in ids
+    # A aceita e do botao CEBRASPE; o Certo/Errado nao tem alternativas.
+    assert com_o_complementar["aceita"] not in ids
+    assert com_o_complementar["certo_errado"] not in ids
+    # E continua fora do estoque das rodadas que medem.
+    estoque = composicao.estoque_real([PORTUGUES])
+    medem = {c.id for lista in estoque.values() for c in lista}
+    assert com_o_complementar["nao_aceita"] not in medem
+
+
+def test_a_nao_aceita_respondida_conta_como_feita_no_treino(com_o_complementar):
+    _responder(com_o_complementar["nao_aceita"], "a")
+    with sessao() as s:
+        mesma = outras_bancas.mesma_questao(s.get(QuestaoDeProva, com_o_complementar["nao_aceita"]))
+    assert mesma in outras_bancas.respondidas()
+
+
+def test_o_pedido_das_nao_aceitas_leva_so_a_multipla_escolha_nao_aceita(com_o_complementar):
+    lote = manual.pedido_de_classificacao(None, "complementar", nao_aceitas=True)
+    blocos = "\n".join(p["pedido"] for p in lote["pedidos"])
+    assert "Questão do Cebraspe 21?" in blocos
+    # A aceita e o Certo/Errado ficam no pedido de sempre.
+    assert "Questão do Cebraspe 22?" not in blocos
+    assert "Questão do Cebraspe 23?" not in blocos
+    # Sem a opcao, a regra antiga: so a aceita (e o Certo/Errado).
+    sempre = "\n".join(p["pedido"] for p in manual.pedido_de_classificacao(
+        None, "complementar")["pedidos"])
+    assert "Questão do Cebraspe 21?" not in sempre and "Questão do Cebraspe 22?" in sempre
+
+
+def test_nao_aceitas_so_existe_no_complementar(banco_temporario):
+    with pytest.raises(ValueError, match="só existe no complementar"):
+        manual.pedido_de_classificacao(None, "fora", nao_aceitas=True)

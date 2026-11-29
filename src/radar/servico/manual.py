@@ -1671,7 +1671,8 @@ def pedido_de_classificacao(materia: str | list[str] | None = None,
                             de_evidencia: str | None = None,
                             genericos: bool = False,
                             so_novas: bool = False,
-                            banca: str | None = None) -> dict:
+                            banca: str | None = None,
+                            nao_aceitas: bool = False) -> dict:
     """Um pedido por materia, com as questoes e a arvore dela.
 
     `de_evidencia` diz de onde vem a questao: `alvo` (o padrao: as 170 de
@@ -1688,6 +1689,12 @@ def pedido_de_classificacao(materia: str | list[str] | None = None,
 
     `banca` limita as questoes as daquela banca (as outras bancas: o Cebraspe
     sem a IESES, decisao 169).
+
+    `nao_aceitas` (PRF-81, so no complementar) pede, em vez das aceitas, a
+    multipla escolha das provas que o acervo NAO aceitou (a do proprio
+    Cebraspe: PC/RO, PC/PB, MPs). O no serve so para o treino de "Outras
+    bancas" (`outras_bancas.estoque`): a estatistica - composicao,
+    incidencia, simulado - continua lendo so as aceitas.
 
     `so_novas` pede so a questao sem classificacao principal nenhuma: as
     provas novas do acervo (decisao 167), sem refazer o que ja foi
@@ -1708,6 +1715,8 @@ def pedido_de_classificacao(materia: str | list[str] | None = None,
     from radar.servico import evidencia
 
     de_evidencia = de_evidencia or evidencia.ALVO
+    if nao_aceitas and de_evidencia != evidencia.COMPLEMENTAR:
+        raise ValueError("--nao-aceitas só existe no complementar")
     if de_evidencia not in evidencia.EVIDENCIAS:
         raise ValueError(f"evidência {de_evidencia!r}: use alvo, complementar ou fora")
     so_estas = ([materia] if isinstance(materia, str) else list(materia or [])) or None
@@ -1729,7 +1738,11 @@ def pedido_de_classificacao(materia: str | list[str] | None = None,
         if banca:
             consulta = consulta.where(QuestaoDeProva.banca.ilike(banca))
         questoes = list(s.scalars(consulta))
-        if de_evidencia == evidencia.COMPLEMENTAR:
+        if de_evidencia == evidencia.COMPLEMENTAR and nao_aceitas:
+            aceitas = acervo.provas_aceitas()
+            questoes = [q for q in questoes if q.prova_url not in aceitas
+                        and not questoes_certo_errado.e_certo_errado(q.alternativas)]
+        elif de_evidencia == evidencia.COMPLEMENTAR:
             # Prova fora do acervo nao e classificada: seria dar a ela um
             # lugar na estatistica que a validacao negou. A excecao e o
             # Certo/Errado (decisao PMSC-19): recusado de toda conta, ele so

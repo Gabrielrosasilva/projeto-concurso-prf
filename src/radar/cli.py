@@ -3435,6 +3435,10 @@ def classificar(
     so_novas: bool = typer.Option(
         False, "--so-novas",
         help="Só as questões sem classificação nenhuma (as provas novas do acervo)"),
+    nao_aceitas: bool = typer.Option(
+        False, "--nao-aceitas",
+        help="No complementar: a múltipla escolha das provas que o acervo não aceitou "
+             "(só treina, em Outras bancas)"),
     associados: bool = typer.Option(
         False, "--associados",
         help="Com --pedido: os OUTROS conceitos que cada questão do alvo cobra "
@@ -3493,7 +3497,7 @@ def classificar(
     try:
         lote = servico.manual.pedido_de_classificacao(
             list(materia or []), evidencia, genericos=genericos, so_novas=so_novas,
-            banca=banca)
+            banca=banca, nao_aceitas=nao_aceitas)
     except ValueError as erro:
         console.print(f"[red]{erro}[/]")
         raise typer.Exit(code=1)
