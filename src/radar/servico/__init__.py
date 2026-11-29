@@ -172,6 +172,10 @@ from radar.servico import revisao_por_item     # noqa: F401 - usado pela web
 from radar.servico import calibracao     # noqa: F401 - usado pela web
 # O treino do que eu confundi (PRF-93): os nos do motivo "Confundi", intercalados.
 from radar.servico import confundi     # noqa: F401 - usado pela web
+# A prontidao para a prova (PRF-94): a nota liquida projetada na objetiva.
+from radar.servico import prontidao     # noqa: F401 - usado pela web
+# A qualidade das geradas (PRF-94): o indice de chute e os defeitos.
+from radar.servico import qualidade_das_geradas     # noqa: F401 - usado pela web
 # A aba Preparacao Fisica: os testes do TAF, os treinos e a fase do plano.
 # `servico.preparacao_fisica.historico()`. Os pontos sao do `radar.taf`.
 from radar.servico import preparacao_fisica  # noqa: F401 - usado pela web

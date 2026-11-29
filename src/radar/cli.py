@@ -1449,6 +1449,14 @@ def _importar_resposta_da_ia(arquivo: Path) -> None:
         # O Certo/Errado gerado (PRF-40): a divisao que a instrucao pede.
         console.print(f"Aceitos: {resultado['certos']} certo(s) e "
                       f"{resultado['errados']} errado(s).")
+        indice = resultado.get("indice_de_chute")
+        if indice is not None:
+            # PRF-94 (O-06): "mais comprido = Certo" acerta quanto neste lote?
+            # Nas reais do Cebraspe, perto de 50%.
+            from radar.servico.qualidade_das_geradas import LIMITE
+            cor = "red" if indice >= LIMITE else "dim"
+            console.print(f"[{cor}]Índice de chute pelo tamanho: {indice}% (nas reais, perto de "
+                          f"50%; {LIMITE}% ou mais e o tamanho entrega o gabarito)[/]")
     if resultado["repetidas"]:
         console.print(f"[dim]{resultado['repetidas']} repetida(s), ignorada(s).[/]")
     if resultado.get("substituidas"):
@@ -2773,6 +2781,31 @@ def backup() -> None:
         console.print(f"[red]O backup falhou:[/] {escape(resultado.motivo or '')}")
         console.print(f"[dim]A saída inteira está em {resultado.caminho}[/]")
         raise typer.Exit(code=1)
+
+
+@app.command("infracoes-do-ctb")
+def infracoes_do_ctb(
+    gravar: bool = typer.Option(False, "--gravar", help="Grava os itens (sem isto, so mostra)"),
+) -> None:
+    """Itens de Certo/Errado da NATUREZA de cada infração do CTB, lidos da própria lei.
+
+    O gabarito sai do texto vigente (leis/), sem IA (PRF-94). Os itens treinam
+    e nao medem, como toda questao que nao e de prova. Sem --gravar, so diz o
+    que leu e o que ficou de fora.
+    """
+    from radar import infracoes_do_ctb as ctb
+    from radar.servico import cronograma as diario
+
+    if not gravar:
+        leitura = ctb.ler()
+        console.print(f"{len(leitura.infracoes)} conduta(s) lida(s): "
+                      f"{2 * len(leitura.infracoes)} item(ns) de Certo/Errado.")
+    else:
+        gravados, leitura = ctb.gravar(diario.hoje_local())
+        console.print(f"[green]{gravados} item(ns) gravado(s)[/] de {2 * len(leitura.infracoes)} "
+                      f"(o enunciado repetido não entra de novo).")
+    for artigo, motivo in leitura.de_fora:
+        console.print(f"[dim]  de fora: art. {artigo} - {escape(motivo)}[/]")
 
 
 @app.command()

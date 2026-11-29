@@ -48,6 +48,42 @@
     <p class="ds-alerta">{{ mensagem }}</p>
   {% else %}
 
+  {# PRF-94 (O-01): a prontidao para a prova. A conta e do servico.prontidao
+     (a projecao, a margem e a situacao); aqui so se desenha. #}
+  {% if p %}
+  {% set sit = {'acima': '✅ acima do mínimo', 'abaixo': '⚠ abaixo do mínimo',
+                'incerto': '≈ incerto: o intervalo cruza o mínimo', 'incompleto': 'faltam matérias com amostra'} %}
+  <section class="ds-cartao" aria-labelledby="t-prontidao">
+    <div class="ds-cartao__cabeca">
+      <h2 class="ds-cartao__titulo" id="t-prontidao">Prontidão para a prova (estimativa)</h2>
+      {{ selo('automatico', 'Medido no radar') }}
+    </div>
+    <p class="ds-cartao__meta">A nota líquida que você faria hoje na objetiva, projetada pelo peso de cada matéria na prova. Duas leituras: <b>na 1ª vez</b> (o item nunca visto, como na prova) e <b>hoje</b> (o que você sabe agora, contando o que já revisou). A verdade costuma ficar entre as duas. Só questões reais de Certo/Errado; só entra a matéria com pelo menos {{ p.minimo }} itens respondidos. É estimativa, não previsão.</p>
+    {% set tot = p.total %}
+    {% if tot and tot.hoje.itens_cobertos %}
+      <div class="ds-rolagem"><table class="ds-tabela">
+        <thead><tr><th>Bloco</th><th class="ds-n">Itens com amostra</th><th class="ds-n">Na 1ª vez</th><th class="ds-n">Hoje</th><th class="ds-n">Mínimo (2021)</th><th>Situação</th></tr></thead>
+        <tbody>
+        {% for b in p.blocos %}
+          <tr>
+            <td>{{ 'Objetiva inteira' if b.bloco == 'total' else 'Bloco ' ~ b.bloco }}</td>
+            <td class="ds-n">{{ b.hoje.itens_cobertos }} de {{ b.itens_na_prova }}</td>
+            <td class="ds-n">{% if b.primeira.itens_cobertos %}{{ '%.0f'|format(b.primeira.pontos) }} ± {{ '%.0f'|format(b.primeira.margem) }}{% else %}&mdash;{% endif %}</td>
+            <td class="ds-n">{% if b.hoje.itens_cobertos %}{{ '%.0f'|format(b.hoje.pontos) }} ± {{ '%.0f'|format(b.hoje.margem) }}{% else %}&mdash;{% endif %}</td>
+            <td class="ds-n">{% if b.minimo is not none %}{{ b.minimo }}{% else %}&mdash;{% endif %}</td>
+            <td>{{ sit[b.situacao] }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table></div>
+      {% if p.mediana_2021 %}<p class="ds-pequeno">Referência histórica, não meta garantida: em 2021, o corte da ampla concorrência para ter a discursiva corrigida foi {{ '%.0f'|format(p.corte_2021) }} de 120 na objetiva, e a mediana das 1.500 maiores notas, {{ '%.0f'|format(p.mediana_2021) }} (<code>docs/aprovados_prf.md</code>). O edital novo pode mudar blocos, pesos e mínimos.</p>{% endif %}
+      <p class="ds-pequeno ds-suave" style="margin-bottom:0">Matérias de fora da projeção (menos de {{ p.minimo }} itens): {% for m in p.materias if not m.entra %}{{ m.materia }} ({{ m.hoje.respostas }}){{ ', ' if not loop.last }}{% else %}nenhuma{% endfor %}.</p>
+    {% else %}
+      <p class="ds-vazio">Ainda sem matéria com {{ p.minimo }} itens reais de Certo/Errado respondidos: a projeção aparece quando a primeira chegar lá.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+
   <section class="ds-cartao" aria-labelledby="t-materias">
     <div class="ds-cartao__cabeca">
       <h2 class="ds-cartao__titulo" id="t-materias">Por matéria</h2>

@@ -576,6 +576,10 @@ class QuestaoGerada(Base):
     #: sempre e nao e apagada - o erro guardado e o que me diz se um assunto
     #: da errado toda vez, e ai o problema nao e a questao, e o pedido.
     rejeitada: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    #: Qual dos 8 defeitos da auditoria fez rejeitar (PRF-94, O-06): uma
+    #: chave de `qualidade_das_geradas.MOTIVOS_DA_REJEICAO`. Nulo: rejeitada
+    #: antes dele, ou sem dizer. E o dado do painel dos defeitos da IA.
+    motivo_da_rejeicao: Mapped[str | None] = mapped_column(String(30), nullable=True)
 
     criada_em: Mapped[datetime] = mapped_column(DataHoraUTC, default=agora)
 

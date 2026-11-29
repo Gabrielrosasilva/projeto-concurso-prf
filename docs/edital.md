@@ -32,6 +32,23 @@ a investigação social; a segunda etapa é o Curso de Formação Policial (1.3)
 - Eliminado com menos de **15,00 no Bloco I**, **10,00 no Bloco II**,
   **10,00 no Bloco III** ou **50,00 no total** (9.12.4).
 
+## As etapas e os títulos (1.3, 1.5, 15, 17.1)
+
+Lido no PDF em 29/11/2026 (PRF-94).
+
+- **Primeira etapa (1.3.1):**
+  - objetiva e discursiva (eliminatórias e classificatórias, Cebraspe);
+  - exame de aptidão física, avaliação psicológica, apresentação de documentos e avaliação de saúde (eliminatórios);
+  - avaliação de títulos (só classificatória).
+- **Segunda etapa (1.3.2):** o Curso de Formação Policial (CFP), eliminatório e classificatório, na UniPRF (Florianópolis) ou onde a PRF indicar.
+- **Investigação social (1.5):** se estende durante todo o concurso; no quadro do 8.1 aparece como eliminatória.
+- **Títulos (15.2 e 15.3):** valem no máximo **10,00 pontos**.
+  - Doutorado: 3,00 (máximo 3,00).
+  - Mestrado: 2,00 (máximo 2,00).
+  - Especialização lato sensu de 360 h ou mais, reconhecida pelo MEC: 1,00 cada (máximo 2,00).
+  - Exercício em cargo das instituições dos arts. 142 e 144 da CF (Anexo VI): 0,30 por ano completo, sem sobreposição (máximo 3,00).
+- **Nota da primeira etapa (17.1):** a soma da objetiva, da discursiva e dos títulos. Os títulos podem chegar a 10 de 150 pontos possíveis.
+
 ## A discursiva (10)
 
 - Vale 20,00 pontos: texto dissertativo de até 30 linhas sobre tema dos

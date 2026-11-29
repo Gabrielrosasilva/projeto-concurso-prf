@@ -70,7 +70,9 @@ So abra o arquivo que a tarefa pede.
     uma so), `erros.py` (o motivo do erro), `cronograma.py` (a tela Hoje),
     `fichas.py`, `certo_errado.py` (a regra do chute, o Certo x Errado),
     `desempenho_por_conteudo.py`, `rendimento.py` (Analises > Meu rendimento),
-    `meus_erros.py` (Revisao > Meus erros, automatico).
+    `meus_erros.py` (Revisao > Meus erros, automatico), `revisao_por_item.py`
+    (erro/branco/chute em 1-3-7-21-60-120 dias), `calibracao.py` (sei/acho/chute),
+    `confundi.py`, `prontidao.py` (a nota projetada), `qualidade_das_geradas.py`.
 - `amostra.py` + `config/amostra.yml`: **todo minimo de amostra sai dali**.
 - `origem.py`: os selos (🟢 oficial, 🔵 acervo, 🟡 automatico, 🟣 IA); o
   servico grava a origem, o template so desenha.
@@ -87,6 +89,8 @@ So abra o arquivo que a tarefa pede.
   da `PRF/` entram pela lista `PRF/config/provas_de_outras_bancas.yml`; o que
   o script da `PRF/` faz esta em `docs/script_prf.md`.
 - `cache.py`: conta pesada repetida numa tela.
+- `infracoes_do_ctb.py`: os itens da natureza das infracoes, lidos do CTB
+  local, sem IA (`radar infracoes-do-ctb --gravar`, modo "da_lei").
 - `taf.py` + `config/taf.yml`: os pontos do TAF (edital 2021); a aba TAF (`/taf`) e o
   `servico/preparacao_fisica.py` (`data/preparacao_fisica.json`, fora do git).
 - A questao e reconhecida pela CHAVE (enunciado + alternativas), nunca so pela

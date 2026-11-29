@@ -217,8 +217,16 @@
           {% if corrigida and questao.nivel and questao.por_que_o_nivel %}
             <p>Por que {{ rotulo_do_nivel(questao.nivel) | lower }}, segundo a IA: {{ questao.por_que_o_nivel }}</p>
           {% endif %}
+          {# PRF-94 (O-06): o motivo e um dos 8 defeitos da auditoria; ele vai
+             para o painel dos defeitos (Gerar questoes), e da para desfazer la. #}
           <form method="post" action="/geradas/{{ questao.id }}/errada">
             <input type="hidden" name="voltar" value="/simulado/{{ simulado.id }}">
+            <label class="ds-pequeno">Por quê?
+              <select name="motivo">
+                <option value="">(não sei dizer)</option>
+                {% for chave, nome in MOTIVOS_DA_REJEICAO.items() %}<option value="{{ chave }}">{{ nome }}</option>{% endfor %}
+              </select>
+            </label>
             <button class="errada-ia" type="submit">Essa questão está errada</button>
           </form>
         </div>

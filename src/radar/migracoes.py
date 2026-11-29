@@ -282,6 +282,17 @@ def _passo_15() -> None:
     """
 
 
+def _passo_16() -> None:
+    """PRF-94 (29/11/2026): o motivo de rejeitar uma questao gerada.
+
+    Uma coluna nova, `questoes_geradas.motivo_da_rejeicao`, que vem do modelo:
+    qual dos 8 defeitos da auditoria fez rejeitar. As rejeitadas de antes
+    ficam nulas - ninguem disse o motivo. O passo leva a coluna para o arquivo
+    versionado.
+    """
+    _exportar_sem_perder("geradas")
+
+
 #: versao -> (o que muda, a funcao). A ordem e a dos numeros; passo aplicado
 #: nao se edita nunca mais: mudanca nova e passo novo.
 PASSOS = {
@@ -304,6 +315,7 @@ PASSOS = {
     13: ("A pegadinha e o \"como ficaria certo\" de cada questão gerada", _passo_13),
     14: ("Quem escreveu a pegadinha das questões geradas antigas, e quando", _passo_14),
     15: ("A confiança de cada resposta (sei, acho, chute)", _passo_15),
+    16: ("O motivo de rejeitar uma questão gerada", _passo_16),
 }
 VERSAO_ATUAL = max(PASSOS)
 

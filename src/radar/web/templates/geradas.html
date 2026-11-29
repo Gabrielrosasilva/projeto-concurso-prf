@@ -49,6 +49,37 @@
     <p>Questões escritas por IA, para treinar</p>
   </header>
 
+  {# PRF-94 (O-06): a qualidade das geradas. A conta e do
+     servico.qualidade_das_geradas; aqui so se desenha. #}
+  {% set ix = indices %}
+  <section class="ds-cartao" id="qualidade">
+    <h2>A qualidade das geradas</h2>
+    <p class="ds-pequeno">O <b>índice de chute</b>: quanto acerta quem só olha o tamanho do item ("mais comprido que a mediana do assunto = Certo") ou só a palavra absoluta ("apenas", "sempre"… = Errado). Nas reais do Cebraspe fica perto de 50%: se nas geradas passa disso, o treino premia a pista, e não o saber.</p>
+    <ul>
+      <li>Pelo tamanho: geradas {% if ix.tamanho is not none %}<b>{{ ix.tamanho }}%</b>{% else %}&mdash;{% endif %}; reais {% if ix.tamanho_nas_reais is not none %}{{ ix.tamanho_nas_reais }}%{% else %}&mdash;{% endif %}.</li>
+      <li>Pela palavra absoluta: geradas {% if ix.absoluta is not none %}<b>{{ ix.absoluta }}%</b>{% else %}&mdash;{% endif %}; reais {% if ix.absoluta_nas_reais is not none %}{{ ix.absoluta_nas_reais }}%{% else %}&mdash;{% endif %}.</li>
+    </ul>
+    {% if ix.em_alerta %}
+      <details><summary>{{ ix.em_alerta | length }} assunto(s) em que o tamanho entrega o gabarito (60% ou mais)</summary>
+        <ul>{% for a in ix.em_alerta[:15] %}<li>{{ a.assunto }}: {{ a.tamanho }}% em {{ a.itens }} itens{% if a.tamanho_nas_reais is not none %} (reais: {{ a.tamanho_nas_reais }}%){% endif %}</li>{% endfor %}</ul>
+        <p class="ds-pequeno">Ao gerar mais nesses assuntos, peça à IA Certos e Errados do mesmo tamanho. A importação de um lote de C/E diz o índice dele no terminal.</p>
+      </details>
+    {% endif %}
+    {% set contagem, ultimas = defeitos %}
+    <h3 id="defeitos">Os defeitos que você marcou</h3>
+    {% if ultimas %}
+      <p class="ds-pequeno">{% for chave, n in contagem.items() %}{{ motivos_da_rejeicao.get(chave, 'Sem motivo') }}: {{ n }}{{ ' · ' if not loop.last }}{% endfor %}</p>
+      <ul>
+        {% for r in ultimas %}
+          <li class="ds-pequeno">{{ (r.enunciado or '') | truncate(110) }} <span class="ds-suave">· {{ r.assunto }} · {{ motivos_da_rejeicao.get(r.motivo, 'sem motivo') }}</span>
+            <form method="post" action="/geradas/{{ r.id }}/desfazer" style="display:inline"><button class="ds-link-acao" type="submit">desfazer</button></form></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="ds-pequeno ds-suave">Nenhuma questão marcada como errada ainda. Na questão da IA, "Essa questão está errada" pergunta o motivo.</p>
+    {% endif %}
+  </section>
+
   <div class="ds-bloco ds-bloco--ia aviso-ia">
     {{ selo('ia') }} <b>{{ FRASE_DA_QUESTAO_DE_IA }}</b><br>
     <b>Isto treina, não mede.</b> Questão gerada nunca entra na incidência, no

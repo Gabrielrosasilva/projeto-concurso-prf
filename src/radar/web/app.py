@@ -220,6 +220,8 @@ templates.env.filters["sem_gabarito"] = fichas_puras.esconder_gabarito
 templates.env.globals["cita_reservada"] = fichas_puras.cita_reservada
 # A ficha com jurisprudencia de memoria, por conferir (PRF-93, P-32).
 templates.env.globals["jurisprudencia_por_conferir"] = fichas_puras.jurisprudencia_por_conferir
+# Os 8 motivos de rejeitar uma gerada (PRF-94, O-06).
+templates.env.globals["MOTIVOS_DA_REJEICAO"] = servico.qualidade_das_geradas.MOTIVOS_DA_REJEICAO
 # O codigo que o resumo cita ("AOCP-2023-PMDF-q46"), o mesmo na lista de
 # questoes da ficha: o "2023-q46" curto nao dizia de qual prova.
 templates.env.globals["codigo_citavel"] = fichas_puras.codigo_citavel
@@ -1253,6 +1255,11 @@ def geradas(
             "nos_do_cronograma": servico.geradas.nos_do_cronograma(),
             "treinar": treinar.strip(),
             "resumo": servico.geradas.contar(),
+            # A qualidade das geradas (PRF-94, O-06): o indice de chute e os
+            # defeitos marcados.
+            "indices": servico.qualidade_das_geradas.indices(),
+            "defeitos": servico.qualidade_das_geradas.rejeitadas(),
+            "motivos_da_rejeicao": servico.qualidade_das_geradas.MOTIVOS_DA_REJEICAO,
             "materia": escolhida,
             "quantas": quantas,
             "nivel": nivel,
@@ -1416,14 +1423,21 @@ def outras_bancas_treinar(
     return RedirectResponse(f"/simulado/{rodada.id}", status_code=303)
 
 
+@app.post("/geradas/{questao_id}/desfazer")
+def geradas_desfazer(questao_id: int):
+    """Devolve ao sorteio a gerada rejeitada por engano (PRF-94, O-06)."""
+    servico.geradas.desfazer_rejeicao(questao_id)
+    return RedirectResponse("/geradas#defeitos", status_code=303)
+
+
 @app.post("/geradas/{questao_id}/errada")
-def geradas_errada(questao_id: int, voltar: str = Form("/geradas")):
+def geradas_errada(questao_id: int, voltar: str = Form("/geradas"), motivo: str = Form("")):
     """Um clique: a questao sai do sorteio para sempre.
 
     Volta para onde eu estava. No meio de uma rodada isso e a proxima questao,
     porque as respostas da rejeitada saem junto - e a rodada anda.
     """
-    servico.geradas.rejeitar(questao_id)
+    servico.geradas.rejeitar(questao_id, motivo=motivo or None)
     # So caminho deste site: "//outro.site" comeca com barra (PRF-92, P-55).
     destino = _volta_interna(voltar)
     if destino != voltar:
@@ -2339,12 +2353,14 @@ def analises(request: Request):
     `servico.rendimento` (que pede os numeros ao `servico.metricas`)."""
     try:
         rendimento = servico.rendimento.montar()
+        # A prontidao para a prova (PRF-94, O-01): a nota projetada na objetiva.
+        prontidao = servico.prontidao.montar()
         mensagem = None
     except (FileNotFoundError, cronograma.ErroNoCronograma) as problema:
-        rendimento, mensagem = None, str(problema)
+        rendimento, prontidao, mensagem = None, None, str(problema)
     return templates.TemplateResponse(
         request=request, name="rendimento.html",
-        context={"r": rendimento, "mensagem": mensagem},
+        context={"r": rendimento, "p": prontidao, "mensagem": mensagem},
     )
 
 

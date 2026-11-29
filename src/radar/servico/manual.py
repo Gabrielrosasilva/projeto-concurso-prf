@@ -2470,6 +2470,10 @@ def _importar_questoes(lote: dict, respostas: list[dict], modelo: str) -> dict:
         # de cada, e o Cebraspe chega perto disso (PRF-28).
         resultado["certos"] = sum(1 for q in aceitas if q.resposta == "c")
         resultado["errados"] = sum(1 for q in aceitas if q.resposta == "e")
+        # O indice de chute do lote (PRF-94, O-06): o tamanho entrega o
+        # gabarito? A tela de Gerar questoes mostra o do banco inteiro.
+        from radar.servico import qualidade_das_geradas
+        resultado["indice_de_chute"] = qualidade_das_geradas.do_lote(aceitas)
     if any(p.get("niveis") for p in lote["pedidos"]):
         # A mistura e conferida e contada, nunca completada (decisao 151):
         # "pedi 3/4/3, veio 5/3/2". Conta as que passaram nas recusas.

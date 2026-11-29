@@ -831,7 +831,7 @@ def rechavear(trocas_de_chave: dict[str, set[str]],
     return mudaram
 
 
-def rejeitar(questao_id: int) -> bool:
+def rejeitar(questao_id: int, motivo: str | None = None) -> bool:
     """Marca "essa questao esta errada". Ela sai do sorteio para sempre.
 
     A QUESTAO nao e apagada: o erro guardado e o que me diz, depois, se um
@@ -842,13 +842,19 @@ def rejeitar(questao_id: int) -> bool:
     declarei errada nao pode continuar pesando no meu acerto: se ela nao vale
     como questao, nao vale como acerto nem como erro. E e isso tambem que
     destrava a rodada em andamento, quando eu rejeito no meio dela.
+
+    `motivo` e qual dos 8 defeitos da auditoria era (PRF-94, O-06); outra
+    palavra vira "sem motivo". E o que o painel dos defeitos conta.
     """
+    from radar.servico.qualidade_das_geradas import MOTIVOS_DA_REJEICAO
+
     criar_tabelas()
     with sessao() as s:
         questao = s.get(QuestaoGerada, questao_id)
         if questao is None:
             return False
         questao.rejeitada = True
+        questao.motivo_da_rejeicao = motivo if motivo in MOTIVOS_DA_REJEICAO else None
 
         respostas = s.scalars(
             select(RespostaDeSimulado)
@@ -857,6 +863,19 @@ def rejeitar(questao_id: int) -> bool:
         )
         for resposta in respostas:
             s.delete(resposta)
+        return True
+
+
+def desfazer_rejeicao(questao_id: int) -> bool:
+    """Devolve ao sorteio a gerada rejeitada por engano (PRF-94, O-06). As
+    respostas que a rejeicao apagou nao voltam: elas nao existem mais."""
+    criar_tabelas()
+    with sessao() as s:
+        questao = s.get(QuestaoGerada, questao_id)
+        if questao is None or not questao.rejeitada:
+            return False
+        questao.rejeitada = False
+        questao.motivo_da_rejeicao = None
         return True
 
 
