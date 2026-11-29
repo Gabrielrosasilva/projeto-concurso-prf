@@ -221,11 +221,24 @@ def com_resumo(banco_temporario, monkeypatch):
                     "criado_em": "2026-10-05T12:00:00+00:00", "conferido_em": None})
 
 
+def paginas_do_resumo(cliente, dia: str) -> tuple[str, str]:
+    """(a Hoje, as paginas do resumo que os botoes dela abrem, juntas). As
+    janelas sairam da Hoje na PRF-98 (O-12): o botao abre /hoje/resumo."""
+    import html as html_lib
+
+    hoje = cliente.get(f"/hoje?data={dia}").text
+    enderecos = sorted({html_lib.unescape(e).split("#")[0]
+                        for e in re.findall(r'href="(/hoje/resumo\?[^"]+)"', hoje)})
+    return hoje, "".join(cliente.get(e).text for e in enderecos)
+
+
 def test_o_botao_abre_a_janela_so_com_css_e_na_noite_em_como_cobra(com_resumo):
-    html = TestClient(app).get("/hoje?data=2026-10-05").text
+    cliente = TestClient(app)
+    hoje, html = paginas_do_resumo(cliente, "2026-10-05")
     ident = "resumo-" + fichas.id_do_tema(TEMA)
-    assert f'href="#{ident}"' in html                 # de manha
-    assert f'href="#{ident}-cobra"' in html           # a noite, em como a banca cobra
+    assert re.search(rf'href="/hoje/resumo\?[^"]*#{ident}"', hoje)          # de manha
+    assert re.search(rf'href="/hoje/resumo\?[^"]*#{ident}-cobra"', hoje)    # a noite, em como cobra
+    assert 'class="ds-janela"' not in hoje                                   # nada pesado na Hoje
     assert f'<div class="ds-janela" id="{ident}"' in html
     # Enxuto (decisao 161): "como a banca cobra" fica num <details>, com a
     # ancora dentro, que o navegador abre pelo link.
@@ -235,7 +248,7 @@ def test_o_botao_abre_a_janela_so_com_css_e_na_noite_em_como_cobra(com_resumo):
     # O bonus (sem ficha) diz que o resumo nao foi escrito.
     assert "Resumo ainda não escrito para este tema." in html
     # Nenhum JavaScript novo: so os dois de sempre, o cronometro e a dobra.
-    assert sorted(re.findall(r'<script[^>]*src="([^"]+)"', html)) == [
+    assert sorted(re.findall(r'<script[^>]*src="([^"]+)"', hoje)) == [
         "/estatico/cronometro.js", "/estatico/dobra.js"]
 
 

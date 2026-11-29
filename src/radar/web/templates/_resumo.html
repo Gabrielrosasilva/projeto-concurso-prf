@@ -6,12 +6,14 @@
 
 {# O botao: um tema abre o resumo dele (na Noite, ja em "como a banca
    cobra"); varios temas abrem a lista. #}
-{% macro botao(itens, chave, indice, noite=False, classe='botao-anotar botao-resumo') -%}
+{% macro botao(itens, chave, indice, noite=False, classe='botao-anotar botao-resumo', pagina='') -%}
+  {#- `pagina`: o endereco do resumo sob demanda (a Hoje, PRF-98); vazio, a
+      janela esta na propria pagina (as Fichas). -#}
   {%- if itens | length == 1 -%}
     {%- set r = itens[0] -%}
-    <a class="{{ classe }}" href="#{{ r.id }}{% if noite and r.escrito %}-cobra{% endif %}"><span aria-hidden="true">📝</span> Resumo</a>
+    <a class="{{ classe }}" href="{{ pagina }}#{{ r.id }}{% if noite and r.escrito %}-cobra{% endif %}"><span aria-hidden="true">📝</span> Resumo</a>
   {%- elif itens -%}
-    <a class="{{ classe }}" href="#lista-{{ chave }}-{{ indice }}"><span aria-hidden="true">📝</span> Resumos ({{ itens | length }})</a>
+    <a class="{{ classe }}" href="{{ pagina }}#lista-{{ chave }}-{{ indice }}"><span aria-hidden="true">📝</span> Resumos ({{ itens | length }})</a>
   {%- endif -%}
 {%- endmacro %}
 

@@ -182,21 +182,21 @@ def test_a_barra_do_topo_tem_os_destinos(cliente):
 def test_concursos_e_so_o_acompanhando(cliente):
     """Etapa 1 da navegacao nova (27/11/2026): a aba Concursos abre direto em
     Acompanhando, sem as sub-abas Todos, Calendario e Previsao."""
-    texto = cliente.get("/previsao").text
+    texto = cliente.get("/analises").text      # qualquer tela com a barra (a /previsao saiu na PRF-98)
     assert 'href="/acompanhando"' in texto
     for destino in ("/concursos", "/calendario", "/previsao"):
         assert f'href="{destino}"' not in texto
 
 
 @pytest.mark.parametrize("caminho", ["/hoje", "/analises", "/macetes", "/simulado",
-                                     "/previsao", "/calendario", "/foco",
+                                     "/calendario", "/foco",
                                      "/acompanhando", "/mais"])
 def test_a_barra_aparece_em_toda_pagina(cliente, caminho):
     assert "topo-barra" in cliente.get(caminho).text
 
 
 @pytest.mark.parametrize("caminho", ["/hoje", "/analises", "/macetes", "/simulado",
-                                     "/previsao", "/calendario", "/foco",
+                                     "/calendario", "/foco",
                                      "/acompanhando", "/mais", "/nao-existe"])
 def test_a_copia_prf_se_anuncia_em_toda_pagina(cliente, caminho):
     """A faixa e o comeco do titulo da aba: os radares da Policia Penal (8000)
@@ -399,7 +399,7 @@ def test_favicon_ico_nao_devolve_404(cliente):
 
 
 @pytest.mark.parametrize("caminho", ["/", "/concursos", "/acompanhando",
-                                     "/simulado", "/macetes", "/previsao",
+                                     "/simulado", "/macetes",
                                      "/calendario"])
 def test_toda_pagina_declara_o_icone(cliente, caminho):
     assert 'rel="icon" href="/favicon.svg"' in cliente.get(caminho).text

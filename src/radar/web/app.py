@@ -991,6 +991,9 @@ def revisao_do_simulado(request: Request, simulado_id: int, q: int | None = None
             "posicao": posicao,
             "total": len(revisao.itens),
             "painel": painel,
+            # O "Me explique de outro jeito" (PRF-98, O-14): so o pedido.
+            "pedido_ao_professor": (servico.professor.pedido(
+                questao, respondida[0].escolhida, painel) if respondida and painel else None),
             "macetes": [] if item.gerada else _macetes_por_questao().get(chave, []),
             "grupos": GRUPOS_DA_REVISAO,
             "volta": f"/simulado/{simulado_id}/revisao?q={posicao}",
@@ -1024,6 +1027,8 @@ def _questao_corrigida(request: Request, simulado, resumo: dict, de_ia: bool,
         referencia = "questão criada por IA"
     else:
         referencia = f"{questao.banca} {questao.ano}, questão {questao.numero}"
+    painel = (servico.explicacoes.painel_da_gerada(questao) if gerada
+              else servico.explicacoes.painel(questao))
     return templates.TemplateResponse(
         request=request,
         name="questao.html",
@@ -1042,8 +1047,9 @@ def _questao_corrigida(request: Request, simulado, resumo: dict, de_ia: bool,
                     else leis.da_materia(questao.materia)),
             # O painel depois da resposta (PRF-31), aberto no acerto e no erro;
             # a gerada no mesmo desenho, com o que a IA escreveu (PRF-48).
-            "painel": (servico.explicacoes.painel_da_gerada(questao) if gerada
-                       else servico.explicacoes.painel(questao)),
+            "painel": painel,
+            # O "Me explique de outro jeito" (PRF-98, O-14): so o pedido.
+            "pedido_ao_professor": servico.professor.pedido(questao, resposta.escolhida, painel),
             "macetes": [] if gerada else _macetes_por_questao().get(chave, []),
             # A lei que mudou depois da prova (decisao 171): so depois da
             # resposta, como o gabarito (decisao 148). A questao de outra banca
@@ -1845,6 +1851,32 @@ def redacao_autocorrecao(redacao_id: str, conceito: list[str] = Form([]),
     if conta is None:
         raise HTTPException(status_code=404)
     return RedirectResponse(f"/redacao/{redacao_id}#autocorrecao", status_code=303)
+
+
+@app.get("/hoje/resumo", response_class=HTMLResponse)
+def hoje_resumo(request: Request, data: str = "", bloco: str = "", indice: int = 0):
+    """O resumo de UMA faixa da Hoje, montado so quando eu abro (PRF-98,
+    auditoria O-12 e P-35). A Hoje desenhava todas as janelas do dia: 118 KB
+    de 297 num dia comum, 514 de 607 no sabado. A janela abre aberta (o #id
+    no endereco), e o "Fechar" volta para a faixa na Hoje."""
+    try:
+        dia = date.fromisoformat(data)
+    except ValueError:
+        raise HTTPException(status_code=404)
+    tela = servico.cronograma.tela_do_dia(dia)
+    if not (tela.blocos and tela.plano):
+        raise HTTPException(status_code=404)
+    reserva = servico.composicao.reserva_das_que_medem(tela.data, tela.plano)
+    resumos = servico.fichas.resumos_do_dia(
+        tela.blocos, tela.data, tela.plano,
+        reservados=servico.fichas.codigos_da_reserva(reserva)).so_da_faixa(bloco, indice)
+    if not resumos.temas:
+        raise HTTPException(status_code=404)
+    return templates.TemplateResponse(
+        request=request, name="resumo_da_faixa.html",
+        context={"resumos": resumos, "data": tela.data,
+                 "volta": f"/hoje?data={tela.data.isoformat()}#faixa-{bloco}-{indice}"},
+    )
 
 
 @app.get("/hoje", response_class=HTMLResponse)
@@ -3101,7 +3133,7 @@ def mais(request: Request):
         request=request,
         name="mais.html",
         context={
-            "cobertura": servico.previsao.cobertura_do_historico(),
+            "cobertura": servico.coleta.cobertura_do_historico(),
             "leis_conferidas": leis.mudancas_conferidas(),
             "leis_por_conferir": leis.mudancas_por_conferir(),
             "auditoria_existe": auditoria.caminho_padrao().exists(),
@@ -3133,24 +3165,7 @@ def relatorio_de_auditoria(request: Request):
     )
 
 
-@app.get("/previsao", response_class=HTMLResponse)
-def previsao(request: Request):
-    """Onde vale ficar de olho: municipio parado ha tempo demais."""
-    return templates.TemplateResponse(
-        request=request,
-        name="previsao.html",
-        context={
-            "previsoes": servico.previsao_de_abertura(),
-            # De onde vem o historico, e a faixa legal: os dois eram texto
-            # escrito a mao na tela.
-            "cobertura": servico.previsao.cobertura_do_historico(),
-            "validade_minima": servico.previsao.VALIDADE_MINIMA,
-            "validade_maxima": servico.previsao.VALIDADE_MAXIMA,
-        },
-    )
 
-
-# --- macetes: o costume da banca --------------------------------------------
 
 @app.get("/macetes", response_class=HTMLResponse)
 def macetes(

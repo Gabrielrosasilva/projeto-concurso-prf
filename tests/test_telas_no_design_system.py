@@ -17,7 +17,6 @@ from radar.web.app import app
 TELAS = [
     ("/isso-nao-existe", 404),
     ("/calendario", 200),
-    ("/previsao", 200),
     ("/acompanhando", 200),
     ("/analises", 200),
     ("/concursos", 200),

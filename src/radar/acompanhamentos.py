@@ -50,7 +50,6 @@ class Regras:
     intervalo_minimo_minutos: int = 30
     janela_da_edicao_em_dias: int = 365
     novidades_desde: date | None = None
-    telegram_desde: date | None = None
     fontes_oficiais: tuple[str, ...] = ()
     dominios_oficiais: tuple[str, ...] = ()
     fontes_de_sc: tuple[str, ...] = ()
@@ -121,7 +120,6 @@ def regras() -> Regras:
         intervalo_minimo_minutos=int(dados.get("intervalo_minimo_minutos") or 30),
         janela_da_edicao_em_dias=int(dados.get("janela_da_edicao_em_dias") or 365),
         novidades_desde=_data(dados.get("novidades_desde"), "novidades_desde"),
-        telegram_desde=_data(dados.get("telegram_desde"), "telegram_desde"),
         fontes_oficiais=tuple(f.lower() for f in _lista(dados.get("fontes_oficiais"))),
         dominios_oficiais=tuple(d.lower().strip(".") for d in
                                 _lista(dados.get("dominios_oficiais"))),

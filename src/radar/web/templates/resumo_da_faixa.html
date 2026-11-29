@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-br" data-tema="{{ tema_da_pagina(request) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>PRF &middot; Resumo &middot; Radar de Concursos</title>
+  {# O resumo de uma faixa, sob demanda (PRF-98, O-12): a mesma janela da
+     Hoje, que abre pelo #id do endereco; o "Fechar" volta para a faixa. A
+     conta e do servico (`fichas.resumos_do_dia`); aqui so se desenha. #}
+  <link rel="stylesheet" href="/estatico/design.css">
+  {% include "_topo_estilo.html" %}
+</head>
+<body class="ds">
+{% from "_topo.html" import barra with context %}
+{% import "_resumo.html" as resumo_ui %}
+{{ barra('hoje') }}
+<main class="ds-pagina">
+  <p><a class="ds-link-acao" href="{{ volta }}">&larr; Voltar para a Hoje ({{ data | dia_mes }})</a></p>
+  {% set lista = resumos.temas.values() | list %}
+  <ul>
+    {% for r in lista %}<li><a href="#{{ r.id }}">📝 {{ r.tema }}</a> <span class="ds-suave">· {{ r.materia }}</span></li>{% endfor %}
+  </ul>
+  {{ resumo_ui.janelas(resumos, volta=volta) }}
+</main>
+</body>
+</html>

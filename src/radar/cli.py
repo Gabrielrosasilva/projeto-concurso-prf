@@ -15,7 +15,7 @@ from rich.markup import escape
 from rich.panel import Panel
 from rich.table import Table
 
-from radar import acervo, alvo as alvos, automacao, avisos, config, cronograma, eventos as linha_do_tempo, servico
+from radar import acervo, alvo as alvos, automacao, config, cronograma, eventos as linha_do_tempo, servico
 from radar import fichas as fichas_puras
 from radar import provas as _provas
 from radar.models import agora
@@ -105,23 +105,12 @@ def atualizar(
         False, "--completo",
         help="Também baixa provas novas e lê as questões delas (demora)",
     ),
-    avisar_telegram: bool = typer.Option(
-        False,
-        "--avisar/--sem-avisar",
-        help="Manda no Telegram (por padrão NÃO manda: quem avisa é o robô)",
-    ),
 ) -> None:
-    """Roda a rotina inteira, na ordem certa. Sem mandar mensagem.
+    """Roda a rotina inteira, na ordem certa.
 
     Existe porque manter o radar em dia exigia seis comandos numa sequencia que
     so fazia sentido para quem a escreveu: coletar antes de detalhar, detalhar
     antes de baixar edital, edital antes de elegibilidade.
-
-    **Nao avisa no Telegram por padrao.** Quem manda mensagem e o robo do
-    GitHub, uma vez por dia, e ele e o unico - com os dois avisando, o mesmo
-    concurso chegava duas vezes no celular, porque cada um guardava a sua
-    propria lista do que ja tinha avisado. Para mandar daqui assim mesmo, use
-    `--avisar`.
 
     Cada etapa que falha e registrada e a rotina segue - a mesma regra que vale
     para fonte fora do ar desde a primeira fase. O resumo no fim diz o que deu
@@ -138,16 +127,6 @@ def atualizar(
         ("Conferindo retificação de edital",
          lambda: str(servico.conferir_retificacoes(limite=10))),
     ]
-
-    if avisar_telegram:
-        # Dois avisos, e nesta ordem: primeiro o que mudou no que eu JA sigo,
-        # depois o que apareceu de novo. Se o teto do dia cortar alguma coisa,
-        # que corte a descoberta, e nao a mudanca no meu favorito.
-        etapas.append(
-            ("Avisando mudança nos favoritos",
-             lambda: str(servico.avisar_favoritos()))
-        )
-        etapas.append(("Avisando no Telegram", lambda: str(servico.avisar())))
 
     if completo:
         etapas.append(
@@ -463,37 +442,6 @@ def questoes(
         console.print(f"\nBanco de questões: [bold]{total}[/] questão(ões)")
 
 
-@app.command()
-def previsao() -> None:
-    """Onde vale ficar de olho: municipio parado ha tempo demais.
-
-    A conta usa o ritmo do proprio municipio, limitado pela validade legal do
-    concurso: ate 2 anos, prorrogaveis por mais 2.
-    """
-    previsoes = servico.previsao_de_abertura()
-    if not previsoes:
-        console.print("[yellow]Nenhum município com histórico ainda.[/]")
-        return
-
-    cores = {"atrasado": "red", "esperado": "yellow", "em_dia": "green"}
-    rotulos = {"atrasado": "atrasado", "esperado": "na janela", "em_dia": "em dia"}
-
-    for p in previsoes:
-        cor = cores[p.situacao]
-        # A mesma frase da tela (`p.quando`, Etapa 1B): "Atrasado: era
-        # esperado em 2025", e nao o ano solto com uma seta.
-        console.print(
-            f"[{cor}]{rotulos[p.situacao]:<9}[/] [bold]{p.municipio}[/] "
-            f"[dim]· {p.quando}[/]"
-        )
-        console.print(f"          [dim]{p.motivo}[/]")
-
-    console.print()
-    console.print(
-        "[dim]O histórico vem da FEPESE (2006-2026) e do feed (só 2026). "
-        "Município que usou outra banca entre 2021 e 2025 aparece mais "
-        "atrasado do que é.[/]"
-    )
 
 
 @app.command()
@@ -571,9 +519,6 @@ def parecidas(
 @app.command()
 def retificacoes(
     limite: int = typer.Option(20, help="Quantos editais conferir nesta rodada"),
-    avisar: bool = typer.Option(
-        False, "--avisar", help="Manda o que mudou para o Telegram"
-    ),
 ) -> None:
     """Confere se algum edital em pe mudou desde que eu baixei.
 
@@ -591,14 +536,6 @@ def retificacoes(
         console.print(f"  [dim]{mudou.arquivo}[/]")
         console.print(f"  [dim]{mudou.url}[/]")
 
-    if avisar and resultado.mudaram:
-        from radar import avisos
-
-        enviadas = sum(avisos.enviar_varios(
-            [avisos.formatar_retificacao(m) for m in resultado.mudaram]
-        ))
-        console.print()
-        console.print(f"[green]{enviadas} aviso(s) enviado(s).[/]")
 
 
 @app.command()
@@ -1746,87 +1683,6 @@ def detalhar(
             f"[bold]radar listar --abertas[/]"
         )
 
-
-@app.command()
-def avisar(
-    limite: int = typer.Option(
-        servico.LIMITE_DE_AVISOS, help="Máximo de mensagens nesta rodada"
-    ),
-    favoritos: bool = typer.Option(
-        True, "--favoritos/--sem-favoritos",
-        help="Também manda o que mudou nos concursos que eu sigo",
-    ),
-) -> None:
-    """Manda no Telegram o que mudou nos favoritos e os concursos novos.
-
-    Nesta ordem, e a ordem importa: se o teto do dia cortar alguma coisa, que
-    corte a descoberta, e nao a mudanca no concurso que eu ja escolhi seguir.
-
-    O aviso de favorito nao passa por filtro de distancia - eu marquei a
-    estrela, eu quero saber. O de concurso novo avisa nucleo, proximo e
-    indefinida. Os dois marcam o que saiu, para nao repetir amanha.
-
-    Precisa de RADAR_TELEGRAM_TOKEN e RADAR_TELEGRAM_CHAT_ID no .env.
-    """
-    if favoritos:
-        mudancas = servico.avisar_favoritos(limite=limite)
-        if not mudancas.configurado:
-            _falta_configurar_o_telegram()
-            return
-        console.print(f"[green]Favoritos:[/] {mudancas}")
-
-    # As carreiras da aba Acompanhando (decisao 141): so o critico - banca,
-    # edital, inscricao aberta, prova, retificacao. Depois do favorito, que
-    # marca o que ja saiu: o mesmo evento nao vai duas vezes.
-    carreiras = servico.avisar_acompanhamentos(limite=limite)
-    if not carreiras.configurado:
-        _falta_configurar_o_telegram()
-        return
-    console.print(f"[green]Carreiras acompanhadas:[/] {carreiras}")
-
-    resultado = servico.avisar(limite=limite)
-
-    if not resultado.configurado:
-        _falta_configurar_o_telegram()
-        return
-
-    console.print(f"[green]Concursos novos:[/] {resultado}")
-
-
-def _falta_configurar_o_telegram() -> None:
-    console.print(
-        "[yellow]Telegram não configurado.[/] Preencha no arquivo .env:\n"
-        "  RADAR_TELEGRAM_TOKEN=...   (pegue com o @BotFather)\n"
-        "  RADAR_TELEGRAM_CHAT_ID=... (pegue com o @userinfobot)"
-    )
-
-
-@app.command()
-def testar_telegram() -> None:
-    """Manda uma mensagem de teste, para conferir token e chat_id.
-
-    Nao mexe no banco e nao marca nada como avisado.
-    """
-    if not config.telegram_configurado():
-        console.print(
-            "[red]Falta configurar.[/] No arquivo .env:\n"
-            "  RADAR_TELEGRAM_TOKEN=...   (pegue com o @BotFather)\n"
-            "  RADAR_TELEGRAM_CHAT_ID=... (pegue com o @userinfobot)"
-        )
-        raise typer.Exit(code=1)
-
-    ok = avisos.enviar(
-        "✅ <b>Radar de Concursos</b>\n"
-        "Telegram configurado certo. Os avisos vão chegar aqui."
-    )
-    if ok:
-        console.print("[green]Mensagem enviada.[/] Confira o Telegram.")
-    else:
-        console.print(
-            "[red]Não consegui enviar.[/] Confira se o token está certo e se "
-            "você já mandou /start para o seu bot."
-        )
-        raise typer.Exit(code=1)
 
 
 @app.command()

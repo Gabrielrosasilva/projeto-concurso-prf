@@ -202,6 +202,8 @@ def test_no_treino_o_painel_abre_no_acerto(cliente):
     assert "📚 O que essa questão cobra" in tela and "Lei nº 9.503/1997" in tela
     assert "🎯 A pegadinha" in tela and "O &#39;somente&#39; da afirmacao." in tela
     assert "Explicação ainda não pedida" in tela
+    # PRF-98 (O-14): o pedido para colar no Claude, com o item e a resposta.
+    assert "me explique de outro jeito" in tela and "EU RESPONDI: Certo" in tela
 
 
 def test_o_painel_mostra_a_explicacao_em_partes(cliente, leis_de_teste, tmp_path):
@@ -250,6 +252,7 @@ def test_a_revisao_vai_de_errei_a_acertei(cliente):
     primeira = cliente.get(f"/simulado/{rodada}/revisao?q=1").text
     assert "✗ Errei" in primeira and "Por que errei?" in primeira
     assert "✗ Você marcou Errado" in primeira and "O item está CERTO" in primeira
+    assert "me explique de outro jeito" in primeira and "EU RESPONDI: Errado" in primeira
     segunda = cliente.get(f"/simulado/{rodada}/revisao?q=2").text
     assert "🎲 Chutei" in segunda and "Por que errei?" not in segunda
     assert "Você deixou em branco" in cliente.get(f"/simulado/{rodada}/revisao?q=3").text

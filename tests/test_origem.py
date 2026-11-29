@@ -20,6 +20,7 @@ from radar.db import sessao
 from radar.models import Concurso, QuestaoDeProva, QuestaoGerada, RespostaDeSimulado, Simulado
 from radar.origem import ACERVO, AUTOMATICO, CLASSIFICACAO, IA, OFICIAL, PLANO, PROVA, TENDENCIA
 from radar.servico import (
+    coleta,
     cartoes,
     compilado,
     desempenho_por_conteudo,
@@ -28,7 +29,6 @@ from radar.servico import (
     inicio,
     materias,
     metricas,
-    previsao,
     simulado,
 )
 
@@ -105,8 +105,7 @@ ORIGEM_FIXA = [
     ("cartoes.Cartao", cartoes.Cartao.origem, ACERVO),
     ("cartoes.MaceteDoCartao", cartoes.MaceteDoCartao.origem, IA),
     ("cartoes.QuestaoRelacionada", cartoes.QuestaoRelacionada(QuestaoDeProva(), []).origem, PROVA),
-    ("previsao.PrevisaoDeAbertura", previsao.PrevisaoDeAbertura.origem, TENDENCIA),
-    ("previsao.Cobertura", previsao.Cobertura.origem, AUTOMATICO),
+    ("coleta.Cobertura", coleta.Cobertura.origem, AUTOMATICO),
     ("materias.Projecao", materias.Projecao.origem, TENDENCIA),
     ("leis.Lei", leis.Lei.origem, OFICIAL),
     ("models.QuestaoDeProva", QuestaoDeProva.origem, PROVA),

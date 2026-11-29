@@ -856,6 +856,14 @@ class ResumosDoDia:
     def da_faixa(self, bloco: str, indice: int) -> list:
         return [self.temas[i] for i in self.por_faixa.get((bloco, indice), [])]
 
+    def so_da_faixa(self, bloco: str, indice: int) -> "ResumosDoDia":
+        """Os mesmos resumos, so os desta faixa: a pagina do resumo sob
+        demanda (PRF-98, O-12) desenha uma janela, e nao as do dia todo."""
+        ids = self.por_faixa.get((bloco, indice), [])
+        return ResumosDoDia(por_faixa={(bloco, indice): ids},
+                            temas={i: self.temas[i] for i in ids},
+                            respondidos=self.respondidos, reservados=self.reservados)
+
 
 #: As faixas sem materia que cobrem varios temas, e de onde vem a lista.
 TIPOS_DE_VARIOS_TEMAS = ("correcao", "revisao_semanal")

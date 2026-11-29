@@ -1,0 +1,12 @@
+{# O "Me explique de outro jeito" (PRF-98, O-14): o pedido montado pelo
+   servico (`servico.professor.pedido`), para eu copiar e colar no Claude.
+   O radar nao chama API nem grava a resposta: ela fica no chat. #}
+{% macro explique_de_outro_jeito(texto) %}
+  {% if texto %}
+    <details class="ds-pequeno" style="margin-top:var(--esp-3)">
+      <summary>🧑‍🏫 Não entendi: me explique de outro jeito</summary>
+      <p class="ds-suave">Copie o texto abaixo e cole no Claude. Ele leva o item, o gabarito, a sua resposta e o trecho da lei que o projeto conferiu, com a regra de não sair dele e de perguntar antes de explicar. A resposta é texto de IA e fica no chat: não entra no radar.</p>
+      <textarea readonly rows="10" style="width:100%;font-family:var(--fonte-numero);font-size:var(--tam-sm)">{{ texto }}</textarea>
+    </details>
+  {% endif %}
+{% endmacro %}

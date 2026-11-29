@@ -27,14 +27,6 @@ from radar import macetes                       # noqa: F401 - usado pela web
 from radar.collectors.base import Buscador
 from radar.util import fuso_local
 from radar.db import criar_tabelas, sessao
-from radar.servico.previsao import (    # noqa: F401 - a fachada
-    FOLGA,
-    VALIDADE_MAXIMA,
-    VALIDADE_MINIMA,
-    PrevisaoDeAbertura,
-    _prever,
-    previsao_de_abertura,
-)
 from radar.servico.provas import (      # noqa: F401 - a fachada
     FONTES_COM_ACERVO,
     PAGINAS_DO_HOTSITE,
@@ -179,6 +171,8 @@ from radar.servico import vigia     # noqa: F401 - usado pela web
 from radar.servico import conferencia_pelo_uso     # noqa: F401 - usado pela web
 # A jurisprudencia citada e a copia oficial (PRF-95): `radar jurisprudencia`.
 from radar.servico import jurisprudencia     # noqa: F401 - usado pela CLI
+# O "Me explique de outro jeito" (PRF-98): o pedido para colar no Claude.
+from radar.servico import professor     # noqa: F401 - usado pela web
 # A aba Preparacao Fisica: os testes do TAF, os treinos e a fase do plano.
 # `servico.preparacao_fisica.historico()`. Os pontos sao do `radar.taf`.
 from radar.servico import preparacao_fisica  # noqa: F401 - usado pela web
@@ -219,17 +213,6 @@ from radar.servico import fichas        # noqa: F401 - usado pela web e CLI
 # O fechamento do dia da tela Hoje (decisao 189): onde mais errei e amanha.
 # `servico.fechamento.do_dia(...)`.
 from radar.servico import fechamento    # noqa: F401 - usado pela web
-from radar.servico.avisos import (      # noqa: F401 - a fachada
-    JANELA_DE_NOVIDADE_EM_DIAS,
-    LIMITE_DE_AVISOS,
-    RELEVANCIA_AVISO,
-    ResultadoAviso,
-    _e_novidade,
-    _nao_avisados,
-    avisar,
-    avisar_acompanhamentos,
-    avisar_favoritos,
-)
 # A aba Concursos > Acompanhando: um cartao por carreira (decisao 141).
 from radar.servico import acompanhamentos  # noqa: F401 - usado pela web e CLI
 # A nota de cada faixa: como fui, quantas chutei, se entendi (decisao 142).
@@ -246,7 +229,6 @@ from radar.servico.coleta import (      # noqa: F401 - a fachada
     ResultadoColeta,
     _aplicar_classificacao,
     _gravar,
-    _marcar_historico_como_avisado,
     _situacao_pelas_datas,
     atualizar_situacoes,
     carga_inicial,

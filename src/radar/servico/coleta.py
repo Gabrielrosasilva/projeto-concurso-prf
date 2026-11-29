@@ -20,6 +20,8 @@ from radar.collectors.aocp import InstitutoAocp
 from radar.collectors.base import Coletor, ItemColetado
 from radar.db import criar_tabelas, sessao
 from radar.models import Concurso, Evento, agora
+from radar.origem import AUTOMATICO
+from radar.servico.comum import ano_do_concurso as _ano_do_concurso
 
 log = logging.getLogger(__name__)
 
@@ -354,44 +356,6 @@ def reclassificar() -> dict[str, int]:
 
 # --- carga inicial (fase 1.6) -----------------------------------------------
 
-def _marcar_historico_como_avisado(fonte: str) -> int:
-    """Encerra a fila de avisos depois da carga inicial.
-
-    Sem isto, trazer 90 dias de historico enche a fila com centenas de
-    concursos antigos, e o `radar avisar` seguinte manda 10 mensagens sobre
-    editais de junho - a maioria com inscricao ja encerrada - mais o alerta de
-    excesso, que soaria como erro de regra sem ser.
-
-    Carga inicial e historico, nao novidade: quem chega por ela se ve na
-    pagina e na lista. A partir daqui, so a coleta diaria gera aviso.
-
-    So a fonte da carga (decisao 154): em 11/10/2026 o banco daqui tinha 750
-    concursos de outras fontes sem a marca, e a carga do Diario Oficial nao
-    tem nada que silenciar o que e delas.
-
-    Os EVENTOS da fonte tambem (decisao 162): refazer a carga muda a fase de
-    item que ja estava no banco - o edital de 12/12/2025 da PC SC virou
-    "edital publicado" -, e o evento da mudanca, com a data de hoje, iria
-    para o Telegram das carreiras como se o edital tivesse saido agora.
-    """
-    momento = agora()
-    marcados = 0
-    with sessao() as s:
-        consulta = (select(Concurso)
-                    .where(Concurso.avisado_em.is_(None))
-                    .where(Concurso.fonte == fonte))
-        for concurso in s.scalars(consulta):
-            concurso.avisado_em = momento
-            marcados += 1
-        da_fonte = select(Concurso.url).where(Concurso.fonte == fonte)
-        eventos = (select(Evento)
-                   .where(Evento.avisado_em.is_(None))
-                   .where(Evento.concurso_url.in_(da_fonte)))
-        for evento in s.scalars(eventos):
-            evento.avisado_em = momento
-    return marcados
-
-
 #: As fontes com carga inicial: a AOCP devolve a lista toda em toda coleta, e a
 #: carga serve para ligar a fonte sem despejar o que ela ja tinha na fila de
 #: avisos (decisao 155).
@@ -416,7 +380,6 @@ def carga_inicial(fonte: str = InstitutoAocp.nome) -> ResultadoColeta:
                 elif situacao == "atualizado":
                     resultado.atualizados += 1
 
-        _marcar_historico_como_avisado(fonte)
     except Exception as erro:  # noqa: BLE001 - de proposito: loga e segue
         log.warning("carga inicial falhou: %s", erro)
         log.debug("detalhe da falha na carga inicial", exc_info=True)
@@ -469,3 +432,44 @@ def atualizar_situacoes() -> dict[str, int]:
                 contagem[nova] = contagem.get(nova, 0) + 1
 
     return contagem
+
+
+# --- o que a coleta trouxe, por fonte (a tela Mais) -------------------------
+
+@dataclass
+class Cobertura:
+    """De que anos uma fonte tem concurso no banco."""
+    origem = AUTOMATICO
+
+
+    fonte: str
+    primeiro_ano: int
+    ultimo_ano: int
+    concursos: int
+
+
+def cobertura_do_historico() -> list[Cobertura]:
+    """Quais anos cada fonte cobre, contado do banco.
+
+    Existe porque a tela dizia "FEPESE (2006 a 2026)" e "feed (so 2026)"
+    escrito a mao, e texto assim envelhece calado na primeira coleta. Aqui o
+    intervalo e o que o banco tem hoje. Morava na previsao municipal de SC,
+    que saiu na PRF-98; a tela Mais continua a mostrar.
+    """
+    criar_tabelas()
+    with sessao() as s:
+        concursos = list(s.scalars(
+            select(Concurso).where(Concurso.tipo != "noticia")
+        ))
+
+    anos_por_fonte: dict[str, list[int]] = {}
+    for concurso in concursos:
+        ano = _ano_do_concurso(concurso)
+        if ano:
+            anos_por_fonte.setdefault(concurso.fonte or "?", []).append(ano)
+
+    return sorted(
+        (Cobertura(fonte, min(anos), max(anos), len(anos))
+         for fonte, anos in anos_por_fonte.items()),
+        key=lambda c: -c.concursos,
+    )

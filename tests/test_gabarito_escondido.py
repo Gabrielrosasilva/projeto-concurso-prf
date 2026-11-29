@@ -20,7 +20,17 @@ from radar.db import sessao
 from radar.models import QuestaoDeProva, RespostaDeSimulado, Simulado
 from radar.servico import fichas as servico_fichas
 from radar.web.app import app
-from tests.test_resumo import TEMA, com_resumo, vozes_no_banco  # noqa: F401 - fixtures
+from tests.test_resumo import TEMA, com_resumo, paginas_do_resumo, vozes_no_banco  # noqa: F401 - fixtures
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _nada_guardado(monkeypatch):
+    """O que se testa aqui e a letra escondida (decisao 148), e nao a reserva
+    da rodada que mede (PRF-91): com o cronograma da raiz, a 2013-q7 cairia no
+    "🔒 Guardada" e o teste mediria outra coisa (PRF-98)."""
+    monkeypatch.setattr(servico_fichas, "codigos_reservados", lambda data=None: {})
+    monkeypatch.setattr(servico_fichas, "codigos_da_reserva", lambda reserva: {})
 
 ESCONDIDO = fichas.GABARITO_ESCONDIDO
 
@@ -124,8 +134,9 @@ def test_o_resumo_esconde_a_letra_na_ficha_e_na_janela(com_resumo):
     cliente = TestClient(app)
     ident = fichas.id_do_tema(TEMA)
 
-    for url in (f"/fichas/{ident}?data=2026-10-05", "/hoje?data=2026-10-05"):
-        html = cliente.get(url).text
+    janela = paginas_do_resumo(cliente, "2026-10-05")[1]
+    for url, html in ((f"/fichas/{ident}", cliente.get(f"/fichas/{ident}?data=2026-10-05").text),
+                      ("/hoje/resumo", janela)):
         assert f"2019-q53 ({ESCONDIDO})" in html, url
         assert "2019-q53 (gabarito C)" not in html, url
     # O dado continua com a letra: e com ela que a importacao confere.

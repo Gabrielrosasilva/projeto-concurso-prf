@@ -52,13 +52,12 @@ def test_codigo_mais_novo_que_o_servidor_e_apontado(cliente, monkeypatch):
 def test_a_pagina_leva_de_volta_para_as_abas(cliente):
     texto = cliente.get("/isso-nao-existe").text
 
-    for destino in ('href="/"', 'href="/previsao"', 'href="/macetes"',
-                    'href="/simulado"'):
+    for destino in ('href="/"', 'href="/macetes"', 'href="/simulado"'):
         assert destino in texto
 
 
 def test_as_abas_do_menu_respondem(cliente):
     """O que o 404 acusou: as tres abas precisam existir de verdade."""
-    for rota in ("/", "/previsao", "/macetes", "/simulado"):
+    for rota in ("/", "/macetes", "/simulado"):
         # A raiz leva ao Hoje (PRF-58, etapa 2): o que importa e chegar numa tela.
         assert cliente.get(rota).status_code == 200

@@ -17,7 +17,6 @@ janela_da_edicao_em_dias: 365
 
 # O sino so conta o que aconteceu a partir desta data.
 novidades_desde: '2026-11-26'
-telegram_desde: '2026-11-26'
 
 # O Instituto AOCP e a banca do concurso da PM SC (pagina do concurso:
 # https://www.institutoaocp.org.br/concursos/proseleta-3, link do Gabriel em

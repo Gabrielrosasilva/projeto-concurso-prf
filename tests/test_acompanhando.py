@@ -14,7 +14,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from radar import acompanhando, avisos, servico
+from radar import acompanhando, servico
 from radar import eventos as linha_do_tempo
 from radar.db import sessao
 from radar.models import Concurso, Evento, agora
@@ -58,25 +58,6 @@ def _evento(url: str, tipo: str, descricao: str, link=None, data=None):
 def cliente(banco_temporario):
     return TestClient(app)
 
-
-@pytest.fixture
-def telegram(monkeypatch):
-    """Finge que o Telegram esta configurado e captura o que seria enviado."""
-    monkeypatch.setenv("RADAR_TELEGRAM_TOKEN", "token-de-teste")
-    monkeypatch.setenv("RADAR_TELEGRAM_CHAT_ID", "123456")
-
-    enviadas: list[str] = []
-
-    def falso_enviar(texto: str) -> bool:
-        enviadas.append(texto)
-        return True
-
-    monkeypatch.setattr(avisos, "enviar", falso_enviar)
-    monkeypatch.setattr(avisos, "PAUSA_ENTRE_MENSAGENS", 0)  # teste nao espera
-    return enviadas
-
-
-# --- a proxima acao ---------------------------------------------------------
 
 def test_prazo_correndo_manda_inscrever():
     acao = acompanhando.proxima_acao(
@@ -272,174 +253,6 @@ def test_aba_vazia_explica_como_usar(cliente):
 
 
 # --- o que vira mensagem no Telegram ----------------------------------------
-
-def test_avisa_a_mudanca_do_favorito(banco_temporario, telegram):
-    (id_,) = _semear(_concurso("https://a.test/1", inscricoes_ate=dias(10)))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "edital_publicado",
-            "Situacao: prevista -> edital_publicado",
-            link="https://a.test/edital.pdf")
-
-    assert servico.avisar_favoritos().enviados == 1
-    assert "Edital publicado" in telegram[0]
-    assert "https://a.test/edital.pdf" in telegram[0]
-    assert "faltam" in telegram[0]
-
-
-@pytest.mark.parametrize("tipo", list(linha_do_tempo.EVENTOS_IMPORTANTES))
-def test_os_cinco_tipos_importantes_avisam(banco_temporario, telegram, tipo):
-    """Edital, retificacao, inscricao abrindo, inscricao fechando e prova
-    marcada: os cinco que mudam o que eu tenho que fazer."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", tipo, "Alguma coisa mudou")
-
-    assert servico.avisar_favoritos().enviados == 1
-
-
-@pytest.mark.parametrize("tipo", ["apareceu", "mudou_situacao"])
-def test_tramite_nao_toca_o_celular(banco_temporario, telegram, tipo):
-    """Eles ficam na linha do tempo, para eu ler quando quiser."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", tipo, "Situacao: prevista -> autorizado")
-
-    assert servico.avisar_favoritos().enviados == 0
-    assert telegram == []
-
-
-def test_nao_avisa_mudanca_de_quem_eu_nao_sigo(banco_temporario, telegram):
-    """Sem a estrela, e ruido: sao centenas de concursos no banco."""
-    _semear(_concurso("https://a.test/1"))
-    _evento("https://a.test/1", "edital_publicado", "Saiu o edital")
-
-    assert servico.avisar_favoritos().enviados == 0
-
-
-def test_favorito_longe_avisa_do_mesmo_jeito(banco_temporario, telegram):
-    """Aqui nao ha filtro de distancia: eu marquei a estrela, eu quero saber.
-
-    E a diferenca entre este aviso e o de concurso novo - aquele responde
-    "apareceu algo que pode me interessar?", e por isso filtra."""
-    (id_,) = _semear(_concurso(
-        "https://a.test/1", relevancia="remoto", municipio="Capinzal"
-    ))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "inscricoes_abertas", "Prazo de inscricao aberto")
-
-    assert servico.avisar_favoritos().enviados == 1
-
-
-def test_nao_avisa_duas_vezes_o_mesmo_evento(banco_temporario, telegram):
-    """A coleta de amanha nao pode repetir o aviso de hoje."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "prova_marcada", "Prova marcada para 10/05/2026")
-
-    assert servico.avisar_favoritos().enviados == 1
-    assert servico.avisar_favoritos().enviados == 0
-    assert len(telegram) == 1
-
-
-def test_marca_a_data_do_aviso(banco_temporario, telegram):
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "prova_marcada", "Prova marcada para 10/05/2026")
-    servico.avisar_favoritos()
-
-    with sessao() as s:
-        assert s.scalar(select(Evento)).avisado_em is not None
-
-
-def test_telegram_fora_do_ar_deixa_a_fila_em_pe(banco_temporario, telegram,
-                                                monkeypatch):
-    """Sem isso, a mudanca que eu mais queria saber sumia de vez."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "edital_publicado", "Saiu o edital")
-
-    monkeypatch.setattr(avisos, "enviar", lambda texto: False)
-    assert servico.avisar_favoritos().enviados == 0
-
-    with sessao() as s:
-        assert s.scalar(select(Evento)).avisado_em is None
-
-
-def test_sem_telegram_configurado_nao_quebra(banco_temporario, monkeypatch):
-    monkeypatch.delenv("RADAR_TELEGRAM_TOKEN", raising=False)
-    monkeypatch.delenv("RADAR_TELEGRAM_CHAT_ID", raising=False)
-
-    resultado = servico.avisar_favoritos()
-    assert not resultado.configurado
-    assert resultado.enviados == 0
-
-
-# --- a fila: o que ela nao pode fazer (revisao das etapas 8 a 10) -----------
-
-def test_evento_velho_nao_vira_mensagem(banco_temporario, telegram):
-    """Marcar a estrela hoje num concurso cujo edital saiu ha tres semanas nao
-    pode despejar a historia dele no celular. Ela fica na linha do tempo, que
-    e onde eu leio historia."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "edital_publicado", "Saiu o edital",
-            data=dias(-40))
-
-    assert servico.avisar_favoritos().enviados == 0
-    assert telegram == []
-
-
-def test_evento_dentro_da_janela_avisa(banco_temporario, telegram):
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    _evento("https://a.test/1", "edital_publicado", "Saiu o edital",
-            data=dias(-3))
-
-    assert servico.avisar_favoritos().enviados == 1
-
-
-def test_falha_no_meio_marca_so_o_que_saiu(banco_temporario, telegram,
-                                           monkeypatch):
-    """O erro que isto impede: marcando as N primeiras, a mensagem que falhou
-    ficava marcada como enviada - some para sempre - e a que saiu voltava
-    amanha."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    for n, tipo in enumerate(("edital_publicado", "edital_retificado",
-                              "prova_marcada")):
-        _evento("https://a.test/1", tipo, f"Mudanca {n}", data=dias(-n))
-
-    saiu = []
-
-    def falha_na_segunda(texto: str) -> bool:
-        saiu.append(texto)
-        return len(saiu) != 2
-
-    monkeypatch.setattr(avisos, "enviar", falha_na_segunda)
-    assert servico.avisar_favoritos().enviados == 2
-
-    with sessao() as s:
-        pendentes = [
-            e.tipo for e in s.scalars(
-                select(Evento).where(Evento.avisado_em.is_(None))
-            )
-        ]
-    assert pendentes == ["edital_retificado"]   # a que falhou, e so ela
-
-
-def test_o_que_sobrou_do_teto_e_contado_de_verdade(banco_temporario, telegram):
-    """O numero existe para eu desconfiar de regra quebrada; contar so ate o
-    teto mais um o deixaria sempre em 1."""
-    (id_,) = _semear(_concurso("https://a.test/1"))
-    servico.favoritar(id_)
-    for n in range(8):
-        _evento("https://a.test/1", "prova_marcada", f"Prova {n}", data=dias(-n))
-
-    resultado = servico.avisar_favoritos(limite=3)
-
-    assert resultado.enviados == 3
-    assert resultado.pendentes == 5
-
 
 def test_a_linha_do_tempo_mostra_frase_e_nao_valor_cru(cliente):
     """Etapa 1B (pendencia A2): a tela dizia "inscricoes_abertas -> encerrado"."""

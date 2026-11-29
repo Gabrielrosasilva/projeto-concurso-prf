@@ -26,6 +26,7 @@
 {% from "_topo.html" import barra with context %}
 {% from "_componentes.html" import selo, bloco, aviso_gabarito %}
 {% from "_explicacao.html" import painel_da_explicacao %}
+{% from "_professor.html" import explique_de_outro_jeito %}
 {% from "_conferencia_pelo_uso.html" import assunto_da_real as conferir_assunto, conferi_na_lei %}
 {% from "_motivo.html" import botoes_do_motivo %}
 {{ barra('estudar') }}
@@ -78,6 +79,7 @@
 
     {% if painel %}
       {{ painel_da_explicacao(painel, none if item.em_branco or item.chutou else item.acertou) }}
+      {{ explique_de_outro_jeito(pedido_ao_professor) }}
     {% elif item.gerada %}
       {% if item.explicacao_da_ia %}<p><b>Por quê, segundo a IA:</b> {{ item.explicacao_da_ia }}</p>{% endif %}
       {% if item.artigo %}<p class="ds-suave ds-pequeno">A IA disse se apoiar em {{ item.artigo }}.</p>{% endif %}

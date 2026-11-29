@@ -216,8 +216,9 @@ class Concurso(Base):
     detalhado_em: Mapped[datetime | None] = mapped_column(DataHoraUTC, nullable=True)
 
     # --- avisos (fase 2) ----------------------------------------------------
-    # Quando o Telegram foi avisado sobre este concurso. Nulo = ainda nao
-    # avisei. E o que impede a coleta de amanha de reavisar o de hoje.
+    # Quando o Telegram foi avisado sobre este concurso. SEM USO desde a
+    # PRF-98 (o Telegram saiu): a coluna fica para nao pedir migracao, e o
+    # `data/eventos.json` continua levando o valor de antes.
     avisado_em: Mapped[datetime | None] = mapped_column(DataHoraUTC, nullable=True)
 
     # --- controle -----------------------------------------------------------
@@ -270,10 +271,8 @@ class Evento(Base):
     # Para onde ir para conferir: a pagina do concurso, ou o PDF que mudou.
     link: Mapped[str | None] = mapped_column(String(800), nullable=True)
 
-    # Quando este evento virou mensagem no Telegram. Nulo = ainda nao avisei.
-    # So evento de concurso FAVORITO vira aviso, e so os tipos que mudam o que
-    # eu tenho que fazer - o resto fica na linha do tempo, para eu ler quando
-    # quiser, sem tocar o celular.
+    # Quando este evento virou mensagem no Telegram. SEM USO desde a PRF-98
+    # (o Telegram saiu); a coluna fica para nao pedir migracao.
     avisado_em: Mapped[datetime | None] = mapped_column(DataHoraUTC, nullable=True)
 
     def __repr__(self) -> str:

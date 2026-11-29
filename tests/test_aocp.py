@@ -250,7 +250,7 @@ def test_esta_entre_os_coletores():
     assert aocp.InstitutoAocp in COLETORES
 
 
-def test_a_carga_inicial_liga_a_fonte_sem_aviso(banco_temporario, coletor):
+def test_a_carga_inicial_grava_a_lista_da_aocp(banco_temporario, coletor):
     """Sem municipio, concurso de outro estado e `indefinida`, e `indefinida`
     avisa: ligar a fonte sem a carga mandaria a lista inteira."""
     from sqlalchemy import select
@@ -263,7 +263,7 @@ def test_a_carga_inicial_liga_a_fonte_sem_aviso(banco_temporario, coletor):
     assert resultado.erro is None and resultado.novos == 7
     with sessao() as s:
         da_aocp = list(s.scalars(select(Concurso).where(Concurso.fonte == "aocp")))
-    assert len(da_aocp) == 7 and all(c.avisado_em is not None for c in da_aocp)
+    assert len(da_aocp) == 7
 
 
 # --- as publicacoes, para o cartao da aba Acompanhando (27/11/2026) -----------

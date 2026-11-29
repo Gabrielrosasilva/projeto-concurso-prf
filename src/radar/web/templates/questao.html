@@ -106,6 +106,7 @@
 {% from "_explicacao.html" import painel_da_explicacao %}
 {% from "_falta_de_geradas.html" import falta_de_geradas %}
 {% from "_motivo.html" import botoes_do_motivo %}
+{% from "_professor.html" import explique_de_outro_jeito %}
 {% from "_conferencia_pelo_uso.html" import assunto_da_real as conferir_assunto, conferi_na_lei %}
 
 <main class="foco">
@@ -293,6 +294,7 @@
           <details class="pense">
             <summary><b>🧠 Antes de abrir:</b> por que o gabarito é esse? Diga com as suas palavras, e só então confira a explicação.</summary>
             {{ painel_da_explicacao(painel, none if deixou_em_branco or resposta.chutou else resposta.acertou) }}
+            {{ explique_de_outro_jeito(pedido_ao_professor) }}
           </details>
         {% endif %}
 

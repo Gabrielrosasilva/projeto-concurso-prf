@@ -1144,7 +1144,8 @@
                    questoes (escolha de 20/10). #}
                 {% set ficha_e_resumo %}
                   {% if ficha %}<a class="botao-anotar botao-ficha" href="/fichas/{{ ficha.id }}?data={{ t.data.isoformat() }}{% if cor %}&amp;cor={{ cor }}{% endif %}"><span aria-hidden="true">📋</span> Ficha de estudo</a>{% endif %}
-                  {% if res %}{{ resumo_ui.botao(res, b.chave, indice_da_faixa_aqui, b.chave == 'noite') }}{% endif %}
+                  {% if res %}{{ resumo_ui.botao(res, b.chave, indice_da_faixa_aqui, b.chave == 'noite',
+                       pagina='/hoje/resumo?data=' ~ t.data.isoformat() ~ '&bloco=' ~ b.chave ~ '&indice=' ~ indice_da_faixa_aqui) }}{% endif %}
                 {% endset %}
                 <details class="faixa-dobra"{{ ' open' if not feita }}>
                 <summary class="faixa-linha" title="{{ 'Abrir a faixa' if feita else 'Recolher a faixa' }}">
@@ -2109,9 +2110,8 @@
   </main>
 </div>
 
-{# As janelas do resumo (R2): fora dos blocos que dobram, escondidas ate o
-   link do botao apontar para elas. So HTML e CSS. #}
-{% if resumos %}{{ resumo_ui.janelas(resumos) }}{% endif %}
+{# As janelas do resumo sairam da Hoje (PRF-98, O-12 e P-35): eram 40% da
+   pagina num dia comum e 85% no sabado. O botao abre /hoje/resumo. #}
 
 {# O aviso de fim de faixa. Escondido; so o cronometro.js mostra. #}
 <div class="aviso-cheio" id="aviso-cheio" hidden role="alertdialog" aria-modal="true" aria-labelledby="aviso-titulo">

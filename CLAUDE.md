@@ -77,7 +77,8 @@ So abra o arquivo que a tarefa pede.
     (erro/branco/chute em 1-3-7-21-60-120 dias), `calibracao.py` (sei/acho/chute),
     `confundi.py`, `prontidao.py` (a nota projetada), `qualidade_das_geradas.py`,
     `vigia.py` (as paginas do edital, `vigia.yml`), `conferencia_pelo_uso.py`,
-    `jurisprudencia.py` (as teses citadas x `leis/jurisprudencia/`).
+    `jurisprudencia.py` (as teses citadas x `leis/jurisprudencia/`), `professor.py`
+    (o pedido do "Me explique de outro jeito"), `reais_do_tema.py` (o botao CEBRASPE).
 - `amostra.py` + `config/amostra.yml`: **todo minimo de amostra sai dali**.
 - `origem.py`: os selos (🟢 oficial, 🔵 acervo, 🟡 automatico, 🟣 IA); o
   servico grava a origem, o template so desenha.

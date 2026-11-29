@@ -20,7 +20,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from radar import acompanhamentos as carreiras
-from radar import alvo, avisos, config, servico
+from radar import alvo, config, servico
 from radar import eventos as linha_do_tempo
 from radar.db import sessao
 from radar.models import Concurso, agora
@@ -32,7 +32,6 @@ YAML_DE_TESTE = """
 intervalo_minimo_minutos: 30
 janela_da_edicao_em_dias: 365
 novidades_desde: '2000-01-01'
-telegram_desde: '2000-01-01'
 fontes_oficiais: [fepese, ieses]
 dominios_oficiais: [fepese.org.br, ieses.org]
 fontes_de_sc: [fepese]
@@ -882,58 +881,6 @@ def test_a_pesquisa_nao_mexe_no_banco(ambiente):
     _importar(_novidade(marco="edital", descricao="Saiu o edital do concurso da PC SC."))
     with sessao() as s:
         assert s.query(Concurso).one().situacao == "autorizado"
-
-
-# --- o Telegram: so o critico ----------------------------------------------------
-
-@pytest.fixture
-def telegram(monkeypatch):
-    monkeypatch.setenv("RADAR_TELEGRAM_TOKEN", "token-de-teste")
-    monkeypatch.setenv("RADAR_TELEGRAM_CHAT_ID", "123456")
-    enviadas: list[str] = []
-    monkeypatch.setattr(avisos, "enviar", lambda texto: enviadas.append(texto) or True)
-    monkeypatch.setattr(avisos, "PAUSA_ENTRE_MENSAGENS", 0)
-    return enviadas
-
-
-def test_critico_de_carreira_vai_ao_telegram_uma_vez(ambiente, telegram):
-    _semear(_item("https://x.test/1", "Concurso PC SC tem edital publicado"))
-    _evento("https://x.test/1", linha_do_tempo.EDITAL_PUBLICADO,
-            "Situacao: banca_definida -> edital_publicado")
-    _evento("https://x.test/1", linha_do_tempo.MUDOU_SITUACAO,
-            "Situacao: prevista -> banca_definida")
-    resultado = servico.avisar_acompanhamentos()
-    assert resultado.enviados == 2
-    assert "Polícia Civil SC" in telegram[0]
-    assert "Banca contratada" in telegram[1]
-    # A segunda rodada nao repete.
-    assert servico.avisar_acompanhamentos().enviados == 0
-
-
-@pytest.mark.parametrize("tipo, descricao, campos", [
-    # Andar de prevista para autorizado nao e critico.
-    (linha_do_tempo.MUDOU_SITUACAO, "Situacao: prevista -> autorizado", {}),
-    # Item que entrou no radar nao e critico.
-    (linha_do_tempo.APARECEU, "Entrou no radar", {}),
-    # Noticia nunca vira mensagem.
-    (linha_do_tempo.EDITAL_PUBLICADO, "Situacao: a -> edital_publicado", dict(tipo="noticia")),
-])
-def test_o_que_nao_e_critico_fica_so_na_tela(ambiente, telegram, tipo, descricao, campos):
-    _semear(_item("https://x.test/1", "Concurso PC SC", **campos))
-    _evento("https://x.test/1", tipo, descricao)
-    assert servico.avisar_acompanhamentos().enviados == 0
-
-
-def test_antes_da_data_do_yaml_nao_avisa(ambiente, telegram):
-    yaml = (ambiente / "acompanhamentos.yml").read_text(encoding="utf-8")
-    amanha = (agora() + timedelta(days=1)).date().isoformat()
-    (ambiente / "acompanhamentos.yml").write_text(
-        yaml.replace("telegram_desde: '2000-01-01'", f"telegram_desde: '{amanha}'"),
-        encoding="utf-8")
-    carreiras.recarregar()
-    _semear(_item("https://x.test/1", "Concurso PC SC tem edital"))
-    _evento("https://x.test/1", linha_do_tempo.EDITAL_PUBLICADO, "Situacao: a -> edital_publicado")
-    assert servico.avisar_acompanhamentos().enviados == 0
 
 
 # --- a tela ---------------------------------------------------------------------

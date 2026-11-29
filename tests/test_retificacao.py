@@ -181,27 +181,6 @@ def test_sem_edital_nenhum_nao_quebra(banco_temporario, tmp_path, monkeypatch):
     assert servico.conferir_retificacoes().conferidos == 0
 
 
-# --- o aviso ----------------------------------------------------------------
-
-def test_a_mensagem_diz_o_que_mudou_e_leva_o_link():
-    """Dizer QUANTO mudou seria mentira: o sha256 so diz que mudou. Por isso a
-    mensagem manda reler, com o link junto."""
-    from radar import avisos
-
-    mensagem = avisos.formatar_retificacao(servico.Retificacao(
-        concurso_url="https://x.test/c",
-        titulo="2026 - Prefeitura Municipal de Palhoca",
-        arquivo="edital.pdf",
-        url="https://x.test/edital.pdf",
-        sha_antigo="a" * 8,
-        sha_novo="b" * 8,
-    ))
-
-    assert "retificado" in mensagem.lower()
-    assert "Palhoca" in mensagem
-    assert "https://x.test/edital.pdf" in mensagem
-
-
 # --- o resumo tem que contar a falha (etapa 11) -----------------------------
 
 def test_o_resumo_diz_quando_nao_consegui_baixar():

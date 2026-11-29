@@ -36,7 +36,7 @@ PREVISAO = re.compile(
 TELAS = [
     "/", f"/hoje?data={DIA.isoformat()}", "/semanas", "/analises",
     "/analises/materias", "/analises/desempenho", "/analises/incidencia",
-    "/simulado", "/geradas", "/macetes", "/macetes?banca=FEPESE", "/previsao",
+    "/simulado", "/geradas", "/macetes", "/macetes?banca=FEPESE",
     "/mais", "/concursos", "/erros?situacao=todos", "/fichas", "/revisao",
     "/acompanhando",
 ]
