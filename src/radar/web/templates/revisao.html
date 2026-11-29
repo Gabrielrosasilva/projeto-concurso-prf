@@ -26,6 +26,7 @@
 {% from "_topo.html" import barra with context %}
 {% from "_componentes.html" import selo, bloco, aviso_gabarito %}
 {% from "_explicacao.html" import painel_da_explicacao %}
+{% from "_conferencia_pelo_uso.html" import assunto_da_real as conferir_assunto, conferi_na_lei %}
 {% from "_motivo.html" import botoes_do_motivo %}
 {{ barra('estudar') }}
 
@@ -102,6 +103,12 @@
     {% elif item.errou %}
       <p class="ds-pequeno ds-suave" style="margin-top:var(--esp-3)">🎲 Foi no chute: fica fora do caderno de erros e do desempenho por assunto. Volta no Simulado da semana.</p>
     {% endif %}
+
+    {# PRF-95 (O-16): a conferencia pelo uso, com a explicacao aberta. #}
+    <div style="margin-top:var(--esp-3)">
+      {% if item.gerada %}{{ conferi_na_lei(questao, volta) }}
+      {% else %}{{ conferir_assunto(assunto_da_real, volta) }}{% endif %}
+    </div>
   </article>
 
   <nav class="ds-revisao__navegar" aria-label="Andar na revisão">

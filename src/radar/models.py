@@ -580,6 +580,10 @@ class QuestaoGerada(Base):
     #: chave de `qualidade_das_geradas.MOTIVOS_DA_REJEICAO`. Nulo: rejeitada
     #: antes dele, ou sem dizer. E o dado do painel dos defeitos da IA.
     motivo_da_rejeicao: Mapped[str | None] = mapped_column(String(30), nullable=True)
+    #: Quando EU li o artigo na lei e o gabarito bateu (PRF-95, O-16: a
+    #: conferencia pelo uso). Nula = ninguem conferiu. Nao muda o que ela
+    #: e: conferida ou nao, a gerada treina e nunca mede (regra 1).
+    conferida_na_lei_em: Mapped[datetime | None] = mapped_column(DataHoraUTC, nullable=True)
 
     criada_em: Mapped[datetime] = mapped_column(DataHoraUTC, default=agora)
 

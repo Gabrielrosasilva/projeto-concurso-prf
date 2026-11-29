@@ -2783,6 +2783,92 @@ def backup() -> None:
         raise typer.Exit(code=1)
 
 
+@app.command("vigia")
+def vigia() -> None:
+    """Confere as paginas oficiais do edital (PRF/config/vigia.yml) e diz o que mudou (PRF-95)."""
+    situacao = servico.vigia.verificar()
+    if not situacao.paginas:
+        console.print("Nenhuma página no vigia.yml: acrescente as páginas oficiais do edital.")
+        return
+    if situacao.mudaram:
+        console.print(f"[bold yellow]Mudou:[/] {', '.join(situacao.mudaram)} - abra a página e veja o que foi.")
+    else:
+        console.print(f"[green]{situacao.paginas} página(s) conferida(s): nada mudou[/] "
+                      "(a primeira vez de cada uma só guarda o resumo).")
+    if situacao.falharam:
+        console.print(f"[yellow]Não abriu:[/] {', '.join(situacao.falharam)}")
+
+
+@app.command()
+def jurisprudencia(
+    todas: bool = typer.Option(False, "--todas", help="Lista todas as teses, e nao so as 30 mais citadas"),
+) -> None:
+    """As teses do STF e do STJ citadas no material e se ha copia oficial (PRF-95).
+
+    So le: as fichas, as explicacoes, os macetes e as geradas. A copia oficial
+    e salva por voce em leis/jurisprudencia/ e anotada no manifesto.json (tese,
+    arquivo, url, baixado_em); o radar nao baixa nem monta endereco (regra 2).
+    """
+    teses = servico.jurisprudencia.levantamento()
+    if not teses:
+        console.print("Nenhuma tese citada no material.")
+        return
+    com_copia = [t for t in teses if t.conferivel]
+    console.print(f"{len(teses)} tese(s) citada(s) no material; "
+                  f"[bold]{len(com_copia)}[/] com cópia oficial em leis/jurisprudencia/.")
+    for tese in teses if todas else teses[:30]:
+        lugares = ", ".join(f"{onde} ({n})" for onde, n in tese.onde.most_common(2))
+        if len(tese.onde) > 2:
+            lugares += f" e mais {len(tese.onde) - 2}"
+        situacao = ("[green]cópia oficial[/]" if tese.conferivel
+                    else "[yellow]o manifesto aponta um arquivo que não existe[/]" if tese.copia
+                    else "[dim]por conferir[/]")
+        console.print(f"  {tese.id}: {tese.citacoes}x · {situacao} · {escape(lugares)}")
+    if not todas and len(teses) > 30:
+        console.print(f"[dim]... e mais {len(teses) - 30} (use --todas)[/]")
+    if len(com_copia) < len(teses):
+        console.print("Para conferir uma tese: abra a página oficial do tribunal, salve em "
+                      "leis/jurisprudencia/ e anote no manifesto.json a tese, o arquivo, o link e a data.")
+
+
+@app.command("leis-conferir")
+def leis_conferir(
+    atualizar: bool = typer.Option(
+        False, "--atualizar",
+        help="Troca a cópia local da lei que mudou (a antiga vai para leis/anteriores/)"),
+) -> None:
+    """Baixa de novo cada lei de leis/ e compara artigo por artigo (PRF-95).
+
+    Diz o que mudou e quantas questoes geradas citam cada artigo mudado. Nunca
+    troca gabarito: so a copia da lei, e so com --atualizar.
+    """
+    from radar import monitor_de_leis
+
+    console.print("Baixando cada lei da fonte oficial (robots.txt e espera entre requisições)...")
+    mudou = False
+    for conferencia in monitor_de_leis.conferir(atualizar=atualizar):
+        nome = Path(conferencia.fonte.arquivo).name
+        if conferencia.erro:
+            console.print(f"[yellow]{nome}: não conferida - {escape(conferencia.erro)}[/]")
+            continue
+        diferenca = conferencia.diferenca
+        if diferenca.vazia:
+            console.print(f"[dim]{nome}: igual[/]")
+            continue
+        mudou = True
+        console.print(f"[bold]{nome}[/]: {len(diferenca.mudados)} artigo(s) mudado(s), "
+                      f"{len(diferenca.novos)} novo(s), {len(diferenca.sumidos)} que saiu(saíram)")
+        for numero in diferenca.mudados:
+            quantas = conferencia.citacoes.get(numero, 0)
+            console.print(f"   art. {numero}" + (f" - {quantas} questão(ões) gerada(s) o citam"
+                                                    if quantas else ""))
+        if diferenca.novos:
+            console.print(f"   novos: art. {', '.join(diferenca.novos)}")
+    if mudou and not atualizar:
+        console.print("Para trocar as cópias locais, rode de novo com --atualizar "
+                      "(a antiga fica em leis/anteriores/). Gabarito nenhum muda sozinho.")
+
+
 @app.command("infracoes-do-ctb")
 def infracoes_do_ctb(
     gravar: bool = typer.Option(False, "--gravar", help="Grava os itens (sem isto, so mostra)"),

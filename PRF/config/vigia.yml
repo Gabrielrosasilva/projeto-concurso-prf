@@ -1,0 +1,16 @@
+# O vigia do edital (PRF-95): as paginas OFICIAIS que o radar confere quando
+# eu clico em "Verificar agora" na tela Hoje (ou rodo `radar vigia`). Para
+# cada uma ele guarda um resumo do texto; mudou, a tela avisa, e eu abro a
+# pagina para ver o que foi. Lido por src/radar/servico/vigia.py.
+#
+# So pagina oficial, com o endereco conferido por mim: o radar nao inventa
+# endereco (regra 2 do CLAUDE.md) e respeita o robots.txt (regra 4). Quando o
+# Cebraspe abrir a pagina do concurso novo, ou se eu achar a pagina de
+# concursos da PRF no gov.br, acrescente aqui.
+#
+# E DADO: mexer aqui nao muda o banco.
+paginas:
+  # A pagina do concurso de 2021, citada pelo proprio edital (item 7.4.9.11.7,
+  # docs/edital.md). O edital novo deve ter pagina propria: troque quando sair.
+  - nome: Cebraspe - PRF 2021
+    url: http://www.cebraspe.org.br/concursos/prf_21

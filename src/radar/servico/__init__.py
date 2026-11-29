@@ -176,6 +176,12 @@ from radar.servico import confundi     # noqa: F401 - usado pela web
 from radar.servico import prontidao     # noqa: F401 - usado pela web
 # A qualidade das geradas (PRF-94): o indice de chute e os defeitos.
 from radar.servico import qualidade_das_geradas     # noqa: F401 - usado pela web
+# O vigia do edital (PRF-95): as paginas oficiais do vigia.yml.
+from radar.servico import vigia     # noqa: F401 - usado pela web
+# A conferencia pelo uso (PRF-95): o "assunto certo?" e o "conferi na lei".
+from radar.servico import conferencia_pelo_uso     # noqa: F401 - usado pela web
+# A jurisprudencia citada e a copia oficial (PRF-95): `radar jurisprudencia`.
+from radar.servico import jurisprudencia     # noqa: F401 - usado pela CLI
 # A aba Preparacao Fisica: os testes do TAF, os treinos e a fase do plano.
 # `servico.preparacao_fisica.historico()`. Os pontos sao do `radar.taf`.
 from radar.servico import preparacao_fisica  # noqa: F401 - usado pela web

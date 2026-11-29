@@ -293,6 +293,16 @@ def _passo_16() -> None:
     _exportar_sem_perder("geradas")
 
 
+def _passo_17() -> None:
+    """PRF-95 (29/11/2026): a conferencia pelo uso da gerada (O-16).
+
+    Uma coluna nova, `questoes_geradas.conferida_na_lei_em`, que vem do
+    modelo: quando eu li o artigo e o gabarito bateu. As de antes ficam nulas -
+    ninguem conferiu. O passo leva a coluna para o arquivo versionado.
+    """
+    _exportar_sem_perder("geradas")
+
+
 #: versao -> (o que muda, a funcao). A ordem e a dos numeros; passo aplicado
 #: nao se edita nunca mais: mudanca nova e passo novo.
 PASSOS = {
@@ -316,6 +326,7 @@ PASSOS = {
     14: ("Quem escreveu a pegadinha das questões geradas antigas, e quando", _passo_14),
     15: ("A confiança de cada resposta (sei, acho, chute)", _passo_15),
     16: ("O motivo de rejeitar uma questão gerada", _passo_16),
+    17: ("A gerada conferida na lei por mim", _passo_17),
 }
 VERSAO_ATUAL = max(PASSOS)
 

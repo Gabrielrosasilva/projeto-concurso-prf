@@ -262,6 +262,9 @@ class Dia:
     # So o dia devolvido pelo montar_plano_b tem isto; os tres de cima ficam
     # vazios nele.
     plano_b: list[Faixa] = field(default_factory=list)
+    # O dia do ciclo continuo, depois do fim do plano (PRF-95): montado pelo
+    # `continuo.py`, e nao lido do arquivo.
+    continuo: bool = False
 
     def faixas(self) -> list[Faixa]:
         """Todas as faixas que valem, na ordem do dia.
@@ -369,11 +372,20 @@ class Plano:
     materias_mistas: list[str] = field(default_factory=list)
     # A chave `anki` do arquivo. Sem ela, ativado: e como o arquivo era antes.
     anki: bool = True
+    # O ciclo continuo depois do fim (PRF-95, `continuo.py`): ligado sem a
+    # chave; `continuo: false` no arquivo o desliga.
+    continuo: bool = True
+    # A data da prova, quando o edital sair (`data_da_prova` no arquivo): a
+    # reta final do ciclo continuo conta dela.
+    data_da_prova: date | None = None
 
     def dia(self, data: date) -> Dia | None:
         for dia in self.dias:
             if dia.data == data:
                 return dia
+        if data > self.fim:
+            from radar import continuo
+            return continuo.dia(self, data)
         return None
 
     def etapa_do_mapa(self, data: date) -> EtapaDoMapa | None:
@@ -818,6 +830,9 @@ def _ler(arquivo: Path) -> Plano:
         materias=materias,
         materias_mistas=mistas,
         anki=anki,
+        continuo=dados.get("continuo") is not False,
+        data_da_prova=(_data(dados.get("data_da_prova"), "data da prova")
+                       if dados.get("data_da_prova") else None),
     )
 
 

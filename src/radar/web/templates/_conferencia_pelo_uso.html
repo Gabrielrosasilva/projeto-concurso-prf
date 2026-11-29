@@ -1,0 +1,41 @@
+{# A conferencia pelo uso (PRF-95, O-16): um toque na hora de corrigir, sem
+   tarefa a parte. As contas e a gravacao sao do servico
+   (`servico.conferencia_pelo_uso`); aqui so se desenha. #}
+
+{# A questao real: o no da classificacao principal e o "esta certo?". O
+   "Nao" a deixa pendente (sai do treino por assunto, decisao 171) ate eu
+   escolher o no certo na conferencia. #}
+{% macro assunto_da_real(a, volta) %}
+  {% if a %}
+    <form method="post" action="/conferencia-pelo-uso/assunto" class="ds-pequeno" id="assunto-da-questao">
+      <input type="hidden" name="chave" value="{{ a.chave }}">
+      <input type="hidden" name="voltar" value="{{ volta }}#assunto-da-questao">
+      📌 Assunto: <b>{{ a.conteudo }}</b>
+      {% if a.pendente %}
+        <span class="ds-suave">· pendente: o nó certo se escolhe na <a href="/analises/conferencia">conferência</a></span>
+      {% elif a.conferida_por_mim %}
+        <span class="ds-suave">· ✓ você conferiu em {{ a.conferida_em | data }}</span>
+      {% else %}
+        · está certo?
+        <button class="ds-link-acao" type="submit" name="confere" value="sim">Sim</button>
+        <button class="ds-link-acao" type="submit" name="confere" value="nao">Não</button>
+      {% endif %}
+    </form>
+  {% endif %}
+{% endmacro %}
+
+{# A gerada: "conferi na lei" diz que eu li o artigo e o gabarito bate. Ela
+   continua treino (regra 1); se nao bate, o botao e o "esta errada". #}
+{% macro conferi_na_lei(questao, volta) %}
+  {% if questao and not questao.rejeitada %}
+    {% if questao.conferida_na_lei_em %}
+      <p class="ds-pequeno ds-suave" id="conferida-na-lei">✓ Você conferiu na lei em {{ questao.conferida_na_lei_em | data }} — continua sendo treino, não medida.</p>
+    {% else %}
+      <form method="post" action="/geradas/{{ questao.id }}/conferi-na-lei" class="ds-pequeno" id="conferida-na-lei">
+        <input type="hidden" name="voltar" value="{{ volta }}#conferida-na-lei">
+        <button class="ds-link-acao" type="submit">Conferi na lei: o gabarito bate</button>
+        <span class="ds-suave">(se não bate, é o “Essa questão está errada”)</span>
+      </form>
+    {% endif %}
+  {% endif %}
+{% endmacro %}

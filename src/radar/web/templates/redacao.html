@@ -252,7 +252,10 @@
               <td>{{ r.linhas }}</td>
               <td><meter min="0" max="20" low="10" optimum="20" value="{{ r.nota.final }}">{{ '%.2f'|format(r.nota.final) }}</meter>
                 <b>{{ '%.2f'|format(r.nota.final)|replace('.', ',') }}</b></td>
-              <td>{% if r.motivo_zero %}<span class="ds-alerta">zero</span>{% elif r.nota.aprovada %}acima do mínimo{% else %}abaixo de 10{% endif %}</td>
+              <td>{% if r.motivo_zero %}<span class="ds-alerta">zero</span>{% elif r.nota.aprovada %}acima do mínimo{% else %}abaixo de 10{% endif %}
+                {#- PRF-95 (O-13): a reescrita e parte da correcao, nao um extra. #}
+                {%- if r.paragrafo_reescrito and not r.reescritas %} · <a href="/redacao/{{ r.id }}#reescrita">falta a reescrita</a>{% endif %}
+                {%- if not r.autocorrecao %} · <a href="/redacao/{{ r.id }}#autocorrecao">falta a sua correção</a>{% endif %}</td>
             </tr>
           {% endfor %}
         </tbody>

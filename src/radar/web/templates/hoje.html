@@ -822,6 +822,19 @@
   {% if erro_de_data %}<p class="erro">{{ erro_de_data }}</p>{% endif %}
   {% if erro_da_faixa %}<p class="erro" role="alert">{{ erro_da_faixa }}</p>{% endif %}
 
+  {# PRF-95 (O-10): o vigia do edital - so no dia de hoje, uma linha, em
+     qualquer estado (antes do plano, domingo, depois do fim): o edital nao espera. #}
+  {% if vigia and vigia.paginas %}
+    {% set dias = vigia.dias_desde(t.hoje) %}
+    <p class="ds-pequeno" id="vigia" style="display:flex;flex-wrap:wrap;gap:var(--esp-2);align-items:center">
+      📢 Edital:
+      {% if vigia.mudaram %}<b>⚠ mudou: {{ vigia.mudaram | join(', ') }}</b> (abra a página e veja o que foi) ·{% endif %}
+      {% if dias is none %}nunca verificado{% elif dias == 0 %}verificado hoje{% else %}verificado há {{ dias }} {{ 'dia' if dias == 1 else 'dias' }}{% endif %}
+      {% if vigia.falharam %}· não abriu: {{ vigia.falharam | join(', ') }}{% endif %}
+      <form method="post" action="/vigia/verificar" style="display:inline"><button class="ds-link-acao" type="submit">Verificar agora</button></form>
+    </p>
+  {% endif %}
+
   {# ============================ estados vazios ======================= #}
   {% if t.estado == 'sem_arquivo' %}
     <section class="ds-cartao vazio-grande">
@@ -957,6 +970,7 @@
     </section>
   {% endif %}
 
+
   {# ============================ revisar hoje ========================== #}
   {# Decisao 187: a fila do 1-7-30 e o caderno de erros, no topo, so no dia de
      hoje. A conta e do servico (`estudo.revisar_hoje`, as pontas da mesma
@@ -1001,6 +1015,14 @@
         <p class="revisar-linha revisar-caderno">📓 Caderno de erros: <b class="erros-n">{{ erros_para_rever }}</b> {{ 'erro para rever hoje' if erros_para_rever == 1 else 'erros para rever hoje' }}
           <a class="ds-link-acao" href="/erros">rever os erros &rarr;</a></p>
       {% endif %}
+    </section>
+  {% endif %}
+
+  {# PRF-95 (O-04): o dia do ciclo continuo, depois do fim do plano. #}
+  {% if t.dia and t.dia.continuo %}
+    <section class="ds-cartao" aria-label="Ciclo contínuo">
+      <p style="margin:0">🔁 <b>Ciclo contínuo.</b> O plano de 16 semanas acabou em {{ t.plano.fim.strftime('%d/%m/%Y') }}: os temas dos dois ciclos voltam em rodízio, pelo peso da matéria na prova, intercalados, e o cartão Revisar hoje faz o espaçamento.
+      {% if t.plano.data_da_prova %}A prova é em {{ t.plano.data_da_prova.strftime('%d/%m/%Y') }}: nas duas últimas semanas, só revisão, simulado e Português (reta final).{% else %}Quando o edital sair, ponha <code>data_da_prova: AAAA-MM-DD</code> no <code>PRF/config/cronograma.yml</code>: as duas últimas semanas viram a reta final.{% endif %}</p>
     </section>
   {% endif %}
 

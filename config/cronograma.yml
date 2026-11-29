@@ -92,6 +92,10 @@ ciclo: 1
 titulo: Ciclo 1 — a base
 inicio: '2026-09-28'
 fim: '2026-11-07'
+# Depois do fim, este ciclo PARA e a Hoje diz que o Ciclo 2 entra quando for
+# escrito (os testes da tela seguram esse estado). O ciclo continuo da PRF
+# (PRF-95) e o padrao; aqui fica desligado.
+continuo: false
 # O Anki esta DESATIVADO (Etapa 6A, 01/10/2026): as faixas `tipo: anki` e os
 # `baralho` continuam aqui, mas somem do dia, do total e da sugestao de meta;
 # no lugar fica a linha "ANKI temporariamente desativado". Para religar, troque

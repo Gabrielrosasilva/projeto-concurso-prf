@@ -1000,6 +1000,11 @@ def revisao_do_simulado(request: Request, simulado_id: int, q: int | None = None
             "grupos": GRUPOS_DA_REVISAO,
             "volta": f"/simulado/{simulado_id}/revisao?q={posicao}",
             "de_certo_errado": e_certo_errado(item.alternativas),
+            # A conferencia pelo uso (PRF-95, O-16): a real com o "assunto
+            # certo?", a gerada com o "conferi na lei".
+            "questao": questao,
+            "assunto_da_real": (servico.conferencia_pelo_uso.assunto_da_real(questao)
+                                if questao is not None and not item.gerada else None),
         },
     )
 
@@ -1066,6 +1071,9 @@ def _questao_corrigida(request: Request, simulado, resumo: dict, de_ia: bool,
             # erros (PRF-28): a tela nao oferece o motivo nem o "Anotar".
             "deixou_em_branco": resposta.escolhida == EM_BRANCO,
             "erro_para_o_caderno": resposta.acertou is False and not resposta.chutou,
+            # A conferencia pelo uso (PRF-95, O-16): o "assunto certo?" da real.
+            "assunto_da_real": (None if gerada
+                                else servico.conferencia_pelo_uso.assunto_da_real(questao)),
         },
     )
 
@@ -1448,6 +1456,26 @@ def geradas_errada(questao_id: int, voltar: str = Form("/geradas"), motivo: str 
     return RedirectResponse(destino, status_code=303)
 
 
+@app.post("/geradas/{questao_id}/conferi-na-lei")
+def geradas_conferi_na_lei(questao_id: int, voltar: str = Form("/geradas")):
+    """O "conferi na lei" da gerada corrigida (PRF-95, O-16): eu li o artigo e
+    o gabarito bate. Ela continua so treinando (regra 1)."""
+    servico.conferencia_pelo_uso.conferir_gerada(questao_id)
+    return RedirectResponse(_volta_interna(voltar), status_code=303)
+
+
+@app.post("/conferencia-pelo-uso/assunto")
+def conferir_assunto_pelo_uso(chave: str = Form(...), confere: str = Form(""),
+                              voltar: str = Form("/")):
+    """O "o assunto esta certo?" da questao real corrigida (PRF-95, O-16):
+    "sim" confirma a classificacao; "nao" a deixa pendente, com o motivo."""
+    try:
+        servico.conferencia_pelo_uso.responder_assunto(chave, confere == "sim")
+    except servico.classificacoes.ClassificacaoInvalida as erro:
+        return HTMLResponse(f"<p>Não gravei: {escape(str(erro))}</p>", status_code=400)
+    return RedirectResponse(_volta_interna(voltar), status_code=303)
+
+
 # --- previsao de abertura (fase 6) ------------------------------------------
 
 @app.get("/")
@@ -1789,8 +1817,33 @@ def redacao_corrigida(request: Request, redacao_id: str):
                  "modelo": servico.redacao.modelo_do_tema(registro.get("tema")),
                  # O texto com cada erro numerado no lugar (decisao PMSC-22).
                  "anotado": servico.redacao.regras_da_redacao.texto_anotado(
-                     registro.get("texto") or "", registro.get("erros") or [])},
+                     registro.get("texto") or "", registro.get("erros") or []),
+                 # A autocorrecao pelo padrao de resposta (PRF-95, O-13): os
+                 # quesitos do tema e a minha nota ao lado da da IA.
+                 "quesitos_da_autocorrecao": servico.redacao.quesitos_da_autocorrecao(registro),
+                 "comparacao": servico.redacao.comparacao(registro),
+                 "TIPOS_DE_ERRO": servico.redacao.regras_da_redacao.TIPOS_DE_ERRO},
     )
+
+
+@app.post("/redacao/{redacao_id}/autocorrecao")
+def redacao_autocorrecao(redacao_id: str, conceito: list[str] = Form([]),
+                         apresentacao: str = Form("0"), ne: str = Form("")):
+    """A minha correcao pelo padrao de resposta (PRF-95, O-13): a mesma conta
+    do edital, ao lado da nota da IA e nunca misturada a ela."""
+    conceitos = [converter_valor(c) for c in conceito]
+    erros = converter_valor(ne)
+    da_apresentacao = converter_valor(apresentacao or "0")
+    if None in conceitos or erros is None or int(erros) != erros or da_apresentacao is None:
+        return HTMLResponse("<p>Não gravei: um conceito para cada quesito, a apresentação "
+                            "e o número de erros (inteiro).</p>", status_code=400)
+    try:
+        conta = servico.redacao.autocorrigir(redacao_id, conceitos, da_apresentacao, int(erros))
+    except servico.redacao.regras_da_redacao.RespostaInvalida as erro:
+        return HTMLResponse(f"<p>Não gravei: {escape(str(erro))}</p>", status_code=400)
+    if conta is None:
+        raise HTTPException(status_code=404)
+    return RedirectResponse(f"/redacao/{redacao_id}#autocorrecao", status_code=303)
 
 
 @app.get("/hoje", response_class=HTMLResponse)
@@ -1910,6 +1963,8 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
             # dia de hoje - a fila e de hoje, e montar custa meio segundo.
             "revisar_hoje": (servico.estudo.revisar_hoje(plano=tela.plano, hoje=tela.data)
                              if tela.e_hoje and tela.plano else None),
+            # O vigia do edital (PRF-95): quando conferi as paginas oficiais.
+            "vigia": servico.vigia.situacao() if tela.e_hoje else None,
             # A revisao por item (PRF-93): o que errei, deixei em branco ou
             # chutei, no dia de revisar. Sem a reserva das rodadas que medem.
             "revisao_por_item": (servico.revisao_por_item.resumo(
@@ -2763,6 +2818,14 @@ def acompanhando(request: Request, recado: str = ""):
             "rotulo_situacao": SITUACAO_LEGIVEL,
         },
     )
+
+
+@app.post("/vigia/verificar")
+def vigia_verificar():
+    """[Verificar agora] do vigia do edital (PRF-95, O-10): confere as
+    paginas oficiais do `vigia.yml` e volta para a Hoje, que diz o que mudou."""
+    servico.vigia.verificar()
+    return RedirectResponse("/hoje#vigia", status_code=303)
 
 
 @app.post("/acompanhando/verificar")

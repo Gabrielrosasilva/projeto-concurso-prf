@@ -54,6 +54,57 @@
   {% set minima = e.nota_minima or 10 %}
   {# O fator gravado na correcao (PRF-37); a correcao antiga, sem ele, era 1. #}
   {% set fator = (n.fator or 1)|float %}
+
+  {# PRF-95 (O-13): a autocorrecao pelo padrao de resposta, ANTES da nota da
+     IA - corrigir o proprio texto depois de ver a nota dela e so concordar.
+     A conta e do servico (`servico.redacao.autocorrigir`); as duas notas ficam
+     lado a lado, nunca misturadas: a IA nao foi validada como corretora do
+     Cebraspe, e eu tambem nao sou a banca. #}
+  {% if quesitos_da_autocorrecao %}
+  <section class="ds-cartao" id="autocorrecao">
+    <h2 class="ds-cartao__titulo">A sua correção, pelo padrão de resposta</h2>
+    {% if comparacao %}
+      {% set c = comparacao %}
+      <p>Sua nota: <b>{{ '%.2f'|format(c.minha)|replace('.', ',') }}</b> · a da correção {{ selo('ia', curto=True) }}:
+        <b>{{ '%.2f'|format(c.da_ia)|replace('.', ',') }}</b>
+        ({% if c.diferenca > 0 %}você deu {{ '%.2f'|format(c.diferenca)|replace('.', ',') }} a mais{% elif c.diferenca < 0 %}você deu {{ '%.2f'|format(-c.diferenca)|replace('.', ',') }} a menos{% else %}iguais{% endif %}).</p>
+      <p>A nota provável está <b>entre {{ '%.2f'|format(c.faixa[0])|replace('.', ',') }} e {{ '%.2f'|format(c.faixa[1])|replace('.', ',') }}</b>:
+        nenhuma das duas é a da banca.
+        {% if c.ne_meu != c.ne_da_ia %}Você contou {{ c.ne_meu }} erro(s) de português; a IA listou {{ c.ne_da_ia }} — compare com a lista abaixo.{% endif %}</p>
+      {% if c.abaixo_do_minimo %}<p class="ds-alerta">A faixa passa abaixo de {{ minima }}: na prova, eliminaria. Reescreva o parágrafo mais fraco antes da próxima.</p>{% endif %}
+      <p class="conta">Sua conta: NC {{ '%g'|format(r.autocorrecao.nc) }} − {% if fator != 1 %}{{ fator|int }} × {% endif %}NE {{ r.autocorrecao.ne }} ÷ TL {{ r.autocorrecao.tl }} = {{ '%.2f'|format(r.autocorrecao.bruta) }}{% if r.autocorrecao.desconto %} − {{ '%.2f'|format(r.autocorrecao.desconto) }} das linhas{% endif %}</p>
+    {% else %}
+      <p class="dica">Corrija <b>antes</b> de ler a correção da IA abaixo. Para cada quesito do padrão de resposta,
+        dê o conceito de 0 a {{ e.conceito_maximo or 3 }}; depois conte os erros de português
+        ({{ TIPOS_DE_ERRO | join(', ') }}). A conta é a do edital, a mesma da IA.</p>
+    {% endif %}
+    <details {{ '' if comparacao else 'open' }}>
+      <summary>{% if comparacao %}Corrigir de novo{% else %}Os quesitos{% endif %}</summary>
+      <form method="post" action="/redacao/{{ r.id }}/autocorrecao">
+        {% set dados = (r.autocorrecao or {}).get('conceitos') or [] %}
+        {% for quesito, valor in quesitos_da_autocorrecao %}
+          {% set gravado = dados[loop.index0] if dados|length > loop.index0 else none %}
+          <label class="ds-campo">{{ quesito }} <span class="dica">(vale {{ '%.2f'|format(valor)|replace('.', ',') }} pontos)</span>
+            <select name="conceito">
+              {% for nivel in range(0, (e.conceito_maximo or 3)|int + 1) %}
+                <option value="{{ nivel }}" {{ 'selected' if gravado is not none and gravado == nivel }}>{{ nivel }}</option>
+              {% endfor %}
+            </select>
+          </label>
+        {% endfor %}
+        {% if e.apresentacao_maxima %}
+          <label class="ds-campo">Apresentação e estrutura textual (0 a {{ e.apresentacao_maxima }})
+            <input type="number" name="apresentacao" min="0" max="{{ e.apresentacao_maxima }}" step="0.25" value="{{ r.autocorrecao.apresentacao if r.autocorrecao else 0 }}">
+          </label>
+        {% endif %}
+        <label class="ds-campo">Erros de português que você achou (NE)
+          <input type="number" name="ne" min="0" step="1" value="{{ r.autocorrecao.ne if r.autocorrecao else '' }}" required>
+        </label>
+        <button class="ds-botao" type="submit">Calcular a minha nota</button>
+      </form>
+    </details>
+  </section>
+  {% endif %}
   <section class="ds-cartao">
     <h2 class="ds-cartao__titulo">Nota final</h2>
     <p class="nota-final">{{ '%.2f'|format(n.final)|replace('.', ',') }}</p>

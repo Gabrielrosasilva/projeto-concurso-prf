@@ -482,3 +482,76 @@ def ideias_pela_api(tema: str, data: date, sessao=None) -> dict:
     dados["ideias"].append(registro)
     gravar(dados)
     return registro
+
+
+# --- a autocorrecao (PRF-95, auditoria de 29/11/2026, O-13) -----------------
+#
+# A correcao da IA nunca foi validada como corretora do Cebraspe: o numero que
+# ela da e uma estimativa. A autocorrecao e eu corrigindo o meu texto pelo
+# padrao de resposta (os quesitos do tema), com a MESMA conta do edital. As
+# duas notas ficam lado a lado, nunca misturadas: a distancia entre elas e a
+# faixa em que a nota provavelmente esta, e o quanto eu ainda nao enxergo no
+# meu proprio texto (Graham & Perin 2007: planejar, revisar e editar).
+
+
+def quesitos_da_autocorrecao(registro: dict) -> list[tuple[str, float]]:
+    """(quesito, quanto vale em pontos): os do tema no redacao.yml; sem eles,
+    os quesitos que a correcao por conceitos trouxe. [] = sem padrao."""
+    dados = regras_da_redacao.carregar()
+    regras = dados.get("regras_do_edital") or {}
+    tema = str(registro.get("tema") or "")
+    quesitos = regras_da_redacao.quesitos_do_tema(tema, dados.get("temas") or [])
+    if not quesitos and registro.get("por_conceitos"):
+        quesitos = [str(c.get("criterio") or "") for c in registro.get("criterios") or []]
+    valores = regras_da_redacao.valores_dos_quesitos(len(quesitos), regras, _valores(tema))
+    return list(zip(quesitos, valores))
+
+
+def autocorrigir(redacao_id: str, conceitos: list[float], apresentacao: float, ne: int,
+                 quando: datetime | None = None) -> dict | None:
+    """Grava a minha correcao pelo padrao de resposta e devolve a conta. None
+    se a redacao nao existe. Conceito fora da escala e recusado: aproximar
+    seria corrigir por mim."""
+    dados = ler()
+    registro = next((r for r in dados["redacoes"] if r.get("id") == redacao_id), None)
+    if registro is None:
+        return None
+    regras = regras_da_redacao.carregar().get("regras_do_edital") or {}
+    quesitos = quesitos_da_autocorrecao(registro)
+    if not quesitos or len(conceitos) != len(quesitos):
+        raise regras_da_redacao.RespostaInvalida("um conceito para cada quesito do tema")
+    maximo = float(regras.get("conceito_maximo", 3))
+    teto_da_apresentacao = float(regras.get("apresentacao_maxima", 0))
+    if any(not 0 <= c <= maximo for c in conceitos):
+        raise regras_da_redacao.RespostaInvalida(f"o conceito vai de 0 a {maximo:g}")
+    if not 0 <= apresentacao <= teto_da_apresentacao or ne < 0:
+        raise regras_da_redacao.RespostaInvalida("apresentação ou número de erros fora da escala")
+    nc = regras_da_redacao.nc_pelos_conceitos(
+        conceitos, regras, _valores(str(registro.get("tema") or "")), apresentacao)
+    conta = regras_da_redacao.nota(nc, ne, int(registro.get("linhas") or 0), regras)
+    registro["autocorrecao"] = {
+        "conceitos": conceitos, "apresentacao": apresentacao, "ne": conta.ne,
+        "nc": conta.nc, "tl": conta.tl, "bruta": conta.bruta, "desconto": conta.desconto,
+        "final": conta.final, "aprovada": conta.aprovada,
+        "criado_em": (quando or agora()).isoformat()}
+    gravar(dados)
+    return registro["autocorrecao"]
+
+
+def comparacao(registro: dict) -> dict | None:
+    """A minha nota e a da IA lado a lado (O-13). None sem autocorrecao.
+
+    `faixa` vai da menor a maior das duas; `abaixo_do_minimo` diz se a faixa
+    passa abaixo da nota minima (na prova, eliminaria)."""
+    minha = registro.get("autocorrecao")
+    if not minha:
+        return None
+    regras = regras_da_redacao.carregar().get("regras_do_edital") or {}
+    da_ia = float((registro.get("nota") or {}).get("final") or 0)
+    final = float(minha["final"])
+    menor, maior = min(final, da_ia), max(final, da_ia)
+    return {"minha": final, "da_ia": da_ia, "diferenca": round(final - da_ia, 2),
+            "faixa": (menor, maior),
+            "abaixo_do_minimo": menor < float(regras.get("nota_minima", 10)),
+            "ne_da_ia": int((registro.get("nota") or {}).get("ne") or 0),
+            "ne_meu": int(minha["ne"])}

@@ -51,3 +51,7 @@ data/preparacao_fisica.json
 # As discursivas da PRF como cairam (textos motivadores e comando do caderno do
 # Cebraspe): texto de prova de terceiros, so nesta maquina (regra 5, PRF-69).
 data/propostas_da_prf.json
+
+# O estado do vigia do edital (PRF-95): o resumo do texto de cada pagina e a
+# ultima verificacao. Muda a cada clique e se refaz sozinho: so nesta maquina.
+data/vigia.json

@@ -513,6 +513,10 @@ def importar_geradas(caminho: Path | None = None) -> int:
                 # e a unica outra coisa que a linha do arquivo pode trazer.
                 if linha.get("conteudo") and not ja.conteudo:
                     ja.conteudo = linha["conteudo"]
+                # A conferencia na lei (PRF-95) tambem: so preenche o vazio.
+                if linha.get("conferida_na_lei_em") and ja.conferida_na_lei_em is None:
+                    ja.conferida_na_lei_em = _desserializar(
+                        "conferida_na_lei_em", linha["conferida_na_lei_em"], DATAS_DE_GERADA)
                 # O nivel tambem chega depois (decisao 151): a classificacao
                 # das antigas feita em outra maquina. So preenche o vazio.
                 if not ja.nivel:

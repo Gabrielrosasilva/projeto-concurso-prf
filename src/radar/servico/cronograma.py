@@ -984,7 +984,8 @@ def frase_da_semana(plano, metas: dict[date, str], data: date, hoje: date,
     None, e a frase some.
     """
     gravado = plano.dia(data)
-    if gravado is None or nivel is None:
+    # O dia do ciclo continuo nao tem semana do plano para subir (PRF-95).
+    if gravado is None or nivel is None or gravado.continuo:
         return None
     dias = [d for d in plano.dias if d.semana == gravado.semana]
     if min(d.data for d in dias) > hoje:
@@ -1113,7 +1114,10 @@ def tela_do_dia(data: date | None = None, caminho=None) -> TelaDoDia:
         tela.estado = "antes"
         tela.outro_dia, _ = _montado(plano, plano.inicio, metas)
         return tela
-    if data > plano.fim:
+    # Depois do fim, o ciclo continuo (PRF-95): so "o plano terminou" quando
+    # ele esta desligado, ou depois da prova. Domingo cai no ramo de baixo.
+    if data > plano.fim and (not plano.continuo or (plano.data_da_prova is not None
+                                                     and data >= plano.data_da_prova)):
         tela.estado = "depois"
         return tela
     if data.weekday() == plano_de_estudo.DOMINGO:
