@@ -32,6 +32,19 @@ class Lei:
     #: O que eu preciso saber ANTES de abrir: lei revogada, data divergente.
     #: None quando nao ha ressalva nenhuma.
     nota: str | None = None
+    #: Quando a nota so vale para certos itens (PRF-96, auditoria P-60): os
+    #: pedacos de palavra que o item precisa ter ("apreens"). Vazio = sempre.
+    nota_quando: tuple[str, ...] = ()
+
+    def nota_do_item(self, texto: str) -> str | None:
+        """A nota, se ela vale para este item: a do art. 256 do CTB aparecia
+        em toda explicacao de Transito, ate na de bicicleta."""
+        if not self.nota:
+            return None
+        if not self.nota_quando:
+            return self.nota
+        texto = normalizar(texto or "")
+        return self.nota if any(normalizar(termo) in texto for termo in self.nota_quando) else None
 
 
 @cache
@@ -87,6 +100,7 @@ def _como_lei(item: dict | None) -> Lei | None:
         titulo=item.get("lei") or item["url"],
         url=item["url"],
         nota=item.get("nota") or None,
+        nota_quando=tuple(str(x) for x in item.get("nota_quando") or ()),
     )
 
 

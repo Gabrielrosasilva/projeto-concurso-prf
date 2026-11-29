@@ -1,8 +1,9 @@
 # A ordem de prioridade das matérias - PRF
 
 Etapa 1, 24/11/2026. O edital (docs/edital.md) só dá o número de itens de cada
-**bloco**; quanto cada matéria pesou de verdade sai das duas provas da PRF que
-temos, as duas do Cebraspe. Todo item vale o mesmo (+1/-1), então o peso de
+**bloco**; quanto cada matéria pesou de verdade sai das provas da PRF de 2021 e
+2019, as duas do Cebraspe (a de 2013 entrou no alvo depois, na PRF-68, e não está
+nesta tabela). Todo item vale o mesmo (+1/-1), então o peso de
 uma matéria é o número de itens dela.
 
 **A regra:** (1) itens na prova de 2021, a do edital que vale; (2) no empate,
@@ -50,8 +51,8 @@ começa e termina, lendo os PDFs oficiais. A classificação é do Claude Code
 
 **Prova de 2021** (`PRF/cebraspe_prf_2021_policial_prova_lingua_inglesa.pdf`,
 itens 1 a 8, e `..._prova_itens_9_120.pdf`):
-- Língua Estrangeira: 1-8. O caderno do acervo é o de inglês; o de espanhol
-  não está nele.
+- Língua Estrangeira: 1-8. Os dois cadernos estão no acervo: o de inglês e o de
+  espanhol (PRF-24).
 - Língua Portuguesa: 9-26 (22-26 do Manual de Redação da Presidência).
 - Raciocínio Lógico-Matemático: 27-32.
 - Informática: 33-39.

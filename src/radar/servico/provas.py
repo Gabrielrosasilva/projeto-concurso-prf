@@ -27,8 +27,9 @@ import yaml
 from sqlalchemy import func, select
 
 from radar import alvo as alvos
+from radar.util import gravar_texto
 from radar import assuntos as classificador_de_assunto
-from radar import config
+from radar import cache, config
 from radar import edital_ieses, macetes, substituta
 from radar import gabarito as gabarito_oficial
 from radar import provas as arquivos_de_prova
@@ -206,7 +207,7 @@ def gravar_lidos_por_conteudo(lidos: dict[str, dict]) -> None:
     # arquivo por um instante. Mais duas tentativas, e so entao desiste.
     for tentativa in range(3):
         try:
-            caminho.write_text(corpo, encoding="utf-8")
+            gravar_texto(caminho, corpo, encoding="utf-8")
             return
         except OSError:
             if tentativa == 2:
@@ -464,12 +465,19 @@ def url_do_gabarito(prova: dict) -> str | None:
 def carregar_provas_de_outras_bancas(caminho: Path | None = None) -> list[dict]:
     """A lista do `config/provas_de_outras_bancas.yml`, so das bancas que o
     radar sabe ler."""
-    arquivo = caminho or (config.diretorio_config() / "provas_de_outras_bancas.yml")
-    if not Path(arquivo).exists():
+    arquivo = Path(caminho or (config.diretorio_config() / "provas_de_outras_bancas.yml"))
+    if not arquivo.exists():
         return []
-    dados = yaml.safe_load(Path(arquivo).read_text(encoding="utf-8")) or {}
-    return [p for p in (dados.get("provas") or [])
-            if p.get("caderno") and (p.get("banca") or "").upper() in LEITORES_DE_OUTRAS_BANCAS]
+
+    def ler() -> list[dict]:
+        dados = yaml.safe_load(arquivo.read_text(encoding="utf-8")) or {}
+        return [p for p in (dados.get("provas") or [])
+                if p.get("caderno") and (p.get("banca") or "").upper() in LEITORES_DE_OUTRAS_BANCAS]
+
+    # PRF-96 (auditoria P-35): 188 KB de YAML, interpretados 4 vezes a cada
+    # abertura da Hoje (1,7 s). Agora so quando o arquivo muda; a lista volta
+    # copiada, para ninguem mexer na guardada.
+    return list(cache.do_arquivo(arquivo, ler, nome="provas_de_outras_bancas"))
 
 
 #: Quantas vezes tentar o PDF que veio cortado ou que falhou.

@@ -14,6 +14,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from radar import amostra, cache, config, fichas, incidencia, leis, prioridade
+from radar.util import gravar_texto
 from radar import conteudos as arvore
 from radar import cronograma as plano_de_estudo
 from radar.db import criar_tabelas, sessao
@@ -43,7 +44,7 @@ def gravar(escritas: list[fichas.FichaEscrita], caminho: Path | None = None) -> 
     destino = caminho or caminho_do_arquivo()
     destino.parent.mkdir(parents=True, exist_ok=True)
     ordenadas = sorted(escritas, key=lambda e: (e.materia, e.chave))
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps([e.para_dict() for e in ordenadas], ensure_ascii=False, indent=2)
         + "\n", encoding="utf-8")
     return destino
@@ -721,7 +722,7 @@ def carregar_glossario(caminho: Path | None = None) -> list[dict]:
 def gravar_glossario(termos: list[dict], caminho: Path | None = None) -> Path:
     destino = caminho or caminho_do_glossario()
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps(termos, ensure_ascii=False, indent=2) + "\n",
+    gravar_texto(destino, json.dumps(termos, ensure_ascii=False, indent=2) + "\n",
                        encoding="utf-8")
     return destino
 

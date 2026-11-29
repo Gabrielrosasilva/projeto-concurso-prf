@@ -188,6 +188,9 @@ materias:
       231, VI, 234, 238, 239 e 253 ainda trazem a apreensão na penalidade.
       Regra deste radar: o item sobre o artigo responde pela letra do artigo;
       o item sobre o rol de penalidades responde pelo art. 256, sem a apreensão
+    # PRF-96 (auditoria P-60): a nota so aparece na explicacao do item que
+    # fala de apreensao; antes ela saia em toda questao de Transito.
+    nota_quando: [apreens]
 
   - materia: Legislacao Institucional
     assuntos:

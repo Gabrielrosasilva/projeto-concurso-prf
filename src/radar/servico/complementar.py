@@ -24,6 +24,7 @@ import yaml
 from sqlalchemy import select
 
 from radar import complementar, config
+from radar.util import gravar_texto
 from radar import conteudos as arvore
 from radar import provas as arquivos_de_prova
 from radar.db import criar_tabelas, sessao
@@ -241,7 +242,7 @@ def aplicar(hoje: date | None = None,
         "sairam": [r.prova_url for r in registros
                    if not r.aceita and antes.get(r.prova_url, {}).get("aceita")],
     }
-    caminho_do_registro().write_text(
+    gravar_texto(caminho_do_registro(),
         json.dumps({"provas": [asdict(r) for r in registros]},
                    ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return registros, mudanca

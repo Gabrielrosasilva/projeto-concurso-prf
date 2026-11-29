@@ -33,6 +33,7 @@ from urllib.parse import urljoin, urlparse
 from bs4 import BeautifulSoup
 
 from radar import config
+from radar.util import gravar_texto
 
 log = logging.getLogger(__name__)
 
@@ -345,7 +346,7 @@ def gravar_manifesto(registros: list[dict]) -> int:
     caminho = caminho_do_manifesto()
     caminho.parent.mkdir(parents=True, exist_ok=True)
     ordenados = sorted(registros, key=lambda r: (r.get("url") or ""))
-    caminho.write_text(
+    gravar_texto(caminho,
         json.dumps(ordenados, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )

@@ -36,7 +36,7 @@ from radar.db import criar_tabelas, sessao
 from radar.models import Classificacao
 from radar.origem import IA, OFICIAL
 from radar.questoes_certo_errado import e_certo_errado
-from radar.util import fuso_local
+from radar.util import fuso_local, gravar_texto
 
 #: O gabarito do Certo/Errado por extenso, como o painel o diz.
 POR_EXTENSO = {"c": "CERTO", "e": "ERRADO"}
@@ -164,7 +164,7 @@ def rechavear(trocas_de_chave: dict[str, set[str]], trocas_de_impressao: dict[st
         # A mesma ordem e o mesmo formato da importacao (manual._importar_explicacoes):
         # o diff do arquivo versionado mostra so o que mudou.
         linhas.sort(key=lambda e: (e.get("impressao") or "", e.get("chave") or ""))
-        origem.write_text(json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        gravar_texto(origem, json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                           encoding="utf-8")
     return levadas
 
@@ -255,6 +255,8 @@ class Painel:
     dispositivo: str | None = None
     pegadinha: str | None = None
     lei: leis.Lei | None = None
+    #: A nota da lei so quando vale para este item (PRF-96, P-60).
+    nota_da_lei: str | None = None
     mudancas: list = field(default_factory=list)
     #: A questao escrita por IA (PRF-48): o mesmo painel, mas o gabarito, o
     #: no e o artigo sao os que a IA deu - nada conferido pela banca.
@@ -319,6 +321,9 @@ def painel(questao, explicacoes=None) -> Painel:
             p.item_do_edital = (classificacao["item_do_edital"] or "").strip() or None
             p.dispositivo = (classificacao["dispositivo"] or "").strip() or None
             p.pegadinha = (classificacao["pegadinha"] or "").strip() or None
+    if p.lei:
+        p.nota_da_lei = p.lei.nota_do_item(" ".join(
+            [questao.enunciado or "", *alternativas.values(), p.dispositivo or ""]))
     return p
 
 
@@ -345,10 +350,13 @@ def painel_da_gerada(questao) -> Painel:
             pegadinha=(getattr(questao, "pegadinha", None) or "").strip() or None,
             como_ficaria_certo=(getattr(questao, "como_ficaria_certo", None) or "").strip()
             or None)
+    lei = leis.do_assunto(questao.materia, getattr(questao, "assunto", None))
     return Painel(
         certo_errado=ce, gabarito=POR_EXTENSO.get(letra) if ce else (letra or None),
         origem_do_gabarito=IA, explicacao=explicacao,
         no=getattr(questao, "conteudo", None) or None, dispositivo=artigo,
-        lei=leis.do_assunto(questao.materia, getattr(questao, "assunto", None)),
+        lei=lei,
+        nota_da_lei=lei.nota_do_item(" ".join(
+            [questao.enunciado or "", *alternativas.values(), artigo or ""])) if lei else None,
         gerada=True,
         procedencia_das_partes=getattr(questao, "partes_procedencia", None) or None)

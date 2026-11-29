@@ -34,7 +34,7 @@ from radar.origem import FRASE_SEM_EVIDENCIA, IA
 from radar.questoes import chave_da_questao, impressao_de
 from radar.regioes import normalizar
 from radar.servico import geradas
-from radar.util import fuso_local
+from radar.util import fuso_local, gravar_texto
 
 TIPOS = ("questoes", "macetes", "explicacoes", "classificacao", "fichas", "associados",
          "resumos", "novidades", "traducoes", "redacao_correcao", "redacao_ideias",
@@ -2233,7 +2233,7 @@ def _importar_classificacao(lote: dict, respostas: list[dict], modelo: str) -> d
 def salvar_pedido(lote: dict, caminho: Path | None = None) -> Path:
     destino = caminho or caminho_do_pedido()
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(lote, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     return destino
@@ -2519,7 +2519,7 @@ def gravar_macetes(novos: list[dict], caminho: Path | None = None) -> int:
 
     existentes.sort(key=lambda m: (m.get("materia") or "", m.get("criado_em") or ""))
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(existentes, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -2683,7 +2683,7 @@ def _importar_explicacoes(lote: dict, respostas: list[dict], modelo: str) -> dic
     if gravadas:
         existentes.sort(key=lambda e: (e.get("impressao") or "", e.get("chave") or ""))
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(
+        gravar_texto(destino,
             json.dumps(existentes, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )

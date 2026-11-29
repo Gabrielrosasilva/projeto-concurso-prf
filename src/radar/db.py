@@ -98,12 +98,18 @@ def criar_tabelas() -> None:
     if _esquema_conferido:
         return
     Base.metadata.create_all(engine)
-    _adicionar_colunas_novas(engine)
+    _adicionar_colunas_novas(engine, copiar_antes=True)
     _esquema_conferido = True
 
 
-def _adicionar_colunas_novas(engine: Engine) -> None:
+def _adicionar_colunas_novas(engine: Engine, copiar_antes: bool = False) -> None:
     """Cria no banco as colunas que o modelo ganhou desde a ultima vez.
+
+    Coluna nova vem com passo novo no `migracoes.py`, que copia o banco antes
+    e so depois chama isto. Mas a coluna que entrar no modelo SEM passo novo
+    cairia aqui, no `criar_tabelas`, sem copia nenhuma (auditoria P-57): com
+    `copiar_antes`, o banco e copiado para `data/copias/` antes do primeiro
+    ALTER TABLE (PRF-96).
 
     Por que isto existe: o projeto nao usa Alembic, e sem isto toda coluna
     nova exigia apagar data/radar.db na mao depois de um `git pull`. Quem
@@ -125,6 +131,13 @@ def _adicionar_colunas_novas(engine: Engine) -> None:
         faltando = [c for c in tabela.columns if c.name not in existentes]
         if not faltando:
             continue
+        if copiar_antes:
+            from radar import migracoes
+
+            if migracoes._arquivo_do_banco() is not None:
+                copia = migracoes.copiar_banco("antes-de-coluna-nova")
+                log.warning("Coluna nova sem passo no migracoes.py: cópia de antes em %s", copia)
+            copiar_antes = False        # uma copia so, mesmo com varias tabelas
 
         with engine.begin() as conexao:
             for coluna in faltando:

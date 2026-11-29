@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from radar import config, taf
+from radar.util import gravar_texto, ler_json
 
 TIPOS_DE_TESTE = ("simulado", "treino")
 
@@ -41,10 +42,9 @@ def caminho() -> Path:
 
 
 def ler() -> dict:
-    arquivo = caminho()
-    dados = {}
-    if arquivo.exists():
-        dados = json.loads(arquivo.read_text(encoding="utf-8")) or {}
+    # Estragado, o arquivo e guardado ao lado e a aba abre vazia (PRF-96, P-36):
+    # antes, o JSON cortado derrubava a /taf com erro 500.
+    dados = ler_json(caminho(), {})
     dados.setdefault("situacao", {})
     dados.setdefault("testes", [])
     dados.setdefault("treinos", [])
@@ -54,7 +54,7 @@ def ler() -> dict:
 def _gravar(dados: dict) -> None:
     arquivo = caminho()
     arquivo.parent.mkdir(parents=True, exist_ok=True)
-    arquivo.write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
+    gravar_texto(arquivo, json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
                        encoding="utf-8")
 
 

@@ -20,6 +20,7 @@ from typing import Any
 from sqlalchemy import select
 
 from radar import config
+from radar.util import gravar_texto, ler_json
 from radar.db import criar_tabelas, sessao
 from radar.questoes import chave_da_questao
 from radar.models import (
@@ -108,7 +109,7 @@ def exportar(caminho: Path | None = None) -> int:
         ]
 
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -209,7 +210,7 @@ def exportar_eventos(caminho: Path | None = None) -> int:
         ]
 
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -322,7 +323,7 @@ def exportar_assuntos(caminho: Path | None = None) -> int:
 
     linhas = list(por_enunciado.values())
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -466,7 +467,7 @@ def exportar_geradas(caminho: Path | None = None) -> int:
         ]
 
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -645,17 +646,16 @@ def exportar_simulados(caminho: Path | None = None) -> int:
                 "respostas": [_resposta_como_linha(r, s) for r in respostas],
             }
 
-    ja_no_arquivo = {}
-    if destino.exists():
-        for linha in json.loads(destino.read_text(encoding="utf-8")) or []:
-            ja_no_arquivo[linha["criado_em"]] = linha
+    # Estragado, o espelho e guardado ao lado e refeito do banco (PRF-96, P-36):
+    # antes, o JSON cortado fazia todo "encerrar" dar erro 500.
+    ja_no_arquivo = {linha["criado_em"]: linha for linha in ler_json(destino, [])}
 
     # O banco manda no que ele tem; o arquivo guarda o que o banco nao tem.
     juntos = {**ja_no_arquivo, **do_banco}
     linhas = [juntos[chave] for chave in sorted(juntos)]
 
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
@@ -798,7 +798,7 @@ def esquecer_simulados(criados_em: list, caminho: Path | None = None) -> int:
     linhas = json.loads(origem.read_text(encoding="utf-8")) or []
     ficam = [linha for linha in linhas if linha.get("criado_em") not in chaves]
     if len(ficam) != len(linhas):
-        origem.write_text(
+        gravar_texto(origem,
             json.dumps(ficam, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )
@@ -843,7 +843,7 @@ def _ler_registros(origem: Path) -> list[dict]:
 
 def _gravar_registros(destino: Path, linhas: list[dict]) -> None:
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(
+    gravar_texto(destino,
         json.dumps(linhas, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )

@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlencode, urlparse
 
 from fastapi import FastAPI, Form, Query, Request
-from fastapi.exceptions import HTTPException
+from fastapi.exceptions import HTTPException, RequestValidationError
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from markupsafe import Markup
 
@@ -1169,6 +1169,7 @@ RECADOS_DAS_GERADAS = {
         "Marcada como errada. Ela saiu do sorteio para sempre, e as respostas "
         "dela saíram da conta do meu acerto."
     ),
+    "nao_achei": "Não achei essa questão gerada: nada foi marcado.",
     "nada_no_no": (
         "Não há questão gerada para treinar neste conteúdo. Escolha outro, ou "
         "gere pelo nó na ficha do tema."
@@ -1445,7 +1446,9 @@ def geradas_errada(questao_id: int, voltar: str = Form("/geradas"), motivo: str 
     Volta para onde eu estava. No meio de uma rodada isso e a proxima questao,
     porque as respostas da rejeitada saem junto - e a rodada anda.
     """
-    servico.geradas.rejeitar(questao_id, motivo=motivo or None)
+    if not servico.geradas.rejeitar(questao_id, motivo=motivo or None):
+        # PRF-96 (P-59): a questao que nao existe nao responde "Marcada como errada".
+        return RedirectResponse("/geradas?recado=nao_achei", status_code=303)
     # So caminho deste site: "//outro.site" comeca com barra (PRF-92, P-55).
     destino = _volta_interna(voltar)
     if destino != voltar:
@@ -1517,6 +1520,7 @@ RECADOS_DO_TAF = {
     "teste": "Teste gravado.",
     "treino": "Treino gravado.",
     "apagado": "Apagado.",
+    "nada_apagado": "Não achei esse registro: nada foi apagado.",
 }
 
 
@@ -1695,8 +1699,10 @@ def taf_treino(request: Request, data: str = Form(""), o_que: str = Form(""),
 def taf_apagar(qual: str = Form(""), ident: int = Form(0)):
     if qual not in ("testes", "treinos"):
         raise HTTPException(status_code=400, detail="Nada para apagar.")
-    servico.preparacao_fisica.apagar(qual, ident)
-    return RedirectResponse("/taf?recado=apagado", status_code=303)
+    # PRF-96 (P-59): o registro que nao existe nao responde "Apagado".
+    achou = servico.preparacao_fisica.apagar(qual, ident)
+    return RedirectResponse(f"/taf?recado={'apagado' if achou else 'nada_apagado'}",
+                            status_code=303)
 
 
 # --- a aba Redacao (copia PMSC, decisao PMSC-5) -----------------------------
@@ -2683,7 +2689,9 @@ def analises_conferencia(request: Request, materia: str = "", abertas: str = "",
                  "amostra": bool(amostra) and recorte == "complementar",
                  "associados": bool(associados) and recorte == "alvo",
                  "parte": tela.parte if recorte == "lote" else "",
-                 "aviso": aviso},
+                 "aviso": aviso,
+                 # As classificacoes sem questao (PRF-96, P-40): antes sumiam calado.
+                 "orfas": servico.classificacoes.orfas()},
     )
 
 
@@ -3289,6 +3297,18 @@ def _codigo_mudou_depois_de_subir() -> bool:
     return any(
         arquivo.stat().st_mtime > SUBIU_EM for arquivo in raiz.rglob("*.py")
     )
+
+
+@app.exception_handler(RequestValidationError)
+def parametro_invalido(request: Request, excecao: RequestValidationError):
+    """O endereco ou o formulario com um valor que nao serve (/simulado/abc)
+    respondia JSON cru com 422 (PRF-96, auditoria P-59). No endereco, e uma
+    pagina que nao existe: a mesma tela do 404. No formulario, o recado."""
+    if request.method == "GET":
+        return pagina_nao_encontrada(request, HTTPException(status_code=404))
+    campos = ", ".join(str(erro.get("loc", ["?"])[-1]) for erro in excecao.errors())
+    return HTMLResponse(f"<p>Não gravei: o campo {escape(campos)} veio com um valor que não serve. "
+                        "Volte e confira.</p>", status_code=400)
 
 
 @app.exception_handler(404)

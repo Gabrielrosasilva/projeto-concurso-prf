@@ -28,6 +28,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from radar import config
+from radar.util import gravar_texto
 from radar import conteudos as arvore
 from radar.db import criar_tabelas, sessao
 from radar.models import Classificacao, Conteudo, QuestaoDeProva, agora
@@ -542,6 +543,39 @@ def conferir(chave: str, *, corrigir_para: str | None = None,
         linha.conferida_em = quando
         linha.conferida_por = None
     return linha
+
+
+@dataclass(frozen=True)
+class Orfa:
+    """Uma classificacao cuja chave nao bate com nenhuma questao do acervo."""
+
+    chave: str
+    conteudo: str
+    principal: bool
+    conferida: bool
+    procedencia: str
+
+
+def orfas() -> list[Orfa]:
+    """As classificacoes que apontam para um texto de questao que nao existe
+    mais (PRF-96, auditoria P-40): o caderno foi relido e o texto mudou sem o
+    `rechavear`, ou a questao saiu do banco. Elas nao contam em nada - a
+    incidencia e o treino vao pela questao -, mas somem sem aviso, inclusive
+    as que eu conferi. Na ordem do no. Sem o trecho e o dispositivo: eles
+    entregariam a pista da questao nova, que e a mesma (decisao 148).
+
+    A chave nao vira coluna do banco: ela ja fica em memoria (`impressao_de`
+    e guardada; 10 mil chaves em ~20 ms depois da primeira), e a coluna seria
+    mais uma coisa a manter em dia em toda escrita de questao.
+    """
+    criar_tabelas()
+    with sessao() as s:
+        existentes = {chave_de(q) for q in s.scalars(select(QuestaoDeProva))}
+        return sorted(
+            (Orfa(c.chave, c.conteudo, c.principal, c.conferida_em is not None,
+                  c.procedencia)
+             for c in s.scalars(select(Classificacao)) if c.chave not in existentes),
+            key=lambda o: (o.conteudo, o.chave))
 
 
 #: Quem confere na reanalise as cegas (decisao 104).
@@ -1227,7 +1261,7 @@ def exportar(caminho: Path | None = None) -> int:
             select(Classificacao).order_by(Classificacao.chave,
                                            Classificacao.conteudo))]
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps(linhas, ensure_ascii=False, indent=2,
+    gravar_texto(destino, json.dumps(linhas, ensure_ascii=False, indent=2,
                                   sort_keys=True) + "\n", encoding="utf-8")
     return len(linhas)
 

@@ -205,11 +205,18 @@ def test_subir_chama_o_radar_web_sem_janela_na_porta_pedida(pasta_de_dados, monk
     comando = guardado["comando"]
     assert comando[1:5] == ["-m", "radar.cli", "web", "--porta"]
     assert comando[5] == "8000"
-    # Decisao 184: o servidor em segundo plano escuta na rede, para o PC e o
-    # celular ao mesmo tempo; o firewall libera so a rede privada.
-    assert comando[comando.index("--host") + 1] == "0.0.0.0"
+    # PRF-96 (P-54): na PRF o padrao e so este PC; a rede, so com o --rede.
+    assert comando[comando.index("--host") + 1] == "127.0.0.1"
     # A saida vai para arquivo: sem janela, erro sem log e erro invisivel.
     assert automacao.caminho_do_log_da_web().exists()
+
+
+def test_subir_com_rede_escuta_em_todas_as_placas(pasta_de_dados, monkeypatch):
+    guardado = {}
+    monkeypatch.setattr(subprocess, "Popen",
+                        lambda comando, **resto: guardado.setdefault("c", comando) and PopenFalso(comando))
+    automacao.subir(porta=8000, rede=True)
+    assert guardado["c"][guardado["c"].index("--host") + 1] == "0.0.0.0"
 
 
 def test_no_ar_e_none_quando_nao_ha_arquivo(pasta_de_dados):
@@ -485,7 +492,7 @@ def test_subir_com_a_web_ja_no_ar_nao_sobe_outra(pasta_de_dados, monkeypatch):
         lambda: automacao.Servidor(4242, 8000, datetime(2026, 9, 27, 8, 30)),
     )
     subiu = []
-    monkeypatch.setattr(automacao, "subir", lambda porta: subiu.append(porta))
+    monkeypatch.setattr(automacao, "subir", lambda porta, rede=False: subiu.append(porta))
 
     resultado = _rodar("subir")
 
@@ -498,7 +505,7 @@ def test_subir_recusa_porta_ocupada_por_outro(pasta_de_dados, monkeypatch):
     monkeypatch.setattr(automacao, "no_ar", lambda: None)
     monkeypatch.setattr(cli, "porta_ocupada", lambda host, porta: True)
     subiu = []
-    monkeypatch.setattr(automacao, "subir", lambda porta: subiu.append(porta))
+    monkeypatch.setattr(automacao, "subir", lambda porta, rede=False: subiu.append(porta))
 
     resultado = _rodar("subir")
 
@@ -513,7 +520,7 @@ def test_subir_que_nao_responde_mostra_o_fim_do_log(pasta_de_dados, monkeypatch)
     monkeypatch.setattr(automacao, "no_ar", lambda: None)
     monkeypatch.setattr(cli, "porta_ocupada", lambda host, porta: False)
     monkeypatch.setattr(automacao, "subir",
-                        lambda porta: automacao.Servidor(4242, porta, datetime.now()))
+                        lambda porta, rede=False: automacao.Servidor(4242, porta, datetime.now()))
     monkeypatch.setattr(automacao, "esperar_subir", lambda servidor: False)
     monkeypatch.setattr(automacao, "fim_do_log_da_web",
                         lambda: ["ModuleNotFoundError: No module named 'uvicorn'"])
@@ -529,7 +536,7 @@ def test_subir_recusa_a_config_que_nao_e_a_da_prf(pasta_de_dados, monkeypatch):
     Policia Penal - e abriria com o cronograma e a banca errados, calado. Os
     testes rodam justamente com essa config."""
     subiu = []
-    monkeypatch.setattr(automacao, "subir", lambda porta: subiu.append(porta))
+    monkeypatch.setattr(automacao, "subir", lambda porta, rede=False: subiu.append(porta))
 
     resultado = _rodar("subir")
 

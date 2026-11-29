@@ -55,9 +55,12 @@ So abra o arquivo que a tarefa pede.
   `web/templates/` (Jinja) e `web/static/design.css` (o design system: as
   cores e os selos so la).
 - `config.py`: le `RADAR_CONFIG_DIR` (o `.env` aponta para `PRF/config/`; o
-  `radar subir` recusa outra). `automacao.py`: a porta (`PORTA_PADRAO`).
+  `radar subir` recusa outra). `automacao.py`: a porta (`PORTA_PADRAO`); o
+  `radar subir` escuta so neste PC, e `--rede` abre para o celular.
   `copia_de_seguranca.py`: o `radar guardar`, o .zip do que o git NAO tem
-  (banco, `PRF/`, `fontes/`, `leis/`, TAF).
+  (banco, `PRF/`, `fontes/`, `leis/`, TAF), e o `radar copias` (ficam 5).
+- Arquivo de `data/` se grava com `util.gravar_texto` (inteiro, de uma vez) e
+  se le com `util.ler_json` quando um arquivo cortado nao pode derrubar a tela.
 - `db.py`, `models.py`, `migracoes.py`: o banco SQLite (`data/radar.db`).
   **Mudanca de estrutura do banco vira passo novo em `migracoes.py`.**
 - `servico/` (um arquivo por assunto; escreva `servico.funcao(...)`):
@@ -95,7 +98,7 @@ So abra o arquivo que a tarefa pede.
   local, sem IA (`radar infracoes-do-ctb --gravar`, modo "da_lei").
 - `continuo.py`: o dia depois do fim do plano (ciclo continuo) e a reta final
   (`data_da_prova` no `cronograma.yml`). `monitor_de_leis.py`: `radar leis-conferir`.
-- `taf.py` + `config/taf.yml`: os pontos do TAF (edital 2021); a aba TAF (`/taf`) e o
+- `taf.py` + `PRF/config/taf.yml`: os pontos do TAF (edital 2021); a aba TAF (`/taf`) e o
   `servico/preparacao_fisica.py` (`data/preparacao_fisica.json`, fora do git).
 - A questao e reconhecida pela CHAVE (enunciado + alternativas), nunca so pela
   impressao do enunciado.

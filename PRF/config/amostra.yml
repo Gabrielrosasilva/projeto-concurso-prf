@@ -30,7 +30,7 @@ acervo:
   minimo_questoes: 3
   minimo_provas: 2
 
-  # Tendencia de letra no gabarito ("a FEPESE gosta da C?", nos Macetes):
+  # Tendencia de letra no gabarito ("a banca gosta da C?", nos Macetes):
   # abaixo disto de questoes com gabarito nao se fala de tendencia. Buscando
   # "crase" saem 59 questoes, mas so 7 enunciados diferentes: qualquer letra
   # que aparecesse duas vezes viraria "tendencia" que e so sorteio.
@@ -102,7 +102,7 @@ treino_ia:
   # Mais alto que o das reais, de proposito: cada no tem umas 20 geradas no
   # estoque, entao da para chegar la (10 no subassunto e meia volta), e a
   # gerada e menos confiavel que a questao da banca - a maioria foi escrita
-  # do zero, sem questao da FEPESE por tras -, e precisa de mais base para
+  # do zero, sem questao real por tras -, e precisa de mais base para
   # dizer alguma coisa. O elemento (um artigo) pede o mesmo do subassunto.
   minimos:
     materia: 30

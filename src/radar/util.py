@@ -1,7 +1,12 @@
 """Funcoes pequenas usadas em mais de um lugar."""
+import json
+import logging
+import os
 import re
+import time
 from datetime import datetime, timezone
 from functools import cache
+from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 NOME_DO_FUSO = "America/Sao_Paulo"
@@ -154,3 +159,59 @@ def separar_campos_grudados(titulo: str | None) -> str:
     classificacao e a marca de alvo sem eu pedir.
     """
     return CAMPOS_GRUDADOS.sub(rf"\1{SEPARADOR}\2", titulo or "")
+
+
+
+# --- gravar e ler arquivo de dado (PRF-96, auditoria P-36) -----------------
+#
+# Os JSON de `data/` sao a UNICA copia de muita coisa (o TAF, as redacoes, o
+# historico de treino). Gravar direto por cima e arriscar: a luz cai no meio
+# e fica meio arquivo, e a tela que le da erro 500. Gravando num arquivo ao
+# lado e trocando de uma vez (`os.replace`, atomico no mesmo disco), o arquivo
+# e sempre o velho inteiro ou o novo inteiro.
+
+log = logging.getLogger(__name__)
+
+#: No Windows, o antivirus ou o indexador seguram o arquivo por um instante e
+#: a troca falha (aconteceu na exportacao das geradas, PRF-51): tenta de novo.
+TENTATIVAS_DE_TROCA = 5
+
+
+def gravar_texto(caminho, texto: str, encoding: str = "utf-8", newline: str | None = None) -> None:
+    """Grava o arquivo inteiro de uma vez: o `.tmp` ao lado, e a troca."""
+    caminho = Path(caminho)
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    temporario = caminho.with_name(caminho.name + ".tmp")
+    with temporario.open("w", encoding=encoding, newline=newline) as arquivo:
+        arquivo.write(texto)
+        arquivo.flush()
+        os.fsync(arquivo.fileno())          # no disco antes da troca, e nao so no cache
+    for tentativa in range(TENTATIVAS_DE_TROCA):
+        try:
+            os.replace(temporario, caminho)
+            return
+        except PermissionError:
+            if tentativa == TENTATIVAS_DE_TROCA - 1:
+                raise
+            time.sleep(0.2)
+
+
+def ler_json(caminho, vazio):
+    """O JSON do arquivo, ou `vazio` quando ele nao existe.
+
+    Estragado (cortado no meio, editado a mao), o arquivo e GUARDADO ao lado
+    como `<nome>.estragado-<data e hora>` e volta `vazio`, com o aviso no log:
+    a tela abre, e o que estava la nao se perde - da para consertar a mao.
+    """
+    caminho = Path(caminho)
+    if not caminho.exists():
+        return vazio
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8")) or vazio
+    except (ValueError, UnicodeDecodeError):
+        guardado = caminho.with_name(
+            f"{caminho.name}.estragado-{datetime.now():%Y-%m-%d-%H%M%S}")
+        os.replace(caminho, guardado)
+        log.warning("%s estava estragado: guardado em %s, e o radar segue sem ele",
+                    caminho, guardado)
+        return vazio

@@ -28,6 +28,7 @@ from pathlib import Path
 import yaml
 
 from radar import config
+from radar.util import gravar_texto
 
 
 @dataclass(frozen=True)
@@ -116,8 +117,5 @@ def verificar(coletor=None, agora: datetime | None = None) -> Situacao:
         resumos[pagina.url] = resumo
     novo = {"ultima_verificacao": agora.isoformat(timespec="minutes"), "resumos": resumos,
             "mudaram": mudaram, "falharam": falharam}
-    destino = _caminho()
-    temporario = destino.with_suffix(".tmp")
-    temporario.write_text(json.dumps(novo, ensure_ascii=False, indent=2), encoding="utf-8")
-    temporario.replace(destino)     # escrita atomica: cair no meio nao corrompe
+    gravar_texto(_caminho(), json.dumps(novo, ensure_ascii=False, indent=2))
     return situacao()

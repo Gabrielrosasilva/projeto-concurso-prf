@@ -1036,9 +1036,9 @@ def test_concursos_abre_em_acompanhando_e_sem_sub_abas(cliente):
 
 
 def test_o_yaml_da_prf_tem_a_prf_e_a_pm_sc(monkeypatch):
-    """O prf/config de verdade: a PRF primeiro, a PM SC embaixo, e o bloco
+    """O PRF/config de verdade: a PRF primeiro, a PM SC embaixo, e o bloco
     da PM SC existe no alvo.yml (sem ele, o YAML para com erro)."""
-    pasta = Path(__file__).resolve().parent.parent / "prf" / "config"
+    pasta = Path(__file__).resolve().parent.parent / "PRF" / "config"
     monkeypatch.setenv("RADAR_CONFIG_DIR", str(pasta))
     carreiras.recarregar()
     try:

@@ -106,7 +106,7 @@ def test_a_mesma_conexao_confere_as_colunas_uma_vez_so(banco_temporario, monkeyp
     vezes = []
     original = db._adicionar_colunas_novas
     monkeypatch.setattr(db, "_adicionar_colunas_novas",
-                        lambda engine: vezes.append(1) or original(engine))
+                        lambda engine, **resto: vezes.append(1) or original(engine, **resto))
 
     criar_tabelas()
     criar_tabelas()
@@ -116,3 +116,30 @@ def test_a_mesma_conexao_confere_as_colunas_uma_vez_so(banco_temporario, monkeyp
     criar_tabelas()
     criar_tabelas()
     assert vezes == [1]
+
+
+def test_coluna_nova_sem_passo_de_migracao_copia_o_banco_antes(tmp_path, monkeypatch):
+    """P-57 (PRF-96): o ALTER TABLE do `criar_tabelas` roda fora do
+    `migracoes.py`; a coluna que entrar no modelo sem passo novo nao pode
+    mexer no banco sem copia antes."""
+    import sqlite3
+
+    from radar import db, migracoes
+
+    monkeypatch.setenv("RADAR_DATABASE_URL", f"sqlite:///{tmp_path / 'radar.db'}")
+    monkeypatch.setenv("RADAR_DATA_DIR", str(tmp_path))
+    db.resetar_engine()
+    criar_tabelas()
+    # Como se o modelo tivesse ganhado a coluna e o banco nao: tira uma.
+    with sqlite3.connect(tmp_path / "radar.db") as conexao:
+        conexao.execute("ALTER TABLE questoes_geradas DROP COLUMN conferida_na_lei_em")
+    db.resetar_engine()
+
+    criar_tabelas()
+
+    copias = list(migracoes.caminho_das_copias().glob("antes-de-coluna-nova-*"))
+    assert len(copias) == 1 and (copias[0] / "radar.db").exists()
+    with sqlite3.connect(copias[0] / "radar.db") as conexao:
+        colunas = {linha[1] for linha in conexao.execute("PRAGMA table_info(questoes_geradas)")}
+    assert "conferida_na_lei_em" not in colunas          # a copia e a de ANTES
+    db.resetar_engine()

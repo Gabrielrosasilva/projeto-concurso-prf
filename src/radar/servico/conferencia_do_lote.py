@@ -37,6 +37,7 @@ from pathlib import Path
 from sqlalchemy import select
 
 from radar import amostra as regua
+from radar.util import gravar_texto
 from radar import config
 from radar import conteudos as arvore
 from radar.db import criar_tabelas, sessao
@@ -113,7 +114,7 @@ def rechavear(trocas: dict[str, set[str]], em_uso: set[str],
                 item["chave"] = novas[0]
                 levados += 1
     if levados:
-        arquivo.write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n",
+        gravar_texto(arquivo, json.dumps(dados, ensure_ascii=False, indent=1) + "\n",
                            encoding="utf-8")
     return levados
 

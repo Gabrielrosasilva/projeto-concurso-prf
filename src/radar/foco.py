@@ -24,6 +24,7 @@ from pathlib import Path
 from sqlalchemy import func, select
 
 from radar import alvo as alvos
+from radar.util import gravar_texto
 from radar import amostra as regua
 from radar import (
     config, edital_materias, edital_programa, onde_estudar, prioridade, provas,
@@ -566,7 +567,7 @@ def _guardar_edital(registro: dict, lido: EditalLido) -> None:
         "programa": lido.programa,
     }
     try:
-        _caminho_do_edital_lido().write_text(
+        gravar_texto(_caminho_do_edital_lido(),
             json.dumps(conteudo, ensure_ascii=False, indent=2) + "\n",
             encoding="utf-8",
         )

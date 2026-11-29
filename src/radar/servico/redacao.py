@@ -29,7 +29,7 @@ from radar import config, cronograma, gerador
 from radar import redacao as regras_da_redacao
 from radar.models import agora
 from radar.servico import manual
-from radar.util import fuso_local
+from radar.util import fuso_local, gravar_texto
 
 TIPO_CORRECAO = "redacao_correcao"
 TIPO_IDEIAS = "redacao_ideias"
@@ -72,7 +72,7 @@ def gravar(dados: dict) -> None:
         "ideias": sorted(dados.get("ideias") or [],
                          key=lambda r: (r.get("data") or "", r.get("criado_em") or "")),
     }
-    arquivo.write_text(json.dumps(ordenado, ensure_ascii=False, indent=2) + "\n",
+    gravar_texto(arquivo, json.dumps(ordenado, ensure_ascii=False, indent=2) + "\n",
                        encoding="utf-8")
 
 
@@ -234,7 +234,7 @@ def montar_lote(tipo: str, tema: str, data: date, texto: str | None = None,
 def _gravar_lote(lote: dict) -> Path:
     destino = manual.caminho_do_pedido()
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps(lote, ensure_ascii=False, indent=2) + "\n",
+    gravar_texto(destino, json.dumps(lote, ensure_ascii=False, indent=2) + "\n",
                        encoding="utf-8")
     return destino
 

@@ -131,3 +131,63 @@ def guardar(destino: Path, raiz: Path, agora: datetime | None = None) -> Copia:
             total += arquivo.stat().st_size
             quantos += 1
     return Copia(caminho=caminho, arquivos=quantos, bytes=total)
+
+
+# --- a retencao das copias de antes (PRF-96, auditoria P-58) ----------------
+#
+# Cada mudanca no banco (migracao, importacao, conserto de dado) deixa uma
+# copia inteira em data/copias/: eram 31, 2 GB em 5 dias, no MESMO disco do
+# banco - nao protegem de disco perdido (isso e o `radar guardar`), so servem
+# para desfazer a mudanca recente. Ficam as mais novas e as que marcam um
+# momento que nao volta.
+
+#: Quantas copias de antes de mudanca ficam (escolha do Gabriel, 29/11/2026).
+COPIAS_QUE_FICAM = 5
+#: As que ficam sempre, por um pedaco do nome: o retrato de antes de zerar o
+#: historico de treino (PRF-90).
+COPIAS_GUARDADAS = ("antes-de-zerar",)
+
+
+@dataclass(frozen=True)
+class Retencao:
+    ficam: list[Path]
+    saem: list[Path]
+    bytes_que_saem: int
+
+
+def _quando(caminho: Path) -> float:
+    """A hora da copia: a do arquivo mais novo dentro dela. A hora da pasta
+    muda quando o Windows mexe nela; a do banco copiado, nao."""
+    if caminho.is_file():
+        return caminho.stat().st_mtime
+    horas = [p.stat().st_mtime for p in caminho.rglob("*") if p.is_file()]
+    return max(horas, default=caminho.stat().st_mtime)
+
+
+def _tamanho(caminho: Path) -> int:
+    if caminho.is_file():
+        return caminho.stat().st_size
+    return sum(p.stat().st_size for p in caminho.rglob("*") if p.is_file())
+
+
+def retencao(pasta: Path, manter: int = COPIAS_QUE_FICAM,
+             guardadas: tuple[str, ...] = COPIAS_GUARDADAS) -> Retencao:
+    """O que fica e o que sai de `pasta`: as `manter` mais novas ficam, e as
+    guardadas (pelo nome) tambem. Nao apaga nada: so diz."""
+    itens = sorted(pasta.iterdir(), key=_quando, reverse=True) if pasta.exists() else []
+    ficam = [p for i, p in enumerate(itens)
+             if i < manter or any(pedaco in p.name for pedaco in guardadas)]
+    saem = [p for p in itens if p not in ficam]
+    return Retencao(ficam, saem, sum(_tamanho(p) for p in saem))
+
+
+def apagar_copias(plano: Retencao) -> int:
+    """Apaga as copias que saem. Devolve quantas. Sem volta."""
+    import shutil
+
+    for caminho in plano.saem:
+        if caminho.is_dir():
+            shutil.rmtree(caminho)
+        else:
+            caminho.unlink()
+    return len(plano.saem)

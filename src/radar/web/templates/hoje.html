@@ -855,7 +855,7 @@
     <section class="ds-cartao vazio-grande">
       <div class="emoji" aria-hidden="true">🌿</div>
       <h2>Domingo é descanso total</h2>
-      <p>Sem estudo, sem Anki, sem questão.</p>
+      <p>Sem estudo, sem questão.</p>
       {% if t.outro_dia %}
         {% set teoria = t.outro_dia.manha | selectattr('tipo', 'equalto', 'teoria') | first %}
         {% set primeira = teoria or (t.outro_dia.faixas() | first) %}

@@ -34,6 +34,21 @@ shutil.copy2(Path(__file__).parent / "fixtures" / "conteudos_da_raiz.json",
 os.environ["RADAR_DATA_DIR"] = str(_ESPELHO_DO_DATA)
 
 
+@pytest.fixture(autouse=True)
+def _config_lida_de_novo():
+    """Os YAML da config ficam em cache (`functools.cache`). O teste que troca
+    o RADAR_CONFIG_DIR - para a config da PRF, por exemplo - deixava a leitura
+    dele para os seguintes, e a ORDEM dos testes mudava o resultado:
+    `test_redacao` antes de `test_fichas` derrubava 9 (PRF-96, auditoria
+    P-37). Depois de cada teste, o que foi lido e esquecido."""
+    yield
+    from radar import acompanhamentos, alvo, leis, perfil, regioes, traducao
+
+    for funcao in (acompanhamentos.regras, alvo._carregar, alvo._padrao, leis._arquivo,
+                   perfil.carregar, regioes._mapa, regioes.nomes_originais, traducao.perfil):
+        funcao.cache_clear()
+
+
 @pytest.fixture
 def banco_temporario(tmp_path, monkeypatch):
     """Aponta o radar para um banco novo, vazio, dentro de tmp_path."""

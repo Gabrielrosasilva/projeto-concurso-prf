@@ -43,7 +43,7 @@
       <blockquote class="ds-explica__lei">“{{ e.trecho_da_lei }}”</blockquote>
       <p class="ds-pequeno ds-suave">Conferido palavra por palavra no texto da lei guardado no projeto ({{ e.lei_do_trecho }}).</p>
     {% endif %}
-    {% if p.lei %}<p class="ds-pequeno"><a href="{{ p.lei.url }}" target="_blank" rel="noopener">ler {{ p.lei.titulo }}</a> {{ selo(p.lei.origem) }}{% if p.lei.nota %} <span class="ds-suave">{{ p.lei.nota }}</span>{% endif %}</p>{% endif %}
+    {% if p.lei %}<p class="ds-pequeno"><a href="{{ p.lei.url }}" target="_blank" rel="noopener">ler {{ p.lei.titulo }}</a> {{ selo(p.lei.origem) }}{% if p.nota_da_lei %} <span class="ds-suave">{{ p.nota_da_lei }}</span>{% endif %}</p>{% endif %}
   </div>
   {% endif %}
 

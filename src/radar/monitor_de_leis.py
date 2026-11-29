@@ -32,6 +32,7 @@ from pathlib import Path
 import yaml
 
 from radar import config
+from radar.util import gravar_texto
 
 #: Onde a copia antiga fica, quando o `--atualizar` troca o arquivo.
 ANTERIORES = "anteriores"
@@ -193,6 +194,6 @@ def conferir(atualizar: bool = False, raiz: Path | None = None, coletor=None,
                 pasta.mkdir(parents=True, exist_ok=True)
                 (pasta / f"{local.stem}-ate-{quando.isoformat()}{local.suffix}").write_text(
                     antiga, encoding="utf-8")
-                local.write_text(nova, encoding="utf-8")
+                gravar_texto(local, nova, encoding="utf-8")
         saida.append(conferencia)
     return saida

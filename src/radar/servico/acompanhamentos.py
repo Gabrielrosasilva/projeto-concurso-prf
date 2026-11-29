@@ -41,7 +41,7 @@ from radar.db import criar_tabelas, sessao
 from radar.models import Concurso, Evento, agora
 from radar.origem import IA, NOTICIA, OFICIAL
 from radar.regioes import normalizar
-from radar.util import formatar_data, fuso_local
+from radar.util import formatar_data, fuso_local, gravar_texto
 
 log = logging.getLogger(__name__)
 
@@ -76,7 +76,7 @@ def _alterar(mudanca) -> dict:
         mudanca(dados)
         arquivo = caminho()
         arquivo.parent.mkdir(parents=True, exist_ok=True)
-        arquivo.write_text(
+        gravar_texto(arquivo,
             json.dumps(dados, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
             encoding="utf-8",
         )

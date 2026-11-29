@@ -68,7 +68,7 @@ def test_simulado_mostra_cronometrado(cliente):
 def test_domingo_e_descanso(cliente):
     texto = cliente.get("/hoje?data=2026-10-04").text
     assert "Domingo é descanso total" in texto
-    assert "Sem estudo, sem Anki, sem questão." in texto
+    assert "Sem estudo, sem questão." in texto
     assert "Amanhã:" in texto and "Fato típico e nexo causal" in texto
 
 

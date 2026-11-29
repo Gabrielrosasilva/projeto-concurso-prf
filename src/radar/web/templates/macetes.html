@@ -148,11 +148,8 @@
           {% else %}
             <p>Nenhuma forma de perguntar se repete nestas {{ c.questoes }} questões.</p>
           {% endif %}
-          {% if c.termos %}
-            <p class="termos">Palavras que mais aparecem:
-              {% for t in c.termos %}<b>{{ t.palavra }}</b> ({{ t.quantas }}){{ ', ' if not loop.last }}{% endfor %}
-            </p>
-          {% endif %}
+          {# PRF-96 (auditoria P-60): a contagem de palavras saiu - "lei" (40),
+             "direito" (31) nao ensinavam nada. #}
         {% endcall %}
 
         {% for m in c.macetes %}
@@ -167,9 +164,12 @@
               <p class="pegadinha"><b>⚠ Pegadinha recorrente:</b> {{ m.pegadinha }}</p>
             {% endif %}
             {% for mud in m.mudancas %}{{ aviso_lei(mud) }}{% endfor %}
+            {# O link para "(0)" abria uma lista vazia (P-60): so com questao. #}
+            {% if m.questoes %}
             <p>
               <a class="ds-link-acao" href="/macetes/{{ m.impressao }}/questoes">Ver questões reais relacionadas ({{ m.questoes }}) &rarr;</a>
             </p>
+            {% endif %}
             <p class="procedencia">{{ m.procedencia }} · confira na fonte antes de confiar</p>
           {% endcall %}
         {% else %}

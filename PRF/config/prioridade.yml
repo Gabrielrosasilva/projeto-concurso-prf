@@ -37,7 +37,7 @@ incidencia:
   # edital o cobra; com o piso de meia questao ele fica sempre abaixo de quem
   # apareceu uma vez, que e o que o historico diz.
   piso_em_questoes: 0.5
-  # O acervo complementar FEPESE (outras provas da banca) pesa um quarto do
+  # O acervo complementar (o Cebraspe de outros cargos) pesa um quarto do
   # alvo. Ele mostra o estilo da banca, nao o que a prova do meu cargo cobrou.
   # Com 0, a ordem dos temas e so a do alvo.
   peso_do_complementar: 0.25

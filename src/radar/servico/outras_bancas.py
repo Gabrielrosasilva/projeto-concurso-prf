@@ -36,6 +36,7 @@ que eu respondi nela: a faixa avisa para nao anotar de novo.
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import random
 import re
@@ -84,8 +85,15 @@ def mesma_questao(questao: QuestaoDeProva) -> str:
     espaco, sem acento e sem pontuacao, e as alternativas sem a letra e em
     ordem. Duas versoes embaralhadas, ou com a palavra partida em outro lugar,
     dao o mesmo valor; duas questoes diferentes, nao."""
-    partes = [_so_letras(questao.enunciado)] + sorted(
-        _so_letras(texto) for texto in (questao.alternativas or {}).values())
+    return _identidade(questao.enunciado or "", tuple((questao.alternativas or {}).values()))
+
+
+@functools.cache
+def _identidade(enunciado: str, alternativas: tuple[str, ...]) -> str:
+    """A conta da `mesma_questao`, guardada pelo TEXTO (PRF-96, auditoria
+    P-35): a Hoje a fazia 6.700 vezes por abertura (1,7 s). O mesmo texto da
+    sempre a mesma identidade, entao guardar nao muda resultado nenhum."""
+    partes = [_so_letras(enunciado)] + sorted(_so_letras(texto) for texto in alternativas)
     return hashlib.sha256("|".join(partes).encode()).hexdigest()[:32]
 
 

@@ -2667,6 +2667,10 @@ def subir(
     abrir: bool = typer.Option(
         False, "--abrir", help="Abre a tela Hoje no navegador depois de subir",
     ),
+    rede: bool = typer.Option(
+        False, "--rede",
+        help="Abre também no celular, na mesma rede Wi-Fi (sem login: qualquer aparelho da rede abre)",
+    ),
 ) -> None:
     """Sobe a web em segundo plano, sem janela, e devolve o prompt.
 
@@ -2696,7 +2700,7 @@ def subir(
             )
             raise typer.Exit(code=1)
 
-        servidor = automacao.subir(porta)
+        servidor = automacao.subir(porta, rede=rede)
         if not automacao.esperar_subir(servidor):
             console.print(
                 "[red]Subiu e morreu.[/] Sem janela não há erro na tela, "
@@ -2711,10 +2715,13 @@ def subir(
             f"[green]No ar[/] em [bold cyan]{servidor.endereco}[/] "
             f"(processo {servidor.pid}), sem janela."
         )
-        # Decisao 184: o mesmo servidor atende o celular no Wi-Fi de casa.
-        ip = ip_local()
+        # PRF-96 (P-54): so neste PC, salvo com --rede (o celular no Wi-Fi).
+        ip = ip_local() if rede else None
         if ip:
             console.print(f"No celular (mesmo Wi-Fi): [bold cyan]http://{ip}:{porta}/hoje[/]")
+        elif not rede:
+            console.print("[dim]Só neste computador. Para abrir no celular: "
+                          "[bold]radar parar[/] e [bold]radar subir --rede[/].[/]")
         console.print("[dim]Para desligar: [bold]radar parar[/][/]")
 
     if abrir:
@@ -2892,6 +2899,35 @@ def infracoes_do_ctb(
                       f"(o enunciado repetido não entra de novo).")
     for artigo, motivo in leitura.de_fora:
         console.print(f"[dim]  de fora: art. {artigo} - {escape(motivo)}[/]")
+
+
+@app.command()
+def copias(
+    manter: int = typer.Option(5, "--manter", help="Quantas copias mais novas ficam"),
+    apagar: bool = typer.Option(False, "--apagar", help="Apaga as que saem (sem volta)"),
+) -> None:
+    """As copias de antes de cada mudanca em data/copias/ (PRF-96).
+
+    Ficam as mais novas e a de antes de zerar o historico; sem --apagar, so
+    lista. Elas servem para desfazer a mudanca recente: a protecao de verdade
+    e o `radar guardar`, fora deste disco.
+    """
+    from radar import copia_de_seguranca as copia
+    from radar import migracoes
+
+    plano = copia.retencao(migracoes.caminho_das_copias(), manter=manter)
+    for caminho in plano.ficam:
+        console.print(f"  [green]fica[/] {caminho.name}")
+    for caminho in plano.saem:
+        console.print(f"  [yellow]sai[/]  {caminho.name}")
+    mega = plano.bytes_que_saem / 1024 / 1024
+    if not plano.saem:
+        console.print("Nada para apagar.")
+    elif not apagar:
+        console.print(f"{len(plano.saem)} cópia(s) sairiam ({mega:,.0f} MB). "
+                      "Para apagar: [bold]radar copias --apagar[/] (sem volta).")
+    else:
+        console.print(f"[green]{copia.apagar_copias(plano)} cópia(s) apagada(s)[/] ({mega:,.0f} MB).")
 
 
 @app.command()

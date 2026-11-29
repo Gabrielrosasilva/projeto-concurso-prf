@@ -107,6 +107,23 @@
     <div class="ds-cartao"><p class="ds-nota">{{ aviso }}</p></div>
   {% endif %}
 
+  {# PRF-96 (P-40): a classificacao que aponta para um texto que nao existe
+     mais. Nao conta em nada; a lista e para eu reclassificar a questao nova. #}
+  {% if orfas %}
+    <details class="ds-cartao" id="orfas">
+      <summary><b>⚠ {{ orfas | length }} classificaç{{ 'ão órfã' if orfas | length == 1 else 'ões órfãs' }}</b>:
+        apontam para um texto de questão que não existe mais (o caderno foi relido e o texto mudou, ou a questão saiu).
+        Não contam em nada; a questão de agora aparece aqui sem classificação, para classificar de novo.</summary>
+      <table class="ds-tabela">
+        <thead><tr><th>Nó</th><th>Quem classificou</th></tr></thead>
+        <tbody>{% for o in orfas %}
+          <tr><td>{{ o.conteudo }}{% if not o.principal %} <span class="ds-suave">(associado)</span>{% endif %}</td>
+            <td class="ds-pequeno">{{ o.procedencia }}{% if o.conferida %} · <b>conferida</b>{% endif %}</td></tr>
+        {% endfor %}</tbody>
+      </table>
+    </details>
+  {% endif %}
+
   <section class="ds-cartao">
     {% if t.evidencia == 'lote' %}
     <div class="contador">

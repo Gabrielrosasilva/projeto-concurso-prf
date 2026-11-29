@@ -33,19 +33,18 @@ from pathlib import Path
 from xml.sax.saxutils import escape as escapar_xml
 
 from radar import config
-from radar.util import fuso_local, porta_ocupada
+from radar.util import fuso_local, porta_ocupada, gravar_texto
 
-# A porta de sempre e o endereco deste PC. O servidor em segundo plano (o
-# `radar subir` e a tarefa do logon) escuta na REDE (decisao 184, pedido de
-# 22/10: o PC e o celular ao mesmo tempo, sem escolher). Quem segura o acesso
-# de fora e o firewall do Windows, liberado so em rede PRIVADA: em casa o
-# celular abre; num Wi-Fi publico, nao. O HOST_PADRAO continua sendo o
-# endereco que este PC usa para falar com o proprio servidor.
+# A porta de sempre e o endereco deste PC. Na PRF o servidor em segundo plano
+# (o `radar subir`) escuta SO neste PC (PRF-96, auditoria P-54, escolha do
+# Gabriel em 29/11/2026): sem login, qualquer aparelho da rede de casa abria
+# o radar. Para o celular no Wi-Fi de casa, `radar subir --rede` (a decisao
+# 184 da PP, que escutava na rede sempre, fica so com o --rede).
 # Na copia PRF a porta e 8002: a 8000 e do radar da Policia Penal e a 8001 o
 # da PMSC, que podem rodar ao mesmo tempo neste PC (decisao PRF-1).
 PORTA_PADRAO = 8002
 HOST_PADRAO = "127.0.0.1"
-HOST_DA_REDE = "0.0.0.0"  # noqa: S104 - o firewall libera so a rede privada
+HOST_DA_REDE = "0.0.0.0"  # noqa: S104 - so com o --rede, escolha minha
 
 # Como as tarefas se chamam no Agendador. Com o travessao porque e assim que eu
 # vou achar as duas juntas, uma embaixo da outra, na lista do Agendador de
@@ -181,7 +180,7 @@ def ler_arquivo_do_pid() -> Servidor | None:
 
 def gravar_arquivo_do_pid(servidor: Servidor) -> Path:
     caminho = caminho_do_pid()
-    caminho.write_text(
+    gravar_texto(caminho,
         json.dumps(
             {
                 "pid": servidor.pid,
@@ -350,8 +349,9 @@ def python_com_console() -> Path:
     return com_console if com_console.exists() else atual
 
 
-def subir(porta: int = PORTA_PADRAO) -> Servidor:
-    """Sobe o `radar web` solto, sem janela, e grava o arquivo de PID.
+def subir(porta: int = PORTA_PADRAO, rede: bool = False) -> Servidor:
+    """Sobe o `radar web` solto, sem janela, e grava o arquivo de PID. So
+    neste PC; com `rede`, tambem no celular do mesmo Wi-Fi (PRF-96).
 
     A saida vai para data/logs/web.log porque sem janela nao ha onde ler o
     erro: sem esse arquivo, um servidor que nao sobe e silencio puro.
@@ -366,7 +366,7 @@ def subir(porta: int = PORTA_PADRAO) -> Servidor:
         processo = subprocess.Popen(
             [
                 str(python_sem_janela()), "-m", "radar.cli", "web",
-                "--porta", str(porta), "--host", HOST_DA_REDE,
+                "--porta", str(porta), "--host", HOST_DA_REDE if rede else HOST_PADRAO,
             ],
             cwd=str(config.RAIZ),
             stdin=subprocess.DEVNULL,

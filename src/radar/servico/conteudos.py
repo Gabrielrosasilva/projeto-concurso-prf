@@ -13,6 +13,7 @@ from pathlib import Path
 from sqlalchemy import func, select
 
 from radar import config
+from radar.util import gravar_texto
 from radar import conteudos as arvore
 from radar import cronograma as plano_de_estudo
 from radar.db import criar_tabelas, sessao
@@ -115,7 +116,7 @@ def exportar(caminho: Path | None = None) -> int:
     destino = caminho or caminho_do_arquivo()
     linhas = [asdict(no) for no in nos()]
     destino.parent.mkdir(parents=True, exist_ok=True)
-    destino.write_text(json.dumps(linhas, ensure_ascii=False, indent=2) + "\n",
+    gravar_texto(destino, json.dumps(linhas, ensure_ascii=False, indent=2) + "\n",
                        encoding="utf-8")
     return len(linhas)
 
