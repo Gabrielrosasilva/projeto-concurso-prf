@@ -450,6 +450,15 @@ def esconder_gabarito(texto: str, respondidos) -> str:
         else f"{m.group(1)} ({GABARITO_ESCONDIDO})", texto)
 
 
+def jurisprudencia_por_conferir(escrita) -> bool:
+    """A ficha cita sumula ou decisao do STF/STJ de memoria, sem copia oficial
+    local (a frase "por conferir" do `por_que_estes_nos`, PRF-52)? A tela diz
+    isso junto do texto (PRF-93, auditoria de 29/11/2026, P-32): antes o aviso
+    morava so no JSON, e a jurisprudencia de memoria parecia ter o mesmo peso
+    do resto da ficha."""
+    return "por conferir" in (getattr(escrita, "por_que_estes_nos", "") or "").lower()
+
+
 def cita_reservada(parte, reservados: dict):
     """O dia da rodada que mede quando a frase (ou a linha do "Nao confunda")
     cita uma questao guardada para ela; None quando nao cita (PRF-91, P-22).

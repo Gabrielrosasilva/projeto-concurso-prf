@@ -272,6 +272,16 @@ def _passo_14() -> None:
     _exportar_sem_perder("geradas")
 
 
+def _passo_15() -> None:
+    """PRF-93 (29/11/2026): a confianca de cada resposta (sei, acho, chute).
+
+    Uma coluna nova, `respostas_de_simulado.confianca`, que vem do modelo e o
+    `_criar_estrutura` ja criou antes dos passos. As respostas de antes ficam
+    nulas: ninguem marcou nada nelas, e preencher seria inventar. O "chute"
+    de antes continua no `chutou`.
+    """
+
+
 #: versao -> (o que muda, a funcao). A ordem e a dos numeros; passo aplicado
 #: nao se edita nunca mais: mudanca nova e passo novo.
 PASSOS = {
@@ -293,6 +303,7 @@ PASSOS = {
     12: ("A explicação de cada questão gerada de Certo/Errado", _passo_12),
     13: ("A pegadinha e o \"como ficaria certo\" de cada questão gerada", _passo_13),
     14: ("Quem escreveu a pegadinha das questões geradas antigas, e quando", _passo_14),
+    15: ("A confiança de cada resposta (sei, acho, chute)", _passo_15),
 }
 VERSAO_ATUAL = max(PASSOS)
 

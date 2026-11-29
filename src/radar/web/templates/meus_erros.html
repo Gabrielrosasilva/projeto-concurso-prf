@@ -41,8 +41,23 @@
   {{ abas_de_revisao('meus_erros') }}
   <header class="ds-cabeca">
     <h1>Meus erros</h1>
-    <p>Toda questão real que você errou da última vez entra aqui sozinha. Refez e acertou, ela sai; errou de novo, ela fica. O chute errado e o em branco ficam de fora.</p>
+    <p>Toda questão real que você errou entra aqui sozinha. Refez e acertou num outro dia, ela sai; errou de novo, ela fica (acertar no mesmo dia, com o gabarito fresco, não tira). O chute e o em branco não entram aqui: voltam na revisão por item, na tela Hoje.</p>
   </header>
+
+  {# PRF-93 (O-08): o treino do que eu confundi. Os nos vem do motivo
+     "Confundi" marcado depois do erro; a rodada mistura os temas, um item de
+     cada por vez, que e o que ensina a separar conceitos vizinhos. #}
+  {% if confundidos %}
+  <section class="ds-cartao">
+    <div class="cabeca-materia">
+      <p style="margin:0">🔀 Você marcou <b>Confundi</b> em {{ confundidos|length }} {{ 'tema' if confundidos|length == 1 else 'temas' }}: {{ confundidos[:3] | map('replace', ' > ', ' › ') | join('; ') }}{% if confundidos|length > 3 %}…{% endif %}</p>
+      <form method="post" action="/revisao/confundi">
+        <button class="ds-botao ds-botao--secundario" type="submit">Treinar o que eu confundi</button>
+      </form>
+    </div>
+    <p class="ds-pequeno" style="margin-bottom:0">Um item de cada tema por vez, misturados: questões reais que você nunca fez e, onde elas acabam, Certo/Errado da IA (treino, nota à parte). Misturar os vizinhos é o que ensina a separá-los.</p>
+  </section>
+  {% endif %}
 
   {% if not e.materias %}
     <p class="ds-vazio">Nenhum erro para rever agora. Os erros das questões que você responder no radar aparecem aqui sozinhos.</p>

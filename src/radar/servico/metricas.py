@@ -346,9 +346,11 @@ class Lancamento:
 
 def rodada_que_revisa(filtros: dict | None) -> bool:
     """A rodada do radar e uma revisao? A revisao espacada grava `revisao`;
-    o "Refazer as erradas" e a revisao do sabado gravam `erros`."""
+    o "Refazer as erradas" e a revisao do sabado gravam `erros`; a revisao por
+    item (PRF-93) grava `revisao_por_item`."""
     filtros = filtros or {}
-    return bool(filtros.get("revisao") or filtros.get("erros"))
+    return bool(filtros.get("revisao") or filtros.get("erros")
+                or filtros.get("revisao_por_item"))
 
 
 def janela_do_dia(inicio: date, fim: date | None = None) -> tuple[datetime, datetime]:

@@ -218,6 +218,8 @@ templates.env.globals["PASSO_NO_CLAUDE_CODE"] = fichas_puras.PASSO_NO_CLAUDE_COD
 templates.env.filters["sem_gabarito"] = fichas_puras.esconder_gabarito
 # A frase que cita questao guardada para uma rodada que mede (PRF-91, P-22).
 templates.env.globals["cita_reservada"] = fichas_puras.cita_reservada
+# A ficha com jurisprudencia de memoria, por conferir (PRF-93, P-32).
+templates.env.globals["jurisprudencia_por_conferir"] = fichas_puras.jurisprudencia_por_conferir
 # O codigo que o resumo cita ("AOCP-2023-PMDF-q46"), o mesmo na lista de
 # questoes da ficha: o "2023-q46" curto nao dizia de qual prova.
 templates.env.globals["codigo_citavel"] = fichas_puras.codigo_citavel
@@ -1116,6 +1118,7 @@ def simulado_responder(
     questao_id: int = Form(...),
     letra: str = Form(...),
     chutei: str = Form(""),
+    confianca: str = Form(""),
 ):
     """Grava a resposta e volta para a mesma URL.
 
@@ -1123,7 +1126,8 @@ def simulado_responder(
     trava no servico, que ignora questao ja respondida. No treino a volta leva
     o `ver`, e a tela mostra a correcao antes da proxima (decisao 142).
     """
-    servico.responder(simulado_id, questao_id, letra, chutou=bool(chutei))
+    servico.responder(simulado_id, questao_id, letra, chutou=bool(chutei),
+                      confianca=confianca or None)
     simulado = servico.buscar_simulado(simulado_id)
     if simulado is not None and servico.corrige_na_hora(simulado):
         return RedirectResponse(f"/simulado/{simulado_id}?ver={questao_id}",
@@ -1892,6 +1896,11 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
             # dia de hoje - a fila e de hoje, e montar custa meio segundo.
             "revisar_hoje": (servico.estudo.revisar_hoje(plano=tela.plano, hoje=tela.data)
                              if tela.e_hoje and tela.plano else None),
+            # A revisao por item (PRF-93): o que errei, deixei em branco ou
+            # chutei, no dia de revisar. Sem a reserva das rodadas que medem.
+            "revisao_por_item": (servico.revisao_por_item.resumo(
+                                     tela.data, reserva.chaves if reserva else set())
+                                 if tela.e_hoje else None),
             # O fechamento do dia (decisao 189): onde mais errei e amanha.
             "fechamento": (servico.fechamento.do_dia(tela.data, tela.plano)
                            if tela.blocos and tela.plano and not tela.futuro else None),
@@ -2289,6 +2298,18 @@ def refazer_os_erros_do_dia(data: str = Form(...)):
     return RedirectResponse(f"/simulado/{novo.id}", status_code=303)
 
 
+@app.post("/hoje/revisar-itens")
+def revisar_os_itens():
+    """[Revisar os itens] do cartao da tela Hoje (PRF-93): os itens que errei,
+    deixei em branco ou chutei, que venceram hoje - os mais atrasados primeiro."""
+    hoje = servico.cronograma.hoje_local()
+    novo = servico.revisao_por_item.criar_rodada(
+        hoje, reserva_chaves=servico.composicao.reserva_das_que_medem(hoje).chaves)
+    if novo is None:
+        return RedirectResponse("/hoje", status_code=303)
+    return RedirectResponse(f"/simulado/{novo.id}", status_code=303)
+
+
 @app.post("/hoje/revisar")
 def revisar_pelo_cartao():
     """[Revisar agora no radar] do cartao da tela Hoje (decisao 187): uma
@@ -2507,7 +2528,8 @@ def analises_desempenho(request: Request, materia: str = "", recorte: str = ""):
             "refazer": servico.estudo.refazer(),
             # O "como foi" de cada faixa, por tema (decisao 142): a lista que
             # o Ciclo 2 le. Os que eu ainda nao entendi vem primeiro.
-            "notas_por_tema": servico.notas_da_faixa.por_tema(),
+            "notas_por_tema": servico.notas_da_faixa.com_o_medido(
+                servico.notas_da_faixa.por_tema()),
         },
     )
 
@@ -2530,6 +2552,8 @@ def analises_certo_errado(request: Request):
             "regra": servico.certo_errado.regra_do_chute(
                 gabarito[-1] if gabarito else None, chutes),
             "numero": servico.certo_errado.numero,
+            # A calibracao (PRF-93): o meu "sei / acho / chute" contra o acerto.
+            "calibracao": servico.calibracao.montar(),
         },
     )
 
@@ -2763,8 +2787,23 @@ def revisao_secao(request: Request):
     caderno anotado a mao continua em /erros."""
     return templates.TemplateResponse(
         request=request, name="meus_erros.html",
-        context={"e": servico.meus_erros.montar()},
+        context={"e": servico.meus_erros.montar(),
+                 # O treino do que eu confundi (PRF-93, O-08): os nos dos erros
+                 # marcados "Confundi", numa rodada intercalada.
+                 "confundidos": servico.confundi.nos_confundidos()},
     )
+
+
+@app.post("/revisao/confundi")
+def revisao_confundi():
+    """[Treinar o que eu confundi] (PRF-93, O-08): um item de cada tema
+    confundido por vez, reais nunca feitas e, onde acabam, o C/E da IA."""
+    hoje = servico.cronograma.hoje_local()
+    rodada = servico.confundi.criar_rodada(
+        hoje, reserva_chaves=servico.composicao.reserva_das_que_medem(hoje).chaves)
+    if rodada is None:
+        return RedirectResponse("/revisao", status_code=303)
+    return RedirectResponse(f"/simulado/{rodada.id}", status_code=303)
 
 
 @app.post("/revisao/refazer")

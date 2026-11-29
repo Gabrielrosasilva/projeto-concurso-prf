@@ -166,6 +166,12 @@ from radar.servico import erros         # noqa: F401 - usado pela web
 from radar.servico import explicacoes   # noqa: F401 - usado pela web
 # A distancia dos aprovados da PRF 2021, bloco a bloco (PRF-34).
 from radar.servico import aprovados     # noqa: F401 - usado pela web
+# A revisao por item (PRF-93): erro, branco e chute voltam em 1-3-7-21-60-120 dias.
+from radar.servico import revisao_por_item     # noqa: F401 - usado pela web
+# A calibracao (PRF-93): o sei / acho / chute contra o acerto.
+from radar.servico import calibracao     # noqa: F401 - usado pela web
+# O treino do que eu confundi (PRF-93): os nos do motivo "Confundi", intercalados.
+from radar.servico import confundi     # noqa: F401 - usado pela web
 # A aba Preparacao Fisica: os testes do TAF, os treinos e a fase do plano.
 # `servico.preparacao_fisica.historico()`. Os pontos sao do `radar.taf`.
 from radar.servico import preparacao_fisica  # noqa: F401 - usado pela web

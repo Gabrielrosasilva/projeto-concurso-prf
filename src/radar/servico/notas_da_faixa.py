@@ -278,6 +278,17 @@ class NotasDoTema:
     notas: list
     #: Soma dos chutes que eu disse (fora do radar). None: nenhuma nota disse.
     chutes: int | None = None
+    #: A nota liquida MEDIDA no tema (PRF-93, P-33): as reais de C/E dos nos
+    #: da ficha dele, pela resposta que vale. None sem ficha ou sem resposta.
+    medido: object = None
+
+    @property
+    def disse_e_nao_mediu(self) -> bool:
+        """Disse que entendeu, e a nota medida ficou abaixo de 50% com pelo
+        menos 5 itens: a ilusao de dominio que so o confronto mostra."""
+        ultimo = next((n.entendi for n in self.notas if n.entendi), None)
+        return (ultimo == "sim" and self.medido is not None and self.medido.itens >= 5
+                and self.medido.porcentagem < 50)
 
     @property
     def ultima(self) -> NotaDaFaixa:
@@ -308,6 +319,39 @@ def por_tema(notas: list[NotaDaFaixa] | None = None) -> list[NotasDoTema]:
     saida = sorted(grupos.values(), key=lambda g: g.ultima.data, reverse=True)
     # `sorted` e estavel: dentro de cada grupo fica a ordem por data.
     return sorted(saida, key=lambda g: not g.ainda_nao_entendi)
+
+
+def com_o_medido(grupos: list[NotasDoTema]) -> list[NotasDoTema]:
+    """Poe ao lado de cada tema a nota liquida medida nele (PRF-93, auditoria
+    de 29/11/2026, P-33): o "Entendi?" que eu escrevo nunca era confrontado com
+    o acerto, e a ilusao de dominio passava. Os nos sao os da ficha do tema; as
+    respostas, as reais de Certo/Errado pela resposta que vale (PRF-92)."""
+    if not grupos:
+        return grupos
+    from radar.servico import desempenho_por_conteudo, metricas
+    from radar.servico import fichas as servico_fichas
+    from radar.servico.classificacoes import chave_de
+
+    escritas = {fichas.chave_do_tema(e.tema): e for e in servico_fichas.carregar() if e.nos}
+    no_da_chave = desempenho_por_conteudo.nos_das_questoes()
+    criar_tabelas()
+    with sessao() as s:
+        from radar.models import QuestaoDeProva
+
+        respostas = metricas.certo_errado_que_vale(s)
+        questoes = {q.id: q for q in s.scalars(select(QuestaoDeProva).where(
+            QuestaoDeProva.id.in_([r.questao_id for r in respostas])))} if respostas else {}
+    onde = [(r, no_da_chave.get(chave_de(questoes[r.questao_id]), ""))
+            for r in respostas if r.questao_id in questoes]
+    for grupo in grupos:
+        escrita = escritas.get(fichas.chave_do_tema(grupo.tema))
+        if escrita is None:
+            continue
+        dentro = fichas.dentro_de(list(escrita.nos))
+        do_tema = [r for r, caminho in onde if caminho and dentro(caminho)]
+        if do_tema:
+            grupo.medido = metricas.nota_liquida(do_tema)
+    return grupos
 
 
 def do_tema(tema: str) -> NotasDoTema | None:

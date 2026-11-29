@@ -438,6 +438,12 @@ class RespostaDeSimulado(Base):
     # nao muda acerto, erro nem volume: e o dado que o Historico vai ler.
     motivo: Mapped[str | None] = mapped_column(String(20), nullable=True)
 
+    # Quao seguro eu estava ANTES da letra (PRF-93, O-03): "sei", "acho" ou
+    # "chute" - o "chute" e o mesmo do `chutou`, que continua valendo. Nulo e
+    # "nao marquei". E daqui que sai a calibracao: o meu "acho" acerta mais
+    # de 50%? No Certo/Errado do Cebraspe, so entao responder da ponto.
+    confianca: Mapped[str | None] = mapped_column(String(5), nullable=True)
+
     def __repr__(self) -> str:
         return f"<Resposta q{self.questao_id} = {self.escolhida}>"
 

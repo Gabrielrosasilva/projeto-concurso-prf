@@ -63,6 +63,10 @@
     .chute{display:flex;align-items:center;gap:var(--esp-2);margin:0 0 var(--esp-3);
       font-size:var(--tam-sm);color:var(--cor-texto-suave);cursor:pointer;width:max-content}
     .chute input{width:1.05rem;height:1.05rem;accent-color:var(--cor-acao)}
+    .confianca{border:0;padding:0;flex-wrap:wrap;width:auto;cursor:default}
+    .pense > summary{cursor:pointer;margin:var(--esp-2) 0;font-size:var(--tam-sm)}
+    .confianca legend{width:100%;padding:0;margin-bottom:var(--esp-1)}
+    .confianca label{display:inline-flex;align-items:center;gap:var(--esp-1);margin-right:var(--esp-3)}
 
     .veredito{display:flex;align-items:baseline;gap:var(--esp-3);flex-wrap:wrap;
       padding:var(--esp-3) var(--esp-4);border-radius:var(--raio-sm);margin:0 0 var(--esp-4)}
@@ -280,12 +284,20 @@
         {# O painel depois da resposta (PRF-31): aberto no acerto e no erro. A
            gerada usa o mesmo desenho, com o "por que" que a IA escreveu
            (PRF-40, PRF-48). #}
+        {# PRF-93 (O-09): pense antes de ver. A explicacao fica recolhida, e a
+           pergunta vem antes: dizer com as proprias palavras por que o
+           gabarito e esse (autoexplicacao) fixa mais do que ler a resposta
+           pronta. Um clique abre; o texto continua todo na pagina. #}
         {% if painel %}
-          {{ painel_da_explicacao(painel, none if deixou_em_branco or resposta.chutou else resposta.acertou) }}
+          <details class="pense">
+            <summary><b>🧠 Antes de abrir:</b> por que o gabarito é esse? Diga com as suas palavras, e só então confira a explicação.</summary>
+            {{ painel_da_explicacao(painel, none if deixou_em_branco or resposta.chutou else resposta.acertou) }}
+          </details>
         {% endif %}
 
         {% for m in macetes %}
-          {% call bloco(m.origem, 'Macete relacionado') %}
+          {# PRF-93 (P-30): os macetes vieram de provas da FEPESE e da AOCP; o de outra banca diz isso. #}
+          {% call bloco(m.origem, 'Macete relacionado' ~ ('' if 'cebraspe' in (m.fonte or '') | lower else ' · tirado de prova de outra banca')) %}
             <p>{{ m.regra }}</p>
             {% if m.pegadinha %}<p><b>⚠ Pegadinha:</b> {{ m.pegadinha }}</p>{% endif %}
             <p class="convite">Fonte citada: {{ m.fonte }} · <a href="/macetes/{{ m.impressao }}/questoes">ver as questões reais</a></p>
@@ -314,7 +326,16 @@
          resultado seria marcar so quando erro (decisao 142). #}
       <form class="alternativas" method="post" action="/simulado/{{ simulado.id }}/responder">
         <input type="hidden" name="questao_id" value="{{ questao.id }}">
-        <label class="chute"><input type="checkbox" name="chutei" value="1"> Vou no chute nesta</label>
+        {# PRF-93 (O-03): quao seguro estou ANTES da letra. E dai que sai a
+           calibracao (Analises > Certo/Errado): o meu "acho" acerta mais de
+           50%? No Certo/Errado, so entao responder da ponto. O "chute" e o
+           mesmo "vou no chute" de antes (decisao 142). Marcar e opcional. #}
+        <fieldset class="chute confianca">
+          <legend class="ds-pequeno ds-suave">Antes da letra, quão seguro você está?</legend>
+          <label><input type="radio" name="confianca" value="sei"> Sei</label>
+          <label><input type="radio" name="confianca" value="acho"> Acho</label>
+          <label><input type="radio" name="confianca" value="chute"> Vou no chute</label>
+        </fieldset>
         {% for letra, texto in questao.alternativas.items() %}
           <button type="submit" name="letra" value="{{ letra }}"><span class="letra">{{ letra }})</span><span>{{ texto | destacado(questao, letra) }}</span><span></span></button>
         {% endfor %}

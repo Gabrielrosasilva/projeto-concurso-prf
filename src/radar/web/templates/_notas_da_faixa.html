@@ -9,6 +9,11 @@
     {%- if g.chutes is not none %}{{ ' · ' if g.entendi }}🎲 {{ g.chutes }} chutada{{ 's' if g.chutes != 1 }} fora do radar{% endif %}
     {%- if g.ainda_nao_entendi %} · <b>fica no Ciclo 2</b>{% endif %}
   </p>
+  {# PRF-93 (P-33): o que eu disse ao lado do que o radar mediu. #}
+  {% if g.medido %}
+    <p class="ds-pequeno">Medido no radar: nota líquida {{ g.medido.nota }} em {{ g.medido.itens }} ({{ g.medido.porcentagem }}%)
+      {%- if g.disse_e_nao_mediu %} · <b>⚠ você disse que entendeu, mas a nota está abaixo de 50%: reveja antes de seguir</b>{% endif %}</p>
+  {% endif %}
   <ul class="notas-lista">
     {% for n in g.notas %}
       <li><span class="ds-suave">{{ n.data.strftime('%d/%m') }} · {{ n.titulo }}</span>

@@ -382,8 +382,12 @@ def questao_atual(
         return resposta, s.get(_tabela_da_resposta(resposta), resposta.questao_id)
 
 
+#: A confianca marcada antes da letra (PRF-93, O-03).
+CONFIANCAS = ("sei", "acho", "chute")
+
+
 def responder(simulado_id: int, questao_id: int, letra: str,
-              chutou: bool = False) -> bool | None:
+              chutou: bool = False, confianca: str | None = None) -> bool | None:
     """Grava a resposta e devolve se acertou. None se a questao nao e desta
     rodada, ou se ja foi respondida - recarregar a pagina nao pode contar
     duas vezes.
@@ -393,9 +397,15 @@ def responder(simulado_id: int, questao_id: int, letra: str,
 
     No item de Certo/Errado a letra pode ser o EM_BRANCO (PRF-28): a resposta
     fica dada, sem acerto (`acertou` nulo, devolvido como None) e sem chute -
-    deixar em branco e justamente nao chutar."""
+    deixar em branco e justamente nao chutar.
+
+    `confianca` e o "sei / acho / chute" (PRF-93): o "chute" marca tambem o
+    `chutou`; outra palavra e ignorada. No em branco ela fica gravada - e a
+    decisao de nao responder que a calibracao quer ver."""
     criar_tabelas()
     letra = (letra or "").strip().lower()[:1]
+    confianca = confianca if confianca in CONFIANCAS else None
+    chutou = bool(chutou) or confianca == "chute"
 
     with sessao() as s:
         resposta = s.scalar(
@@ -417,6 +427,7 @@ def responder(simulado_id: int, questao_id: int, letra: str,
         resposta.acertou = None if em_branco else letra == questao.resposta
         resposta.respondida_em = agora()
         resposta.chutou = False if em_branco else bool(chutou)
+        resposta.confianca = confianca
 
         # acabou? marca o fim da rodada
         faltam = s.scalar(

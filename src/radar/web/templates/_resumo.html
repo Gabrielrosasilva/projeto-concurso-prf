@@ -159,6 +159,8 @@
           <p>{{ selo('acervo', curto=True) }} <b>Outras provas {{ banca_do_alvo() }} (complementar aceito):</b>
             {% if r.complementar %}{{ r.complementar | replace('Acervo complementar ' ~ banca_do_alvo() ~ ': ', '') }}{% else %}o tema não tem nó: não contado{% endif %}</p>
           {% if r.escrito %}
+            {# PRF-93 (P-32): o aviso da jurisprudencia de memoria. #}
+            {% if r.escrita and jurisprudencia_por_conferir(r.escrita) %}<p class="ds-alerta">⚖️ <b>Jurisprudência por conferir:</b> as súmulas e decisões do STF e do STJ citadas aqui vieram da memória da IA, sem cópia oficial no projeto. Confira no site do tribunal antes de confiar.</p>{% endif %}
             {{ corpo(r.enxuto, resumos.respondidos, r.id, resumos.reservados) }}
             <p class="ds-janela__fontes">{{ selo('ia', curto=True) }} Texto escrito por {{ r.procedencia }}.
               {% if r.conferido %}Conferido por você em {{ r.conferido }}.{% else %}Ainda não conferido por você.{% endif %}</p>

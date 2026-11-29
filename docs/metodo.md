@@ -33,6 +33,15 @@ o de Rohrer, com matemática; o de Graham, com adolescentes. O cronograma usa a
 | Ensinar a planejar, revisar e editar melhora a redação (Graham & Perin) | A **redação de sábado** tem 10 min de roteiro, 40 de escrita e 10 de revisão, e é corrigida pelos critérios do Cebraspe (aba Redação). Nas semanas 7 a 12 ela é a **2ª versão** de um tema já corrigido: reescrever depois do retorno é o "revisar e editar". |
 | Retorno sobre o texto (Kellogg, não conferido) | Só como reforço: a correção já existe pelo motivo acima. |
 
+## O que o radar faz por fora do cronograma (PRF-93, 29/11/2026)
+
+| O que a pesquisa diz | O que o radar faz |
+|---|---|
+| Espaçar, com intervalos que crescem (Cepeda; Dunlosky) | **Revisão por item** (cartão "Revisar hoje"): o item que errei, deixei em branco ou chutei volta em 1, 3, 7, 21, 60 e 120 dias; acertar na data sobe o intervalo, falhar volta ao começo, e a última etapa se repete sem fim. Os intervalos são escolha minha; a direção é a dos estudos. |
+| Testar-se fixa mais que reler (Roediger & Karpicke) | **Pré-teste** de 5 itens da IA antes da teoria (efeito do pré-teste: evidência moderada) e a explicação recolhida depois da resposta, com a pergunta "por que o gabarito é esse?" antes (autoexplicação: moderada em Dunlosky). |
+| Misturar ajuda a separar categorias vizinhas (Rohrer & Taylor; Kornell & Bjork, este não conferido aqui) | **Treinar o que eu confundi** (Meus erros): os temas dos erros marcados "Confundi", um item de cada por vez. |
+| Monitorar o próprio saber (metacognição) | **Sei / acho / chute** antes da letra e a calibração em Análises > Certo/Errado: no Cebraspe, responder rende 2p − 1 por item, e o "acho" decide se vale responder. O "Entendi?" de cada tema aparece ao lado da nota medida. Hipótese de uso, não resultado de estudo com concurso. |
+
 ## O que é escolha minha, sem estudo por trás
 
 - **A divisão em dois ciclos (PRF-38):** o primeiro desenho passava pelas 14 matérias em

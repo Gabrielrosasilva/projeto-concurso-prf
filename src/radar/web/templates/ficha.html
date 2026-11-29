@@ -27,6 +27,8 @@
     .notas-do-tema p{margin:var(--esp-1) 0}
     .notas-lista{margin:var(--esp-1) 0;padding-left:var(--esp-5);font-size:var(--tam-sm)}
     .notas-lista li{margin:var(--esp-1) 0}
+      .ficha-dobra > summary{cursor:pointer}
+    .ficha-dobra > summary h2{display:inline}
   </style>
   {% include "_topo_estilo.html" %}
 </head>
@@ -81,6 +83,8 @@
   {% set rs = f.escrita.resumo %}
   <section class="ds-cartao" id="resumo">
     <h2>Resumo {{ s('ia') }}</h2>
+    {# PRF-93 (P-32): o aviso da jurisprudencia de memoria, na tela. #}
+    {% if jurisprudencia_por_conferir(f.escrita) %}<p class="ds-alerta">⚖️ <b>Jurisprudência por conferir:</b> as súmulas e decisões do STF e do STJ citadas aqui vieram da memória da IA, sem cópia oficial no projeto. Confira no site do tribunal antes de confiar.</p>{% endif %}
     {% if rs and rs.partes %}
       {{ resumo_ui.corpo(enxuto, respondidos, 'resumo', reservados) }}
       <div class="procedencia">
@@ -115,11 +119,15 @@
     {% endif %}
   </section>
 
+  {# PRF-93 (P-32): a ficha curta por padrao. Abertos ficam o "caiu ou nao
+     caiu", o resumo e o que estudar; o resto recolhe num clique, com o
+     titulo a vista - o texto continua todo na pagina. #}
   <section class="ds-cartao">
-    <h2>Por que agora</h2>
+    <details class="ficha-dobra"><summary><h2>Por que agora</h2></summary>
     <ul class="lista">
       {% for m in f.por_que_agora %}<li>{{ s(m.origem) }} {{ m.texto }}</li>{% endfor %}
     </ul>
+    </details>
   </section>
 
   <section class="ds-cartao">
@@ -166,7 +174,7 @@
   </section>
 
   <section class="ds-cartao">
-    <h2>Pegadinhas</h2>
+    <details class="ficha-dobra"><summary><h2>Pegadinhas</h2></summary>
     <p class="subtitulo">{{ s(f.origens.pegadinhas_do_acervo) }} No acervo (cada uma de uma questão real)</p>
     {% if f.pegadinhas_do_acervo %}
       <ul class="marcas">
@@ -181,10 +189,11 @@
       <p class="subtitulo">{{ s(f.origens.pegadinhas_escritas) }} Confusões comuns neste conteúdo (texto de IA, não é padrão do acervo)</p>
       <ul class="marcas">{% for t in f.pegadinhas_escritas %}<li>{{ t }}</li>{% endfor %}</ul>
     {% endif %}
+    </details>
   </section>
 
   <section class="ds-cartao">
-    <h2>Como {{ banca_com_artigo() }} cobrou (acervo analisado)</h2>
+    <details class="ficha-dobra"><summary><h2>Como {{ banca_com_artigo() }} cobrou (acervo analisado)</h2></summary>
     {% if f.sem_no %}
       <p>{{ s(f.origens.padroes_do_alvo) }} Este tema não tem nó na árvore de conteúdos: nada do acervo é contado nele.</p>
       <p class="frase-padrao">{{ f.vazio('padroes_do_alvo') }}</p>
@@ -219,6 +228,7 @@
         <p class="ds-suave">{{ pc.nota }}</p>
       {% endif %}
     {% endif %}
+    </details>
   </section>
 
   {# A questao inteira (R1): enunciado, alternativas e gabarito oficial,
@@ -256,7 +266,7 @@
   {% endmacro %}
 
   <section class="ds-cartao">
-    <h2>Questões reais relacionadas</h2>
+    <details class="ficha-dobra"><summary><h2>Questões reais relacionadas</h2></summary>
     <p class="subtitulo">{{ s(f.origens.exemplos) }} Exemplos reais — {{ alvo_na_tela() }} ({{ provas_do_alvo() }})</p>
     {% if f.exemplos %}
       <ul class="lista">
@@ -281,10 +291,11 @@
         {% endfor %}
       </ul>
     {% else %}<p class="frase-padrao">{{ f.vazio('questoes_reais') }}</p>{% endif %}
+    </details>
   </section>
 
   <section class="ds-cartao">
-    <h2>Macetes deste tema</h2>
+    <details class="ficha-dobra"><summary><h2>Macetes deste tema</h2></summary>
     {% if f.macetes %}
       <ul class="lista">
         {% for m in f.macetes %}
@@ -295,10 +306,11 @@
         {% endfor %}
       </ul>
     {% else %}<p class="frase-padrao">Nenhum macete escrito cita questão real deste tema.</p>{% endif %}
+    </details>
   </section>
 
   <section class="ds-cartao">
-    <h2>Quantas questões fazer</h2>
+    <details class="ficha-dobra"><summary><h2>Quantas questões fazer</h2></summary>
     {% if f.meta_de_questoes %}
       <ul class="lista">
         {% for pr in f.meta_de_questoes %}
@@ -333,23 +345,26 @@
       <p class="comando">Depois, no Claude Code do VS Code: "{{ PASSO_NO_CLAUDE_CODE }}"; e no terminal: {{ COMANDO_DE_IMPORTAR }}</p>
       <p class="frase-padrao">{{ TROQUE_O_NIVEL }} {{ AVISO_DO_PEDIDO }}</p>
     {% endif %}
+    </details>
   </section>
 
   <section class="ds-cartao">
-    <h2>Erros para revisar depois</h2>
+    <details class="ficha-dobra"><summary><h2>Erros para revisar depois</h2></summary>
     <p>{{ s(f.origens.refazer) }} Erradas no radar (pela última resposta): <b>{{ f.refazer.do_radar | length }}</b>
       · no caderno de erros, para rever: <b>{{ f.refazer.do_caderno | length }}</b>
       <span class="ds-suave">(duas listas, nunca somadas)</span></p>
     {% if f.refazer.do_caderno %}
       <ul class="marcas">{% for e in f.refazer.do_caderno %}<li>{{ e.regra }}</li>{% endfor %}</ul>
     {% endif %}
+    </details>
   </section>
 
   <section class="ds-cartao">
-    <h2>Quando revisar</h2>
+    <details class="ficha-dobra"><summary><h2>Quando revisar</h2></summary>
     <ul class="lista">
       {% for m in f.quando_revisar %}<li>{{ s(m.origem) }} {{ m.texto }}</li>{% endfor %}
     </ul>
+    </details>
   </section>
 
   {# O que eu escrevi nas faixas deste tema (decisao 142): diario, como o
@@ -357,19 +372,21 @@
   {% if notas %}
   {% from "_notas_da_faixa.html" import notas_do_tema %}
   <section class="ds-cartao" id="como-fui">
-    <h2>Como eu disse que fui</h2>
+    <details class="ficha-dobra"><summary><h2>Como eu disse que fui</h2></summary>
     {{ notas_do_tema(notas) }}
+    </details>
   </section>
   {% endif %}
 
   <section class="ds-cartao">
-    <h2>Meu desempenho neste conteúdo</h2>
+    <details class="ficha-dobra"><summary><h2>Meu desempenho neste conteúdo</h2></summary>
     {% if f.estado %}
       <p>{{ s(f.origens.desempenho) }} {{ f.desempenho.divisao() }} · <b>{{ f.estado.nome }}</b> · {{ f.estado.amostra }}</p>
     {% else %}
       <p>{{ s(f.origens.desempenho) }} Ainda sem resposta neste conteúdo.</p>
     {% endif %}
     <p class="ds-suave">Situação: {{ f.situacao }}. O desempenho é o do ciclo em andamento, radar e anotado separados; questão de IA não entra.</p>
+    </details>
   </section>
 
   <p><a class="ds-link-acao" href="/hoje?data={{ data.isoformat() }}">← voltar ao dia {{ data.strftime('%d/%m') }}</a>

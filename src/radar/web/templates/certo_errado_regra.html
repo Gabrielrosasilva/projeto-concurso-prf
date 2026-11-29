@@ -104,6 +104,50 @@
     <p class="ds-pequeno" style="margin-bottom:0">Nos treinos e simulados, marque "Vou no chute" <b>antes</b> de responder sempre que for chute: é assim que o radar mede os seus. {{ chutes.total }} até agora{% if chutes.total %}: {{ chutes.certos }} certos e {{ chutes.errados }} errados{% endif %}; a regra pessoal começa com {{ chutes.minimo }} (<code>config/amostra.yml</code>).</p>
   </section>
 
+  {# PRF-93 (O-03): a calibracao. A conta e do servico.calibracao; aqui so se
+     desenha. Responder rende 2p - 1 por item: o "acho" decide. #}
+  {% set cal = calibracao %}
+  {% set o_que_fazer = {'poucos': 'poucas respostas ainda', 'responda': 'responda',
+                        'em_branco': 'deixe em branco', 'empate': 'empate: a margem cobre os 50%'} %}
+  <section class="ds-cartao">
+    <div class="ds-cartao__cabeca">
+      <h2 class="ds-cartao__titulo">Minha calibração: responder ou deixar em branco</h2>
+      {{ selo('automatico') }}
+    </div>
+    <p>Antes da letra, marque <b>Sei</b>, <b>Acho</b> ou <b>Vou no chute</b>. Responder rende, em média, <b>2p − 1</b> ponto por item: se o seu "acho" acerta mais de 50%, responder dá ponto; abaixo disso, o branco vale mais.</p>
+    {% if cal.marcadas %}
+      <div class="ds-rolagem">
+      <table class="ds-tabela">
+        <tr><th>Antes da letra</th><th class="n">Respostas</th><th class="n">Acerto</th><th class="n">Pontos por item</th><th>O que fazer</th></tr>
+        {% for n in cal.niveis %}
+          <tr>
+            <td>{{ n.rotulo }}</td>
+            <td class="n">{{ n.respostas }}</td>
+            <td class="n">{% if n.porcentagem is not none %}{{ n.porcentagem }}% em {{ n.respostas }}{% else %}&mdash;{% endif %}</td>
+            <td class="n">{% if n.pontos_por_item is not none %}{{ numero(n.pontos_por_item, 2, sinal=True) }}{% else %}&mdash;{% endif %}</td>
+            <td>{{ o_que_fazer[n.veredito] }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+      </div>
+      {% if cal.acho_por_materia %}
+        <h3>O seu "acho" em cada matéria</h3>
+        <ul>
+          {% for materia, n in cal.acho_por_materia %}
+            <li>{{ materia }}: {{ n.porcentagem }}% em {{ n.respostas }} &mdash; {{ o_que_fazer[n.veredito] }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      {% if cal.marcadas_da_ia %}
+        <p class="ds-pequeno">{{ selo('ia', curto=True) }} No Certo/Errado da IA (treino, à parte e nunca somado):
+          {% for n in cal.da_ia if n.respostas %}{{ n.rotulo }} {{ n.porcentagem }}% em {{ n.respostas }}{{ '; ' if not loop.last }}{% endfor %}.</p>
+      {% endif %}
+    {% else %}
+      <p class="ds-vazio">Nenhuma resposta com a confiança marcada ainda: marque antes da letra, nos treinos e simulados.</p>
+    {% endif %}
+    <p class="ds-pequeno" style="margin-bottom:0">Só as questões reais de Certo/Errado, a primeira resposta de cada item em cada dia; o em branco fica fora (não tem acerto). O veredito pede pelo menos {{ cal.minimo }} respostas e usa a margem de 95%, como a regra do chute.</p>
+  </section>
+
   <section class="ds-cartao">
     <div class="ds-cartao__cabeca">
       <h2 class="ds-cartao__titulo">O Cebraspe dá mais Certo ou mais Errado?</h2>

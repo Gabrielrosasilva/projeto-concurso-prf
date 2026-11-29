@@ -964,10 +964,24 @@
      primeiro. Some com zero de proposito: cartao que vive dizendo "0" deixa
      de ser aviso e vira enfeite. #}
   {% set rh = revisar_hoje %}
-  {% if rh and (rh.vencidos or erros_para_rever) %}
+  {% set ri = revisao_por_item %}
+  {% if (rh and (rh.vencidos or erros_para_rever)) or (ri and ri.vencidos) %}
     <section class="ds-cartao revisar-hoje" aria-label="Revisar hoje">
       <h2 class="revisar-titulo">🔁 Revisar hoje</h2>
-      {% if rh.vencidos %}
+      {# PRF-93 (O-02): a revisao por ITEM - o que errei, deixei em branco ou
+         chutei volta em 1, 3, 7, 21, 60 e 120 dias, e recomeca se eu falhar de
+         novo. A conta e do `servico.revisao_por_item`; aqui so se desenha. #}
+      {% if ri and ri.vencidos %}
+        <p class="revisar-linha">Revisão por item: <b>{{ ri.vencidos }} {{ 'item vencido' if ri.vencidos == 1 else 'itens vencidos' }}</b>
+          <span class="ds-suave">({% for porque, n in ri.por_porque.items() %}{{ n }} {{ porque }}{{ ', ' if not loop.last }}{% endfor %})</span></p>
+        <div class="revisar-acoes">
+          <form method="post" action="/hoje/revisar-itens">
+            <button class="ds-botao ds-botao--pequeno" type="submit">▶ Revisar os itens ({{ ri.na_rodada }})</button>
+          </form>
+          <span class="ds-pequeno ds-suave">acertar firme sobe o intervalo (1, 3, 7, 21, 60, 120 dias); errar, deixar em branco ou chutar volta ao começo</span>
+        </div>
+      {% endif %}
+      {% if rh and rh.vencidos %}
         <p class="revisar-linha">Revisão 1-7-30: <b>{{ rh.vencidos }} {{ 'tema vencido' if rh.vencidos == 1 else 'temas vencidos' }}</b>{% if rh.vencidos > rh.primeiros|length %} — os mais atrasados:{% else %}:{% endif %}</p>
         <ul class="revisar-lista">
           {% for r in rh.primeiros %}
@@ -1162,6 +1176,18 @@
                        com os assuntos do proprio site; os nomes ficam no "mais". #}
                     {% if lq %}<a class="botao-anotar" href="{{ lq.url }}" target="_blank" rel="noopener" title="{{ banca_do_alvo() }}, sem anuladas nem desatualizadas · {{ lq.nomes | join('; ') }}"><span aria-hidden="true">🔎</span> Abrir no Qconcursos</a>{% endif %}
                   </p>
+                {% endif %}
+                {# PRF-93 (O-09): o pre-teste - 5 itens de C/E da IA, nunca feitos,
+                   ANTES de ler a teoria. Errar antes prepara a leitura (efeito do
+                   pre-teste: evidencia moderada); so treina, e nao gasta questao
+                   real. Os nos sao os da ficha do tema. #}
+                {% if f.tipo == 'teoria' and ficha and ficha.nos and (not t.futuro or t.e_hoje) %}
+                  <form class="pre-teste" method="post" action="/geradas/treinar">
+                    {% for no in ficha.nos %}<input type="hidden" name="conteudos" value="{{ no }}">{% endfor %}
+                    <input type="hidden" name="quantidade" value="5">
+                    <input type="hidden" name="so_certo_errado" value="1">
+                    <button type="submit" class="botao-anotar" title="5 itens de Certo/Errado da IA que você nunca fez, sem consulta, antes de ler: errar agora prepara a leitura. Só treina.">{{ selo('ia', curto=True) }} 🧠 Pré-teste antes de ler (5)</button>
+                  </form>
                 {% endif %}
                 {% if lq and lq.aviso %}<p class="regra">{{ lq.aviso }}</p>{% elif not lq and f.filtro %}<p class="filtro">Filtro: {{ f.filtro }}</p>{% endif %}
 

@@ -593,6 +593,9 @@ def _resposta_como_linha(resposta: RespostaDeSimulado, s) -> dict:
     # O motivo do erro (decisao 174), pela mesma regra: so quando eu disse.
     if resposta.motivo is not None:
         linha["motivo"] = resposta.motivo
+    # A confianca antes da letra (PRF-93), pela mesma regra: so quando marquei.
+    if resposta.confianca is not None:
+        linha["confianca"] = resposta.confianca
     if resposta.gerada:
         linha["impressao"] = s.scalar(
             select(QuestaoGerada.impressao)
@@ -765,6 +768,8 @@ def importar_simulados(caminho: Path | None = None) -> tuple[int, int]:
                 # motivo; o banco que ja tem um nao e trocado pelo arquivo.
                 if minha.motivo is None and r.get("motivo"):
                     minha.motivo = r["motivo"]
+                if minha.confianca is None and r.get("confianca"):
+                    minha.confianca = r["confianca"]
 
     if de_fora:
         log.warning(
