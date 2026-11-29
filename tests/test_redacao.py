@@ -316,9 +316,9 @@ def test_a_faixa_de_redacao_da_hoje_leva_a_aba(banco_temporario, tmp_path, monke
         shutil.copy2(arquivo, tmp_path / arquivo.name)
     monkeypatch.setenv("RADAR_DATA_DIR", str(tmp_path))
     monkeypatch.setenv("RADAR_CONFIG_DIR", str(config.RAIZ / "PRF" / "config"))
-    texto = TestClient(app).get("/hoje?data=2027-01-09").text
+    texto = TestClient(app).get("/hoje?data=2026-12-05").text
     assert "Abrir na aba Redação" in texto
-    assert 'href="/redacao?data=2027-01-09"' in texto
+    assert 'href="/redacao?data=2026-12-05"' in texto
 
 
 # --- a CLI e o sincronizar --------------------------------------------------

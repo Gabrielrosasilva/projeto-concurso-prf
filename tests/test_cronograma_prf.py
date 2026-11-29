@@ -55,16 +55,18 @@ def _teorias(dias):
     return [f for d in dias for f in d.manha if f.tipo == "teoria"]
 
 
-def test_dezesseis_semanas_de_segunda_a_sabado_de_4_de_janeiro_a_24_de_abril(plano):
-    assert plano.inicio.isoformat() == "2027-01-04" and plano.fim.isoformat() == "2027-04-24"
+def test_dezesseis_semanas_de_segunda_a_sabado_de_30_de_novembro_a_20_de_marco(plano):
+    # PRF-88: o comeco veio de 04/01/2027 para 30/11/2026, pedido do Gabriel.
+    assert plano.inicio.isoformat() == "2026-11-30" and plano.fim.isoformat() == "2027-03-20"
     assert len(plano.dias) == 96 and len(_uteis(plano)) == 80 and len(_sabados(plano)) == 16
     assert [e.nome for e in plano.mapa[:2]] == ["Ciclo 1", "Ciclo 2"]
-    assert plano.mapa[0].fim.isoformat() == "2027-02-27" and plano.mapa[1].inicio.isoformat() == "2027-03-01"
+    assert plano.mapa[0].fim.isoformat() == "2027-01-23" and plano.mapa[1].inicio.isoformat() == "2027-01-25"
 
 
 def test_os_feriados_estao_marcados(plano):
     feriados = {d.data.isoformat(): d.feriado for d in plano.dias if d.feriado}
-    assert set(feriados) == {"2027-02-08", "2027-02-09", "2027-03-26", "2027-04-21"}
+    assert feriados == {"2026-12-25": "Natal", "2027-01-01": "Ano-Novo", "2027-02-08": "Carnaval",
+                        "2027-02-09": "Carnaval"}
 
 
 def test_a_prova_de_2021_e_as_metas(plano):

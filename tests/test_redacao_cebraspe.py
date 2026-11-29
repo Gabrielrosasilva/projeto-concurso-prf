@@ -141,7 +141,7 @@ def test_o_pedido_leva_os_quesitos_e_o_formato_por_conceitos(prf):
 
 
 def test_a_aba_mostra_a_regra_do_cebraspe(prf):
-    texto = TestClient(app).get("/redacao?data=2027-01-09").text
+    texto = TestClient(app).get("/redacao?data=2026-12-05").text
     assert "NC − 4 × NE ÷ TL" in texto and "até 30 linhas" in texto
     assert "medidas que a Polícia Rodoviária Federal adota" in texto      # o comando do tema
     assert "O esqueleto de 5 parágrafos" in texto
@@ -184,14 +184,14 @@ def _propostas_de_teste() -> dict:
 
 def test_as_duas_primeiras_semanas_sao_as_discursivas_da_prf(prf):
     cliente = TestClient(app)
-    assert TEMA in cliente.get("/redacao?data=2027-01-09").text
-    assert TEMA_2021 in cliente.get("/redacao?data=2027-01-16").text
+    assert TEMA in cliente.get("/redacao?data=2026-12-05").text
+    assert TEMA_2021 in cliente.get("/redacao?data=2026-12-12").text
 
 
 def test_com_o_caderno_local_a_proposta_e_a_da_prova(prf):
     (prf / "propostas_da_prf.json").write_text(
         json.dumps(_propostas_de_teste(), ensure_ascii=False), encoding="utf-8")
-    pagina = TestClient(app).get("/redacao?data=2027-01-09").text
+    pagina = TestClient(app).get("/redacao?data=2026-12-05").text
     assert "Fixture: o fragmento 1." in pagina and "Fixture: o comando da prova de 2019." in pagina
     assert "Texto da prova oficial da PRF" in pagina and "o caderno oficial da prova" in pagina
     pedido = servico_redacao.montar_lote(servico_redacao.TIPO_CORRECAO, TEMA, SABADO,
@@ -199,7 +199,7 @@ def test_com_o_caderno_local_a_proposta_e_a_da_prova(prf):
     assert [x["texto"] for x in pedido["textos_motivadores"]] == ["Fixture: o fragmento 1.",
                                                                    "Fixture: o fragmento 2."]
     # Os outros temas nao mudam: continuam com os textos de lei do redacao.yml.
-    assert "Fixture" not in TestClient(app).get("/redacao?data=2027-01-23").text
+    assert "Fixture" not in TestClient(app).get("/redacao?data=2026-12-19").text
 
 
 def test_o_caderno_local_fica_fora_do_git():
@@ -269,7 +269,7 @@ def test_os_textos_da_ia_sao_curtos_sem_numero_e_com_procedencia():
 
 
 def test_o_texto_da_ia_aparece_com_o_selo_e_vai_no_pedido(prf):
-    pagina = TestClient(app).get("/redacao?data=2027-02-13").text      # o celular
+    pagina = TestClient(app).get("/redacao?data=2027-01-09").text      # o celular
     assert "TEXTO 3" in pagina and "Texto escrito pela IA, no estilo dos fragmentos da prova" in pagina
     pedido = servico_redacao.montar_lote(
         servico_redacao.TIPO_CORRECAO, "O uso do celular ao volante e a segurança nas rodovias federais",
@@ -279,14 +279,14 @@ def test_o_texto_da_ia_aparece_com_o_selo_e_vai_no_pedido(prf):
 
 # --- os 20 temas novos (PRF-71) ------------------------------------------------
 
-def test_os_temas_novos_vao_de_maio_a_setembro_um_por_sabado(prf):
+def test_os_temas_novos_vao_de_marco_a_agosto_um_por_sabado(prf):
     """Depois do Ciclo 2 o cronograma acaba (semana 16); a aba acha o tema pela data."""
     dados = yaml.safe_load((CONFIG_PRF / "redacao.yml").read_text(encoding="utf-8"))
-    novos = [t for t in dados["temas"] if "2027-05-01" <= t["data"] <= "2027-09-11"]
+    novos = [t for t in dados["temas"] if "2027-03-27" <= t["data"] <= "2027-08-07"]
     datas = [date.fromisoformat(t["data"]) for t in novos]
     assert len(novos) == 20 and all(d.weekday() == 5 for d in datas)
     assert len(set(datas)) == 20 and len({t["tema"] for t in dados["temas"]}) == len(dados["temas"])
     assert all(len(t["quesitos"]) == 3 and len(t["textos"]) == 3 for t in novos)
-    pagina = TestClient(app).get("/redacao?data=2027-05-15").text
+    pagina = TestClient(app).get("/redacao?data=2027-04-10").text
     assert "O tráfico de drogas e de armas pelas rodovias federais" in pagina
     assert "Lei nº 11.343/2006" in pagina and "TEXTO 3" in pagina

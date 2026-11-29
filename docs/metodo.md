@@ -39,11 +39,11 @@ o de Rohrer, com matemática; o de Graham, com adolescentes. O cronograma usa a
   6 semanas, com 60 aulas: só 52 dos 111 assuntos tinham aula, e os grandes ficavam numa
   aula só (5 resoluções do CONTRAN em 50 min). Agora são dois ciclos de 8 semanas e 80
   aulas cada:
-  - **Ciclo 1** (04/01 a 27/02/2027): Trânsito 28, Português 10, Legislação Especial 10
+  - **Ciclo 1** (30/11/2026 a 23/01/2027; era 04/01 a 27/02/2027 até a PRF-88): Trânsito 28, Português 10, Legislação Especial 10
     (uma lei por aula, ou duas curtas), Constitucional 8, Administrativo 8, Penal 7,
     Processo Penal 6, Direitos Humanos 3. São 83 dos 120 itens de 2021: a metade que vale
     mais vai primeiro, para o caso de o edital sair cedo.
-  - **Ciclo 2** (01/03 a 24/04/2027): Raciocínio 18 e Física 16 (do zero), Espanhol 16
+  - **Ciclo 2** (25/01 a 20/03/2027): Raciocínio 18 e Física 16 (do zero), Espanhol 16
     (compreensão e gramática alternadas), Informática 10, Geopolítica 10, Ética 8 e
     Português 2.
 - **Assunto grande vira várias aulas:** pelos subassuntos da árvore (Crimes, Prova, Prisão,
@@ -64,10 +64,10 @@ o de Rohrer, com matemática; o de Graham, com adolescentes. O cronograma usa a
   líquida (83) e a discursiva (17) das 1.500 maiores notas de 2021.
 - **O diagnóstico e o fechamento:** 120 itens como a prova, de todas as matérias, 1,75 min
   por item (3h30; a prova tem 4h30 para a objetiva e a discursiva, edital 8.2): o
-  diagnóstico no sábado 09/01 e o fechamento no sábado 24/04. A diferença entre os dois é o
-  que os dois ciclos deram. No fim do Ciclo 1 (27/02) o simulado é de treino: cada rodada
+  diagnóstico no sábado 05/12/2026 e o fechamento no sábado 20/03/2027. A diferença entre os dois é o
+  que os dois ciclos deram. No fim do Ciclo 1 (23/01) o simulado é de treino: cada rodada
   que mede reserva as suas questões, e elas saem do treino, que no Trânsito já é curto.
-- **Os feriados** (Carnaval, 8 e 9/02; Sexta-feira Santa, 26/03; Tiradentes, 21/04) ficam
+- **Os feriados** (Natal, 25/12; Ano-Novo, 01/01; Carnaval, 8 e 9/02; o gerador calcula) ficam
   marcados: neles a meta reduzida já conta como dia cheio.
 - **Os temas de redação:** os das semanas 1 e 6 são os de 2019 e 2021 com outras palavras
   (com o padrão de resposta definitivo no link); os das semanas 2 a 5 e 13 a 16 são
@@ -80,5 +80,5 @@ o de Rohrer, com matemática; o de Graham, com adolescentes. O cronograma usa a
   que traz a lista dele. As 17 que caíram têm aula (8 aulas).
 - **Inglês** (a escolha é Espanhol) e **História da PRF** (fora do edital de 2021).
 
-Depois do Ciclo 2 (a partir de 26/04/2027): com o edital, o plano segue o edital; sem
+Depois do Ciclo 2 (a partir de 22/03/2027): com o edital, o plano segue o edital; sem
 ele, um Ciclo 3 em cima dos erros e das revisões, gerado pelo mesmo script.

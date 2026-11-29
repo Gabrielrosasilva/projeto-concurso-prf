@@ -1,5 +1,5 @@
 # Gera o PRF/config/cronograma.yml dos Ciclos 1 e 2 (PRF-38): 16 semanas a partir de
-# 04/01/2027, com as materias divididas ao meio para cada assunto ter tempo.
+# INICIO (30/11/2026 desde a PRF-88; era 04/01/2027), com as materias divididas ao meio para cada assunto ter tempo.
 #   - Ciclo 1 (semanas 1 a 8): Transito, Portugues e os Direitos do Bloco III - 83 dos 120
 #     itens da prova de 2021, a metade que vale mais pontos.
 #   - Ciclo 2 (semanas 9 a 16): Espanhol, Informatica, Raciocinio, Fisica, Etica e
@@ -22,7 +22,10 @@ from radar.questoes import chave_da_questao
 
 RAIZ = Path(".")
 SAIDA = RAIZ / "PRF/config/cronograma.yml"
-INICIO = date(2027, 1, 4)
+# PRF-88 (pedido do Gabriel em 29/11/2026): o comeco veio de 04/01/2027 para 30/11/2026.
+# Mudou o INICIO, mude junto as datas dos temas em PRF/config/redacao.yml (a redacao e
+# achada pela data do sabado).
+INICIO = date(2026, 11, 30)
 SEMANAS_DO_CICLO = 8
 SEMANAS = 2 * SEMANAS_DO_CICLO
 DIAS_UTEIS_DO_CICLO = SEMANAS_DO_CICLO * 5
@@ -569,11 +572,33 @@ def pascoa(ano):
 # nivel 2, e so sobe depois de uma semana cumprida (o gatilho).
 RAMPA = {1: {"aprendizagem": 15}, 2: {"aprendizagem": 20}}
 
-# Os feriados: neles a meta reduzida ja conta como dia cheio.
-FERIADOS = {pascoa(2027) - timedelta(days=48): "Carnaval (segunda)",
-            pascoa(2027) - timedelta(days=47): "Carnaval (terça)",
-            pascoa(2027) - timedelta(days=2): "Sexta-feira Santa",
-            date(2027, 4, 21): "Tiradentes"}
+# Os feriados: neles a meta reduzida ja conta como dia cheio. Calculados para os anos do
+# cronograma (PRF-88), e nao escritos a mao: se o INICIO mudar, eles acompanham.
+def feriados_do_ano(ano):
+    fixos = {(1, 1): "Ano-Novo", (4, 21): "Tiradentes", (5, 1): "Dia do Trabalho",
+             (9, 7): "Independência", (10, 12): "Nossa Senhora Aparecida", (11, 2): "Finados",
+             (11, 15): "Proclamação da República", (11, 20): "Consciência Negra", (12, 25): "Natal"}
+    lista = {date(ano, m, d): nome for (m, d), nome in fixos.items()}
+    lista[pascoa(ano) - timedelta(days=48)] = "Carnaval"
+    lista[pascoa(ano) - timedelta(days=47)] = "Carnaval"
+    lista[pascoa(ano) - timedelta(days=2)] = "Sexta-feira Santa"
+    return lista
+
+
+FIM = INICIO + timedelta(weeks=SEMANAS - 1, days=5)
+FERIADOS = {d: n for ano in range(INICIO.year, FIM.year + 1) for d, n in feriados_do_ano(ano).items()
+            if INICIO <= d <= FIM and d.weekday() < 5}
+DIA_DA_SEMANA = ["segunda", "terça", "quarta", "quinta", "sexta"]
+
+
+def com_feriados(semana, texto):
+    """O texto da semana com os feriados dela na frente (a data vem do INICIO)."""
+    segunda = INICIO + timedelta(weeks=semana - 1)
+    dela = sorted(d for d in FERIADOS if segunda <= d <= segunda + timedelta(days=4))
+    if not dela:
+        return texto
+    nomes = "; ".join(f"{DIA_DA_SEMANA[d.weekday()]} {d:%d/%m}, {FERIADOS[d]}" for d in dela)
+    return f"Feriado: {nomes} (a meta reduzida conta como dia cheio). {texto}"
 
 dias, por_indice = [], {}
 indice = 0
@@ -621,7 +646,7 @@ for semana in range(1, SEMANAS + 1):
 
 fim_do_1 = INICIO + timedelta(weeks=SEMANAS_DO_CICLO - 1, days=5)
 inicio_do_2 = fim_do_1 + timedelta(days=2)
-fim = INICIO + timedelta(weeks=SEMANAS - 1, days=5)
+fim = FIM
 plano = {
     "ciclo": 2,
     "titulo": "PRF — Ciclos 1 e 2 (16 semanas)",
@@ -642,17 +667,17 @@ plano = {
         3: "Mesmo ritmo. Sábado: simulado de treino e redação.",
         4: "Mesmo ritmo. Sábado: simulado de treino e redação.",
         5: "Entra a revisão R+30 (4 semanas depois, no mesmo dia da semana) do que foi estudado na semana 1.",
-        6: "Segunda e terça são de Carnaval (feriado: a meta reduzida conta como dia cheio). Sábado: simulado de treino e redação.",
+        6: "Mesmo ritmo. Sábado: simulado de treino e redação.",
         7: "Mesmo ritmo. No sábado, a redação passa a ser a 2ª versão de um tema já escrito.",
         8: "Última semana do Ciclo 1. Sábado: o simulado do fim do ciclo, com 40 dos 60 itens de semanas anteriores.",
         9: "Começa o Ciclo 2 (Espanhol, Informática, Raciocínio, Física, Ética e Geopolítica). Toda manhã fecha com 15 itens de manutenção do Ciclo 1, e as revisões do Ciclo 1 continuam à noite.",
         10: "Mesmo ritmo. Sábado: simulado de treino com metade dos itens de semanas anteriores (o Ciclo 1 junto) e redação.",
         11: "Mesmo ritmo. Sábado: simulado de treino e redação.",
-        12: "Sexta é Sexta-feira Santa (feriado). Sábado: simulado de treino e a última 2ª versão de redação.",
+        12: "Mesmo ritmo. Sábado: simulado de treino e a última 2ª versão de redação.",
         13: "A revisão R+30 passa a ser de temas do Ciclo 2. Sábado: tema novo de redação.",
         14: "Mesmo ritmo. Sábado: simulado de treino e tema novo de redação.",
         15: "Mesmo ritmo. Sábado: simulado de treino e tema novo de redação.",
-        16: "Última semana (quarta é Tiradentes, feriado). Sábado: o fechamento, 120 itens de todas as matérias, comparado com o diagnóstico.",
+        16: "Última semana. Sábado: o fechamento, 120 itens de todas as matérias, comparado com o diagnóstico.",
     },
     "materias": [{"nome": m, "questoes": ITENS_2021[m], "meta": round(ITENS_2021[m] * ACERTO_DO_BLOCO[BLOCO[m]])}
                  for m in ITENS_2021],
@@ -680,11 +705,13 @@ CABECALHO = """# O cronograma da PRF, Ciclos 1 e 2, dia a dia, no formato do con
 # materia em 2021), da incidencia de cada assunto nas provas do radar (provas da PRF + 0,25 x
 # as outras do Cebraspe), de docs/aprovados_prf.md (as metas) e de docs/metodo.md (o metodo).
 # Pode editar a mao: e dado, nao codigo.
+# PRF-88 (29/11/2026): o comeco veio de 04/01/2027 para 30/11/2026, pedido do Gabriel; os
+# feriados sao calculados pelo gerador.
 #
 # A DIVISAO (PRF-38, pedido do Gabriel em 26/11/2026): as materias vao em duas metades de 8
 # semanas, para cada assunto ter aula propria em vez de passar por todas por cima.
-#   - Ciclo 1 (04/01 a 27/02): Transito, Portugues e os Direitos do Bloco III, 83 dos 120 itens;
-#   - Ciclo 2 (01/03 a 24/04): Espanhol, Informatica, Raciocinio, Fisica, Etica e Geopolitica,
+#   - Ciclo 1 (INICIO_1 a FIM_1): Transito, Portugues e os Direitos do Bloco III, 83 dos 120 itens;
+#   - Ciclo 2 (INICIO_2 a FIM_2): Espanhol, Informatica, Raciocinio, Fisica, Etica e Geopolitica,
 #     com 15 itens de manutencao do Ciclo 1 no fim de toda manha.
 #
 # A LOGICA (docs/metodo.md):
@@ -712,6 +739,10 @@ class SemAlias(yaml.SafeDumper):
         return True
 
 
+# Os feriados de cada semana na frente do texto dela; as datas dos ciclos no cabecalho.
+plano["semanas"] = {n: com_feriados(n, t) for n, t in plano["semanas"].items()}
+CABECALHO = (CABECALHO.replace("INICIO_1", f"{INICIO:%d/%m/%Y}").replace("FIM_1", f"{fim_do_1:%d/%m/%Y}")
+             .replace("INICIO_2", f"{inicio_do_2:%d/%m/%Y}").replace("FIM_2", f"{fim:%d/%m/%Y}"))
 SAIDA.write_text(CABECALHO + "\n" + yaml.dump(plano, Dumper=SemAlias, allow_unicode=True, sort_keys=False,
                                                width=110), encoding="utf-8")
 print("gravado", SAIDA, "| dias:", len(dias), "| fim do Ciclo 1:", fim_do_1, "| fim:", fim,
