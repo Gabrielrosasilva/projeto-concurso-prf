@@ -252,16 +252,35 @@ def inicios_de_paragrafo(texto_do_pdfminer: str) -> set[str]:
     vem depois)."""
     inicios: set[str] = set()
     continua_o_item = False
-    for bloco in re.split(r"\n\s*\n", texto_do_pdfminer):
-        linhas = [linha.strip() for linha in bloco.splitlines() if linha.strip()]
-        if not linhas or MOBILIA_DO_CADERNO.match(linhas[0]) or ESPACO_LIVRE.fullmatch(linhas[0]):
+    blocos = [[linha.strip() for linha in bloco.splitlines() if linha.strip()]
+              for bloco in re.split(r"\n\s*\n", texto_do_pdfminer)]
+    for posicao, linhas in enumerate(blocos):
+        if not linhas:
+            continue
+        # A pergunta e a exclamacao do espanhol abrem com o sinal invertido
+        # ("¿Qué hora son, mi corazón?"): a maiuscula vem depois dele.
+        abre = linhas[0].lstrip("¿¡«“\"")[:1].isupper() and not continua_o_item
+        if abre and len(linhas) == 1 and len(_chave_da_linha(linhas[0])) < 30:
+            # PRF-86: o pdfminer parte a primeira linha do texto justificado em
+            # blocos de uma linha so ("O" / "tardio processo de" /
+            # "industrialização maranhense", na PM/MA 2017), e a chave do
+            # pedaco nunca batia com a linha inteira do pypdf: o texto grudava
+            # no item de antes. A chave dos pedacos juntos entra tambem - antes
+            # da mobilia, porque o "O" sozinho, em maiuscula, parece cabecalho.
+            # So com as 30 letras: o cabecalho de verdade nao casa com nada.
+            juntos, seguinte = linhas[0], posicao + 1
+            while (len(_chave_da_linha(juntos)) < 30 and seguinte < len(blocos)
+                   and len(blocos[seguinte]) == 1):
+                juntos += blocos[seguinte][0]
+                seguinte += 1
+            if len(_chave_da_linha(juntos)) == 30:
+                inicios.add(_chave_da_linha(juntos))
+        if MOBILIA_DO_CADERNO.match(linhas[0]) or ESPACO_LIVRE.fullmatch(linhas[0]):
             continue
         # O numero sozinho e a numeracao da margem do texto, nao item.
         if len(linhas) == 1 and NUMERO_DA_MARGEM.match(linhas[0]):
             continue
-        # A pergunta e a exclamacao do espanhol abrem com o sinal invertido
-        # ("¿Qué hora son, mi corazón?"): a maiuscula vem depois dele.
-        if linhas[0].lstrip("¿¡«“\"")[:1].isupper() and not continua_o_item:
+        if abre:
             inicios.add(_chave_da_linha(linhas[0]))
         continua_o_item = bool(len(linhas) == 1 and NUMERO_DO_ITEM.match(linhas[0])
                                and not FIM_DE_FRASE.search(linhas[0]))
@@ -411,6 +430,45 @@ def _sem_numeracao_da_margem(linhas: list[str]) -> list[str]:
     return saida
 
 
+#: O numero da margem colado na ultima palavra da linha ("faciais,1",
+#: "anatômica4"): depois de letra ou pontuacao, nunca de algarismo ou espaco.
+NUMERO_COLADO = re.compile(r"(?<=[^\W\d_]|[,.;:!?)»”\"])(\d{1,3})$")
+
+
+def _sem_numero_colado(linhas: list[str]) -> list[str]:
+    """Tira a numeracao da margem que o pypdf cola no fim da linha (PF 2018:
+    "seios aéreos faciais,1"). So a sequencia que comeca em 1 e cresce sempre
+    do mesmo passo, maior que um (1, 4, 7...), com tres numeros ou mais: um
+    "CO2" no fim de uma linha nao forma sequencia e fica (PRF-86)."""
+    saida = list(linhas)
+    sequencia: list[int] = []   # os indices das linhas da sequencia aberta
+    numeros: list[int] = []
+
+    def fechar():
+        if len(numeros) >= 3 and numeros[1] - numeros[0] >= 2:
+            for indice in sequencia:
+                saida[indice] = NUMERO_COLADO.sub("", saida[indice])
+        sequencia.clear()
+        numeros.clear()
+
+    for indice, linha in enumerate(linhas):
+        achado = NUMERO_COLADO.search(linha.rstrip())
+        if not achado:
+            continue
+        numero = int(achado.group(1))
+        passo = numeros[1] - numeros[0] if len(numeros) >= 2 else None
+        if numeros and ((passo is None and numero > numeros[-1]) or numero == numeros[-1] + (passo or 0)):
+            sequencia.append(indice)
+            numeros.append(numero)
+        elif numero == 1:
+            # O texto seguinte recomeca a numeracao; o que nao encaixa e so ignorado.
+            fechar()
+            sequencia.append(indice)
+            numeros.append(numero)
+    fechar()
+    return saida
+
+
 def _fim_do_item(linhas: list[str]) -> int:
     """Quantas linhas do trecho sao do item; o resto e o cabecalho do grupo
     seguinte. O item acaba no paragrafo de dois espacos (texto ou situacao),
@@ -537,6 +595,7 @@ def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
     linhas = [ESPACO_LIVRE.sub(" ", linha).rstrip() for linha in texto.splitlines()
               if not MOBILIA_DO_CADERNO.match(linha)]
     linhas = _sem_numeracao_da_margem([linha for linha in linhas if linha.strip()])
+    linhas = _sem_numero_colado(linhas)
     linhas = _sem_titulo_da_parte(linhas)
     if paragrafos:
         linhas = _marcar_paragrafos(linhas, paragrafos)

@@ -188,6 +188,41 @@ def test_a_numeracao_da_margem_nao_vira_item():
     assert itens[4].texto_base == "O porto da ilha recebe barcos de pesca todos os dias."
 
 
+def test_a_numeracao_colada_no_fim_da_linha_sai_do_texto():
+    """PRF-86: na PF 2018 o pypdf cola o numero da margem na ultima palavra
+    ("faciais,1", "anatômica4"). So a sequencia 1, 4, 7... sai; o "CO2" fica."""
+    caderno = ("  Popularmente conhecidos como seios faciais,1\n"
+               "os seios começam cedo na vida fetal.\n"
+               "As funções são pouco compreendidas pela anatômica4\n"
+               "literatura, que fala do CO2\n"
+               "e da voz humana, segundo o etmoidal.7\n"
+               "Julgue os itens a seguir, a respeito do texto.\n"
+               "1 Os seios começam cedo.\n")
+    (item,) = ce.itens_do_caderno(caderno, PALAVRAS)
+    assert item.texto_base == ("Popularmente conhecidos como seios faciais, os seios começam "
+                               "cedo na vida fetal. As funções são pouco compreendidas pela "
+                               "anatômica literatura, que fala do CO2 e da voz humana, segundo "
+                               "o etmoidal.")
+
+
+def test_a_primeira_linha_partida_pelo_pdfminer_ainda_abre_o_paragrafo():
+    """PRF-86: na PM/MA 2017 o pdfminer partiu a primeira linha do texto em
+    blocos ("O" / "tardio processo de" / ...), e o "O" sozinho, em maiuscula,
+    parecia cabecalho: o texto grudava no item de antes."""
+    pdfminer = ("48 A formação do estado é de rochas\n"
+                "metamórficas.\n\nO \n\ntardio  processo  de \n\nindustrialização  maranhense\n\n"
+                "se iniciou na década de 60.\n\nClaudiomar Filho. Formação econômica.\n\n"
+                "Com relação ao texto, julgue os itens subsequentes.\n\n49 O texto fala do Maranhão.\n")
+    caderno = ("48 A formação do estado é de rochas\nmetamórficas.\n"
+               "O tardio processo de industrialização maranhense\n"
+               "se iniciou na década de 60.\nClaudiomar Filho. Formação econômica.\n"
+               "Com relação ao texto, julgue os itens subsequentes.\n49 O texto fala do Maranhão.\n")
+    itens = {i.numero: i for i in ce.itens_do_caderno(
+        caderno, set(), primeiro=48, paragrafos=ce.inicios_de_paragrafo(pdfminer))}
+    assert itens[48].afirmacao == "A formação do estado é de rochas metamórficas."
+    assert itens[49].texto_base.startswith("O tardio processo de industrialização maranhense")
+
+
 def test_o_item_de_figura_seguido_nao_e_numeracao_da_margem():
     # Tres itens de figura seguidos crescem de um em um: ficam.
     caderno = ("A partir da figura precedente, julgue os itens a seguir.\n"
