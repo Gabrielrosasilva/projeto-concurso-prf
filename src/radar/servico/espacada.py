@@ -27,7 +27,7 @@ A revisao nunca traz (PRF-91, auditoria de 29/11/2026, P-02):
     fechamento de 20/03 (`composicao.reserva_das_que_medem`). Vista antes, ela
     mede a lembranca, e nao o que ficou: a comparacao antes/depois do plano,
     a unica que ele tem, se perde e nao volta. O treino do dia ja pulava a
-    reserva (`fepese_no_radar`); a revisao era o unico caminho que nao pulava;
+    reserva (`reais_do_tema`); a revisao era o unico caminho que nao pulava;
   * como questao NOVA, a de classificacao pendente - a que saiu do treino
     (decisao 171: lei mudada, gabarito suspeito, texto com a resposta a
     vista) e a que so tem a materia. E a regra dos outros treinos (o botao

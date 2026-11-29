@@ -894,11 +894,6 @@ def criar_rodada_do_dia(data: date, bloco: str, indice: int) -> Simulado | None:
             # origem: a rodada dele sai do servico do sabado.
             if sabado.refaz_rodadas(faixa):
                 return sabado.criar_rodada_dos_erros(data, bloco, indice, faixa, tela.plano)
-            # O Simulado PMSC treina: entra gerada, e rodada com gerada nunca
-            # mede (decisao PMSC-9).
-            from radar.servico import simulado_pmsc
-            if simulado_pmsc.aceita(faixa):
-                return simulado_pmsc.criar_rodada(data, bloco, indice, faixa, tela.plano)
             # O Simulado da semana treina: a rodada dele nao mede (decisao 170).
             from radar.servico import simulado_da_semana
             if simulado_da_semana.aceita(faixa):

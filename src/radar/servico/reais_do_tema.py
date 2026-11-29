@@ -1,4 +1,7 @@
-"""O treino com questoes reais da FEPESE do tema, em toda materia (decisao 167).
+"""O treino com as questoes reais da banca do alvo no tema (decisao 167): na PRF,
+o botao CEBRASPE da faixa. Chamava `fepese_no_radar` (a banca da PP); o nome
+mudou na PRF-97 (auditoria P-38), o valor de `RODADA` gravado nas rodadas, nao.
+
 
 A faixa de Portugues ja comecava pelas questoes da FEPESE que o radar tem do
 tema (decisao 107). As outras materias nao tinham isso: o "Gerar questao real"
@@ -38,7 +41,7 @@ from radar.models import RespostaDeSimulado, Simulado
 from radar.servico import composicao, evidencia
 
 #: O nome da rodada em `Simulado.filtros`.
-RODADA = "fepese_no_radar"
+RODADA = "fepese_no_radar"   # o valor gravado nas rodadas: nao muda (PRF-97)
 
 #: O teto de uma rodada, o mesmo do treino de geradas.
 MAXIMO_DA_RODADA = 30

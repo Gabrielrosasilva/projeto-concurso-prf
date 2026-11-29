@@ -34,7 +34,7 @@ DIA = date(2026, 10, 6)
 def sem_reserva(monkeypatch):
     """O fechamento de 07/11 do plano real guardaria as poucas questoes deste
     banco de teste (decisao 167). Aqui se testa a faixa da decisao 107; a
-    reserva tem os testes dela no test_fepese_no_radar."""
+    reserva tem os testes dela no test_reais_do_tema."""
     from radar.servico import composicao
 
     monkeypatch.setattr(composicao, "reserva_das_que_medem",

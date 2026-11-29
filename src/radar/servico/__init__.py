@@ -139,7 +139,7 @@ from radar.servico import faixa_no_radar  # noqa: F401 - usado pela web
 # `servico.outras_bancas.das_faixas(...)`.
 from radar.servico import outras_bancas  # noqa: F401 - usado pela web
 # O treino com questoes reais da FEPESE do tema, em toda materia (decisao 167).
-from radar.servico import fepese_no_radar  # noqa: F401 - usado pela web
+from radar.servico import reais_do_tema  # noqa: F401 - usado pela web
 # Os itens de Certo/Errado do tema, so para conferir o assunto, sem gravar
 # resposta (decisao PMSC-19). `servico.certo_errado.das_faixas(...)`.
 from radar.servico import certo_errado  # noqa: F401 - usado pela web
@@ -149,9 +149,6 @@ from radar.servico import simulado_da_semana  # noqa: F401 - usado pela web e CL
 # O Simulado da tela Simulado: 60 questoes, os erros primeiro e a IA onde as
 # reais acabaram (PRF-53). `servico.simulado_avulso.criar(...)`.
 from radar.servico import simulado_avulso  # noqa: F401 - usado pela web
-# O Simulado PMSC dos sabados de 14/11 a 05/12: 60 questoes na proporcao do
-# edital, a redacao dentro das 5 horas; treina, nao mede (decisao PMSC-9).
-from radar.servico import simulado_pmsc  # noqa: F401 - usado pela web
 # A amostra do lote das provas novas e o "Responder no radar" da conferencia
 # (decisao 173). `servico.conferencia_do_lote.criar_rodada_da_questao(...)`.
 from radar.servico import conferencia_do_lote  # noqa: F401 - usado pela web
@@ -245,7 +242,6 @@ from radar.servico.coleta import (      # noqa: F401 - a fachada
     CAMPOS_DA_FONTE,
     COLETORES,
     FONTES_COM_CARGA,
-    PAGINAS_POR_DIA,
     VALORES_SEM_INFORMACAO,
     ResultadoColeta,
     _aplicar_classificacao,

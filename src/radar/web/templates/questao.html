@@ -146,8 +146,6 @@
       Treino com questões <b>escritas por IA</b> — não medem o que a banca cobra{% if f.get('nivel') %} &middot; nível: {{ rotulo_do_nivel(f.get('nivel')) }}{% endif %}
     {% elif f.get('rodada') == 'outras_bancas' %}
       Treino com questões reais de <b>outras bancas</b>{% if f.get('bancas') %} ({{ f.get('bancas') | join(', ') }}){% endif %} — medem o seu acerto no tema, e nunca o que a {{ banca_do_alvo() }} cobra
-    {% elif f.get('rodada') == 'simulado_pmsc' %}
-      <b>Simulado PMSC</b>: 60 questões na proporção do edital - as reais da AOCP e de outras bancas, e as geradas onde não há real; treina, não mede, e o acerto das reais e o das geradas ficam separados
     {% elif f.get('rodada') == 'simulado_da_semana' %}
       <b>Simulado da semana</b>: questões reais{% if f.get('outras') %}, {{ f.get('outras') }} de outras bancas{% if f.get('bancas') %} ({{ f.get('bancas') | join(', ') }}){% endif %}{% endif %}{% if f.get('geradas_na_rodada') %}, e {{ f.get('geradas_na_rodada') }} geradas por IA onde não há real (acerto separado){% endif %} — treina, não mede; o acerto conta no seu desempenho, com a origem ao lado
     {% elif f.get('rodada') == 'simulado_avulso' %}
@@ -168,15 +166,9 @@
     {% else %}
       Questões reais, tiradas das provas do acervo
     {% endif %}
-    {% if not na_hora and f.get('rodada') in ('simulado_da_semana', 'simulado_pmsc', 'simulado_da_semana_ia', 'simulado_avulso', 'simulado_real') %} &middot; sem consulta: o certo e o errado aparecem no fim
+    {% if not na_hora and f.get('rodada') in ('simulado_da_semana', 'simulado_da_semana_ia', 'simulado_avulso', 'simulado_real') %} &middot; sem consulta: o certo e o errado aparecem no fim
     {%- elif not na_hora %} &middot; rodada que mede: o certo e o errado aparecem no fim{% endif %}
   </p>
-
-  {# As 5 horas do Simulado PMSC, com a redacao dentro (decisao PMSC-9). O
-     tempo e o da hora em que a pagina abriu: sem JavaScript aqui. #}
-  {% if tempo_da_prova %}
-    <p class="ds-pequeno">⏱ {% if tempo_da_prova != '0h00' %}Faltam <b>{{ tempo_da_prova }}</b> das 5 horas da prova{% else %}<b>As 5 horas da prova acabaram.</b> Termine para ver o resultado{% endif %} - a redação, à mão, vai dentro desse tempo. O tempo é o da hora em que esta página abriu.</p>
-  {% endif %}
 
   {# O "so havia N" (decisao 151), antes da primeira resposta. #}
   {% if not resumo.respondidas %}{{ falta_de_geradas(falta) }}{% endif %}

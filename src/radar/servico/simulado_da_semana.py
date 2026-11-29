@@ -50,7 +50,7 @@ from radar import niveis
 from radar.db import criar_tabelas, sessao
 from radar.models import QuestaoDeProva, QuestaoGerada, RespostaDeSimulado, Simulado
 from radar.origem import AUTOMATICO
-from radar.servico import (compilado, composicao, evidencia, fepese_no_radar, metricas,
+from radar.servico import (compilado, composicao, evidencia, reais_do_tema, metricas,
                            outras_bancas)
 
 #: O nome da rodada em `Simulado.filtros`.
@@ -344,7 +344,7 @@ def escolher(partes: list, reserva: composicao.Reserva, estoque_fepese: dict,
                 if not a.nos:
                     _completar_com_geradas(tema, escolhidas, rever.geradas)
                     continue
-                fep = [c for c in fepese_no_radar.do_tema(a.nos, estoque_fepese)
+                fep = [c for c in reais_do_tema.do_tema(a.nos, estoque_fepese)
                        if c.chave not in reserva.chaves]
                 ob = [c for c in outras if _dentro(c.conteudo, a.nos)]
                 pares = [(FEPESE, c) for c in fep] + [(OUTRA_BANCA, c) for c in ob]

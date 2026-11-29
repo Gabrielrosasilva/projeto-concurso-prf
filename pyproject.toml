@@ -1,7 +1,7 @@
 [project]
 name = "radar-concursos"
 version = "0.1.0"
-description = "Radar pessoal de concursos publicos na Grande Florianopolis"
+description = "Radar pessoal de estudo para a PRF (Policial Rodoviario Federal)"
 requires-python = ">=3.11"
 
 dependencies = [

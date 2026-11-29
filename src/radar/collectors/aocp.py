@@ -27,7 +27,6 @@ import re
 from datetime import datetime
 
 from radar.collectors.base import Coletor, ItemColetado
-from radar.collectors.concursos_no_brasil import ESTADO_PARA_UF, UFS
 from radar.regioes import normalizar
 
 log = logging.getLogger(__name__)
@@ -74,6 +73,28 @@ SIGLA_NO_FIM = re.compile(r"\s-\s([A-Z]{2})\s*$")
 # Nome do estado por extenso, do mais longo para o mais curto: "mato grosso do
 # sul" antes de "mato grosso". Exige o "de/do/da" na frente, para "para"
 # (preposicao) nao virar o Para.
+# As siglas e os nomes dos estados. Moravam no coletor do Concursos no Brasil,
+# que saiu com os outros coletores de SC (PRF-97, auditoria P-38).
+UFS = {
+    "ac", "al", "am", "ap", "ba", "ce", "df", "es", "go", "ma", "mg", "ms",
+    "mt", "pa", "pb", "pe", "pi", "pr", "rj", "rn", "ro", "rr", "rs", "sc",
+    "se", "sp", "to",
+}
+
+# Caminho 2: o feed marca o post com o nome do estado por extenso.
+ESTADO_PARA_UF = {
+    "acre": "AC", "alagoas": "AL", "amapa": "AP", "amazonas": "AM",
+    "bahia": "BA", "ceara": "CE", "distrito federal": "DF",
+    "espirito santo": "ES", "goias": "GO", "maranhao": "MA",
+    "mato grosso": "MT", "mato grosso do sul": "MS", "minas gerais": "MG",
+    "para": "PA", "paraiba": "PB", "parana": "PR", "pernambuco": "PE",
+    "piaui": "PI", "rio de janeiro": "RJ", "rio grande do norte": "RN",
+    "rio grande do sul": "RS", "rondonia": "RO", "roraima": "RR",
+    "santa catarina": "SC", "sao paulo": "SP", "sergipe": "SE",
+    "tocantins": "TO",
+}
+
+
 ESTADOS = sorted(ESTADO_PARA_UF, key=len, reverse=True)
 ESTADO_POR_EXTENSO = re.compile(
     r"\bd[eoa]\s+(?:estado\s+d[eoa]\s+)?(" + "|".join(map(re.escape, ESTADOS)) + r")\b"

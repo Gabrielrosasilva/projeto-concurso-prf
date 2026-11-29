@@ -23,7 +23,7 @@ from radar import config, fichas
 from radar.db import sessao
 from radar.models import QuestaoDeProva, QuestaoGerada, RespostaDeSimulado
 from radar.questoes_certo_errado import ALTERNATIVAS, EM_BRANCO
-from radar.servico import (classificacoes, composicao, explicacoes, fepese_no_radar, geradas,
+from radar.servico import (classificacoes, composicao, explicacoes, reais_do_tema, geradas,
                            manual, metricas)
 from radar.servico import simulado as servico_simulado
 from radar.web.app import app
@@ -221,25 +221,25 @@ def test_o_certo_ou_errado_traz_os_novos_e_depois_repete(acervo, monkeypatch):
     ce = {_real_de_certo_errado(50), _real_de_certo_errado(51)}
     dia = date(2026, 10, 6)
 
-    resumo = fepese_no_radar.da_faixa([INTERPRETACAO], composicao.Reserva())
+    resumo = reais_do_tema.da_faixa([INTERPRETACAO], composicao.Reserva())
     assert (resumo.certo_errado, resumo.certo_errado_novos) == (2, 2)
-    rodada = fepese_no_radar.criar_rodada([INTERPRETACAO], 10, dia, so_certo_errado=True)
+    rodada = reais_do_tema.criar_rodada([INTERPRETACAO], 10, dia, so_certo_errado=True)
     assert set(_ids_da_rodada(rodada)) == ce and rodada.filtros["so_certo_errado"]
     assert servico_simulado.corrige_na_hora(rodada)
     for questao_id in ce:
         servico_simulado.responder(rodada.id, questao_id, "c")
 
-    de_novo = fepese_no_radar.criar_rodada([INTERPRETACAO], 10, dia, so_certo_errado=True)
+    de_novo = reais_do_tema.criar_rodada([INTERPRETACAO], 10, dia, so_certo_errado=True)
     assert set(_ids_da_rodada(de_novo)) == ce
-    resumo = fepese_no_radar.da_faixa([INTERPRETACAO], composicao.Reserva())
+    resumo = reais_do_tema.da_faixa([INTERPRETACAO], composicao.Reserva())
     assert (resumo.certo_errado, resumo.certo_errado_novos) == (2, 0)
     assert resumo.certo_errado_sugeridos == 2
 
     # O treino real: feitas todas do tema, a rodada traz as mesmas de novo.
-    todas = fepese_no_radar.criar_rodada([INTERPRETACAO], 30, dia)
+    todas = reais_do_tema.criar_rodada([INTERPRETACAO], 30, dia)
     for questao_id in _ids_da_rodada(todas):
         servico_simulado.responder(todas.id, questao_id, "a")
-    repetida = fepese_no_radar.criar_rodada([INTERPRETACAO], 30, dia)
+    repetida = reais_do_tema.criar_rodada([INTERPRETACAO], 30, dia)
     assert set(_ids_da_rodada(repetida)) == set(_ids_da_rodada(todas))
-    resumo = fepese_no_radar.da_faixa([INTERPRETACAO], composicao.Reserva())
+    resumo = reais_do_tema.da_faixa([INTERPRETACAO], composicao.Reserva())
     assert resumo.novas == 0 and resumo.sugeridas == 6

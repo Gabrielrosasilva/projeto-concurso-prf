@@ -59,35 +59,6 @@
     </p>
   </header>
 
-  {# O Simulado PMSC (decisao PMSC-9): as reais e as geradas lado a lado,
-     NUNCA somadas, e cada materia contra a meta do plano. As contas sao do
-     servico (simulado_pmsc.resultado, metricas); aqui so se desenha. #}
-  {% if resultado_pmsc %}
-  <section class="ds-cartao">
-    <div class="ds-cartao__cabeca">
-      <h2 class="ds-cartao__titulo">Simulado PMSC</h2>
-      {{ selo('automatico', 'Treina, não mede') }}
-    </div>
-    <p>Como a prova de 13/12: 60 questões na proporção do edital. Entra questão gerada, e rodada com gerada treina e nunca mede - por isso os dois números ficam separados, e nenhum soma com o outro.</p>
-    <div class="nota">
-      {% set r = resultado_pmsc.reais %}{% set g = resultado_pmsc.geradas %}
-      <span>{{ selo(r.origem, curto=True) }} <b>Reais:</b> {{ r.acertos }} de {{ r.respondidas }}{% if r.respondidas %} ({{ '%.0f'|format(r.porcentagem) }}%){% endif %}</span>
-      <span>{{ selo(g.origem, curto=True) }} <b>Geradas:</b> {{ g.acertos }} de {{ g.respondidas }}{% if g.respondidas %} ({{ '%.0f'|format(g.porcentagem) }}%){% endif %}</span>
-    </div>
-    <table>
-      <tr><th>Matéria</th><th class="n">Meta</th><th class="n">Reais</th><th class="n">Geradas</th></tr>
-      {% for l in resultado_pmsc.linhas %}
-        <tr>
-          <td>{{ l.materia }}</td>
-          <td class="n">{{ l.meta }} de {{ l.pedidas }} ({{ '%.0f'|format(l.porcentagem_da_meta) }}%)</td>
-          <td class="n">{% if l.reais.respondidas %}{{ l.reais.acertos }}/{{ l.reais.respondidas }} ({{ '%.0f'|format(l.reais.porcentagem) }}%) {{ '✅' if l.reais_bateram else '❌' }}{% else %}-{% endif %}</td>
-          <td class="n">{% if l.geradas.respondidas %}{{ l.geradas.acertos }}/{{ l.geradas.respondidas }} ({{ '%.0f'|format(l.geradas.porcentagem) }}%) {{ '✅' if l.geradas_bateram else '❌' }}{% else %}-{% endif %}</td>
-        </tr>
-      {% endfor %}
-    </table>
-    <p class="ds-pequeno" style="margin-bottom:0">✅ é acertar pelo menos a porcentagem da meta da matéria (a meta é do bloco <code>materias</code> do plano), em cada parte separada. A redação desta rodada vai na aba Redação.</p>
-  </section>
-  {% else %}
   {# ------------------------------------------------- resultado geral --- #}
   <section class="ds-cartao">
     <div class="ds-cartao__cabeca">
@@ -151,7 +122,6 @@
       {% if resumo.total < 20 %}Rodada de {{ resumo.total }} questões diz pouco sozinha - o acumulado está na home.{% endif %}
     </p>
   </section>
-  {% endif %}
 
   {# O "so havia N" (decisao 151): a rodada veio com menos do que pedi. #}
   {% if falta %}<div style="margin-top:var(--esp-4)">{{ falta_de_geradas(falta) }}</div>{% endif %}
@@ -160,7 +130,7 @@
   {# PRF-92 (P-15, P-19): com Certo/Errado real, a tabela e a nota liquida de
      cada materia e de cada bloco - a mesma conta do topo -, com o minimo do
      edital ao lado. A multipla escolha fica na linha dela, la em cima. #}
-  {% if notas_por_materia and not resultado_pmsc %}
+  {% if notas_por_materia %}
   {% set da_rodada = resumo.nota %}
   <section class="ds-cartao" style="margin-top:var(--esp-4)">
     <div class="ds-cartao__cabeca">
@@ -196,7 +166,7 @@
     {% endif %}
   </section>
   {# No Simulado PMSC a tabela por materia e a de cima, contra a meta. #}
-  {% elif desempenho_da_rodada and not resultado_pmsc %}
+  {% elif desempenho_da_rodada %}
   <section class="ds-cartao" style="margin-top:var(--esp-4)">
     <div class="ds-cartao__cabeca">
       <h2 class="ds-cartao__titulo">Por matéria</h2>

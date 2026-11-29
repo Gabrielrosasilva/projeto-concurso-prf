@@ -10,7 +10,6 @@ intactos por cima de qualquer coleta.
 """
 import logging
 from dataclasses import dataclass
-from datetime import timedelta
 
 from sqlalchemy import select
 
@@ -19,13 +18,6 @@ from radar import regioes
 from radar.classificador import classificar
 from radar.collectors.aocp import InstitutoAocp
 from radar.collectors.base import Coletor, ItemColetado
-from radar.collectors.concursos_no_brasil import MAXIMO_DE_PAGINAS, ConcursosNoBrasil
-from radar.collectors.doe_sc import DoeSc
-from radar.collectors.fepese import Fepese
-from radar.collectors.idib import Idib
-from radar.collectors.ieses import Ieses
-from radar.collectors.prefeitura_bc import PrefeituraBc
-from radar.collectors.sejuri import Sejuri
 from radar.db import criar_tabelas, sessao
 from radar.models import Concurso, Evento, agora
 
@@ -33,9 +25,10 @@ log = logging.getLogger(__name__)
 
 
 # Registre aqui cada coletor novo. E o unico lugar que precisa saber a lista.
-COLETORES: list[type[Coletor]] = [
-    ConcursosNoBrasil, Fepese, Ieses, DoeSc, InstitutoAocp, PrefeituraBc, Sejuri, Idib,
-]
+# Na PRF so a AOCP, a banca da PM SC que o Acompanhando segue: os coletores de
+# SC herdados (Concursos no Brasil, FEPESE, IESES, DOE/SC, Prefeitura de BC,
+# Sejuri, IDIB) sairam na PRF-97 (auditoria P-38) - nenhum servia a PRF.
+COLETORES: list[type[Coletor]] = [InstitutoAocp]
 
 # Campos que a coleta manda. O que NAO esta aqui e seu e nunca e sobrescrito:
 # interesse, notas, e o que voce corrigir a mao no banco.
@@ -361,13 +354,6 @@ def reclassificar() -> dict[str, int]:
 
 # --- carga inicial (fase 1.6) -----------------------------------------------
 
-# Medido no site real em 17/09/2026: 15 itens por pagina, e paged=60 chegou a
-# 37 dias atras - cerca de 1,6 pagina por dia. Usamos 3 por dia, que da o
-# dobro de folga caso o site publique mais num periodo movimentado. Quem manda
-# de verdade na parada e a data; isto aqui e so o teto.
-PAGINAS_POR_DIA = 3
-
-
 def _marcar_historico_como_avisado(fonte: str) -> int:
     """Encerra a fila de avisos depois da carga inicial.
 
@@ -406,39 +392,22 @@ def _marcar_historico_como_avisado(fonte: str) -> int:
     return marcados
 
 
-#: As fontes que tem historico para trazer de uma vez: o feed e o diario
-#: devolvem so o recente. A AOCP devolve tudo em toda coleta, mas entra aqui
-#: pelo outro motivo da carga - ligar a fonte sem despejar no celular o que
-#: ela ja tinha (decisao 155): sem municipio, o concurso de outro estado e
-#: `indefinida`, e `indefinida` avisa.
-FONTES_COM_CARGA = (ConcursosNoBrasil.nome, DoeSc.nome, InstitutoAocp.nome)
+#: As fontes com carga inicial: a AOCP devolve a lista toda em toda coleta, e a
+#: carga serve para ligar a fonte sem despejar o que ela ja tinha na fila de
+#: avisos (decisao 155).
+FONTES_COM_CARGA = (InstitutoAocp.nome,)
 
 
-def carga_inicial(dias: int = 90, fonte: str = ConcursosNoBrasil.nome) -> ResultadoColeta:
-    """Anda para tras na fonte e traz o historico que a coleta diaria perdeu.
-
-    O RSS e um fluxo: ele so mostra o que e recente. Quem liga o radar hoje ve
-    os concursos de hoje, e nada do que foi publicado antes. Esta funcao
-    resolve isso uma vez, lendo o feed pagina por pagina. O Diario Oficial do
-    Estado e igual: a coleta de todo dia olha 10 dias, e o contrato da banca
-    de julho so entra por aqui (`fonte="doe_sc"`, decisao 154).
-
-    Roda uma vez so, na mao. Nao entra na coleta diaria.
-    """
+def carga_inicial(fonte: str = InstitutoAocp.nome) -> ResultadoColeta:
+    """Grava o que a fonte ja tem como historico, sem aviso. Roda uma vez so,
+    na mao. Nao entra na coleta diaria."""
     if fonte not in FONTES_COM_CARGA:
         raise ValueError(f"fonte sem carga inicial: {fonte} (sao {', '.join(FONTES_COM_CARGA)})")
     criar_tabelas()
 
     resultado = ResultadoColeta(fonte=fonte)
     try:
-        if fonte == DoeSc.nome:
-            itens = DoeSc(dias=dias).coletar()
-        elif fonte == InstitutoAocp.nome:
-            itens = InstitutoAocp().coletar()      # a lista toda; nao tem janela
-        else:
-            desde = agora() - timedelta(days=dias)
-            paginas = min(dias * PAGINAS_POR_DIA, MAXIMO_DE_PAGINAS)
-            itens = ConcursosNoBrasil(paginas=paginas, desde=desde).coletar()
+        itens = InstitutoAocp().coletar()      # a lista toda; nao tem janela
         with sessao() as s:
             for item in itens:
                 situacao = _gravar(s, item, fonte)

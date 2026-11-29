@@ -467,7 +467,7 @@ RODADAS_QUE_MEDEM = ("composta", "erros_das_rodadas")
 #: As que mostram o resultado so no fim: as que medem e o Simulado da semana
 #: (decisao 170), que treina mas e simulado sem consulta - a correcao dele e a
 #: faixa seguinte do plano.
-RODADAS_CORRIGIDAS_NO_FIM = RODADAS_QUE_MEDEM + ("simulado_da_semana", "simulado_pmsc",
+RODADAS_CORRIGIDAS_NO_FIM = RODADAS_QUE_MEDEM + ("simulado_da_semana",
                                                 "simulado_da_semana_ia",
                                                 # O Simulado da tela Simulado (PRF-53):
                                                 # 60 questoes, corrigido no fim, como a prova.

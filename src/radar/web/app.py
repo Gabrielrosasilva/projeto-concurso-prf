@@ -912,9 +912,6 @@ def simulado_questao(request: Request, simulado_id: int, ver: int | None = None)
                 # As que eu ja tinha feito antes: revisao, ao lado do nivel.
                 "revisao_da_rodada": (servico.metricas.revisao_da_rodada(simulado_id)
                                       if de_ia else (0, 0)),
-                # O Simulado PMSC: cada materia contra a meta, as reais e as
-                # geradas separadas (decisao PMSC-9).
-                "resultado_pmsc": servico.simulado_pmsc.resultado(simulado),
                 # O Simulado da semana com geradas onde falta real (PMSC-25):
                 # o resultado geral sao as reais e as geradas lado a lado.
                 "placar_separado": (servico.metricas.placar_separado(simulado_id)
@@ -945,8 +942,6 @@ def simulado_questao(request: Request, simulado_id: int, ver: int | None = None)
             "lei": (leis.do_assunto(questao.materia, questao.assunto)
                     if gerada_aqui else None),
             "lacunas_perdidas": _lacunas_perdidas(resposta, questao),
-            # As 5 horas do Simulado PMSC, com a redacao dentro (PMSC-9).
-            "tempo_da_prova": servico.simulado_pmsc.tempo_que_falta(simulado),
             # O item de Certo/Errado ganha o "Deixar em branco" (PRF-28).
             "de_certo_errado": e_certo_errado(questao.alternativas),
             "em_branco": EM_BRANCO,
@@ -1394,7 +1389,7 @@ def fepese_treinar(
         da_faixa = {"data": dia.isoformat(), "bloco": bloco,
                     "indice": int(indice), "titulo": titulo}
     nos = [c.strip() for c in conteudos if c.strip()]
-    rodada = servico.fepese_no_radar.criar_rodada(
+    rodada = servico.reais_do_tema.criar_rodada(
         nos, quantas, dia or servico.cronograma.hoje_local(), da_faixa,
         so_certo_errado=bool(so_certo_errado))
     if rodada is None:
@@ -1916,10 +1911,6 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
             # 69 em duas partes, cada tema primeiro do radar. Treina, nao mede.
             "simulados_da_semana": servico.simulado_da_semana.das_faixas(
                 tela.blocos, tela.data, tela.plano),
-            # O Simulado PMSC dos sabados de 14/11 a 05/12 (decisao PMSC-9):
-            # 60 questoes na proporcao do edital, com geradas onde falta real.
-            "simulados_pmsc": servico.simulado_pmsc.das_faixas(
-                tela.blocos, tela.data, tela.plano),
             # A revisao semanal, o R+7 dos diagnosticos e a comparacao do
             # fechamento (decisao 70). So conta no sabado.
             "do_sabado": servico.sabado.das_faixas(tela.blocos, tela.data, tela.plano),
@@ -1927,7 +1918,7 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
             "no_radar": no_radar,
             # O "Gerar questao real" das outras materias (decisao 167): as reais
             # da FEPESE do tema, sem as reservadas para a rodada que mede.
-            "fepese_das_faixas": (servico.fepese_no_radar.das_faixas(
+            "fepese_das_faixas": (servico.reais_do_tema.das_faixas(
                 geradas_das_faixas, tela.data, reserva, fora=set(no_radar), pedidas=pedidas)
                 if reserva is not None else {}),
             # As geradas de cada faixa de treino (R6): o no, quantas ha e os

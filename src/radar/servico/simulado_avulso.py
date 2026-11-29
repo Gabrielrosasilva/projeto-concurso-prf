@@ -38,7 +38,7 @@ from radar import conteudos as arvore
 from radar.db import criar_tabelas, sessao
 from radar.models import QuestaoGerada, RespostaDeSimulado, Simulado
 from radar.questoes_certo_errado import e_certo_errado
-from radar.servico import (compilado, composicao, cronograma, fepese_no_radar, metricas,
+from radar.servico import (compilado, composicao, cronograma, reais_do_tema, metricas,
                            outras_bancas, simulado_da_semana)
 
 #: O nome da rodada em `Simulado.filtros`: o de treino (com a IA) e o real.
@@ -98,7 +98,7 @@ def fila_da_materia(materia: str, *, estoque: dict, reserva, outras: list, gerad
                     rever, sorteio: random.Random) -> list[Escolhida]:
     """Todas as candidatas da materia, na ordem da regra (o docstring do
     modulo); cada grupo embaralhado. A que eu acertei fica de fora."""
-    cebraspe = [c for c in fepese_no_radar.do_tema([materia], estoque)
+    cebraspe = [c for c in reais_do_tema.do_tema([materia], estoque)
                 if c.chave not in reserva.chaves]
     if not cebraspe:
         # O no da arvore pode ter outro nome que a materia do plano.
@@ -132,7 +132,7 @@ def fila_da_materia_real(materia: str, *, estoque: dict, reserva, outras: list,
     """A fila do Simulado real (PRF-55): os erros, as reais novas (Cebraspe
     antes das outras bancas) e, acabando elas, as que eu acertei, a de mais
     tempo primeiro (`quando`: impressao ou `mesma` -> a ultima resposta)."""
-    cebraspe = [c for c in fepese_no_radar.do_tema([materia], estoque)
+    cebraspe = [c for c in reais_do_tema.do_tema([materia], estoque)
                 if c.chave not in reserva.chaves]
     if not cebraspe:
         cebraspe = [c for lista in estoque.values() for c in lista

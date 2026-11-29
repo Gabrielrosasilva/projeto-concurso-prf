@@ -1364,39 +1364,6 @@
                   </div>
                 {% endif %}
 
-                {# O Simulado PMSC (decisao PMSC-9): 60 questoes na proporcao do
-                   edital, cada materia primeiro com as reais da AOCP, depois as
-                   de outras bancas, e as geradas onde falta real. Treina, nao
-                   mede. As contas sao do servico.simulado_pmsc. #}
-                {% set spm = simulados_pmsc.get((b.chave, loop.index0)) if simulados_pmsc else none %}
-                {% if spm %}
-                  <div class="composicao simulado-pmsc">
-                    <p class="so-questoes">Só questões: não há o que estudar nesta faixa.</p>
-                    <p>{{ selo('automatico', 'Composição calculada') }}
-                      {{ spm.pedidas }} questões na proporção do edital {{ selo('oficial', curto=True) }}: <b>{{ spm.da_banca }} reais da AOCP</b>{% if spm.outras %}, <b>{{ spm.outras }} reais de outras bancas</b>{% endif %}{% if spm.geradas %} e <b>{{ spm.geradas }} geradas por IA</b> {{ selo('ia', curto=True) }} onde não há real{% endif %}{% if spm.faltam %}; <b>faltam {{ spm.faltam }}</b> (o radar não tem questão bastante){% endif %}.</p>
-                    <ul>
-                      {% for m in spm.materias %}
-                        <li><b>{{ m.pedidas }}</b> · {{ m.materia }} <span class="sub">(meta {{ m.meta }})</span> — {% if m.da_banca %}AOCP {{ m.da_banca | length }}{% endif %}{% if m.outras %}{% if m.da_banca %} · {% endif %}outras bancas {{ m.outras | length }}{% endif %}{% if m.geradas %}{% if m.reais %} · {% endif %}geradas {{ m.geradas | length }}{% endif %}{% if m.faltam %} · <span class="sub">faltam {{ m.faltam }}</span>{% endif %}</li>
-                      {% endfor %}
-                    </ul>
-                    <p class="regra">As nunca feitas primeiro, em cada fonte. Entra questão gerada, e rodada com gerada treina e nunca mede: no resultado, o acerto das reais e o das geradas ficam separados, cada um contra a meta da matéria. O certo e o errado aparecem no fim; a rodada conta as 5 horas da prova, com a redação dentro.</p>
-                    {% if spm.rodada_id %}
-                      <p class="links"><a class="botao-anotar" href="/simulado/{{ spm.rodada_id }}"><span aria-hidden="true">▶</span> Abrir o simulado</a></p>
-                    {% elif spm.da_banca or spm.outras or spm.geradas %}
-                      {% if not t.futuro or t.e_hoje %}
-                        <form method="post" action="/hoje/rodada">
-                          <input type="hidden" name="data" value="{{ t.data.isoformat() }}">
-                          <input type="hidden" name="bloco" value="{{ b.chave }}">
-                          <input type="hidden" name="indice" value="{{ loop.index0 }}">
-                          <button type="submit" class="ds-botao ds-botao--secundario">Começar o simulado (as 5 horas começam agora)</button>
-                        </form>
-                      {% else %}
-                        <p class="sub">O botão de começar aparece no dia do simulado.</p>
-                      {% endif %}
-                    {% endif %}
-                  </div>
-                {% endif %}
-
                 {# A faixa de Portugues comeca pelas do radar (decisao 107): as
                    questoes reais da FEPESE do tema que eu ainda nao respondi;
                    o resto continua no Qconcursos. #}

@@ -20,7 +20,7 @@ from sqlalchemy import select
 
 from radar.db import sessao
 from radar.models import QuestaoDeProva, RespostaDeSimulado, Simulado
-from radar.servico import classificacoes, composicao, fepese_no_radar
+from radar.servico import classificacoes, composicao, reais_do_tema
 from radar.servico import cronograma as diario
 from radar.servico import simulado as servico_simulado
 from radar.web.app import app
@@ -55,10 +55,10 @@ def test_o_tema_tem_so_a_fepese_aceita_sem_anulada(acervo):
     classificacoes.classificar(chave, INTERPRETACAO, "manual")
 
     # Interpretacao: 1, 2 e 3 do alvo e 8 do complementar aceito; a 4 e anulada.
-    assert _numeros(fepese_no_radar.do_tema([INTERPRETACAO])) == [1, 2, 3, 8]
+    assert _numeros(reais_do_tema.do_tema([INTERPRETACAO])) == [1, 2, 3, 8]
     # Ortografia: a 5 do alvo; as 9 e 10 sao de prova recusada.
-    assert _numeros(fepese_no_radar.do_tema([ORTOGRAFIA])) == [5]
-    assert fepese_no_radar.do_tema([]) == []
+    assert _numeros(reais_do_tema.do_tema([ORTOGRAFIA])) == [5]
+    assert reais_do_tema.do_tema([]) == []
 
 
 def test_a_rodada_que_mede_por_criar_reserva_o_que_escolheria(acervo):
@@ -68,7 +68,7 @@ def test_a_rodada_que_mede_por_criar_reserva_o_que_escolheria(acervo):
     teste nao tem.)"""
     reserva = composicao.reserva_das_que_medem(ANTES)
     assert date(2026, 10, 10) in reserva.dias
-    tema = {c.chave for c in fepese_no_radar.do_tema([PORTUGUES])}
+    tema = {c.chave for c in reais_do_tema.do_tema([PORTUGUES])}
     guardadas = reserva.chaves & tema
     assert guardadas
     assert reserva.dias_das(guardadas) == [date(2026, 10, 10)]
@@ -79,7 +79,7 @@ def test_depois_do_ciclo_nada_fica_reservado(acervo):
 
 
 def test_a_rodada_que_mede_criada_reserva_as_nao_respondidas(acervo):
-    (uma, outra) = fepese_no_radar.do_tema([INTERPRETACAO])[:2]
+    (uma, outra) = reais_do_tema.do_tema([INTERPRETACAO])[:2]
     with sessao() as s:
         rodada = Simulado(filtros={"rodada": "composta",
                                    "faixa": {"data": "2026-10-10", "bloco": "noite",
@@ -96,22 +96,22 @@ def test_a_rodada_que_mede_criada_reserva_as_nao_respondidas(acervo):
 
 
 def test_o_treino_nunca_usa_a_reservada(acervo, monkeypatch):
-    tema = fepese_no_radar.do_tema([INTERPRETACAO])
+    tema = reais_do_tema.do_tema([INTERPRETACAO])
     guardada = tema[0]
     monkeypatch.setattr(composicao, "reserva_das_que_medem",
                         lambda data, plano=None: composicao.Reserva({guardada.chave},
                                                                     [date(2026, 11, 7)]))
-    rodada = fepese_no_radar.criar_rodada([INTERPRETACAO], 30, ANTES)
+    rodada = reais_do_tema.criar_rodada([INTERPRETACAO], 30, ANTES)
     with sessao() as s:
         ids = set(s.scalars(select(RespostaDeSimulado.questao_id)
                             .where(RespostaDeSimulado.simulado_id == rodada.id)))
     assert guardada.id not in ids and len(ids) == len(tema) - 1
-    assert rodada.filtros["rodada"] == fepese_no_radar.RODADA
+    assert rodada.filtros["rodada"] == reais_do_tema.RODADA
     assert servico_simulado.corrige_na_hora(rodada)
 
 
 def test_tudo_reservado_nao_cria_rodada(acervo):
-    assert fepese_no_radar.criar_rodada([PORTUGUES], 10, ANTES) is None
+    assert reais_do_tema.criar_rodada([PORTUGUES], 10, ANTES) is None
 
 
 def test_as_nunca_feitas_vem_primeiro_e_as_feitas_completam():
@@ -119,10 +119,10 @@ def test_as_nunca_feitas_vem_primeiro_e_as_feitas_completam():
     import random
     from types import SimpleNamespace
     candidatas = [SimpleNamespace(id=i, impressao=f"i{i}") for i in range(1, 6)]
-    escolhidas = fepese_no_radar.escolher(candidatas, {"i1", "i2"}, 4, random.Random(1))
+    escolhidas = reais_do_tema.escolher(candidatas, {"i1", "i2"}, 4, random.Random(1))
     assert {c.impressao for c in escolhidas[:3]} == {"i3", "i4", "i5"}
     assert escolhidas[3].impressao in {"i1", "i2"}
-    todas_feitas = fepese_no_radar.escolher(candidatas, {f"i{i}" for i in range(1, 6)}, 4)
+    todas_feitas = reais_do_tema.escolher(candidatas, {f"i{i}" for i in range(1, 6)}, 4)
     assert len(todas_feitas) == 4
 
 
@@ -134,16 +134,16 @@ def test_a_feita_hoje_nao_volta_no_mesmo_dia():
     candidatas = [SimpleNamespace(id=i, impressao=f"i{i}") for i in range(1, 6)]
     feitas = {f"i{i}" for i in range(1, 6)}
 
-    escolhidas = fepese_no_radar.escolher(candidatas, feitas, 4, random.Random(1),
+    escolhidas = reais_do_tema.escolher(candidatas, feitas, 4, random.Random(1),
                                           feitas_hoje={"i1", "i2", "i3"})
 
     assert {c.impressao for c in escolhidas} == {"i4", "i5"}
 
 
 def test_o_resumo_conta_as_livres_as_reservadas_e_as_feitas(acervo):
-    tema = fepese_no_radar.do_tema([INTERPRETACAO])
+    tema = reais_do_tema.do_tema([INTERPRETACAO])
     reserva = composicao.Reserva({tema[0].chave}, [date(2026, 11, 7)])
-    resumo = fepese_no_radar.da_faixa([INTERPRETACAO], reserva, questoes_da_faixa=10,
+    resumo = reais_do_tema.da_faixa([INTERPRETACAO], reserva, questoes_da_faixa=10,
                                       respondidas={tema[1].impressao})
     assert resumo.no_acervo == 4 and resumo.reservadas == 1
     assert resumo.disponiveis == 3 and resumo.feitas == 1 and resumo.novas == 2
@@ -179,7 +179,7 @@ def test_a_tela_mostra_os_tres_botoes_e_o_gerar_questao_real_abre(em_05_10, monk
 def test_a_tela_diz_quando_a_questao_esta_guardada(em_05_10, monkeypatch):
     """A unica de Tabelas-verdade guardada para 07/11: a faixa nao tem o
     botao e diz para quando ela esta guardada."""
-    (unica,) = fepese_no_radar.do_tema([TABELAS])
+    (unica,) = reais_do_tema.do_tema([TABELAS])
     monkeypatch.setattr(composicao, "reserva_das_que_medem",
                         lambda data, plano=None: composicao.Reserva(
                             {unica.chave}, [date(2026, 11, 7)],
