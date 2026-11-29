@@ -1861,7 +1861,13 @@ def geradas_da_faixa(faixa, escrita: "FichaEscrita | None", ja: dict,
     dele seria aproximar."""
     materia = getattr(faixa, "materia", None) or ""
     tema = escrita.tema if escrita is not None else tema_da_faixa(faixa.titulo, materia)
-    if escrita is not None:
+    if getattr(faixa, "materia_inteira", False) and materia:
+        # O Portugues de todo dia (PRF-92, auditoria de 29/11/2026, P-09): a
+        # materia inteira, misturada, e o no e a propria materia. Sem isto a
+        # faixa ficava "sem no" e sem botao nenhum - cerca de 800 itens
+        # intercalados do plano nao aconteciam no radar.
+        nos = [materia]
+    elif escrita is not None:
         nos = list(escrita.nos)
     else:
         nos = list(getattr(faixa, "nos", ()) or ())

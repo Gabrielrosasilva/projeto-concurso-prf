@@ -665,6 +665,9 @@
 
 {% set nome_do_ciclo = t.plano.titulo.split(' —')[0] if t.plano else '' %}
 {% set meta_acertos = t.plano.meta_da_prova.acertos if t.plano else none %}
+{# PRF-92 (P-42): a prova do Cebraspe e medida pela nota liquida; a meta em
+   acertos (a mediana de certos de 2019) fica ao lado, nunca no lugar. #}
+{% set meta_nota = t.plano.meta_da_prova.nota_liquida if t.plano else none %}
 
 {# ============================ a faixa azul do topo ======================= #}
 <header class="heroi">
@@ -682,7 +685,7 @@
             <span class="heroi-selo">⚡ Nível {{ t.nivel.efetivo }}</span>
             <span class="heroi-selo" title="Dias do plano seguidos sem zerar (Ideal, Reduzida ou Mínima)">{{ texto_da_sequencia(t.sequencia) }}</span>
           {% endif %}
-          {% if meta_acertos %}<span class="heroi-selo">🎯 Meta: {{ meta_acertos }} acertos</span>{% endif %}
+          {% if meta_nota %}<span class="heroi-selo">🎯 Meta: nota líquida {{ meta_nota }} de 120{% if meta_acertos %} ({{ meta_acertos }} certos){% endif %}</span>{% elif meta_acertos %}<span class="heroi-selo">🎯 Meta: {{ meta_acertos }} acertos</span>{% endif %}
         </div>
       {% endif %}
     </div>
@@ -778,7 +781,7 @@
     <section class="ds-cartao objetivo">
       <h2 class="lateral-titulo">Objetivo</h2>
       {% if t.nome_do_alvo %}<p class="alvo">🎯 {{ t.nome_do_alvo }}</p>{% endif %}
-      {% if meta_acertos %}<p>Meta da prova: {{ meta_acertos }} acertos</p>{% endif %}
+      {% if meta_nota %}<p>Meta da prova: nota líquida {{ meta_nota }} de 120{% if meta_acertos %} ({{ meta_acertos }} certos){% endif %}</p>{% elif meta_acertos %}<p>Meta da prova: {{ meta_acertos }} acertos</p>{% endif %}
       {% set faltam = t.dias_para_o_fim %}
       <p class="ds-suave">
         {% if faltam < 0 %}{{ nome_do_ciclo }} encerrado

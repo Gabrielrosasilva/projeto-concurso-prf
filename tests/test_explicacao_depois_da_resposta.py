@@ -283,3 +283,23 @@ def test_a_procedencia_sem_data_ganha_a_de_brasilia():
 
     assert sem_data.procedencia == "Claude Code · 25/11/2026"
     assert com_data.procedencia == "Claude Code, importado manualmente, em 25/11/2026"
+
+
+def test_a_explicacao_achada_pelo_enunciado_so_vale_se_defende_o_gabarito():
+    """PRF-92 (P-29): o enunciado generico ("Assinale a correta") se repete em
+    questoes diferentes; a explicacao de uma aparecia na outra defendendo
+    outra letra."""
+    from types import SimpleNamespace
+
+    from radar.servico import explicacoes
+
+    explicacao = explicacoes.Explicacao(correta="b", veredito="A b está certa.",
+                                        fonte="lei", modelo="teste", criado_em="2026-11-29")
+    tabela = ({}, {"generico": explicacao})
+    desta = SimpleNamespace(enunciado="Assinale a correta.", alternativas={"a": "1", "b": "2"},
+                            impressao="generico", resposta="b")
+    de_outra = SimpleNamespace(enunciado="Assinale a correta.", alternativas={"a": "3", "b": "4"},
+                               impressao="generico", resposta="a")
+
+    assert explicacoes.da_questao(desta, tabela) is explicacao
+    assert explicacoes.da_questao(de_outra, tabela) is None

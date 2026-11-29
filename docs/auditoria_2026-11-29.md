@@ -6,8 +6,9 @@ as simulações rodaram em cópias fora do projeto (scratchpad). Este arquivo é
 repositório, e não foi commitado.
 
 > **Andamento:** a Etapa 1 do plano (P-01, P-02, P-03, P-04, P-14 e P-22) foi feita na
-> PRF-91, em 29/11/2026: veja `docs/decisoes.md`. O resto deste relatório é o retrato de
-> antes das correções.
+> PRF-91 e a Etapa 2 na PRF-92, ambas em 29/11/2026 (o que ficou para depois está na
+> PRF-92): veja `docs/decisoes.md`. O resto deste relatório é o retrato de antes das
+> correções.
 
 ## Como a auditoria foi feita
 

@@ -729,15 +729,22 @@ def caiu_no_alvo(ocorrencias: list[Ocorrencia], *, materia: str, dentro,
         (tem_no and dentro(o.conteudo))
         or (o.materia == materia and no_tema_pelo_artigo(o, faixa)))]
 
+    # Uma prova por APLICACAO - o ano -, e nao por caderno (PRF-92, P-18): em
+    # 2021 o Cebraspe deu tres cadernos (a prova e os de ingles e de espanhol,
+    # itens 1 a 8), e cada um virava uma "prova de 2021", duas delas "sem a
+    # materia". Sem ano, o caderno sozinho, como antes.
+    def aplicacao(o):
+        return o.ano if o.ano else o.prova
+
     provas = []
-    for prova, ano in sorted({(o.prova, o.ano) for o in ocorrencias},
-                             key=lambda p: (p[1] or 0, p[0])):
-        tinha = any(o.prova == prova and (o.materia_do_caderno or o.materia) == materia
-                    for o in ocorrencias)
+    for chave in sorted({aplicacao(o) for o in ocorrencias},
+                        key=lambda a: (a if isinstance(a, int) else 0, str(a))):
+        da_aplicacao = [o for o in ocorrencias if aplicacao(o) == chave]
+        tinha = any((o.materia_do_caderno or o.materia) == materia for o in da_aplicacao)
         provas.append(ProvaDoAlvo(
-            ano=ano, tinha_a_materia=tinha,
-            contadas=tuple(_codigo_da(o) for o in contadas if o.prova == prova),
-            pendentes=tuple(_codigo_da(o) for o in pendentes if o.prova == prova)))
+            ano=da_aplicacao[0].ano, tinha_a_materia=tinha,
+            contadas=tuple(_codigo_da(o) for o in contadas if aplicacao(o) == chave),
+            pendentes=tuple(_codigo_da(o) for o in pendentes if aplicacao(o) == chave)))
     return CaiuNoAlvo(provas=provas, contadas=contadas, pendentes=pendentes,
                       anuladas=anuladas, pelo_artigo=pelo_artigo,
                       sem_contagem=not tem_no and faixa is None,

@@ -651,7 +651,8 @@ def favoritar(concurso_id: int = Form(...), voltar: str = Form("/concursos")):
     """
     servico.alternar_favorito(concurso_id)
     # so aceita caminho interno: nao vira redirecionador para fora
-    destino = voltar if voltar.startswith("/") else "/"
+    # So caminho deste site: "//outro.site" comeca com barra (PRF-92, P-55).
+    destino = _volta_interna(voltar)
     return RedirectResponse(destino, status_code=303)
 
 
@@ -667,7 +668,8 @@ def salario(
     campo ao classificador.
     """
     servico.definir_salario(concurso_id, converter_valor(salario))
-    destino = voltar if voltar.startswith("/") else "/"
+    # So caminho deste site: "//outro.site" comeca com barra (PRF-92, P-55).
+    destino = _volta_interna(voltar)
     return RedirectResponse(destino, status_code=303)
 
 
@@ -679,7 +681,8 @@ def notas(
 ):
     """Grava a minha anotacao. Campo vazio apaga a nota."""
     servico.definir_notas(concurso_id, notas)
-    destino = voltar if voltar.startswith("/") else "/"
+    # So caminho deste site: "//outro.site" comeca com barra (PRF-92, P-55).
+    destino = _volta_interna(voltar)
     return RedirectResponse(destino, status_code=303)
 
 
@@ -873,6 +876,10 @@ def simulado_questao(request: Request, simulado_id: int, ver: int | None = None)
             else servico.desempenho(simulado_id)
         )
         revisao = servico.revisao_do_simulado(simulado_id)
+        # A nota liquida das reais de C/E por materia e por bloco, com o
+        # minimo do edital (PRF-92, P-15 e P-19): a mesma conta do topo.
+        notas_por_materia = ([] if de_ia
+                             else servico.metricas.notas_da_rodada_por_materia(simulado_id))
         return templates.TemplateResponse(
             request=request,
             name="relatorio.html",
@@ -881,6 +888,8 @@ def simulado_questao(request: Request, simulado_id: int, ver: int | None = None)
                 "resumo": resumo,
                 "de_ia": de_ia,
                 "desempenho_da_rodada": da_rodada,
+                "notas_por_materia": notas_por_materia,
+                "notas_por_bloco": servico.aprovados.notas_por_bloco(notas_por_materia),
                 # A Revisao do simulado (PRF-31): o placar por grupo e a
                 # trilha; cada questao, com o painel, na tela da revisao.
                 "revisao": revisao,
@@ -1411,7 +1420,11 @@ def geradas_errada(questao_id: int, voltar: str = Form("/geradas")):
     porque as respostas da rejeitada saem junto - e a rodada anda.
     """
     servico.geradas.rejeitar(questao_id)
-    destino = voltar if voltar.startswith("/") else "/geradas"
+    # So caminho deste site: "//outro.site" comeca com barra (PRF-92, P-55).
+    destino = _volta_interna(voltar)
+    if destino != voltar:
+        # O recusado (outro site, ou nem caminho) volta para a lista.
+        destino = "/geradas"
     if destino == "/geradas":
         destino = "/geradas?recado=errada"
     return RedirectResponse(destino, status_code=303)

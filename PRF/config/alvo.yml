@@ -29,6 +29,15 @@ principal:
   # numero separado (PRF-28: so o C/E foi aceito; PRF-81). Sem a chave, o
   # Qconcursos entra inteiro, como era na PP e na PMSC.
   formato_da_prova: certo_errado
+  # Os minimos da objetiva, em pontos de nota liquida (+1/-1/0): abaixo de
+  # qualquer um, eliminado (edital 2021, item 9.12.4; docs/edital.md). O
+  # relatorio do simulado compara a nota de cada bloco com eles, na proporcao
+  # dos itens (PRF-92, P-19). Quando o edital novo sair, confira aqui.
+  minimos_da_objetiva:
+    I: 15
+    II: 10
+    III: 10
+    total: 50
 
 # Um bloco so, e so para o cartao da PM SC na aba Concursos > Acompanhando
 # (27/11/2026): o config/acompanhamentos.yml aponta a carreira por este nome.

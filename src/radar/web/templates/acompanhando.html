@@ -128,8 +128,8 @@
 
   {% if recado %}<div class="recado">{{ recado }}</div>{% endif %}
 
-  {# Uma linha so: quando foi a ultima volta nas fontes, e o botao. O robo do
-     GitHub coleta todo dia as 06:00; o botao e para nao esperar por ele. #}
+  {# Uma linha so: quando foi a ultima volta nas fontes, e o botao. Na PP o
+     robo do GitHub coletava todo dia as 06:00; na PRF nao ha robo (P-23). #}
   <div class="verificar">
     <span class="ds-pequeno ds-suave">
       {%- if verificacao.rodando %}
@@ -141,7 +141,9 @@
         {%- elif novidades_da_verificacao %} {{ novidades_da_verificacao }} novidade(s)
         {%- else %} nenhuma novidade nova{% endif %}
       {%- else %}
-        Ainda não verifiquei por aqui; o robô coleta todo dia às 06:00.
+        {# PRF-92 (P-23): na copia PRF nao ha robo - o `radar agendar` e da PP e
+           nao ha workflow no GitHub. So o clique abaixo verifica. #}
+        Ainda não verifiquei por aqui. Nesta cópia nenhum robô coleta sozinho: só este botão verifica.
       {%- endif %}
     </span>
     <form method="post" action="/acompanhando/verificar">

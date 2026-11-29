@@ -32,6 +32,10 @@ class LinhaDoRendimento:
     meta: int                           # acertos na prova (cronograma.yml)
     minimo: int                         # respostas para a cor valer
     numeros: metricas.RendimentoDaMateria = None
+    #: A meta em NOTA LIQUIDA, em %: a mediana, no bloco da materia, das 1.500
+    #: maiores notas da PRF 2021 (`aprovados.metas_liquidas`). None sem o
+    #: arquivo dos aprovados.
+    meta_liquida: int | None = None
 
     def __post_init__(self):
         if self.numeros is None:
@@ -39,7 +43,35 @@ class LinhaDoRendimento:
 
     @property
     def meta_em_porcentagem(self) -> int:
+        """A meta na MESMA conta da medida (PRF-92, auditoria de 29/11/2026,
+        P-05). A medida do Certo/Errado e a nota liquida, e a meta do
+        cronograma e em CERTOS (a mediana de 2019): comparar as duas punia
+        quem estava na mediana dos aprovados - 27 certos e 3 errados em 30
+        davam nota 80% contra uma meta de 90%. Com C/E, a meta e a nota
+        liquida dos aprovados de 2021 no bloco; sem C/E, os certos."""
+        if self.numeros.nota.itens and self.meta_liquida is not None:
+            return self.meta_liquida
         return round(100 * self.meta / self.questoes_na_prova) if self.questoes_na_prova else 0
+
+    @property
+    def meta_e_liquida(self) -> bool:
+        return bool(self.numeros.nota.itens and self.meta_liquida is not None)
+
+    @property
+    def bruto(self) -> int | None:
+        """O acerto bruto, uma conta so (P-15): com C/E, os certos sobre os
+        itens com o em branco (`NotaLiquida.bruto`, a mesma da nota ao lado);
+        sem C/E, o acerto da multipla escolha."""
+        if self.numeros.nota.itens:
+            return self.numeros.nota.bruto
+        return self.numeros.bruto.porcentagem
+
+    @property
+    def bruto_de(self) -> int:
+        """Sobre quantos itens o `bruto` foi contado."""
+        if self.numeros.nota.itens:
+            return self.numeros.nota.itens
+        return self.numeros.bruto.medidas
 
     @property
     def medida(self) -> int | None:
@@ -83,13 +115,22 @@ def montar(plano=None, referencia: datetime | None = None) -> Rendimento:
     Materia com questao respondida e fora do edital do cronograma entra no fim,
     sem meta: sumir com ela esconderia o que eu fiz.
     """
+    from radar.servico import aprovados
+
     plano = plano or plano_de_estudo.carregar()
     minimos = regua.carregar()
     minimo = minimos.do_nivel("materia")
     numeros = metricas.rendimento_por_materia(referencia)
     nomes = [m.nome for m in plano.materias]
+    # A meta em nota liquida de cada materia, pelo bloco dela (P-05).
+    liquidas = {}
+    for materia, meta in aprovados.metas_liquidas().items():
+        nome = _achar(materia, nomes)
+        if nome is not None:
+            liquidas[nome] = meta
 
-    linhas = {m.nome: LinhaDoRendimento(m.nome, m.questoes, m.meta, minimo)
+    linhas = {m.nome: LinhaDoRendimento(m.nome, m.questoes, m.meta, minimo,
+                                        meta_liquida=liquidas.get(m.nome))
               for m in plano.materias}
     sobra = []
     for materia, dela in numeros.items():

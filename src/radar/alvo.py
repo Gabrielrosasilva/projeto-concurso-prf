@@ -302,6 +302,13 @@ def formato_da_prova() -> str | None:
     return str(formato) if formato else None
 
 
+def minimos_da_objetiva() -> dict[str, int]:
+    """{"I": 15, "II": 10, "III": 10, "total": 50}: a nota liquida minima de
+    cada bloco e da objetiva (edital 2021, item 9.12.4). Vazio sem a chave
+    (a PP e a PMSC nao a escreveram)."""
+    return {str(k): int(v) for k, v in (principal().get("minimos_da_objetiva") or {}).items()}
+
+
 #: A banca com o artigo e a preposicao contraidos: "do Cebraspe", "da FEPESE".
 _CONTRACOES = {"": "", "de": "d", "em": "n", "por": "pel"}
 

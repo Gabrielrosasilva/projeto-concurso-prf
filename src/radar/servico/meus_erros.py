@@ -39,14 +39,36 @@ class Ficha:
 class Erro:
     item: simulado.ItemDeRevisao
     painel: object = None               # explicacoes.Painel
+    #: A ficha do NO deste erro (PRF-92, P-20), e nao a do assunto.
+    ficha: Ficha | None = None
 
 
 @dataclass
 class Assunto:
     nome: str
     caminho: str | None
-    ficha: Ficha | None = None
+    #: Sem erro com ficha, a do assunto (a regra de antes).
+    ficha_do_assunto: Ficha | None = None
     erros: list[Erro] = field(default_factory=list)
+
+    @property
+    def fichas(self) -> list[Ficha]:
+        """As fichas dos nos dos erros, sem repetir, a mais errada primeiro
+        (PRF-92, auditoria de 29/11/2026, P-20). Antes a ficha saia do ASSUNTO
+        (o 2o nivel), e o "primeiro dentro dele" mandava o erro do art. 96 do
+        CTB para a ficha dos arts. 1 a 67, e o de interpretacao de texto para
+        a de classes de palavras."""
+        contagem: dict[str, list] = {}
+        for erro in self.erros:
+            if erro.ficha is not None:
+                contagem.setdefault(erro.ficha.ident, [erro.ficha, 0])[1] += 1
+        if not contagem:
+            return [self.ficha_do_assunto] if self.ficha_do_assunto else []
+        return [ficha for ficha, _n in sorted(contagem.values(), key=lambda par: -par[1])]
+
+    @property
+    def ficha(self) -> Ficha | None:
+        return self.fichas[0] if self.fichas else None
 
 
 @dataclass
@@ -90,6 +112,17 @@ def ficha_do_no(caminho: str | None, escritas) -> Ficha | None:
     return Ficha(melhor.id, melhor.tema) if melhor else None
 
 
+def _ficha_que_contem(caminho: str, escritas) -> Ficha | None:
+    """A ficha de escopo mais justo que CONTEM o no - sem o "primeiro dentro
+    dele" do `ficha_do_no`, que serve ao assunto e erra no no do erro."""
+    melhor, tamanho = None, -1
+    for escrita in escritas:
+        for no in escrita.nos:
+            if fichas_puras.dentro_de([no])(caminho) and len(no) > tamanho:
+                melhor, tamanho = escrita, len(no)
+    return Ficha(melhor.id, melhor.tema) if melhor else None
+
+
 def _assunto_do_no(caminho: str | None) -> tuple[str, str | None]:
     """(nome, caminho) do ASSUNTO de um no: o segundo nivel da arvore."""
     if not caminho:
@@ -110,7 +143,7 @@ def montar(com_painel: bool = True) -> MeusErros:
                    and r.escolhida not in (None, EM_BRANCO)]
     criar_tabelas()
     with sessao() as s:
-        ultimas = metricas.ultimas_respostas_reais(s)
+        ultimas = metricas.ultimas_respostas_reais(s, por_chave=True)
         pares = [(ultimas[qid], s.get(QuestaoDeProva, qid)) for qid in ids if qid in ultimas]
         geradas = [(r, s.get(QuestaoGerada, r.questao_id)) for r in das_geradas]
 
@@ -126,8 +159,10 @@ def montar(com_painel: bool = True) -> MeusErros:
         assuntos = por_materia[nome_da_materia(questao.materia)]
         if nome not in assuntos:
             assuntos[nome] = Assunto(nome, caminho, ficha_do_no(caminho or item.conteudo, escritas))
+        # A ficha do no do erro: o mais fundo que a classificacao diz (P-20).
+        ficha = (_ficha_que_contem(item.conteudo, escritas) if item.conteudo else None)
         assuntos[nome].erros.append(
-            Erro(item, explicacoes.painel(questao) if com_painel else None))
+            Erro(item, explicacoes.painel(questao) if com_painel else None, ficha=ficha))
 
     materias = [Materia(nome, sorted(assuntos.values(), key=lambda a: -len(a.erros)))
                 for nome, assuntos in por_materia.items()]

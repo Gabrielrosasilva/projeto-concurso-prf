@@ -389,8 +389,9 @@ def test_o_plano_b_conta_igual_no_dia_na_semana_e_na_materia(banco_temporario):
 # --- questoes: o acumulado ----------------------------------------------------------
 
 def test_duas_respostas_e_uma_questao(banco_temporario, plano):
-    """Errei e depois acertei a mesma questao: o dia conta as duas RESPOSTAS,
-    o acumulado conta uma QUESTAO, pela ultima resposta (acertou)."""
+    """Errei e depois acertei a mesma questao no MESMO dia: o dia conta as duas
+    RESPOSTAS, o acumulado conta uma QUESTAO, pela primeira resposta do dia -
+    refazer logo depois de ver o gabarito e treino (PRF-92, P-16)."""
     from tests.test_espacada import _questao
 
     questao = _questao(1)
@@ -398,6 +399,45 @@ def test_duas_respostas_e_uma_questao(banco_temporario, plano):
     _responder(True, _as_21h(minuto=2), questao_id=questao)
 
     assert metricas.do_dia(SEG, plano).radar.questoes == 2
+    total = metricas.acumulado()
+    assert (total.respondidas, total.acertos) == (1, 0)
+
+
+def test_a_resposta_de_outro_dia_passa_a_valer(banco_temporario, plano):
+    """No dia seguinte, a resposta nova vale: e a revisao funcionando. E no
+    mesmo dia da nova, refazer de novo nao muda (PRF-92)."""
+    from datetime import timedelta as dias
+
+    from tests.test_espacada import _questao
+
+    questao = _questao(1)
+    _responder(False, _as_21h(minuto=1), questao_id=questao)
+    _responder(True, _as_21h(minuto=1) + dias(days=1), questao_id=questao)
+    _responder(False, _as_21h(minuto=5) + dias(days=1), questao_id=questao)
+
+    total = metricas.acumulado()
+    assert (total.respondidas, total.acertos) == (1, 1)
+
+
+def test_a_mesma_questao_em_dois_cadernos_conta_uma_vez(banco_temporario, plano):
+    """A mesma CHAVE (enunciado + alternativas) em dois cadernos - o DETRAN/AL
+    em 8 cargos - e uma questao so no acumulado (PRF-92, P-17)."""
+    from radar.db import sessao
+    from radar.models import QuestaoDeProva
+
+    ids = []
+    with sessao() as s:
+        for caderno in ("https://cebraspe.test/a.pdf", "https://cebraspe.test/b.pdf"):
+            q = QuestaoDeProva(prova_url=caderno, banca="CEBRASPE", numero=7,
+                               materia="Direito Penal", enunciado="O mesmo item.",
+                               alternativas={"c": "Certo", "e": "Errado"}, resposta="c",
+                               impressao="mesmo")
+            s.add(q)
+            s.flush()
+            ids.append(q.id)
+    _responder(True, _as_21h(minuto=1), questao_id=ids[0])
+    _responder(False, _as_21h(minuto=2), questao_id=ids[1])
+
     total = metricas.acumulado()
     assert (total.respondidas, total.acertos) == (1, 1)
 

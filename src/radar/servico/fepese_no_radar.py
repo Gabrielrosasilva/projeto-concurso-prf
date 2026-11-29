@@ -30,6 +30,8 @@ import random
 from dataclasses import dataclass, field
 from datetime import date
 
+from sqlalchemy import select
+
 from radar import conteudos as arvore
 from radar.db import criar_tabelas, sessao
 from radar.models import RespostaDeSimulado, Simulado
@@ -63,15 +65,41 @@ def do_tema(nos: list[str], estoque: dict | None = None) -> list[composicao.Cand
 
 
 def escolher(candidatas: list, respondidas: set[str], quantidade: int,
-             sorteio: random.Random | None = None) -> list:
+             sorteio: random.Random | None = None,
+             feitas_hoje: set[str] | None = None) -> list:
     """As nunca feitas primeiro e, se faltar, as que eu ja fiz (PRF-66); cada
-    grupo embaralhado; no maximo `quantidade`."""
+    grupo embaralhado; no maximo `quantidade`.
+
+    A que eu ja fiz HOJE nao volta no mesmo dia (PRF-92, auditoria de
+    29/11/2026, P-08): a Aprendizagem da noite repetia as questoes da fixacao
+    da manha, e acertar horas depois de ver o gabarito treina a memoria da
+    letra, nao o conteudo. Faltando questao, a rodada sai menor - o C/E da IA
+    nunca feito (o botao "IA") completa o tema."""
     sorteio = sorteio or random.Random()
+    feitas_hoje = feitas_hoje or set()
     novas = [c for c in candidatas if c.impressao not in respondidas]
-    feitas = [c for c in candidatas if c.impressao in respondidas]
+    feitas = [c for c in candidatas
+              if c.impressao in respondidas and c.impressao not in feitas_hoje]
     sorteio.shuffle(novas)
     sorteio.shuffle(feitas)
     return (novas + feitas)[:max(quantidade, 0)]
+
+
+def respondidas_no_dia(data: date) -> set[str]:
+    """As impressoes das questoes reais que eu respondi em `data` (P-08)."""
+    from radar.models import QuestaoDeProva
+    from radar.servico.metricas import janela_do_dia
+
+    comeco, termino = janela_do_dia(data)
+    criar_tabelas()
+    with sessao() as s:
+        return set(s.scalars(
+            select(QuestaoDeProva.impressao)
+            .join(RespostaDeSimulado, RespostaDeSimulado.questao_id == QuestaoDeProva.id)
+            .where(RespostaDeSimulado.gerada.is_(False))
+            .where(RespostaDeSimulado.escolhida.is_not(None))
+            .where(RespostaDeSimulado.respondida_em >= comeco)
+            .where(RespostaDeSimulado.respondida_em < termino)))
 
 
 def ids_de_certo_errado(candidatas: list) -> set[int]:
@@ -188,7 +216,8 @@ def criar_rodada(nos: list[str], quantidade: int, data: date,
         de_certo_errado = ids_de_certo_errado(livres)
         livres = [c for c in livres if c.id in de_certo_errado]
     quantidade = max(1, min(quantidade, MAXIMO_DA_RODADA))
-    escolhidas = escolher(livres, composicao.ja_respondidas(), quantidade, sorteio)
+    escolhidas = escolher(livres, composicao.ja_respondidas(), quantidade, sorteio,
+                          feitas_hoje=respondidas_no_dia(data))
     if not escolhidas:
         return None
     filtros = {

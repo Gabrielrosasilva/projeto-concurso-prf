@@ -81,7 +81,8 @@
           <td class="n">{% if l.minha.porcentagem is not none %}{{ l.minha.porcentagem }}%{% if l.pouca_amostra %} <span class="ds-suave">({{ l.minha.itens }} itens: pouco)</span>{% endif %}{% else %}&mdash;{% endif %}</td>
           <td class="n">{{ l.mediana_geral }}%</td>
           <td class="n"><b>{{ l.mediana_das_1500 }}%</b></td>
-          <td class="n">{% if l.falta is none %}&mdash;{% elif l.falta > 0 %}{{ l.falta }} pontos{% else %}chegou{% endif %}</td>
+          {# P-42 (PRF-92): sao pontos PERCENTUAIS do bloco, e com pouca amostra a diferenca e sorte. #}
+          <td class="n">{% if l.falta is none or l.pouca_amostra %}&mdash;{% elif l.falta > 0 %}{{ l.falta }} p.p.{% else %}chegou{% endif %}</td>
         </tr>
       {% endfor %}
     </table>

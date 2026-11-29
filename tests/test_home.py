@@ -103,10 +103,20 @@ def test_revisar_agora_monta_a_rodada_so_com_os_erros(cliente, com_quadro_do_edi
 
 
 def test_errou_e_depois_acertou_sai_da_revisao(banco_temporario, com_quadro_do_edital):
+    """Acertar no MESMO dia nao tira o erro (PRF-92, P-08): e o gabarito
+    ainda fresco. Acertar num outro dia, tira."""
+    from datetime import timedelta
+
+    from radar.models import RespostaDeSimulado
+
     _acervo(n=1)
     _responder(certas=0, erradas=1)
     assert len(servico.questoes_erradas()) == 1
     _responder(certas=1, erradas=0)
+    assert len(servico.questoes_erradas()) == 1
+    with sessao() as s:
+        ultima = s.query(RespostaDeSimulado).order_by(RespostaDeSimulado.id.desc()).first()
+        ultima.respondida_em = ultima.respondida_em + timedelta(days=1)
     assert servico.questoes_erradas() == []
 
 

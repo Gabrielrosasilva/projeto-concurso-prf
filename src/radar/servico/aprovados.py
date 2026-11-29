@@ -37,6 +37,85 @@ def _porcento(nota: float, itens: int) -> int:
     return round(100 * nota / itens)
 
 
+def metas_liquidas(dados: dict | None = None) -> dict[str, int]:
+    """{materia: meta em nota liquida, em %} - a mediana das 1.500 maiores
+    notas da PRF 2021 no bloco da materia (PRF-92, P-05): 56% no bloco I, 90%
+    no II e 74% no III. E a meta que Meu rendimento compara com a minha nota
+    liquida; a do cronograma e em certos (2019) e nao serve para isso. Vazio
+    sem o arquivo dos aprovados."""
+    dados = dados if dados is not None else carregar()
+    if not dados:
+        return {}
+    das_1500 = dados["2021"]["as_1500"]
+    saida = {}
+    for bloco, materias in dados["blocos"].items():
+        linha = das_1500[f"bloco_{bloco}"]
+        for materia in materias:
+            saida[materia] = _porcento(linha["mediana"], linha["itens"])
+    return saida
+
+
+@dataclass
+class NotaDoBloco:
+    """Um bloco da objetiva numa rodada: a minha nota liquida nele e o minimo
+    do edital na proporcao dos itens (PRF-92, auditoria de 29/11/2026, P-19).
+    Numa rodada menor que a prova, a comparacao e uma estimativa: o edital
+    elimina por pontos na prova inteira, e nao por porcentagem."""
+
+    origem = ACERVO
+
+    bloco: str                  # "I", "II", "III" ou "total"
+    itens_na_prova: int
+    minimo: int | None          # pontos de nota liquida (edital 2021, 9.12.4)
+    nota: NotaLiquida
+
+    @property
+    def minimo_em_porcentagem(self) -> int | None:
+        if self.minimo is None or not self.itens_na_prova:
+            return None
+        return round(100 * self.minimo / self.itens_na_prova)
+
+    @property
+    def abaixo_do_minimo(self) -> bool:
+        return (self.minimo_em_porcentagem is not None and self.nota.porcentagem is not None
+                and self.nota.porcentagem < self.minimo_em_porcentagem)
+
+
+def _somar(notas: list[NotaLiquida]) -> NotaLiquida:
+    return NotaLiquida(certos=sum(n.certos for n in notas),
+                       errados=sum(n.errados for n in notas),
+                       em_branco=sum(n.em_branco for n in notas),
+                       chutes_certos=sum(n.chutes_certos for n in notas),
+                       chutes_errados=sum(n.chutes_errados for n in notas))
+
+
+def notas_por_bloco(notas_por_materia: list, dados: dict | None = None) -> list[NotaDoBloco]:
+    """A nota liquida de uma rodada por bloco (I, II, III) e a da rodada
+    inteira ("total"), cada uma com o minimo do edital (`alvo.minimos_da_objetiva`).
+    `notas_por_materia` e o `metricas.notas_da_rodada_por_materia`. Vazio sem o
+    arquivo dos aprovados, que e quem diz o bloco de cada materia."""
+    from radar import alvo
+    from radar.servico.materias import _achar
+
+    dados = dados if dados is not None else carregar()
+    if not dados or not notas_por_materia:
+        return []
+    minimos = alvo.minimos_da_objetiva()
+    itens = {bloco: dados["2021"]["as_1500"][f"bloco_{bloco}"]["itens"]
+             for bloco in dados["blocos"]}
+    do_bloco: dict[str, list] = {}
+    for materia, nota in notas_por_materia:
+        bloco = next((b for b, materias in dados["blocos"].items()
+                      if _achar(materia, materias)), None)
+        if bloco is not None:
+            do_bloco.setdefault(bloco, []).append(nota)
+    linhas = [NotaDoBloco(bloco, itens[bloco], minimos.get(bloco), _somar(do_bloco[bloco]))
+              for bloco in dados["blocos"] if bloco in do_bloco]
+    todas = [nota for _materia, nota in notas_por_materia]
+    linhas.append(NotaDoBloco("total", sum(itens.values()), minimos.get("total"), _somar(todas)))
+    return linhas
+
+
 @dataclass
 class LinhaDoBloco:
     """Um bloco da objetiva: a minha nota liquida e a dos aprovados de 2021."""
@@ -102,7 +181,8 @@ def distancia(dados: dict | None = None) -> Distancia | None:
     bloco_da_materia = {m: bloco for bloco, materias in dados["blocos"].items() for m in materias}
     criar_tabelas()
     with sessao() as s:
-        respostas = metricas.respostas_de_certo_errado(s)
+        # A resposta que vale hoje de cada item, e nao o historico (P-15).
+        respostas = metricas.certo_errado_que_vale(s)
         ids = {r.questao_id for r in respostas}
         materias = dict(s.execute(select(QuestaoDeProva.id, QuestaoDeProva.materia)
                                   .where(QuestaoDeProva.id.in_(ids))).all()) if ids else {}

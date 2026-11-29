@@ -813,7 +813,9 @@ def questoes_erradas(do_dia: date | None = None) -> list[int]:
     """
     criar_tabelas()
     with sessao() as s:
-        ultimas = _ultimas_respostas_reais(s)
+        # A mesma questao em dois cadernos e um erro so (PRF-92, P-17); e a
+        # resposta que vale e a do ultimo dia (refazer no mesmo dia nao tira).
+        ultimas = _ultimas_respostas_reais(s, por_chave=True)
         erradas = [qid for qid, r in ultimas.items()
                    if r.acertou is False and not r.chutou]
         if do_dia is not None and erradas:

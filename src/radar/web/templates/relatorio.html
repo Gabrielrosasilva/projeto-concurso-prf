@@ -157,18 +157,59 @@
   {% if falta %}<div style="margin-top:var(--esp-4)">{{ falta_de_geradas(falta) }}</div>{% endif %}
 
   {# ------------------------------------------ desempenho por materia --- #}
+  {# PRF-92 (P-15, P-19): com Certo/Errado real, a tabela e a nota liquida de
+     cada materia e de cada bloco - a mesma conta do topo -, com o minimo do
+     edital ao lado. A multipla escolha fica na linha dela, la em cima. #}
+  {% if notas_por_materia and not resultado_pmsc %}
+  {% set da_rodada = resumo.nota %}
+  <section class="ds-cartao" style="margin-top:var(--esp-4)">
+    <div class="ds-cartao__cabeca">
+      <h2 class="ds-cartao__titulo">Por matéria</h2>
+      {{ selo('automatico') }}
+    </div>
+    <p class="ds-cartao__meta">Nota líquida das questões reais de Certo/Errado (certo +1, errado −1, branco 0). Em vermelho, as que ficaram abaixo da nota da rodada ({{ da_rodada.porcentagem }}% em {{ da_rodada.itens }} itens).</p>
+    <table>
+      <tr><th>Matéria</th><th class="n">Nota líquida</th><th class="n">Acerto bruto</th><th class="n">Itens</th></tr>
+      {% for materia, n in notas_por_materia %}
+        <tr class="{{ 'abaixo' if n.porcentagem < da_rodada.porcentagem }}">
+          <td>{{ materia }}</td>
+          <td class="n">{{ n.nota }} ({{ n.porcentagem }}%)</td>
+          <td class="n">{{ n.bruto }}%</td>
+          <td class="n">{{ n.itens }}{% if n.em_branco %} <span class="ds-suave">({{ n.em_branco }} em branco)</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    {% if notas_por_bloco %}
+      <h3 style="margin-top:var(--esp-4)">Por bloco, contra o mínimo do edital</h3>
+      <table>
+        <tr><th>Bloco</th><th class="n">Nota líquida</th><th class="n">Mínimo (proporcional)</th><th></th></tr>
+        {% for b in notas_por_bloco %}
+          <tr class="{{ 'abaixo' if b.abaixo_do_minimo }}">
+            <td>{{ 'Objetiva inteira' if b.bloco == 'total' else 'Bloco ' ~ b.bloco }}</td>
+            <td class="n">{{ b.nota.nota }} em {{ b.nota.itens }} ({{ b.nota.porcentagem }}%)</td>
+            <td class="n">{% if b.minimo is not none %}{{ b.minimo }} de {{ b.itens_na_prova }} ({{ b.minimo_em_porcentagem }}%){% else %}—{% endif %}</td>
+            <td>{% if b.abaixo_do_minimo %}⚠ abaixo{% elif b.minimo is not none %}acima{% endif %}</td>
+          </tr>
+        {% endfor %}
+      </table>
+      <p class="ds-pequeno" style="margin-bottom:0">O edital de 2021 elimina com menos de 15 pontos no Bloco I, 10 no II, 10 no III ou 50 na objetiva (item 9.12.4). Numa rodada menor que a prova, a comparação é na proporção dos itens: uma estimativa do risco, não um resultado.</p>
+    {% endif %}
+  </section>
   {# No Simulado PMSC a tabela por materia e a de cima, contra a meta. #}
-  {% if desempenho_da_rodada and not resultado_pmsc %}
+  {% elif desempenho_da_rodada and not resultado_pmsc %}
   <section class="ds-cartao" style="margin-top:var(--esp-4)">
     <div class="ds-cartao__cabeca">
       <h2 class="ds-cartao__titulo">Por matéria</h2>
       {{ selo(desempenho_da_rodada[0].origem) }}
     </div>
-    <p class="ds-cartao__meta">Em vermelho, as que ficaram abaixo da média desta rodada ({{ '%.0f'|format(porcento) }}% em {{ resumo.total }}).</p>
+    {# A media e a das REAIS respondidas, a mesma base da tabela (P-07). #}
+    {% set media = resumo.media_das_reais if not de_ia else porcento %}
+    {% set base = resumo.reais_respondidas if not de_ia else resumo.total %}
+    <p class="ds-cartao__meta">Em vermelho, as que ficaram abaixo da média desta rodada ({{ '%.0f'|format(media) }}% em {{ base }}).</p>
     <table>
       <tr><th>Matéria</th><th class="n">Acerto</th><th class="n">Questões</th><th></th></tr>
       {% for d in desempenho_da_rodada %}
-        <tr class="{{ 'abaixo' if d.porcentagem < porcento }}">
+        <tr class="{{ 'abaixo' if d.porcentagem < media }}">
           <td>{{ d.materia }}</td>
           <td class="n">{{ '%.0f'|format(d.porcentagem) }}%</td>
           <td class="n">{{ d.acertos }}/{{ d.respondidas }}</td>

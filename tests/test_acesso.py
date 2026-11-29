@@ -106,3 +106,20 @@ def test_o_cabecalho_torto_nao_derruba_nada():
     assert acesso.do_cabecalho("Bearer xyz") is None
     assert acesso.do_cabecalho("Basic !!!nao-e-base64") is None
     assert acesso.do_cabecalho("Basic " + base64.b64encode(b"sem-dois-pontos").decode()) is None
+
+
+def test_o_voltar_nunca_leva_para_outro_site(banco_temporario):
+    """PRF-92 (P-55): "//outro.site" comeca com barra, e o navegador o le como
+    outro endereco. As rotas que voltam usam a `_volta_interna`."""
+    from fastapi.testclient import TestClient
+
+    from radar.web.app import _volta_interna, app
+
+    assert _volta_interna("//exemplo.invalido/x") == "/"
+    assert _volta_interna("/\exemplo.invalido") == "/"
+    assert _volta_interna("/hoje") == "/hoje"
+    resposta = TestClient(app).post("/geradas/999999/errada",
+                                    data={"voltar": "//exemplo.invalido/x"},
+                                    follow_redirects=False)
+    assert resposta.status_code == 303
+    assert resposta.headers["location"].startswith("/geradas")

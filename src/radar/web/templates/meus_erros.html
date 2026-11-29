@@ -69,7 +69,8 @@
     {% for a in m.assuntos %}
       <div class="assunto">
         <h3>{{ a.nome }} <span class="ds-suave">· {{ a.erros|length }}</span></h3>
-        {% if a.ficha %}<a class="ds-pequeno" href="/fichas/{{ a.ficha.ident }}">📖 O que estudar: a ficha de {{ a.ficha.tema }}</a>
+        {# A ficha do no de cada erro (PRF-92, P-20), a mais errada primeiro. #}
+        {% if a.fichas %}<span class="ds-pequeno">📖 O que estudar: {% for f in a.fichas %}<a href="/fichas/{{ f.ident }}">a ficha de {{ f.tema }}</a>{{ '; ' if not loop.last }}{% endfor %}</span>
         {% else %}<span class="ds-pequeno ds-suave">sem ficha escrita para este assunto</span>{% endif %}
       </div>
 

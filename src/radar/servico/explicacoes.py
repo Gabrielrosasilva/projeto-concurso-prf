@@ -174,8 +174,19 @@ def da_questao(questao, explicacoes=None) -> Explicacao | None:
     from radar.servico.classificacoes import chave_de
 
     por_chave, por_impressao = explicacoes if explicacoes is not None else carregar()
-    return (por_chave.get(chave_de(questao))
-            or por_impressao.get(getattr(questao, "impressao", None)))
+    pela_chave = por_chave.get(chave_de(questao))
+    if pela_chave is not None:
+        return pela_chave
+    # A impressao e so o enunciado, e o enunciado generico ("Assinale a
+    # alternativa correta") se repete em questoes diferentes: a explicacao de
+    # uma aparecia na outra defendendo outra letra - 67 casos (PRF-92,
+    # auditoria de 29/11/2026, P-29). Pela impressao, so a que defende o
+    # gabarito DESTA questao.
+    pela_impressao = por_impressao.get(getattr(questao, "impressao", None))
+    resposta = (getattr(questao, "resposta", None) or "").lower()
+    if pela_impressao is not None and (pela_impressao.correta or "").lower() == resposta:
+        return pela_impressao
+    return None
 
 
 # --- o trecho da lei, conferido no texto oficial -----------------------------

@@ -129,6 +129,11 @@ class Numeros:
     #: (decisao 166): medem como as da FEPESE, e a tela diz a origem ao lado.
     #: Tambem ao lado, nunca dentro.
     de_outras_bancas: int = 0
+    #: Na PRF, as respostas a questao real de MULTIPLA ESCOLHA (`fora_do_formato`,
+    #: PRF-92): treinam o conteudo e nao medem o padrao do Cebraspe. Contadas a
+    #: parte, com o acerto delas, e nunca dentro do acerto nem do total.
+    multipla: int = 0
+    multipla_acertos: int = 0
 
     @property
     def questoes(self) -> int:
@@ -162,11 +167,33 @@ class Numeros:
             minutos=self.minutos + outro.minutos,
             chutes=self.chutes + outro.chutes,
             de_outras_bancas=self.de_outras_bancas + outro.de_outras_bancas,
+            multipla=self.multipla + outro.multipla,
+            multipla_acertos=self.multipla_acertos + outro.multipla_acertos,
         )
 
     def origem_ao_lado(self) -> str:
-        """"(55 FEPESE, 2 de outras bancas)", ou "" sem resposta de outra banca."""
-        return frase_da_origem(self.medidas, self.de_outras_bancas)
+        """"(55 FEPESE, 2 de outras bancas)", ou "" sem resposta de outra banca.
+        Na PRF, a multipla escolha a parte vem junto: "+ 3 de múltipla escolha
+        a parte (67%)"."""
+        partes = [frase_da_origem(self.medidas, self.de_outras_bancas),
+                  self.multipla_a_parte()]
+        return " ".join(p for p in partes if p)
+
+    def multipla_a_parte(self) -> str:
+        """"+ 3 de múltipla escolha à parte (67%)", ou "" sem nenhuma (PRF-92)."""
+        if not self.multipla:
+            return ""
+        return (f"+ {_contado(self.multipla, 'de múltipla escolha', 'de múltipla escolha')}"
+                f" à parte ({round(100 * self.multipla_acertos / self.multipla)}%)")
+
+    def de_multipla(self, resposta) -> None:
+        """Conta a resposta de multipla escolha a parte (PRF-92, P-06): a em
+        branco nao conta (nao existe na multipla escolha), e o chute conta -
+        o numero a parte e so o que eu fiz nela, sem estado nenhum."""
+        if resposta.escolhida in (None, EM_BRANCO):
+            return
+        self.multipla += 1
+        self.multipla_acertos += 1 if resposta.acertou else 0
 
     def anotar(self, questoes: int | None, acertos: int | None,
                minutos: int | None = 0, onde: str = "") -> None:
@@ -636,14 +663,69 @@ def respostas_reais(s, so_as_que_medem: bool = False) -> list[RespostaDeSimulado
     return list(s.scalars(consulta))
 
 
-def ultimas_respostas_reais(s, so_as_que_medem: bool = False) -> dict[int, RespostaDeSimulado]:
-    """{questao_id: a resposta mais recente que eu dei a ela}, so questao real.
+def fora_do_formato(questao) -> bool:
+    """A questao real e de outro formato que o da prova do alvo? (PRF-92, P-06)
 
-    A mais recente e a de maior `respondida_em`; empate, a de maior id. A
-    lista vem em ordem e o dict deixa a ultima sobrescrever - o volume e
-    pequeno, e isto se le melhor que uma subconsulta.
+    Na PRF a prova e toda de Certo/Errado (`alvo.formato_da_prova`): a
+    multipla escolha - de outra banca, ou do proprio Cebraspe - treina o
+    conteudo e nao mede o padrao do Cebraspe (CLAUDE.md). Ela fica fora do
+    acerto que orienta o estudo (o acumulado, Meu rendimento, o estado do
+    assunto) e aparece contada a parte. Sem o formato no alvo - a PP e a
+    PMSC, de multipla escolha -, nada fica fora, como na decisao 166."""
+    return (alvo.formato_da_prova() == alvo.CERTO_ERRADO
+            and not e_certo_errado(questao.alternativas or {}))
+
+
+def _dia_local(resposta) -> date | None:
+    quando = para_local(resposta.respondida_em)
+    return quando.date() if quando else None
+
+
+def as_que_valem(respostas, chave_de_id: dict | None = None) -> dict[int, RespostaDeSimulado]:
+    """{questao_id: a resposta que diz o que eu sei HOJE da questao}.
+
+    E a PRIMEIRA resposta do ULTIMO dia em que respondi a questao (PRF-92,
+    auditoria de 29/11/2026, P-16 e P-08):
+      * refazer no MESMO dia - a noite que repete a manha, o refazer logo
+        depois de ver o gabarito - e treino e nao muda o que eu sei: acertar
+        horas depois de ler a resposta mede a memoria de curto prazo, e
+        tirava o erro do caderno sem espacamento nenhum;
+      * a resposta de um dia seguinte passa a valer: e a revisao funcionando.
+
+    Com `chave_de_id` ({questao_id: chave}), a mesma questao em cadernos
+    diferentes (a mesma CHAVE: o DETRAN/AL 2026 em 8 cargos) e UMA so (P-17).
+    `respostas` vem na ordem em que dei, como `respostas_reais` devolve."""
+    por_item: dict = {}
+    for resposta in respostas:
+        item = (chave_de_id or {}).get(resposta.questao_id, resposta.questao_id)
+        atual = por_item.get(item)
+        dia = _dia_local(resposta)
+        if atual is None or (dia is not None and (_dia_local(atual) is None
+                                                  or dia > _dia_local(atual))):
+            por_item[item] = resposta
+    return {r.questao_id: r for r in por_item.values()}
+
+
+def _chaves_das_questoes(s, questao_ids) -> dict[int, str]:
+    """{questao_id: chave (enunciado + alternativas)} das questoes reais."""
+    if not questao_ids:
+        return {}
+    return {q.id: chave_da_questao(q.enunciado, q.alternativas) for q in s.scalars(
+        select(QuestaoDeProva).where(QuestaoDeProva.id.in_(list(questao_ids))))}
+
+
+def ultimas_respostas_reais(s, so_as_que_medem: bool = False,
+                            por_chave: bool = False) -> dict[int, RespostaDeSimulado]:
+    """{questao_id: a resposta que vale hoje}, so questao real (`as_que_valem`:
+    a primeira do ultimo dia em que respondi; refazer no mesmo dia nao muda).
+
+    Com `por_chave`, a mesma questao em dois cadernos conta uma vez so: e o
+    que as contas de acerto pedem. Sem ele, cada id - o "ja respondi esta".
     """
-    return {r.questao_id: r for r in respostas_reais(s, so_as_que_medem)}
+    respostas = respostas_reais(s, so_as_que_medem)
+    chaves = (_chaves_das_questoes(s, {r.questao_id for r in respostas})
+              if por_chave else None)
+    return as_que_valem(respostas, chaves)
 
 
 def acumulado_por(chaves_da_questao, materias: list[str] | None = None) -> dict:
@@ -655,10 +737,12 @@ def acumulado_por(chaves_da_questao, materias: list[str] | None = None) -> dict:
     """
     criar_tabelas()
     with sessao() as s:
-        ultimas = ultimas_respostas_reais(s, so_as_que_medem=True)
+        ultimas = ultimas_respostas_reais(s, so_as_que_medem=True, por_chave=True)
         if not ultimas:
             return {}
-        consulta = select(QuestaoDeProva).where(QuestaoDeProva.id.in_(list(ultimas)))
+        # A anulada nao mede nada: a banca desfez a pergunta (P-46).
+        consulta = (select(QuestaoDeProva).where(QuestaoDeProva.id.in_(list(ultimas)))
+                    .where(QuestaoDeProva.anulada.is_not(True)))
         if materias is not None:
             consulta = consulta.where(QuestaoDeProva.materia.in_(materias))
         questoes = list(s.scalars(consulta))
@@ -668,7 +752,10 @@ def acumulado_por(chaves_da_questao, materias: list[str] | None = None) -> dict:
         resposta = ultimas[questao.id]
         for chave in chaves_da_questao(questao):
             numeros = conta.setdefault(chave, Numeros())
-            if conta_no_acerto(resposta):
+            if fora_do_formato(questao):
+                # A multipla escolha na PRF: a parte, nunca dentro (P-06).
+                numeros.de_multipla(resposta)
+            elif conta_no_acerto(resposta):
                 numeros.responder(bool(resposta.acertou))
             elif resposta.chutou:
                 # A ultima foi no chute (PRF-28): o acerto fica sem ela, e o
@@ -802,10 +889,40 @@ def placar_separado(simulado_id: int) -> tuple[DesempenhoDaMateria, DesempenhoDa
     with sessao() as s:
         respostas = list(s.scalars(select(RespostaDeSimulado)
                                    .where(RespostaDeSimulado.simulado_id == simulado_id)))
-    reais = [r for r in respostas if not r.gerada]
+        reais = [r for r in respostas if not r.gerada]
+        if alvo.formato_da_prova() == alvo.CERTO_ERRADO:
+            # Na PRF, "Reais" e so o Certo/Errado: a multipla escolha vem na
+            # linha dela, a parte, e nunca somada (PRF-92, P-06).
+            de_ce = ids_de_certo_errado(s, {r.questao_id for r in reais})
+            reais = [r for r in reais if r.questao_id in de_ce]
     de_ia = [r for r in respostas if r.gerada]
     return (DesempenhoDaMateria("Questões reais", *placar(reais), origem=AUTOMATICO),
             DesempenhoDaMateria("Geradas por IA", *placar(de_ia), origem=IA))
+
+
+def notas_da_rodada_por_materia(simulado_id: int) -> list[tuple[str, "NotaLiquida"]]:
+    """[(materia, NotaLiquida)] das reais de Certo/Errado de UMA rodada, pior
+    primeiro (PRF-92, P-15 e P-19): a mesma conta da nota do topo do
+    relatorio, separada por materia. A tabela antiga dava o acerto sem o em
+    branco e com a multipla escolha dentro, contra uma "media" que somava as
+    geradas: tres contas diferentes na mesma tela."""
+    criar_tabelas()
+    with sessao() as s:
+        respostas = [r for r in s.scalars(select(RespostaDeSimulado)
+                                          .where(RespostaDeSimulado.simulado_id == simulado_id))
+                     if not r.gerada]
+        de_ce = ids_de_certo_errado(s, {r.questao_id for r in respostas})
+        materias = (dict(s.execute(select(QuestaoDeProva.id, QuestaoDeProva.materia)
+                                   .where(QuestaoDeProva.id.in_(list(de_ce)))).all())
+                    if de_ce else {})
+    nome = _nome_da_materia()
+    por_materia: dict[str, list] = {}
+    for resposta in respostas:
+        if resposta.questao_id in de_ce:
+            por_materia.setdefault(nome(materias.get(resposta.questao_id)), []).append(resposta)
+    notas = [(materia, nota_liquida(lista)) for materia, lista in por_materia.items()]
+    notas = [(materia, nota) for materia, nota in notas if nota.itens]
+    return sorted(notas, key=lambda par: (par[1].porcentagem, par[0]))
 
 
 def erros_das_rodadas(simulado_ids: list[int]) -> list[RespostaDeSimulado]:
@@ -1314,6 +1431,17 @@ def respostas_de_certo_errado(s) -> list[RespostaDeSimulado]:
     return [r for r in respostas if r.questao_id in de_ce]
 
 
+def certo_errado_que_vale(s) -> list[RespostaDeSimulado]:
+    """A resposta que vale hoje de cada item real de Certo/Errado que mede
+    (`as_que_valem`: a primeira do ultimo dia; o mesmo item em dois cadernos
+    e um so). E o recorte da nota por bloco (PRF-92, P-15): o historico
+    inteiro contava o mesmo item varias vezes, e refazer o que errei inflava
+    a nota sem eu saber mais."""
+    respostas = respostas_de_certo_errado(s)
+    chaves = _chaves_das_questoes(s, {r.questao_id for r in respostas})
+    return list(as_que_valem(respostas, chaves).values())
+
+
 def nota_liquida_acumulada() -> NotaLiquida:
     """A nota liquida de todas as respostas a Certo/Errado no radar: cada
     resposta conta, como na evolucao (o historico, e nao a ultima de cada
@@ -1384,14 +1512,20 @@ def rendimento_por_materia(referencia: datetime | None = None) -> dict[str, Rend
             QuestaoDeProva.id.in_(list({r.questao_id for r in todas}))))}
 
     saida: dict[str, RendimentoDaMateria] = {}
-    ultimas = {r.questao_id: r for r in todas}          # a lista vem em ordem
+    # A que vale hoje, uma por questao (a mesma em dois cadernos e uma so):
+    # refazer no mesmo dia nao muda o que eu sei (PRF-92).
+    ultimas = as_que_valem(todas, {i: chave_da_questao(q.enunciado, q.alternativas)
+                                   for i, q in questoes.items()})
     de_ce: dict[str, list] = {}
     for questao_id, resposta in ultimas.items():
         questao = questoes.get(questao_id)
-        if questao is None:
+        if questao is None or questao.anulada:
             continue
         linha = saida.setdefault(nome(questao.materia), RendimentoDaMateria(nome(questao.materia)))
-        if conta_no_acerto(resposta):
+        if fora_do_formato(questao):
+            # A multipla escolha na PRF: a parte, nunca dentro (P-06).
+            linha.bruto.de_multipla(resposta)
+        elif conta_no_acerto(resposta):
             linha.bruto.responder(bool(resposta.acertou))
         elif resposta.chutou:
             linha.bruto.chutes += 1
@@ -1408,7 +1542,8 @@ def rendimento_por_materia(referencia: datetime | None = None) -> dict[str, Rend
     janelas: dict[str, tuple[list, list]] = {}
     for resposta in todas:
         questao = questoes.get(resposta.questao_id)
-        if questao is None or not conta_no_acerto(resposta) or resposta.respondida_em is None:
+        if (questao is None or questao.anulada or fora_do_formato(questao)
+                or not conta_no_acerto(resposta) or resposta.respondida_em is None):
             continue
         quando = resposta.respondida_em
         if quando.tzinfo is None:
@@ -1449,6 +1584,7 @@ def resumo_do_simulado(simulado_id: int) -> dict:
         de_ce = ids_de_certo_errado(s, {r.questao_id for r in respostas if not r.gerada})
         de_ce_ia = ids_de_certo_errado_gerados(s, {r.questao_id for r in respostas if r.gerada})
     respondidas, acertos = placar(respostas)
+    reais_respondidas, reais_acertos = placar([r for r in respostas if not r.gerada])
     no_chute = [r for r in respostas if r.escolhida is not None and r.chutou]
     do_ce = [r for r in respostas if not r.gerada and r.questao_id in de_ce]
     do_ce_ia = [r for r in respostas if r.gerada and r.questao_id in de_ce_ia]
@@ -1457,14 +1593,21 @@ def resumo_do_simulado(simulado_id: int) -> dict:
         # Na rodada so de geradas, a multipla escolha ao lado e a gerada.
         de_multipla = [r for r in respostas if r.questao_id not in de_ce_ia]
     return {
-        # O resultado da rodada de questao gerada leva o selo da IA.
-        "origem": IA if any(r.gerada for r in respostas) else AUTOMATICO,
+        # O selo da IA so na rodada SO de geradas: na que mistura, o cartao
+        # tem as duas contas, cada uma com o seu selo (PRF-92, P-07).
+        "origem": IA if respostas and all(r.gerada for r in respostas) else AUTOMATICO,
         "total": len(respostas),
         "respondidas": respondidas,
         "acertos": acertos,
         "erros": respondidas - acertos,
         # Sobre o total da rodada: a que nao respondi conta como nao acertada.
         "porcentagem": acertos / len(respostas) * 100 if respostas else 0.0,
+        # O acerto so das REAIS respondidas: e a base da tabela "Por materia",
+        # que so tem reais - a media antiga somava as geradas (P-07).
+        "media_das_reais": (reais_acertos / reais_respondidas * 100
+                            if reais_respondidas else 0.0),
+        # A amostra dela, que a tela escreve ao lado (nenhuma porcentagem sem n).
+        "reais_respondidas": reais_respondidas,
         # Toda questao com resposta: o em branco tambem e resposta dada.
         "terminou": bool(respostas) and all(r.escolhida is not None for r in respostas),
         # O "vou no chute" (decisao 142): ao lado do acerto, nunca dentro dele.

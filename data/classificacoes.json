@@ -5626,7 +5626,7 @@
   },
   {
     "chave": "0c7a1114b77f7a34530d6363e69cf82f",
-    "classificada_em": "2026-11-29T18:51:33.190022+00:00",
+    "classificada_em": "2026-11-29T19:22:09.438682+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Raciocínio Lógico-Matemático",
@@ -5634,10 +5634,10 @@
     "item_do_edital": "Progressão aritmética e progressão geométrica",
     "pegadinha": "Item anulado; na PA 2, 4, ..., 50, a aposta de R$ 50 é a 25ª.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-91, P-03)",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela"
+    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "0c7c08ab40396d9b45421b98fb026fb3",
@@ -7786,18 +7786,18 @@
   },
   {
     "chave": "113480304a4dd4f189635307898853c4",
-    "classificada_em": "2026-11-25T03:06:01.676686+00:00",
-    "conferida_em": "2026-11-25T03:07:04.110262+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Aplicações",
+    "classificada_em": "2026-11-29T19:22:09.133803+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "1 h = 60 min; 9/60 = 3/20 h",
     "item_do_edital": "Métrica",
     "pegadinha": "A fração de hora não lembra 9 minutos à primeira vista, mas 9/60 simplifica para 3/20.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "O atendimento de um estagiário eficiente durará, no máximo,"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "11363ae62e61a3e39ed1e95f2fe902da",
@@ -26761,18 +26761,18 @@
   },
   {
     "chave": "380a4930eb8e2ac117b321fa866ef51a",
-    "classificada_em": "2026-11-25T03:06:03.142575+00:00",
-    "conferida_em": "2026-11-25T03:07:04.867683+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Áreas e volumes",
+    "classificada_em": "2026-11-29T19:22:09.342805+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "área do retângulo = comprimento × largura",
     "item_do_edital": "Áreas e volumes",
     "pegadinha": "Confundir área (18 × 9 = 162 m²) com perímetro (54 m).",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "A área da quadra de vôlei é igual a 162 m2."
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "380c1096e6d191ea8f892f2158ee9b16",
@@ -35416,7 +35416,7 @@
   },
   {
     "chave": "4b606844be0530ab4c2f6784541fa3cf",
-    "classificada_em": "2026-11-29T18:51:33.149931+00:00",
+    "classificada_em": "2026-11-29T19:22:09.408716+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Raciocínio Lógico-Matemático",
@@ -35424,10 +35424,10 @@
     "item_do_edital": "Funções afim, quadrática, exponencial e logarítmica",
     "pegadinha": "Item anulado; a justificativa obtinha 160 substituindo P = 80 na função.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-91, P-03)",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela"
+    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "4b61ab73801bf869a1f7d5f5df83968c",
@@ -35551,18 +35551,18 @@
   },
   {
     "chave": "4b96c0c60eb9bdb23bec157b231788c5",
-    "classificada_em": "2026-11-25T15:58:50.848295+00:00",
-    "conferida_em": "2026-11-25T15:58:50.838946+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
-    "conteudo": "Física > Cinemática escalar, cinemática vetorial > Queda livre",
+    "classificada_em": "2026-11-29T19:22:09.528017+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Física",
     "dispositivo": "Queda livre: MUV com a = g; s(t) = s0 + v0·t + g·t²/2",
     "item_do_edital": "Cinemática escalar, cinemática vetorial",
     "pegadinha": "",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "conceito",
-    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Física > Cinemática escalar, cinemática vetorial > Queda livre; segunda, às cegas, Física > Cinemática escalar, cinemática vetorial > Queda livre > Queda livre como MUV (h = g·t²/2)"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "4bbe03698de29dbd230b322eee6c65c2",
@@ -39196,18 +39196,18 @@
   },
   {
     "chave": "53287ace44897156703b3ebf37a5131d",
-    "classificada_em": "2026-11-29T15:16:00.746562+00:00",
+    "classificada_em": "2026-11-29T19:22:09.361128+00:00",
     "conferida_em": null,
     "conferida_por": null,
-    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Aplicações",
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "trigonometria no triângulo retângulo: tg 60° = √3",
     "item_do_edital": "Métrica",
     "pegadinha": "Com 60° em A e cateto vertical de 3 m, a distância no chão é 3·tg 60° ≈ 5,2 m, acima de 5 m.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), terceira leitura às cegas para desempate, em 29/11/2026, com o aval do Gabriel (PRF-89)",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "desempate pela terceira leitura às cegas (PRF-89, 2 de 3 no mesmo nó): terceira Raciocínio Lógico-Matemático > Métrica > Aplicações; antes Raciocínio Lógico-Matemático > Métrica > Aplicações / Raciocínio Lógico-Matemático > pendente (trigonometria no triângulo retângulo (razões do ângulo de 60°) não consta do edital da PRF). Motivo da terceira: Trigonometria no triângulo retângulo: distância horizontal 3·tg60° ≈ 5,2 m, não inferior a 5 m."
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "532a965247838ee79c83c569e1322552",
@@ -47116,18 +47116,18 @@
   },
   {
     "chave": "640a03e827c06fb5a07697f8223ca508",
-    "classificada_em": "2026-11-25T03:06:01.901044+00:00",
-    "conferida_em": "2026-11-25T03:07:04.216008+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Regularidades e padrões em sequências > Progressão aritmética e progressão geométrica",
+    "classificada_em": "2026-11-29T19:22:09.208581+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "S_n = a_1·(q^n − 1)/(q − 1)",
     "item_do_edital": "Progressão aritmética e progressão geométrica",
     "pegadinha": "A soma dos 4 primeiros dias da PG de razão √2 fica abaixo de 1,6 milhão de barris.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "de acordo com uma progressão geométrica de razão"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "6413b03c049ab5a18a2da19494873b03",
@@ -48436,7 +48436,7 @@
   },
   {
     "chave": "669ca9d92dccfd68c49d6d48b7cd3e84",
-    "classificada_em": "2026-11-29T18:51:33.209237+00:00",
+    "classificada_em": "2026-11-29T19:22:09.454262+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Raciocínio Lógico-Matemático",
@@ -48444,10 +48444,10 @@
     "item_do_edital": "Progressão aritmética e progressão geométrica",
     "pegadinha": "O prêmio (R$ 200) supera o total apostado (R$ 110) em R$ 90, não em mais de R$ 100.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-91, P-03)",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela"
+    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "66aea296873c0c9120f6030e8eed89d3",
@@ -48676,18 +48676,18 @@
   },
   {
     "chave": "670f61eeecd05afd647ad3beeffa38ba",
-    "classificada_em": "2026-11-29T06:42:34.873443+00:00",
-    "conferida_em": "2026-11-29T06:43:15.051156+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Descrição e análise de dados > Cálculo de médias e análise de desvios de conjuntos de dados > Média e mediana",
+    "classificada_em": "2026-11-29T19:22:09.061290+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "média 0,5 com valores -1 e 1 implica 75% iguais a 1; mediana = 1",
     "item_do_edital": "Cálculo de médias e análise de desvios de conjuntos de dados",
     "pegadinha": "achar que a mediana é igual à média (0,5)",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 29/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "caso a média amostral dessa variável X seja igual a 0,5, então a mediana amostral de X será igual a"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "671a451d4c63e96f35a670a8c1c7c0a9",
@@ -53371,18 +53371,18 @@
   },
   {
     "chave": "7097851cb644b6325f685b4f48c93749",
-    "classificada_em": "2026-11-25T03:06:03.049737+00:00",
-    "conferida_em": "2026-11-25T03:07:04.821222+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica",
+    "classificada_em": "2026-11-29T19:22:09.302810+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "vértice da parábola: d = −b/(2a)",
     "item_do_edital": "Funções afim, quadrática, exponencial e logarítmica",
     "pegadinha": "O vértice fica em d = 6, com altura máxima de 3 m.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "A altura máxima que a bola atinge é superior a 4 m."
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "709b29365af3b324a43a8f91a1cdb0cd",
@@ -55126,7 +55126,7 @@
   },
   {
     "chave": "7452bf0a09bbf22d848fcda46704f375",
-    "classificada_em": "2026-11-29T18:51:33.130924+00:00",
+    "classificada_em": "2026-11-29T19:22:09.394131+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Raciocínio Lógico-Matemático",
@@ -55134,10 +55134,10 @@
     "item_do_edital": "Noções básicas de contagem, probabilidade e estatística",
     "pegadinha": "São 10 opções em cada uma das 8 posições: 10⁸, não 8¹⁰.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-91, P-03)",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela"
+    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "7456305c5cb3b768e1a0d15af102743f",
@@ -58801,7 +58801,7 @@
   },
   {
     "chave": "7c2708cafc5bb849d43eac0f75800196",
-    "classificada_em": "2026-11-25T03:05:53.580788+00:00",
+    "classificada_em": "2026-11-29T19:22:09.378074+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Informática",
@@ -58809,10 +58809,10 @@
     "item_do_edital": null,
     "pegadinha": "",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "pendente: Item de matemática (geometria analítica, distância entre pontos; coordenadas de C ilegíveis no texto) preso a um comando de segurança da informação; não é Informática e não cabe em nenhum assunto desta lista."
+    "trecho": "pendente: Item de matemática (geometria analítica, distância entre pontos; coordenadas de C ilegíveis no texto) preso a um comando de segurança da informação; não é Informática e não cabe em nenhum assunto desta lista. | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "7c273396b7f5995d23d6f8b7ebeec92d",
@@ -63841,18 +63841,18 @@
   },
   {
     "chave": "87b12f39f43c5dc471f23a1da1a13a41",
-    "classificada_em": "2026-11-25T03:05:10.116783+00:00",
-    "conferida_em": "2026-11-25T03:07:09.809997+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Direito Penal > Tipicidade > Classificação dos crimes",
+    "classificada_em": "2026-11-29T19:22:08.774699+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Direito Penal",
     "dispositivo": "",
     "item_do_edital": "Tipicidade",
     "pegadinha": "Unissubsistente é o crime de ato único, sem tentativa (ex. clássico: injúria verbal); pela doutrina corrente a ameaça por carta é plurissubsistente - conferir o gabarito B.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "conceito",
-    "trecho": "Caracteriza-se como crime unissubsistente"
+    "trecho": "fora do treino (decisão 171): o gabarito gravado (b, ameaça por carta) contradiz a doutrina: o exemplo clássico de crime unissubsistente é a injúria verbal (e); sem texto de lei para conferir, volta depois da sua conferência"
   },
   {
     "chave": "87b59db606f0c3b422d1e93d016ed1b4",
@@ -63991,18 +63991,18 @@
   },
   {
     "chave": "880d221d170581e0fc22a877d5a20645",
-    "classificada_em": "2026-11-25T15:58:17.816736+00:00",
-    "conferida_em": "2026-11-25T15:58:50.661979+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Física > Conservação de energia e suas transformações > Conservação da energia mecânica",
+    "classificada_em": "2026-11-29T19:22:09.469751+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Física",
     "dispositivo": "m·g·hA = m·v²/2 + m·g·hB; mesmo com B no solo, v = √(2·9,8·4) ≈ 8,85 m/s",
     "item_do_edital": "Conservação de energia e suas transformações",
     "pegadinha": "",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "No ponto B, a velocidade do esqueitista é inferior a 10,0 m/s."
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "880fc0942a213e33cc9a787d7dc65356",
@@ -65251,18 +65251,18 @@
   },
   {
     "chave": "8a760613bcd40beb39c42ff024d4d090",
-    "classificada_em": "2026-11-25T15:58:50.746275+00:00",
-    "conferida_em": "2026-11-25T15:58:50.735354+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
-    "conteudo": "Física > Conservação de energia e suas transformações > Conservação da energia mecânica",
+    "classificada_em": "2026-11-29T19:22:09.489483+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Física",
     "dispositivo": "Sem forças dissipativas, Em = Ec + Ep constante",
     "item_do_edital": "Conservação de energia e suas transformações",
     "pegadinha": "",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "conceito",
-    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Física > Conservação de energia e suas transformações > Conservação da energia mecânica; segunda, às cegas, Física > Conservação de energia e suas transformações > Conservação da energia mecânica > Princípio da conservação da energia mecânica"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "8a7c92fce7e6d66e886b876dbe7ea1e8",
@@ -70141,18 +70141,18 @@
   },
   {
     "chave": "94a4c1a9f9f05acf7fdffd0150361067",
-    "classificada_em": "2026-11-29T06:42:34.890001+00:00",
-    "conferida_em": "2026-11-29T06:43:15.058008+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Descrição e análise de dados > Cálculo de médias e análise de desvios de conjuntos de dados",
+    "classificada_em": "2026-11-29T19:22:09.079809+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "desvio padrão de variável transformada linearmente (questão anulada pela banca)",
     "item_do_edital": "Cálculo de médias e análise de desvios de conjuntos de dados",
     "pegadinha": "esquecer que somar constante não altera o desvio padrão",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 29/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "a média amostral e a variância amostral ... iguais a 100 e 10, então o desvio padrão amostral da variável"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "94add99e9ddb8980c8ddc718ac84e797",
@@ -70486,18 +70486,18 @@
   },
   {
     "chave": "9570907f33502857ca538b2823474bfa",
-    "classificada_em": "2026-11-25T03:06:02.958149+00:00",
-    "conferida_em": "2026-11-25T03:07:04.775239+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica",
+    "classificada_em": "2026-11-29T19:22:09.264332+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "raízes de h(d) = −d²/12 + d: d = 0 e d = 12",
     "item_do_edital": "Funções afim, quadrática, exponencial e logarítmica",
     "pegadinha": "Fora das raízes 0 e 12 a função dá altura negativa, sem sentido físico.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "Para que a função quadrática apresentada represente a altura do movimento efetivo da bola"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "957934900f898d18b3d9c7eea4d32dd7",
@@ -71836,7 +71836,7 @@
   },
   {
     "chave": "986658bfacae985e72905cda72244635",
-    "classificada_em": "2026-11-25T03:07:04.627296+00:00",
+    "classificada_em": "2026-11-29T19:22:09.247222+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Raciocínio Lógico-Matemático",
@@ -71844,10 +71844,10 @@
     "item_do_edital": "Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares",
     "pegadinha": "Falta dividir pelo determinante (415 − 2 = 413): a matriz dada é a adjunta, não a inversa.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Raciocínio Lógico-Matemático > Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares; segunda, às cegas, pendente (matriz inversa (álgebra de matrizes) não consta do edital da PRF, que cobra sistemas lineares só na modelagem de problemas)"
+    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Raciocínio Lógico-Matemático > Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares; segunda, às cegas, pendente (matriz inversa (álgebra de matrizes) não consta do edital da PRF, que cobra sistemas lineares só na modelagem de problemas) | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "986906d665925b6f9112234bd3b43211",
@@ -75046,18 +75046,18 @@
   },
   {
     "chave": "9f15083413395f3309df417134ace630",
-    "classificada_em": "2026-11-25T03:05:26.431003+00:00",
-    "conferida_em": "2026-11-25T03:07:15.587078+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Legislação Especial > Lei nº 13.869/2019 > Efeitos da condenação > Lei 13.869/2019, art. 4º",
+    "classificada_em": "2026-11-29T19:22:09.117489+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Legislação Especial",
     "dispositivo": "art. 4º, III e parágrafo único, da Lei 13.869/2019",
     "item_do_edital": "Lei nº 13.869/2019",
     "pegadinha": "A perda do cargo não é automática: exige reincidência em abuso de autoridade e declaração motivada na sentença.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "literalidade da lei",
-    "trecho": "A perda do cargo em razão de condenação por crime de abuso de autoridade é de efeito automático"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "9f21b04872c698a2df7a69ff97e12045",
@@ -82205,9 +82205,9 @@
     "conferida_em": "2026-11-25T03:02:20.604566+00:00",
     "conferida_por": "Claude Code, reanálise às cegas",
     "conteudo": "Legislação Especial > Lei nº 5.553/1968 e Lei nº 12.037/2009 > Identificação criminal > Lei 12.037/2009, art. 3º",
-    "dispositivo": "art. 3º, IV, da Lei 12.037/2009",
+    "dispositivo": "art. 3º, V, da Lei 12.037/2009",
     "item_do_edital": "Lei nº 5.553/1968 e Lei nº 12.037/2009",
-    "pegadinha": "A regra de que o civilmente identificado não é identificado criminalmente (CF, art. 5º, LVIII) leva a marcar E; mas a lei traz exceções, e esta é literal: constar de registros policiais o uso de outros nomes ou diferentes qualificações (art. 3º, IV).",
+    "pegadinha": "A regra de que o civilmente identificado não é identificado criminalmente (CF, art. 5º, LVIII) leva a marcar E; mas a lei traz exceções, e esta é literal: constar de registros policiais o uso de outros nomes ou diferentes qualificações (art. 3º, V).",
     "principal": true,
     "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 24/11/2026",
     "status": "completa",
@@ -88891,18 +88891,18 @@
   },
   {
     "chave": "bd20f81d1bb275c6146b8a90f118b3ba",
-    "classificada_em": "2026-11-25T03:06:03.094446+00:00",
-    "conferida_em": "2026-11-25T03:07:04.842577+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Aplicações",
+    "classificada_em": "2026-11-29T19:22:09.321733+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "Pitágoras: a hipotenusa é maior que o cateto de 9 m",
     "item_do_edital": "Métrica",
     "pegadinha": "Mesmo saindo da linha de fundo, a 9 m da rede, a bola sobe de 1,20 m para mais de 2,20 m, então percorre mais de 9 m.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "entre o saque e a rede, a bola percorrerá mais de 9 m"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "bd2744bef5e99d7d31755f518d800f32",
@@ -91246,18 +91246,18 @@
   },
   {
     "chave": "c1e6db410b0e1018085dafeca3b1d683",
-    "classificada_em": "2026-11-25T03:06:03.003888+00:00",
-    "conferida_em": "2026-11-25T03:07:04.798587+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Áreas e volumes",
+    "classificada_em": "2026-11-29T19:22:09.283509+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "V = (4/3)·π·r³",
     "item_do_edital": "Áreas e volumes",
     "pegadinha": "Com raio de 10 cm, (4/3) × 3,14 × 10³ ≈ 4.187 cm³, pouco acima de 4.000.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "Se o diâmetro de uma bola é 20 cm, então o seu volume é inferior a 4.000 cm3."
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "c1f584f70737067c50fa1fa77b21a827",
@@ -94141,18 +94141,18 @@
   },
   {
     "chave": "c7e2b38ec8c715785c7a9e52686ab75f",
-    "classificada_em": "2026-11-25T03:06:02.027879+00:00",
-    "conferida_em": "2026-11-25T03:07:04.278474+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Métrica > Aplicações",
+    "classificada_em": "2026-11-29T19:22:09.228057+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "distância entre pontos: d = √(x² + y²)",
     "item_do_edital": "Métrica",
     "pegadinha": "A distância √(50² + 35²) ≈ 61 km fica dentro do alcance de 63 km.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "se a plataforma estiver na posição (0, 0), então um navio que estiver localizado em (50, 35)"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "c7eb7d3924e7e66219104496c1b8dadd",
@@ -97981,18 +97981,18 @@
   },
   {
     "chave": "cfa08e8dca88e273fd1c73a0f6424ce3",
-    "classificada_em": "2026-11-25T03:06:01.812612+00:00",
-    "conferida_em": "2026-11-25T03:07:04.173607+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica",
+    "classificada_em": "2026-11-29T19:22:09.189535+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "função exponencial de base 2",
     "item_do_edital": "Funções afim, quadrática, exponencial e logarítmica",
     "pegadinha": "Supor que metade do alcance reduz a potência à metade; o decaimento segue a função exponencial dada.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "Para uma distância de 31,5 km da plataforma, a potência de um sinal transmitido"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "cfa58b9e37114fad721403214472e404",
@@ -101791,18 +101791,18 @@
   },
   {
     "chave": "d752d1855c21e2634d56a3b1e57838bf",
-    "classificada_em": "2026-11-29T06:42:34.856947+00:00",
-    "conferida_em": "2026-11-29T06:43:15.044778+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Descrição e análise de dados > Cálculo de médias e análise de desvios de conjuntos de dados",
+    "classificada_em": "2026-11-29T19:22:09.023272+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "moda: valor de maior frequência",
     "item_do_edital": "Cálculo de médias e análise de desvios de conjuntos de dados",
     "pegadinha": "confundir moda com média ou mediana",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 29/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "conceito",
-    "trecho": "tem-se que a moda de X é igual a"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "d75565c4e9dc705bceaf76fb36c3037d",
@@ -106411,18 +106411,18 @@
   },
   {
     "chave": "e1322c401da55c3747173add71d8ccab",
-    "classificada_em": "2026-11-29T06:43:15.079107+00:00",
-    "conferida_em": "2026-11-29T06:43:15.073336+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
-    "conteudo": "Raciocínio Lógico-Matemático > Noções básicas de contagem, probabilidade e estatística > Probabilidade",
+    "classificada_em": "2026-11-29T19:22:09.042325+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "probabilidade total: P(C) = P(C|A)P(A) + P(C|B)P(B) = 0,25",
     "item_do_edital": "Probabilidade",
     "pegadinha": "somar as condicionais (0,5) sem ponderar",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), releitura às cegas, 29/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Raciocínio Lógico-Matemático > Noções básicas de contagem, probabilidade e estatística > Probabilidade > Teorema da probabilidade total; segunda, às cegas, Raciocínio Lógico-Matemático > Noções básicas de contagem, probabilidade e estatística > Probabilidade"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "e132768da1a90f9def16c18a14f54a77",
@@ -109846,18 +109846,18 @@
   },
   {
     "chave": "e9020fc3c66155f578beb4054d84aa7b",
-    "classificada_em": "2026-11-25T03:06:01.726696+00:00",
-    "conferida_em": "2026-11-25T03:07:04.130714+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica",
+    "classificada_em": "2026-11-29T19:22:09.170530+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "função afim da profundidade",
     "item_do_edital": "Funções afim, quadrática, exponencial e logarítmica",
     "pegadinha": "Exige achar o coeficiente da função afim com o dado de 1.000 m antes de calcular a pressão a 2.534 m.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "a 2.534 m, a pressão sobre ele será de 254,4 atmosferas"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "e90517286f7324ec9e2936b163ce3b82",
@@ -113956,18 +113956,18 @@
   },
   {
     "chave": "f1ad21d1eebc1d81c16c7e93fc79d858",
-    "classificada_em": "2026-11-25T15:58:50.797572+00:00",
-    "conferida_em": "2026-11-25T15:58:50.786393+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas: o nó em comum",
-    "conteudo": "Física > Trabalho",
+    "classificada_em": "2026-11-29T19:22:09.509695+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Física",
     "dispositivo": "Força conservativa: τpeso = m·g·(hinicial − hfinal); em trajeto fechado, τ = 0",
     "item_do_edital": "Trabalho",
     "pegadinha": "Somar o trabalho da descida e o da subida como se ambos fossem positivos; o peso é conservativo e, em trajeto fechado, o trabalho é nulo.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "completa",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "conceito",
-    "trecho": "o nó em comum das duas leituras (decisão 171): primeira Física > Trabalho > Trabalho da força peso; segunda, às cegas, Física > Trabalho > Trabalho da força peso (força conservativa) > Força conservativa (trabalho independe da trajetória)"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "f1aec9cf2c690a085be7601ccd0af74f",
@@ -114391,7 +114391,7 @@
   },
   {
     "chave": "f26a4d23dad243824f5f1be9280d2385",
-    "classificada_em": "2026-11-29T18:51:33.170136+00:00",
+    "classificada_em": "2026-11-29T19:22:09.423855+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Raciocínio Lógico-Matemático",
@@ -114399,10 +114399,10 @@
     "item_do_edital": "Porcentagem",
     "pegadinha": "Sem descontar os 1,6% ausentes, 3.250/160 ≈ 20,3; com os 3.198 presentes, dá cerca de 19,99 por vaga.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-91, P-03)",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
     "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela"
+    "trecho": "fora do treino (decisão 171): a justificativa da banca esta colada no enunciado (caderno 'com justificativa' lido com ela: a resposta fica a vista, e em 5 itens contradiz o gabarito); volta ao treino quando o caderno for relido sem ela | o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "f279261c020bfa07c208cf65ab62df7d",
@@ -119716,18 +119716,18 @@
   },
   {
     "chave": "fc597ced6eddd463e3fb311716326fc3",
-    "classificada_em": "2026-11-25T03:06:01.984678+00:00",
-    "conferida_em": "2026-11-25T03:07:04.256560+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Regularidades e padrões em sequências > Progressão aritmética e progressão geométrica",
+    "classificada_em": "2026-11-29T19:22:09.152026+00:00",
+    "conferida_em": null,
+    "conferida_por": null,
+    "conteudo": "Raciocínio Lógico-Matemático",
     "dispositivo": "a_n = a_1·q^(n − 1)",
     "item_do_edital": "Progressão aritmética e progressão geométrica",
     "pegadinha": "O 15º termo é 18·q^14, e a PG decrescente leva o tempo bem abaixo de 10 minutos.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), importado manualmente, em 25/11/2026",
-    "status": "parcial",
+    "procedencia": "Claude Code (claude-opus-5-5), auditoria de 29/11/2026 (PRF-92)",
+    "status": "pendente",
     "tipo_de_questao": "cálculo",
-    "trecho": "tenham decrescido, ao longo da manhã, em progressão geométrica"
+    "trecho": "fora do treino (decisão 171): o texto do PDF perdeu símbolos (glifos /gNNNN no lugar da fórmula): ilegível; volta quando o caderno for relido"
   },
   {
     "chave": "fc7524b622ebd3a02b21797db0bd314b",

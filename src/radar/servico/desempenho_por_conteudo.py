@@ -85,6 +85,10 @@ class Metade:
     #: As questoes cuja ultima resposta foi no "vou no chute" (PRF-28): fora
     #: do acerto e do estado, certas ou erradas, e contadas ao lado.
     chutes: int = 0
+    #: Na PRF, as de multipla escolha (PRF-92, P-06): treinam e nao medem o
+    #: padrao do Cebraspe. Fora do acerto e do estado, contadas a parte.
+    multipla: int = 0
+    multipla_acertos: int = 0
 
     @property
     def porcentagem(self) -> int | None:
@@ -96,7 +100,8 @@ class Metade:
     @property
     def volume(self) -> int:
         """Tudo o que eu fiz ali, inclusive o que nao vale para o estado."""
-        return self.respostas + self.com_consulta + self.sem_resultado + self.chutes
+        return (self.respostas + self.com_consulta + self.sem_resultado + self.chutes
+                + self.multipla)
 
     @property
     def vazio(self) -> bool:
@@ -178,6 +183,10 @@ class Desempenho:
             # O chute ao lado, fora da conta (PRF-28).
             chutes = (f" ({metade.chutes} no chute, fora da conta)"
                       if metade.chutes else "")
+            # A multipla escolha na PRF, tambem fora da conta (PRF-92).
+            if metade.multipla:
+                chutes += (f" ({metade.multipla} de múltipla escolha, fora da conta: "
+                           f"{round(100 * metade.multipla_acertos / metade.multipla)}%)")
             if metade.porcentagem is None:
                 return f"{nome} —{chutes}"
             frase = f"{nome} {metade.porcentagem}% em {metade.respostas}"
@@ -234,7 +243,7 @@ def _janela(recorte: str, plano=None, hoje: date | None = None):
 
 def _questoes_respondidas(inicio: date | None, fim: date, todas: bool = False,
                           com_evidencia: bool = False, no_chute: bool = False,
-                          so_do_acerto: bool = True):
+                          so_do_acerto: bool = True, so_multipla: bool = False):
     """As ultimas respostas reais, com a chave da questao e o dia.
 
     [(chave, acertou, dia)]. Questao de IA fica fora; rodada nao terminada
@@ -250,6 +259,12 @@ def _questoes_respondidas(inicio: date | None, fim: date, todas: bool = False,
     precisei chutar. Com `no_chute`, a lista e a dessas respostas no chute,
     que a tela conta ao lado. Com `so_do_acerto=False`, entram todas: o
     "praticado" da revisao (`servico/estudo.py`) - chutar tambem e praticar.
+
+    Na PRF, a multipla escolha (`metricas.fora_do_formato`) fica fora do
+    acerto e do chute do no (PRF-92, P-06): treina e nao mede o padrao do
+    Cebraspe. Com `so_multipla`, a lista e so a dela, que a tela conta a
+    parte. No "praticado" ela entra: responder tambem e praticar. A ultima
+    resposta e a que vale hoje (`metricas.as_que_valem`), uma por chave.
     """
     criar_tabelas()
     with sessao() as s:
@@ -257,7 +272,7 @@ def _questoes_respondidas(inicio: date | None, fim: date, todas: bool = False,
             respostas = metricas.respostas_reais(s, so_as_que_medem=True)
         else:
             respostas = list(metricas.ultimas_respostas_reais(
-                s, so_as_que_medem=True).values())
+                s, so_as_que_medem=True, por_chave=True).values())
         if not respostas:
             return []
         questoes = {q.id: q for q in s.scalars(
@@ -279,7 +294,13 @@ def _questoes_respondidas(inicio: date | None, fim: date, todas: bool = False,
             continue
         if dia > fim:
             continue
-        if no_chute:
+        fora = metricas.fora_do_formato(questao)
+        if so_multipla:
+            if not fora or resposta.escolhida in (None, metricas.EM_BRANCO):
+                continue
+        elif fora and so_do_acerto:
+            continue
+        elif no_chute:
             if not resposta.chutou:
                 continue
         elif so_do_acerto and not metricas.conta_no_acerto(resposta):
@@ -318,6 +339,9 @@ class Entrada:
     de_outras_bancas: int = 0
     #: A questao cuja ultima resposta foi no chute (PRF-28): fora do acerto.
     chutes: int = 0
+    #: Na PRF, a de multipla escolha (PRF-92): fora do acerto, contada a parte.
+    multipla: int = 0
+    multipla_acertos: int = 0
 
 
 def materias_da_arvore() -> dict[str, str]:
@@ -363,6 +387,12 @@ def entradas(recorte: str = CICLO, plano=None,
         caminho = de_quem.get(chave)
         if caminho is not None:
             saida.append(Entrada(caminho, NO_RADAR, dia, chutes=1))
+    # Na PRF, a multipla escolha fica fora do acerto e vem a parte (PRF-92).
+    for chave, acertou, dia in _questoes_respondidas(inicio, fim, so_multipla=True):
+        caminho = de_quem.get(chave)
+        if caminho is not None:
+            saida.append(Entrada(caminho, NO_RADAR, dia, multipla=1,
+                                 multipla_acertos=1 if acertou else 0))
 
     # --- anotado (faixas e estudo extra) ----------------------------------
     materias = materias_da_arvore()
@@ -391,6 +421,8 @@ def _somar(destino: Desempenho, entrada: Entrada) -> None:
     metade.sem_resultado += entrada.sem_resultado
     metade.de_outras_bancas += entrada.de_outras_bancas
     metade.chutes += entrada.chutes
+    metade.multipla += entrada.multipla
+    metade.multipla_acertos += entrada.multipla_acertos
 
 
 def por_no(recorte: str = CICLO, plano=None,

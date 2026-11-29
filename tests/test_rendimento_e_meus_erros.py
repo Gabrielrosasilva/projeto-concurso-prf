@@ -57,13 +57,29 @@ def test_rendimento_tem_a_nota_liquida_e_o_bruto_ao_lado(banco_temporario):
     assert (linha.bruto.chutes, linha.bruto.em_branco) == (1, 1)
 
 
-def test_vale_a_ultima_resposta_de_cada_questao(banco_temporario):
+def _no_dia_seguinte(simulado_id: int) -> None:
+    """Empurra as respostas da rodada um dia para a frente: e assim que o
+    teste diz "refiz no dia seguinte" sem depender do relogio."""
+    from radar.db import sessao
+    from radar.models import RespostaDeSimulado
+
+    with sessao() as s:
+        for r in s.query(RespostaDeSimulado).filter_by(simulado_id=simulado_id):
+            r.respondida_em = r.respondida_em + timedelta(days=1)
+
+
+def test_vale_a_resposta_do_ultimo_dia_de_cada_questao(banco_temporario):
+    """Refazer no mesmo dia e treino e nao muda a nota (PRF-92, P-16); no dia
+    seguinte, a resposta nova vale."""
     primeira = _rodada(_item(1))
     (um,) = _ids(primeira)
     rodadas.responder(primeira, um, "e")
     segunda = rodadas.criar_simulado_de_erros(quantidade=None)
     rodadas.responder(segunda.id, um, "c")
     chave = metricas._nome_da_materia()("Direito Penal")
+    assert metricas.rendimento_por_materia()[chave].nota.nota == -1
+
+    _no_dia_seguinte(segunda.id)
     assert metricas.rendimento_por_materia()[chave].nota.nota == 1
 
 
@@ -146,6 +162,10 @@ def test_meus_erros_entra_sozinho_e_sai_quando_acerto(banco_temporario):
     refazer = meus_erros.criar_rodada()
     assert _ids(refazer.id) == [um]
     rodadas.responder(refazer.id, um, "c")
+    # Acertar logo depois de ver o gabarito nao tira o erro (PRF-92, P-08):
+    # ele sai quando eu acerto num outro dia.
+    assert meus_erros.montar().total == 1
+    _no_dia_seguinte(refazer.id)
     assert meus_erros.montar().total == 0
 
 
@@ -187,3 +207,26 @@ def test_sem_erro_a_tela_diz_e_o_refazer_volta(cliente):
     assert "Nenhum erro para rever agora" in cliente.get("/revisao").text
     r = cliente.post("/revisao/refazer", data={}, follow_redirects=False)
     assert r.headers["location"] == "/revisao"
+
+
+def test_a_ficha_do_erro_e_a_do_no_dele_e_nao_a_primeira_do_assunto():
+    """PRF-92 (P-20): o erro do art. 96 do CTB ia para a ficha dos arts. 1 a
+    67, a primeira DENTRO do assunto. Agora cada erro leva a ficha do no dele."""
+    from types import SimpleNamespace
+
+    ctb_1 = SimpleNamespace(id="ctb-1", tema="CTB 1", nos=["Trânsito > CTB > Capítulo I"])
+    ctb_9 = SimpleNamespace(id="ctb-9", tema="CTB 9", nos=["Trânsito > CTB > Capítulo IX"])
+    escritas = [ctb_1, ctb_9]
+
+    assert meus_erros.ficha_do_no("Trânsito > CTB", escritas).ident == "ctb-1"
+    assert meus_erros._ficha_que_contem("Trânsito > CTB > Capítulo IX", escritas).ident == "ctb-9"
+
+    nove = meus_erros.Ficha("ctb-9", "CTB 9")
+    assunto = meus_erros.Assunto(
+        "CTB", "Trânsito > CTB", ficha_do_assunto=meus_erros.Ficha("ctb-1", "CTB 1"),
+        erros=[meus_erros.Erro(item=None, ficha=nove), meus_erros.Erro(item=None, ficha=nove)])
+    assert [f.ident for f in assunto.fichas] == ["ctb-9"]
+    sem_ficha = meus_erros.Assunto("CTB", "Trânsito > CTB",
+                                   ficha_do_assunto=meus_erros.Ficha("ctb-1", "CTB 1"),
+                                   erros=[meus_erros.Erro(item=None)])
+    assert [f.ident for f in sem_ficha.fichas] == ["ctb-1"]

@@ -126,6 +126,20 @@ def test_as_nunca_feitas_vem_primeiro_e_as_feitas_completam():
     assert len(todas_feitas) == 4
 
 
+def test_a_feita_hoje_nao_volta_no_mesmo_dia():
+    """PRF-92 (P-08): a noite repetia a manha. A feita hoje fica para outro
+    dia; faltando questao, a rodada sai menor (a IA completa o tema)."""
+    import random
+    from types import SimpleNamespace
+    candidatas = [SimpleNamespace(id=i, impressao=f"i{i}") for i in range(1, 6)]
+    feitas = {f"i{i}" for i in range(1, 6)}
+
+    escolhidas = fepese_no_radar.escolher(candidatas, feitas, 4, random.Random(1),
+                                          feitas_hoje={"i1", "i2", "i3"})
+
+    assert {c.impressao for c in escolhidas} == {"i4", "i5"}
+
+
 def test_o_resumo_conta_as_livres_as_reservadas_e_as_feitas(acervo):
     tema = fepese_no_radar.do_tema([INTERPRETACAO])
     reserva = composicao.Reserva({tema[0].chave}, [date(2026, 11, 7)])

@@ -81,10 +81,17 @@ def _todos() -> list[Item]:
             .where(QuestaoDeProva.anulada.is_not(True))
             .order_by(QuestaoDeProva.ano, QuestaoDeProva.prova_url, QuestaoDeProva.numero)))
     saida = []
+    # O mesmo item em varios cadernos (o DETRAN/AL 2026 em 8 cargos) e um so:
+    # a lista tinha 1.955 itens para 1.708 diferentes (PRF-92, P-17).
+    vistas: set[str] = set()
     for q in questoes:
         if not e_certo_errado(q.alternativas) or q.resposta not in ALTERNATIVAS:
             continue
-        conteudo = principais.get(chave_de(q))
+        chave = chave_de(q)
+        if chave in vistas:
+            continue
+        vistas.add(chave)
+        conteudo = principais.get(chave)
         if not conteudo:
             continue
         texto = f"{q.enunciado} {' '.join(ALTERNATIVAS.values())}"
@@ -238,10 +245,18 @@ def gabarito_do_cebraspe() -> list[Gabarito]:
         conta["cadernos"].add(q.prova_url)
 
     anos_do_alvo = sorted({q.ano for q in questoes if q.evidencia == evidencia.ALVO and q.ano})
+    # Na prova do alvo, cada NUMERO de item uma vez (PRF-92, P-18): em 2021 os
+    # itens 1 a 8 vem em dois cadernos (ingles e espanhol), e o candidato
+    # responde um so - contar os dois dava uma "prova" de 128 itens.
+    numeros_do_alvo: set[tuple] = set()
     for q in questoes:
         if q.evidencia == evidencia.ALVO:
-            somar(f"Prova da PRF de {q.ano}", q)
-            somar("Provas da PRF juntas", q)
+            repetido = bool(q.ano and q.numero and (q.ano, q.numero) in numeros_do_alvo)
+            if q.ano and q.numero:
+                numeros_do_alvo.add((q.ano, q.numero))
+            if not repetido:
+                somar(f"Prova da PRF de {q.ano}", q)
+                somar("Provas da PRF juntas", q)
         else:
             somar("Acervo complementar do Cebraspe", q)
         somar("Tudo do Cebraspe no radar", q)
