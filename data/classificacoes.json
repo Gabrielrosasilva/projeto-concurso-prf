@@ -88546,7 +88546,7 @@
   },
   {
     "chave": "bc6123331f597e2032de554e35ed7579",
-    "classificada_em": "2026-11-26T00:16:33.172960+00:00",
+    "classificada_em": "2026-11-29T13:56:39.737352+00:00",
     "conferida_em": null,
     "conferida_por": null,
     "conteudo": "Legislação de Trânsito",
@@ -88554,10 +88554,10 @@
     "item_do_edital": "Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações",
     "pegadinha": "12,5% soa preciso, mas não era a tolerância por eixo vigente na data da prova (a banca deu Errado). A tolerância é fixada fora do CTB (art. 99, § 2º: na forma estabelecida pelo CONTRAN) e pode ter mudado depois de 2021: conferir o percentual vigente antes de treinar.",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), 25/11/2026, pela compilação da Câmara",
+    "procedencia": "Claude Code (claude-opus-5-5), 29/11/2026, pela Res. CONTRAN 882/2021 de leis/contran (PRF-85)",
     "status": "pendente",
     "tipo_de_questao": "literalidade da lei",
-    "trecho": "fora do treino (decisão 171): a lei pode ter mudado: a tolerância de peso por eixo foi alterada depois da prova (MP 1.050/2021, convertida na Lei 14.229/2021, segundo a explicação da IA; a norma não está no projeto); confira o texto vigente antes de voltar ao treino"
+    "trecho": "fora do treino (decisão 171): a lei pode ter mudado: a tolerância de peso por eixo foi alterada depois da prova (MP 1.050/2021, convertida na Lei 14.229/2021, segundo a explicação da IA; a norma não está no projeto); confira o texto vigente antes de voltar ao treino | conferido em 29/11/2026: a Res. CONTRAN 882/2021, art. 50, II, admite hoje 12,5% de tolerância sobre o peso por eixo; o gabarito Errado de 2021 não vale pela norma de hoje"
   },
   {
     "chave": "bc653a2a888fefae960cd37c2be3bf8c",
