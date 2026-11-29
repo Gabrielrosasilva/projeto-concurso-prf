@@ -82,7 +82,7 @@
   <section class="ds-cartao" id="resumo">
     <h2>Resumo {{ s('ia') }}</h2>
     {% if rs and rs.partes %}
-      {{ resumo_ui.corpo(enxuto, respondidos, 'resumo') }}
+      {{ resumo_ui.corpo(enxuto, respondidos, 'resumo', reservados) }}
       <div class="procedencia">
         <span>{{ s('ia') }} Texto escrito por {{ rs.modelo }}.</span>
         {% if rs.conferido_em %}
@@ -171,7 +171,9 @@
     {% if f.pegadinhas_do_acervo %}
       <ul class="marcas">
         {% for q in f.pegadinhas_do_acervo %}
-          <li><b>{{ codigo_citavel(q) }}</b> ({{ q.onde }}{% if not q.conferida %}, classificação não conferida{% endif %}): {{ q.pegadinha }}</li>
+          {# PRF-91 (P-22): a pegadinha da questao guardada para uma rodada que mede conta a resposta. #}
+          {% set dia = reservados.get(codigo_citavel(q)) %}
+          <li><b>{{ codigo_citavel(q) }}</b> ({{ q.onde }}{% if not q.conferida %}, classificação não conferida{% endif %}): {% if dia %}<span class="ds-suave">🔒 guardada para o simulado de {{ dia.strftime('%d/%m') }}: a pegadinha aparece depois dele.</span>{% else %}{{ q.pegadinha }}{% endif %}</li>
         {% endfor %}
       </ul>
     {% else %}<p class="frase-padrao">{{ f.vazio('pegadinhas_do_acervo') }}</p>{% endif %}
@@ -226,7 +228,12 @@
      a letra, sem a explicacao e sem a pegadinha - as tres dao a resposta, e
      a faixa manda responder sem consulta. Respondida, tudo aparece. #}
   {% macro gabarito_curto(q) %}{% if q.respondida %}gabarito {{ (q.resposta or '?') | upper }}{% else %}{{ GABARITO_ESCONDIDO }}{% endif %}{% endmacro %}
+  {# PRF-91 (P-22): a questao guardada para o diagnostico ou o fechamento nem
+     aparece - o enunciado ja conta, e ela tem de ser vista pela primeira vez
+     na rodada que mede. #}
   {% macro questao_inteira(q) %}
+    {% set dia = reservados.get(codigo_citavel(q)) %}
+    {% if dia %}<p class="ds-suave">🔒 Guardada para o simulado de {{ dia.strftime('%d/%m') }}: aparece depois dele.</p>{% else %}
     <details><summary>ver a questão inteira</summary>
       {% if q.texto_base %}<p class="texto-base">{{ s('oficial') }} Texto-base (do caderno da prova):<br>{{ q.texto_base | destacado(q, 'texto_base') }}</p>{% endif %}
       {% if q.lacunas_perdidas %}<p class="ds-alerta">⚠ A leitura do caderno não mostra {{ q.lacunas_perdidas }} {{ 'lacuna' if q.lacunas_perdidas == 1 else 'lacunas' }} desta questão. Confira no <a href="{{ q.prova }}" target="_blank" rel="noopener">caderno da prova</a>.</p>{% endif %}
@@ -245,6 +252,7 @@
         {% else %}<p class="frase-padrao">Explicação ainda não escrita para esta questão.</p>{% endif %}
       {% endif %}
     </details>
+    {% endif %}
   {% endmacro %}
 
   <section class="ds-cartao">

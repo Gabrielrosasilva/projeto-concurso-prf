@@ -2665,6 +2665,11 @@ def subir(
     Diferente do `radar web`, que segura o terminal aberto: aqui o servidor
     fica rodando sozinho, sem janela nenhuma, e quem desliga e `radar parar`.
     """
+    # Antes de tudo: com a config errada, o radar abriria como o da PP (P-14).
+    recado = automacao.recado_da_config_errada()
+    if recado:
+        console.print(f"[red]Não subi.[/] {escape(recado)}")
+        raise typer.Exit(code=1)
     servidor = automacao.no_ar()
     if servidor:
         console.print(
@@ -2768,6 +2773,42 @@ def backup() -> None:
         console.print(f"[red]O backup falhou:[/] {escape(resultado.motivo or '')}")
         console.print(f"[dim]A saída inteira está em {resultado.caminho}[/]")
         raise typer.Exit(code=1)
+
+
+@app.command()
+def guardar(
+    destino: Path | None = typer.Option(
+        None, "--destino",
+        help="Pasta FORA do projeto: pen drive, HD externo, pasta de nuvem privada",
+    ),
+    so_listar: bool = typer.Option(
+        False, "--listar", help="Só diz quantos arquivos e quanto pesam, sem copiar",
+    ),
+) -> None:
+    """Copia num .zip o que o git NÃO guarda: o banco, os PDFs, leis/, fontes/, o TAF.
+
+    O `radar backup` so leva ao GitHub o que esta no git; sem esta copia, o
+    radar de outra maquina abre sem questao nenhuma (PRF-91). O que vai e o
+    que fica de fora estao em src/radar/copia_de_seguranca.py.
+    """
+    from radar import copia_de_seguranca
+
+    if so_listar:
+        copia = copia_de_seguranca.listar(config.RAIZ)
+        console.print(f"Iriam {copia.arquivos} arquivo(s), {copia.bytes / 1e6:.0f} MB.")
+        return
+    if destino is None:
+        console.print("[red]Diga para onde:[/] radar guardar --destino E:\\  "
+                      "(ou --listar para só ver o tamanho)")
+        raise typer.Exit(code=1)
+    console.print("Copiando (o banco sai pela cópia do próprio SQLite)...")
+    try:
+        copia = copia_de_seguranca.guardar(destino, config.RAIZ)
+    except ValueError as erro:
+        console.print(f"[red]Não copiei:[/] {escape(str(erro))}")
+        raise typer.Exit(code=1)
+    console.print(f"[green]Pronto.[/] {copia.arquivos} arquivo(s), "
+                  f"{copia.bytes / 1e6:.0f} MB, em [bold]{copia.caminho}[/]")
 
 
 @app.command()

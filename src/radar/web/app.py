@@ -216,6 +216,8 @@ templates.env.globals["PASSO_NO_CLAUDE_CODE"] = fichas_puras.PASSO_NO_CLAUDE_COD
 # A letra da questao que eu ainda nao respondi no radar fica escondida no
 # resumo (P05, decisao 148); o dado continua com ela.
 templates.env.filters["sem_gabarito"] = fichas_puras.esconder_gabarito
+# A frase que cita questao guardada para uma rodada que mede (PRF-91, P-22).
+templates.env.globals["cita_reservada"] = fichas_puras.cita_reservada
 # O codigo que o resumo cita ("AOCP-2023-PMDF-q46"), o mesmo na lista de
 # questoes da ficha: o "2023-q46" curto nao dizia de qual prova.
 templates.env.globals["codigo_citavel"] = fichas_puras.codigo_citavel
@@ -1811,7 +1813,11 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
             # Caiu ou nao caiu, na propria faixa (R1): a mesma conta da ficha.
             "caiu_das_faixas": servico.fichas.caiu_das_faixas(tela.blocos),
             # O resumo de cada faixa (R2): o tema, ou a lista de varios.
-            "resumos": (servico.fichas.resumos_do_dia(tela.blocos, tela.data, tela.plano)
+            # A reserva ja contada acima: a frase que cita questao guardada
+            # para uma rodada que mede fica escondida (PRF-91, P-22).
+            "resumos": (servico.fichas.resumos_do_dia(
+                            tela.blocos, tela.data, tela.plano,
+                            reservados=servico.fichas.codigos_da_reserva(reserva))
                         if tela.blocos and tela.plano else None),
             # A composicao das faixas que medem (decisao 67) e a do simulado do
             # Qconcursos (decisao 69). So conta quando o dia tem uma delas.
@@ -2408,6 +2414,9 @@ def ficha_de_estudo(request: Request, ident: str, data: str = ""):
         request=request, name="ficha.html",
         context={"f": ficha, "data": quando,
                  "respondidos": servico.fichas.codigos_respondidos(),
+                 # As guardadas para uma rodada que mede (PRF-91, P-22): nem a
+                 # questao nem a frase do resumo que a cita aparecem.
+                 "reservados": servico.fichas.codigos_reservados(quando),
                  # O resumo arrumado para a tela (decisao 161): o mesmo da janela.
                  "enxuto": servico.fichas.enxuto_da_ficha(ficha.escrita),
                  "comando_de_gerar": fichas_puras.comando_de_gerar,

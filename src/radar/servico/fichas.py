@@ -13,7 +13,7 @@ from pathlib import Path
 
 from sqlalchemy import select
 
-from radar import amostra, config, fichas, incidencia, leis, prioridade
+from radar import amostra, cache, config, fichas, incidencia, leis, prioridade
 from radar import conteudos as arvore
 from radar import cronograma as plano_de_estudo
 from radar.db import criar_tabelas, sessao
@@ -152,6 +152,53 @@ def codigos_respondidos() -> set[str]:
     for codigo, urls in respondidas_do_codigo.items():
         if urls >= provas_do_codigo.get(codigo, set()):
             saida.add(fichas.prefixo_do_complementar() + codigo)
+    return saida
+
+
+@cache.por_requisicao
+def codigos_reservados(data: date | None = None) -> dict[str, date]:
+    """{codigo citavel: dia da rodada} das questoes reais guardadas para uma
+    rodada que mede - o diagnostico, o fechamento - de `data` em diante
+    (`composicao.reserva_das_que_medem`).
+
+    A ficha e o resumo nao mostram essas questoes nem as frases que as citam
+    (PRF-91, auditoria de 29/11/2026, P-22): a letra ja ficava escondida, mas o
+    enunciado inteiro e a explicacao do resumo ("o item trocou a idade") ja
+    contam o bastante. Vista antes, a questao mede a lembranca, e o
+    diagnostico e a unica medida de antes do plano.
+
+    O codigo segue a regra do `codigos_respondidos`: o do caderno no alvo, e
+    com o prefixo da banca no complementar."""
+    from radar.servico import composicao
+    from radar.servico import cronograma as diario
+
+    return codigos_da_reserva(composicao.reserva_das_que_medem(data or diario.hoje_local()))
+
+
+def codigos_da_reserva(reserva) -> dict[str, date]:
+    """O `codigos_reservados` de uma `composicao.Reserva` ja calculada: a tela
+    Hoje ja tem a dela, e calcular de novo custa ~1 s."""
+    from radar.servico.classificacoes import chave_de
+
+    if reserva is None or not reserva.chaves:
+        return {}
+    criar_tabelas()
+    with sessao() as s:
+        questoes = list(s.scalars(
+            select(QuestaoDeProva)
+            .where(QuestaoDeProva.evidencia.in_(("alvo", "complementar")))
+            .where(QuestaoDeProva.resposta.is_not(None))))
+    saida: dict[str, date] = {}
+    for q in questoes:
+        chave = chave_de(q)
+        if chave not in reserva.chaves:
+            continue
+        if q.evidencia == "complementar":
+            codigo = fichas.prefixo_do_complementar() + _codigo_da_prova(q.ano, q.numero,
+                                                                         q.prova_url)
+        else:
+            codigo = _codigo_da_prova(q.ano, q.numero)
+        saida[codigo] = reserva.dia_de.get(chave)
     return saida
 
 
@@ -801,6 +848,9 @@ class ResumosDoDia:
     #: Os codigos das questoes reais ja respondidas no radar: a letra das
     #: outras fica escondida na janela (P05, decisao 148).
     respondidos: set = field(default_factory=set)
+    #: {codigo: dia} das questoes guardadas para uma rodada que mede: a frase
+    #: do resumo que cita uma delas fica escondida (PRF-91, P-22).
+    reservados: dict = field(default_factory=dict)
 
     def da_faixa(self, bloco: str, indice: int) -> list:
         return [self.temas[i] for i in self.por_faixa.get((bloco, indice), [])]
@@ -817,7 +867,8 @@ def _id_na_tela(texto: str) -> str:
 
 
 def resumos_do_dia(blocos, data: date, plano=None, escritas=None,
-                   ocorrencias=None, complementares=None) -> ResumosDoDia:
+                   ocorrencias=None, complementares=None,
+                   reservados: dict | None = None) -> ResumosDoDia:
     """O que o botao "Resumo" de cada faixa abre (R2). Regras:
     - faixa de um tema (teoria, lei seca, Portugues, Raciocinio, questoes,
       R+7, R+30, bonus com tema): o resumo daquele tema;
@@ -905,7 +956,9 @@ def resumos_do_dia(blocos, data: date, plano=None, escritas=None,
                         if f.tipo == "diagnostico" and f.materia}
             lista = estudados_em(inicio, data, materias or None)
         por_faixa[(chave, indice)] = list(dict.fromkeys(lista))
-    return ResumosDoDia(por_faixa=por_faixa, temas=temas, respondidos=codigos_respondidos())
+    return ResumosDoDia(por_faixa=por_faixa, temas=temas, respondidos=codigos_respondidos(),
+                        reservados=(codigos_reservados(data) if reservados is None
+                                    else reservados))
 
 
 def levar_no(duplicado: str, mantido: str) -> int:

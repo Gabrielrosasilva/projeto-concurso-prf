@@ -291,3 +291,26 @@ def test_o_comando_mostra_a_triagem_sem_gravar(script):
     with sessao() as s:
         assert s.scalar(select(QuestaoDeProva).where(
             QuestaoDeProva.prova_url.startswith(qc.PREFIXO))) is None
+
+
+def test_alvo_de_certo_errado_so_aceita_o_certo_errado_do_qconcursos(banco_temporario,
+                                                                      monkeypatch):
+    """PRF-91 (P-04): na PRF a prova e toda de Certo/Errado. A multipla escolha
+    do Cebraspe tirada do Qconcursos entrava no botao CEBRASPE e nas rodadas
+    que medem; com o formato no alvo.yml, so o C/E e aceito, e ela vai treinar
+    em Outras bancas (PRF-81). Sem o formato - a PP, a PMSC -, como era."""
+    from radar import alvo
+
+    with sessao() as s:
+        for numero, alternativas in ((1, {"a": "x", "b": "y", "c": "z", "d": "w"}),
+                                     (2, {"c": "Certo", "e": "Errado"})):
+            s.add(QuestaoDeProva(
+                prova_url=URL.format(numero), banca="CEBRASPE", numero=numero,
+                materia="Direito Penal", enunciado=f"questao {numero}",
+                alternativas=alternativas, resposta="c", impressao=f"qc{numero}",
+                evidencia="complementar"))
+
+    assert qc.provas_aceitas() == {URL.format(1), URL.format(2)}
+
+    monkeypatch.setattr(alvo, "formato_da_prova", lambda: alvo.CERTO_ERRADO)
+    assert qc.provas_aceitas() == {URL.format(2)}

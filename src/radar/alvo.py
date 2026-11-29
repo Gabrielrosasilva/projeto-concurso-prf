@@ -290,6 +290,18 @@ def banca_na_tela() -> str:
     return bancas[0] if bancas else "FEPESE"
 
 
+#: O valor de `formato_da_prova` da prova toda de Certo/Errado (o Cebraspe).
+CERTO_ERRADO = "certo_errado"
+
+
+def formato_da_prova() -> str | None:
+    """O formato da prova do alvo: "certo_errado" na PRF; None sem a chave
+    (a PP e a PMSC, de multipla escolha, nunca a escreveram). E por ele que o
+    complementar aceita so o mesmo formato (PRF-91, P-04)."""
+    formato = principal().get("formato_da_prova")
+    return str(formato) if formato else None
+
+
 #: A banca com o artigo e a preposicao contraidos: "do Cebraspe", "da FEPESE".
 _CONTRACOES = {"": "", "de": "d", "em": "n", "por": "pel"}
 

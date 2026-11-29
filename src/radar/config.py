@@ -37,7 +37,16 @@ def diretorio_dados() -> Path:
 
 
 def diretorio_config() -> Path:
-    return Path(os.getenv("RADAR_CONFIG_DIR") or (RAIZ / "config"))
+    """O RADAR_CONFIG_DIR do .env, ou o config/ da raiz (o dos testes).
+
+    Caminho relativo conta a partir da pasta do projeto, e nao de onde o
+    comando foi rodado: o .env.example pode dizer so "PRF/config", e o mesmo
+    .env serve em qualquer maquina (PRF-91, P-14)."""
+    valor = os.getenv("RADAR_CONFIG_DIR")
+    if not valor:
+        return RAIZ / "config"
+    caminho = Path(valor)
+    return caminho if caminho.is_absolute() else RAIZ / caminho
 
 
 def url_do_banco() -> str:

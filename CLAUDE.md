@@ -54,8 +54,10 @@ So abra o arquivo que a tarefa pede.
 - `cli.py`: os comandos `radar ...` (typer). `web/app.py`: as telas (FastAPI);
   `web/templates/` (Jinja) e `web/static/design.css` (o design system: as
   cores e os selos so la).
-- `config.py`: le `RADAR_CONFIG_DIR` (o `.env` aponta para `prf/config/`).
-  `automacao.py`: a porta (`PORTA_PADRAO`).
+- `config.py`: le `RADAR_CONFIG_DIR` (o `.env` aponta para `PRF/config/`; o
+  `radar subir` recusa outra). `automacao.py`: a porta (`PORTA_PADRAO`).
+  `copia_de_seguranca.py`: o `radar guardar`, o .zip do que o git NAO tem
+  (banco, `PRF/`, `fontes/`, `leis/`, TAF).
 - `db.py`, `models.py`, `migracoes.py`: o banco SQLite (`data/radar.db`).
   **Mudanca de estrutura do banco vira passo novo em `migracoes.py`.**
 - `servico/` (um arquivo por assunto; escreva `servico.funcao(...)`):

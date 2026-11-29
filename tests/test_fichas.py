@@ -870,3 +870,40 @@ def test_a_prioridade_conta_o_complementar_do_no_de_outra_materia():
         escritas=[escrita], ocorrencias_complementares=list(COMPLEMENTAR) + contagem))
     assert com.complementar.valor > sem.complementar.valor
     assert ": 1 de 2 " in sem.complementar.texto and ": 2 de 2 " in com.complementar.texto
+
+
+# --- a questao guardada para uma rodada que mede (PRF-91, P-22) --------------
+
+def test_a_frase_que_cita_questao_reservada_e_reconhecida_pelo_codigo_inteiro():
+    from datetime import date as dia_de
+
+    from radar.fichas import FraseNaTela, cita_reservada
+
+    diagnostico = dia_de(2026, 12, 5)
+    frase = FraseNaTela(texto="O item trocou a idade.", fontes=["2021-q68 (gabarito E)"],
+                        trechos=[])
+
+    assert cita_reservada(frase, {"2021-q68": diagnostico}) == diagnostico
+    # "2021-q6" nao casa dentro de "2021-q68".
+    assert cita_reservada(frase, {"2021-q6": diagnostico}) is None
+    assert cita_reservada(frase, {}) is None
+
+
+def test_o_resumo_troca_a_frase_da_reservada_pelo_aviso():
+    """A letra ja ficava escondida; a explicacao da pegadinha ainda contava a
+    resposta. A frase inteira sai, com o dia do simulado."""
+    from datetime import date as dia_de
+
+    from radar.fichas import FraseNaTela
+    from radar.web.app import templates
+
+    macros = templates.env.get_template("_resumo.html").module
+    frase = FraseNaTela(texto="O item trocou a idade.", fontes=["2021-q68 (gabarito E)"],
+                        trechos=[])
+
+    escondida = str(macros.frase(frase, set(), {"2021-q68": dia_de(2026, 12, 5)}))
+    livre = str(macros.frase(frase, set(), {}))
+
+    assert "Frase escondida" in escondida and "05/12" in escondida
+    assert "2021-q68" not in escondida
+    assert "Frase escondida" not in livre and "2021-q68" in livre

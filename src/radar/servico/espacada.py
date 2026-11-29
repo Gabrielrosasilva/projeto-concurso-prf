@@ -20,6 +20,19 @@ tinha agendado.
 
 So questao real. A gerada nao mede o que a banca cobra, e o no dela e o que
 a IA disse que era.
+
+A revisao nunca traz (PRF-91, auditoria de 29/11/2026, P-02):
+
+  * a questao guardada para uma rodada que mede - o diagnostico de 05/12 e o
+    fechamento de 20/03 (`composicao.reserva_das_que_medem`). Vista antes, ela
+    mede a lembranca, e nao o que ficou: a comparacao antes/depois do plano,
+    a unica que ele tem, se perde e nao volta. O treino do dia ja pulava a
+    reserva (`fepese_no_radar`); a revisao era o unico caminho que nao pulava;
+  * como questao NOVA, a de classificacao pendente - a que saiu do treino
+    (decisao 171: lei mudada, gabarito suspeito, texto com a resposta a
+    vista) e a que so tem a materia. E a regra dos outros treinos (o botao
+    CEBRASPE, o Certo ou Errado, Outras bancas). O erro que ja fiz continua
+    voltando mesmo pendente, como antes: ele e o que mais precisa da revisao.
 """
 import random
 from datetime import date
@@ -45,7 +58,8 @@ POR_TEMA_DO_CARTAO = 1
 
 def criar_simulado_de_revisao(hoje: date | None = None, plano=None,
                               limite: int | None = None,
-                              por_tema: int = POR_ASSUNTO) -> Simulado | None:
+                              por_tema: int = POR_ASSUNTO,
+                              reserva=None) -> Simulado | None:
     """A rodada das revisoes de hoje. None quando a fila esta vazia.
 
     `limite` para nos primeiros N temas da fila que tem questao para trazer
@@ -57,19 +71,41 @@ def criar_simulado_de_revisao(hoje: date | None = None, plano=None,
     faltar, outras questoes reais do mesmo no, ou de um no abaixo dele, que eu
     ainda nao respondi - a mesma pergunta de novo nao testa se o conteudo
     ficou, testa se a letra ficou.
+
+    Nunca a reservada nem a que saiu do treino (o docstring do modulo).
+    `reserva` e a `composicao.Reserva` ja calculada; sem ela, a de `hoje`.
     """
     from radar import conteudos as arvore
+    from radar.models import Classificacao
+    from radar.servico import composicao
     from radar.servico import desempenho_por_conteudo as por_conteudo
     from radar.servico import estudo
-    from radar.servico.classificacoes import chave_de
+    from radar.servico.classificacoes import PENDENTE, chave_de
 
+    hoje = hoje or date.today()
     vencidos = estudo.pontas(estudo.para_revisar(plano=plano, hoje=hoje))
     if not vencidos:
         return None
 
+    if reserva is None:
+        reserva = composicao.reserva_das_que_medem(hoje, plano)
     no_da_questao = por_conteudo.nos_das_questoes()
     criar_tabelas()
     with sessao() as s:
+        pendentes = set(s.scalars(
+            select(Classificacao.chave)
+            .where(Classificacao.principal.is_(True))
+            .where(Classificacao.status == PENDENTE)))
+
+        def pode_vir(questao: QuestaoDeProva | None, nova: bool) -> bool:
+            # A reserva e a classificacao guardam a CHAVE da questao, nao o id.
+            if questao is None:
+                return False
+            chave = chave_de(questao)
+            if chave in reserva.chaves:
+                return False
+            return not (nova and chave in pendentes)
+
         respondidas = set(s.scalars(
             select(RespostaDeSimulado.questao_id)
             .where(RespostaDeSimulado.escolhida.is_not(None))
@@ -80,7 +116,8 @@ def criar_simulado_de_revisao(hoje: date | None = None, plano=None,
         for r in vencidos:
             if limite is not None and len(entraram) >= limite:
                 break
-            do_no = list(r.erradas[-por_tema:])
+            do_no = [i for i in r.erradas
+                     if pode_vir(s.get(QuestaoDeProva, i), nova=False)][-por_tema:]
             if len(do_no) < por_tema:
                 materia = arvore.partes(r.caminho)[0]
                 candidatas = list(s.scalars(
@@ -93,7 +130,8 @@ def criar_simulado_de_revisao(hoje: date | None = None, plano=None,
                 for q in candidatas:
                     if len(do_no) >= por_tema:
                         break
-                    if q.id in respondidas or q.id in do_no or q.id in ids:
+                    if (q.id in respondidas or q.id in do_no or q.id in ids
+                            or not pode_vir(q, nova=True)):
                         continue
                     caminho = no_da_questao.get(chave_de(q)) or ""
                     if caminho != r.caminho and not caminho.startswith(

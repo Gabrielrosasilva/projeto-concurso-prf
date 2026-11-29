@@ -22,6 +22,13 @@ principal:
   # A de 2013 entrou na PRF-68 (27/11/2026).
   provas_na_tela: 2013, 2019 e 2021
   banca_no_motivo: a dos editais de 2018 e 2021
+  # O formato da prova do alvo (PRF-91, auditoria de 29/11/2026, P-04): as tres
+  # provas da PRF sao todas Certo/Errado. Com ele, a questao do Qconcursos so
+  # entra no complementar aceito (o que mede) se for do mesmo formato; a
+  # multipla escolha do Cebraspe tirada de la treina em Outras bancas, com o
+  # numero separado (PRF-28: so o C/E foi aceito; PRF-81). Sem a chave, o
+  # Qconcursos entra inteiro, como era na PP e na PMSC.
+  formato_da_prova: certo_errado
 
 # Um bloco so, e so para o cartao da PM SC na aba Concursos > Acompanhando
 # (27/11/2026): o config/acompanhamentos.yml aponta a carreira por este nome.

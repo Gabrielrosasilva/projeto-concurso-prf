@@ -479,6 +479,7 @@ def test_parar_sem_nada_no_ar_avisa_e_sai_em_paz(pasta_de_dados, monkeypatch):
 
 
 def test_subir_com_a_web_ja_no_ar_nao_sobe_outra(pasta_de_dados, monkeypatch):
+    monkeypatch.setattr(automacao, "recado_da_config_errada", lambda: None)
     monkeypatch.setattr(
         automacao, "no_ar",
         lambda: automacao.Servidor(4242, 8000, datetime(2026, 9, 27, 8, 30)),
@@ -493,6 +494,7 @@ def test_subir_com_a_web_ja_no_ar_nao_sobe_outra(pasta_de_dados, monkeypatch):
 
 
 def test_subir_recusa_porta_ocupada_por_outro(pasta_de_dados, monkeypatch):
+    monkeypatch.setattr(automacao, "recado_da_config_errada", lambda: None)
     monkeypatch.setattr(automacao, "no_ar", lambda: None)
     monkeypatch.setattr(cli, "porta_ocupada", lambda host, porta: True)
     subiu = []
@@ -507,6 +509,7 @@ def test_subir_recusa_porta_ocupada_por_outro(pasta_de_dados, monkeypatch):
 
 def test_subir_que_nao_responde_mostra_o_fim_do_log(pasta_de_dados, monkeypatch):
     """Sem janela, servidor que morre e silencio. O comando tem que falar."""
+    monkeypatch.setattr(automacao, "recado_da_config_errada", lambda: None)
     monkeypatch.setattr(automacao, "no_ar", lambda: None)
     monkeypatch.setattr(cli, "porta_ocupada", lambda host, porta: False)
     monkeypatch.setattr(automacao, "subir",
@@ -519,6 +522,27 @@ def test_subir_que_nao_responde_mostra_o_fim_do_log(pasta_de_dados, monkeypatch)
 
     assert resultado.exit_code == 1
     assert "ModuleNotFoundError" in resultado.output
+
+
+def test_subir_recusa_a_config_que_nao_e_a_da_prf(pasta_de_dados, monkeypatch):
+    """PRF-91 (P-14): sem o RADAR_CONFIG_DIR, o radar le o config/ da raiz - a
+    Policia Penal - e abriria com o cronograma e a banca errados, calado. Os
+    testes rodam justamente com essa config."""
+    subiu = []
+    monkeypatch.setattr(automacao, "subir", lambda porta: subiu.append(porta))
+
+    resultado = _rodar("subir")
+
+    assert resultado.exit_code == 1
+    assert subiu == []
+    assert "RADAR_CONFIG_DIR=PRF/config" in resultado.output
+
+
+def test_com_a_config_da_prf_nao_ha_recado(monkeypatch):
+    from radar import alvo
+
+    monkeypatch.setattr(alvo, "nome_na_tela", lambda: "PRF")
+    assert automacao.recado_da_config_errada() is None
 
 
 MENSAGEM_PRF = ("Na cópia PRF não se agenda: as tarefas do Windows e os "

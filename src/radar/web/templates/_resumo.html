@@ -27,14 +27,25 @@
   {%- endfor -%}
 {%- endmacro %}
 
-{# Uma frase: o texto e a fonte embaixo (a fonte nunca ganha termo). #}
-{% macro frase(fr, respondidos) -%}
-  {{- trechos(fr.trechos, respondidos) -}}
-  <span class="ds-resumo__fonte">Fonte: {{ fr.fontes | join('; ') | sem_gabarito(respondidos) }}</span>
+{# A frase que cita uma questao guardada para uma rodada que mede fica
+   escondida inteira (PRF-91, P-22): a letra ja ficava, mas a explicacao da
+   pegadinha conta a resposta, e a questao tem de ser vista pela primeira vez
+   no diagnostico ou no fechamento. #}
+{% macro escondida(dia) -%}
+  <span class="ds-suave">🔒 Frase escondida: cita uma questão guardada para o simulado de {{ dia.strftime('%d/%m') }}. Ela aparece depois dele.</span>
 {%- endmacro %}
 
-{% macro lista(frases, respondidos) %}
-  <ul>{% for fr in frases %}<li>{{ frase(fr, respondidos) }}</li>{% endfor %}</ul>
+{# Uma frase: o texto e a fonte embaixo (a fonte nunca ganha termo). #}
+{% macro frase(fr, respondidos, reservados={}) -%}
+  {%- set dia = cita_reservada(fr, reservados) -%}
+  {%- if dia -%}{{ escondida(dia) }}{%- else -%}
+  {{- trechos(fr.trechos, respondidos) -}}
+  <span class="ds-resumo__fonte">Fonte: {{ fr.fontes | join('; ') | sem_gabarito(respondidos) }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{% macro lista(frases, respondidos, reservados={}) %}
+  <ul>{% for fr in frases %}<li>{{ frase(fr, respondidos, reservados) }}</li>{% endfor %}</ul>
 {% endmacro %}
 
 {# O resumo enxuto (decisao 161), o mesmo na janela e na pagina da ficha. De
@@ -42,13 +53,13 @@
    mais derruba e, dobrados num <details>, o resto. `prefixo` faz as ancoras:
    o link da Noite cai em "{prefixo}-cobra", e o navegador abre o <details>
    que tem a ancora dentro. #}
-{% macro corpo(e, respondidos, prefixo) %}
+{% macro corpo(e, respondidos, prefixo, reservados={}) %}
   <div class="ds-resumo">
     {# O mapa da aula (PRF-47): o que cada norma resolve e a ordem de leitura. #}
     {% if e.comece %}
       <section id="{{ prefixo }}-comece">
         <h3>🧭 Comece por aqui {{ selo('ia', curto=True) }}</h3>
-        {{ lista(e.comece, respondidos) }}
+        {{ lista(e.comece, respondidos, reservados) }}
       </section>
     {% endif %}
     {% if e.blocos %}
@@ -61,13 +72,13 @@
         {% for b in blocos %}
           <div class="ds-resumo__bloco">
             <h4>{{ b.rotulo_curto if grupos | length > 1 else b.rotulo }}</h4>
-            {% if b.frases %}{{ lista(b.frases, respondidos) }}{% endif %}
+            {% if b.frases %}{{ lista(b.frases, respondidos, reservados) }}{% endif %}
             {% if b.traducao %}
               <details class="ds-resumo__traduz">
                 <summary>🗣 Traduz pra mim {{ selo('ia', curto=True) }}</summary>
                 <dl class="ds-bloco ds-bloco--ia">
                   {% for nome, linha in b.traducao %}
-                    <dt>{{ nome }}</dt><dd>{{ frase(linha, respondidos) }}</dd>
+                    <dt>{{ nome }}</dt><dd>{{ frase(linha, respondidos, reservados) }}</dd>
                   {% endfor %}
                 </dl>
                 <p class="ds-resumo__fonte">{{ selo('ia', curto=True) }} Tradução escrita por {{ e.traducao_procedencia }}.</p>
@@ -84,10 +95,13 @@
             <thead><tr><th>Situação</th><th>O que é</th><th>O que acontece</th></tr></thead>
             <tbody>
               {% for l in e.nao_confunda %}
+                {% set dia = cita_reservada(l, reservados) %}
                 <tr>
+                  {% if dia %}<td colspan="3">{{ escondida(dia) }}</td>{% else %}
                   <td>{{ trechos(l.situacao, respondidos) }}</td>
                   <td>{{ trechos(l.o_que_e, respondidos) }}</td>
                   <td>{{ trechos(l.o_que_acontece, respondidos) }}<span class="ds-resumo__fonte">Fonte: {{ l.fontes | join('; ') | sem_gabarito(respondidos) }}</span></td>
+                  {% endif %}
                 </tr>
               {% endfor %}
             </tbody>
@@ -98,19 +112,19 @@
     {% elif e.regras_chave %}
       <section id="{{ prefixo }}-artigos">
         <h3>📜 As regras-chave {{ selo('ia', curto=True) }}</h3>
-        {{ lista(e.regras_chave, respondidos) }}
+        {{ lista(e.regras_chave, respondidos, reservados) }}
       </section>
     {% endif %}
     {% if e.basico %}
       <section id="{{ prefixo }}-basico">
         <h3>O básico é isto {{ selo('ia', curto=True) }}</h3>
-        {{ lista(e.basico, respondidos) }}
+        {{ lista(e.basico, respondidos, reservados) }}
       </section>
     {% endif %}
     {% if e.derruba %}
       <section id="{{ prefixo }}-derruba">
         <h3>⚠ O que mais derruba {{ selo('ia', curto=True) }}</h3>
-        {{ lista(e.derruba, respondidos) }}
+        {{ lista(e.derruba, respondidos, reservados) }}
       </section>
     {% endif %}
     {% for chave, nome, frases in (('dominar', 'O que eu preciso dominar', e.dominar),
@@ -119,7 +133,7 @@
           if frases %}
       <details class="ds-resumo__dobra">
         <summary>{{ nome }} {{ selo('ia', curto=True) }}</summary>
-        <div id="{{ prefixo }}-{{ chave }}">{{ lista(frases, respondidos) }}</div>
+        <div id="{{ prefixo }}-{{ chave }}">{{ lista(frases, respondidos, reservados) }}</div>
       </details>
     {% endfor %}
   </div>
@@ -145,7 +159,7 @@
           <p>{{ selo('acervo', curto=True) }} <b>Outras provas {{ banca_do_alvo() }} (complementar aceito):</b>
             {% if r.complementar %}{{ r.complementar | replace('Acervo complementar ' ~ banca_do_alvo() ~ ': ', '') }}{% else %}o tema não tem nó: não contado{% endif %}</p>
           {% if r.escrito %}
-            {{ corpo(r.enxuto, resumos.respondidos, r.id) }}
+            {{ corpo(r.enxuto, resumos.respondidos, r.id, resumos.reservados) }}
             <p class="ds-janela__fontes">{{ selo('ia', curto=True) }} Texto escrito por {{ r.procedencia }}.
               {% if r.conferido %}Conferido por você em {{ r.conferido }}.{% else %}Ainda não conferido por você.{% endif %}</p>
           {% else %}

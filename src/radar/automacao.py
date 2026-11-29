@@ -59,6 +59,23 @@ TAREFA_BACKUP = "Radar - backup"
 # dela passaria a rodar nesta pasta. Por isso o `radar agendar` recusa.
 COPIA_PRF = True
 
+
+def recado_da_config_errada() -> str | None:
+    """None quando a config carregada e a da PRF; senao, o que dizer.
+
+    Sem o RADAR_CONFIG_DIR no .env, o radar le o config/ da raiz - a copia da
+    Policia Penal que os testes usam - e abre com o cronograma, o alvo e a
+    banca da PP, sem erro nenhum na tela. Numa maquina nova isso passaria
+    despercebido (PRF-91, auditoria de 29/11/2026, P-14). O `radar subir`
+    pergunta isto antes de subir."""
+    from radar import alvo
+
+    if not COPIA_PRF or alvo.nome_na_tela() == "PRF":
+        return None
+    return (f"A config carregada ({config.diretorio_config()}) é a do alvo "
+            f"\"{alvo.nome_na_tela()}\", não a da PRF. Ponha no .env a linha "
+            "RADAR_CONFIG_DIR=PRF/config (o .env.example tem o modelo).")
+
 # 23h30: depois do estudo do dia e antes de eu desligar o PC. Hora fixa porque
 # o backup nao concorre com nada - ele so fala com o GitHub.
 HORA_DO_BACKUP = "23:30"

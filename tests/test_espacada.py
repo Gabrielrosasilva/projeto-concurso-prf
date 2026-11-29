@@ -94,6 +94,46 @@ def test_a_rodada_vai_pela_ponta_da_fila_e_comeca_pelo_erro(plano):
     assert metricas.rodada_que_revisa(rodada.filtros)
 
 
+def test_a_revisao_nao_traz_a_questao_reservada_para_a_rodada_que_mede(plano):
+    """PRF-91 (P-02 da auditoria): a questao guardada para o diagnostico ou o
+    fechamento nao pode ser vista antes - a comparacao antes/depois se perde."""
+    from radar.servico import composicao
+
+    _responder(1, False, SEG, classificar_em=NO_TEMPO)
+    livre = _no_acervo(2, NO_TEMPO)
+    guardada = _no_acervo(3, NO_TEMPO)
+    with sessao() as s:
+        chave_guardada = classificacoes.chave_de(s.get(QuestaoDeProva, guardada))
+    reserva = composicao.Reserva(chaves={chave_guardada})
+
+    rodada = espacada.criar_simulado_de_revisao(HOJE, plano=plano, reserva=reserva)
+
+    ids = _questoes_da_rodada(rodada)
+    assert livre in ids and guardada not in ids
+
+
+def test_a_revisao_nao_traz_como_nova_a_questao_que_saiu_do_treino(plano):
+    """A questao que saiu do treino (decisao 171) fica pendente na materia: a
+    revisao da materia nao a traz como nova - e a regra dos outros treinos. O
+    erro que ja fiz, pendente na materia, continua voltando."""
+    from radar.servico import composicao
+
+    portugues = "Língua Portuguesa"
+    _responder(1, False, HOJE - timedelta(days=1), materia=portugues,
+               classificar_em=portugues)
+    fora = _no_acervo(2, portugues, materia=portugues)
+    with sessao() as s:
+        chave = classificacoes.chave_de(s.get(QuestaoDeProva, fora))
+    classificacoes.fora_do_treino(chave, "teste", "a resposta esta no enunciado")
+
+    rodada = espacada.criar_simulado_de_revisao(HOJE, plano=plano,
+                                                reserva=composicao.Reserva())
+
+    with sessao() as s:
+        errada = s.scalars(select(QuestaoDeProva.id).where(QuestaoDeProva.numero == 1)).one()
+    assert _questoes_da_rodada(rodada) == [errada]
+
+
 def test_sem_nada_vencido_nao_ha_rodada(plano):
     assert espacada.criar_simulado_de_revisao(HOJE, plano=plano) is None
 

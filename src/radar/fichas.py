@@ -448,6 +448,26 @@ def esconder_gabarito(texto: str, respondidos) -> str:
     return GABARITO_CITADO.sub(
         lambda m: m.group(0) if m.group(1) in respondidos
         else f"{m.group(1)} ({GABARITO_ESCONDIDO})", texto)
+
+
+def cita_reservada(parte, reservados: dict):
+    """O dia da rodada que mede quando a frase (ou a linha do "Nao confunda")
+    cita uma questao guardada para ela; None quando nao cita (PRF-91, P-22).
+
+    Esconder so a letra nao basta: a frase explica a pegadinha da questao, e a
+    questao do diagnostico tem de ser vista pela primeira vez nele. O codigo
+    casa inteiro: "2021-q6" nao casa dentro de "2021-q68"."""
+    if not reservados:
+        return None
+    pedacos = list(getattr(parte, "fontes", None) or [])
+    for nome in ("trechos", "situacao", "o_que_e", "o_que_acontece"):
+        pedacos += [t.texto for t in (getattr(parte, nome, None) or [])]
+    pedacos.append(getattr(parte, "texto", "") or "")
+    texto = " ".join(str(p) for p in pedacos)
+    for codigo, dia in reservados.items():
+        if re.search(rf"(?<![\w-]){re.escape(codigo)}(?!\w)", texto):
+            return dia
+    return None
 # O "§" nao tem fronteira de palavra antes dele: fica fora do \b.
 CITA_DISPOSITIVO = re.compile(r"(?i)(\barts?\.|\bart\b|\bregras?\s+\d|\bs[úu]mula|§)")
 

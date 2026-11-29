@@ -520,13 +520,25 @@ def provas_aceitas() -> set[str]:
     """As questoes do script que sao da banca do alvo (complementar). Cada
     uma e a sua propria "prova" (o link dela), e todas entram no acervo:
     o gabarito e o do site, e a validacao do caderno (numeracao, sha256) nao
-    se aplica a quem nao veio de caderno."""
+    se aplica a quem nao veio de caderno.
+
+    Quando a prova do alvo e toda de Certo/Errado (`alvo.formato_da_prova`, a
+    PRF), so a de Certo/Errado: a multipla escolha do Cebraspe do Qconcursos
+    entrava no botao CEBRASPE e nas rodadas que medem - 101 no estoque, 39
+    delas com o gabarito dado pela IA, sem link (PRF-91, auditoria de
+    29/11/2026, P-04). Fora daqui, ela treina em Outras bancas (PRF-81)."""
+    from radar import alvo
+    from radar.questoes_certo_errado import e_certo_errado
+
     criar_tabelas()
     with sessao() as s:
-        return set(s.scalars(
-            select(QuestaoDeProva.prova_url)
+        linhas = s.execute(
+            select(QuestaoDeProva.prova_url, QuestaoDeProva.alternativas)
             .where(QuestaoDeProva.prova_url.startswith(PREFIXO))
-            .where(QuestaoDeProva.evidencia == evidencia.COMPLEMENTAR)))
+            .where(QuestaoDeProva.evidencia == evidencia.COMPLEMENTAR)).all()
+    so_certo_errado = alvo.formato_da_prova() == alvo.CERTO_ERRADO
+    return {url for url, alternativas in linhas
+            if not so_certo_errado or e_certo_errado(alternativas)}
 
 
 def nome_da_prova(banca: str | None, ano: int | None, cargo: str | None) -> str:
