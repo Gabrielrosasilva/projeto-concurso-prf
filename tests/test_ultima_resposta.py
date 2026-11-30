@@ -3,6 +3,10 @@
 Antes contava tentativa: refazer a mesma questao 4 vezes valia 4, e refazer
 questao ja decorada inflava o acerto. As tentativas continuam gravadas: a
 evolucao semanal conta toda resposta.
+
+Desde a PRF-92 (P-16), "a ultima" e a do ULTIMO DIA, e nele a primeira:
+refazer no mesmo dia e treino (o caso do mesmo dia esta em test_metricas).
+Por isso as tentativas que devem valer aqui caem em dias seguintes.
 """
 from datetime import date, datetime, timezone
 
@@ -53,31 +57,36 @@ def _penal():
 
 # --- o acumulado por materia ------------------------------------------------
 
+DIA_SEGUINTE = date(2026, 10, 2)
+
+
 def test_errou_e_depois_acertou_conta_uma_questao_certa(banco_temporario):
     q = _questao()
     _simulado_com(q, False, _as(10))
-    _simulado_com(q, True, _as(14))
+    _simulado_com(q, True, _as(14, DIA_SEGUINTE))
     assert _penal() == (1, 1)
 
 
 def test_acertou_e_depois_errou_conta_uma_questao_errada(banco_temporario):
     q = _questao()
     _simulado_com(q, True, _as(10))
-    _simulado_com(q, False, _as(14))
+    _simulado_com(q, False, _as(14, DIA_SEGUINTE))
     assert _penal() == (1, 0)
 
 
-def test_empate_de_horario_vale_a_resposta_de_maior_id(banco_temporario):
+def test_empate_de_horario_vale_a_resposta_gravada_primeiro(banco_temporario):
+    # Mesmo instante e mesmo dia: vale a primeira do dia (PRF-92), e o
+    # desempate e o id - a gravada primeiro.
     q = _questao()
     _simulado_com(q, False, _as(10))
     _simulado_com(q, True, _as(10))           # mesmo instante, gravada depois
-    assert _penal() == (1, 1)
+    assert _penal() == (1, 0)
 
 
 def test_nenhuma_tentativa_e_apagada(banco_temporario):
     q = _questao()
-    for hora, acertou in ((9, False), (10, True), (11, True), (12, True)):
-        _simulado_com(q, acertou, _as(hora))
+    for dia, acertou in ((1, False), (2, True), (3, True), (4, True)):
+        _simulado_com(q, acertou, _as(10, date(2026, 10, dia)))
     with sessao() as s:
         assert s.query(RespostaDeSimulado).count() == 4
     assert _penal() == (1, 1)

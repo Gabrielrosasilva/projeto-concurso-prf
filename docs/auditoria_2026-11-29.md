@@ -7,7 +7,8 @@ repositório, e não foi commitado.
 
 > **Andamento:** a Etapa 1 do plano (P-01, P-02, P-03, P-04, P-14 e P-22) foi feita na
 > PRF-91, a Etapa 2 na PRF-92, a Etapa 3 na PRF-93, a Etapa 4 na PRF-94 e PRF-95 e a Etapa 5 na
-> PRF-96 a PRF-98, todas em 29/11/2026 (o que ficou para depois está na PRF-92 e na PRF-97): veja
+> PRF-96 a PRF-98, e os avisos de segurança das dependências (P-62) na PRF-99, todas em
+> 29/11/2026 (o que ficou para depois está na PRF-92 e na PRF-97): veja
 > `docs/decisoes.md`. O resto deste relatório é o retrato de antes das
 > correções.
 

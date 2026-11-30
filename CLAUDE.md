@@ -124,8 +124,8 @@ So abra o arquivo que a tarefa pede.
 - **Uma etapa por conversa, e cada uma espera o aval do Gabriel.** Ao fim:
   `docs/estado.md` e `docs/decisoes.md` atualizados.
 - Antes de dizer que terminou: os testes tocados passando (`pytest -q
-  tests/...`) **e** o comando afetado rodado de verdade. A suite inteira (~35
-  min) so quando o Gabriel pedir.
+  tests/...`) **e** o comando afetado rodado de verdade. A suite inteira (~7
+  min desde 29/11/2026; eram ~35) so quando o Gabriel pedir.
 - **Porta 8002** (a 8000 e da PP e a 8001 da PMSC: nao mexa nelas).
 - **Nunca rode `radar agendar`**: os nomes das tarefas do Windows sao os da PP.
 - Nunca `git add .` sem olhar o `git status`.

@@ -10,6 +10,7 @@ do resumo.
 """
 import hashlib
 import json
+import re
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
@@ -213,6 +214,10 @@ def test_a_faixa_redistribuida_tem_o_botao_do_resumo(banco_temporario, monkeypat
     servico_fichas.gravar([fichas.FichaEscrita(
         tema="Art. 5º, caput e incisos I a XVI", materia="Direito Constitucional",
         modelo="m", criado_em="x")])
-    html = TestClient(app).get("/hoje?data=2026-10-20").text
+    # Desde a PRF-98 (O-12) o botao abre a pagina do resumo da faixa.
+    from tests.test_resumo import paginas_do_resumo
+
+    html, resumo = paginas_do_resumo(TestClient(app), "2026-10-20")
     assert "Extra: Art. 5º, caput e incisos I a XVI" in html
-    assert 'href="#resumo-art-5o-caput-e-incisos-i-a-xvi"' in html
+    assert re.search(r'href="/hoje/resumo\?[^"]*#resumo-art-5o-caput-e-incisos-i-a-xvi"', html)
+    assert 'id="resumo-art-5o-caput-e-incisos-i-a-xvi"' in resumo

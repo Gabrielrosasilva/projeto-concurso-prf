@@ -4,29 +4,36 @@ version = "0.1.0"
 description = "Radar pessoal de estudo para a PRF (Policial Rodoviario Federal)"
 requires-python = ">=3.11"
 
+# Versoes trocadas em 29/11/2026 (PRF-99) por aviso de seguranca na base OSV
+# (osv.dev): requests, lxml, fastapi/starlette, jinja2, python-multipart,
+# python-dotenv, pypdf, pdfminer.six e pytest. Antes de trocar de novo:
+# consultar a OSV e rodar a suite inteira.
 dependencies = [
-    "requests==2.32.3",
+    "requests==2.34.2",
     "feedparser==6.0.14",       # le RSS/Atom e ja resolve data e feed quebrado
     "beautifulsoup4==4.12.3",   # le a pagina do post e o hotsite da banca
-    "lxml==5.3.0",
+    "lxml==6.1.3",
     "SQLAlchemy==2.0.36",
     "typer==0.27.2",
     "click==8.5.0",       # preso de proposito: o typer quebra com click
                           # fora da faixa que ele espera (ja aconteceu aqui)
     "rich==13.9.4",
-    "fastapi==0.115.6",
+    "fastapi==0.141.1",        # a 0.142 em diante traz o opentelemetry-api, sem uso aqui
+    # Vem com o FastAPI, mas preso aqui: e nele que estavam os avisos de
+    # seguranca (a correcao comeca na 1.3.1), e o FastAPI so pede ">=0.46".
+    "starlette==1.10.0",
     "uvicorn==0.34.0",
-    "jinja2==3.1.5",
+    "jinja2==3.1.6",
     # necessario para o FastAPI ler formulario HTML (o botao de favoritar
     # manda POST; mutar dado por GET deixaria o navegador favoritar sozinho
     # ao pre-carregar links)
-    "python-multipart==0.0.20",
-    "python-dotenv==1.0.1",
-    "PyYAML==6.0.2",
-    "pypdf==6.19.0",           # le o texto do PDF da prova            # config/perfil.yml e config/regioes.yml
+    "python-multipart==0.0.33",
+    "python-dotenv==1.2.4",
+    "PyYAML==6.0.2",            # config/perfil.yml e config/regioes.yml
+    "pypdf==6.21.4",            # le o texto do PDF da prova
     # A posicao de cada letra e os tracos da pagina, que o pypdf nao da: e
     # por eles que se acha o sublinhado e o negrito da questao (decisao 178).
-    "pdfminer.six==20251107",
+    "pdfminer.six==20260107",
     # Base de fusos horarios. O Linux tem a dele em /usr/share/zoneinfo;
     # o Windows nao tem nenhuma, e sem isto o ZoneInfo quebra la.
     # E o UNICO nao preso em versao exata, de proposito: e tabela de dados,
@@ -37,7 +44,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "pytest==8.3.4",
+    "pytest==9.2.0",
     # necessario para o TestClient do FastAPI: permite testar a pagina web
     # sem subir servidor nenhum.
     "httpx==0.28.1",
