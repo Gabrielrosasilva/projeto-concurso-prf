@@ -11,11 +11,12 @@ uma questao de Merendeira, que nao me serve.
 """
 import logging
 import random
+import re
 from dataclasses import dataclass
 
 from sqlalchemy import func, or_, select
 
-from radar import config, gerador, niveis
+from radar import alvo, config, gerador, niveis
 from radar import gerador as motor
 from radar.db import criar_tabelas, sessao
 from radar.origem import TENDENCIA
@@ -577,6 +578,34 @@ def _com_niveis(plano: dict, nivel: str) -> dict:
     return plano
 
 
+#: A alternativa que depende da posicao das outras ("todas as anteriores",
+#: "as alternativas A e B"): com ela, embaralhar mudaria o sentido da questao.
+DEPENDE_DA_POSICAO = re.compile(
+    r"\b(?:todas|nenhuma)\s+(?:d?as\s+)?(?:alternativas\s+|op[cç][oõ]es\s+)?anteriores\b"
+    r"|\b(?:alternativas?|letras?|op[cç](?:ão|ao|ões|oes))\s+[\"“(]?[a-eA-E]\b",
+    re.IGNORECASE)
+
+
+def embaralhar_alternativas(alternativas: dict | None, resposta: str | None,
+                            semente: str) -> tuple[dict | None, str | None]:
+    """(alternativas, resposta) com as alternativas da multipla escolha em
+    outra ordem, e a letra certa acompanhando o texto (auditoria P-26).
+
+    A IA poe a certa no "a" (47% das 1.404 herdadas, 72% num lote): chutar "a"
+    rendia. A ordem sai da `semente` (a impressao da questao): a mesma questao
+    embaralha sempre igual. Fica como esta o Certo/Errado, a questao sem
+    gabarito e a que tem alternativa que depende da posicao das outras.
+    """
+    letras = sorted(alternativas or {})
+    if (len(letras) < 3 or resposta not in letras
+            or any(DEPENDE_DA_POSICAO.search(str(alternativas[l])) for l in letras)):
+        return alternativas, resposta
+    textos = [alternativas[l] for l in letras]
+    certo = textos[letras.index(resposta)]
+    random.Random(semente).shuffle(textos)
+    return dict(zip(letras, textos)), letras[textos.index(certo)]
+
+
 def gravar(questoes: list) -> int:
     """Guarda as questoes novas. Devolve quantas entraram.
 
@@ -602,6 +631,8 @@ def gravar(questoes: list) -> int:
             if nova.impressao in existentes:
                 continue
             existentes.add(nova.impressao)
+            alternativas, resposta = embaralhar_alternativas(
+                nova.alternativas, nova.resposta, nova.impressao)
             s.add(QuestaoGerada(
                 modo=nova.modo,
                 origem_impressao=nova.origem_impressao,
@@ -628,8 +659,8 @@ def gravar(questoes: list) -> int:
                 como_ficaria_certo=getattr(nova, "como_ficaria_certo", None),
                 artigo=nova.artigo,
                 enunciado=nova.enunciado,
-                alternativas=nova.alternativas,
-                resposta=nova.resposta,
+                alternativas=alternativas,
+                resposta=resposta,
                 impressao=nova.impressao,
             ))
             gravadas += 1
@@ -885,6 +916,14 @@ def desfazer_rejeicao(questao_id: int) -> bool:
 NIVEIS_PARA_TREINAR = 3
 
 
+def _treina(alternativas: dict | None) -> bool:
+    """A gerada com estas alternativas entra no sorteio? A multipla escolha
+    so se o alvo deixar (`alvo.multipla_escolha_gerada_treina`: na PRF, nao;
+    PRF-101). E a mesma regra do `_sortear`, para a contagem nao prometer o
+    que o sorteio nao traz."""
+    return alternativas == ALTERNATIVAS_CE or alvo.multipla_escolha_gerada_treina()
+
+
 def conteudos_para_treinar() -> list[tuple[str, int, int]]:
     """[(caminho do no, nivel, quantas geradas valem nele e abaixo dele)].
 
@@ -895,10 +934,12 @@ def conteudos_para_treinar() -> list[tuple[str, int, int]]:
     criar_tabelas()
     with sessao() as s:
         linhas = s.execute(
-            select(QuestaoGerada.conteudo, QuestaoGerada.materia)
+            select(QuestaoGerada.conteudo, QuestaoGerada.materia,
+                   QuestaoGerada.alternativas)
             .where(QuestaoGerada.rejeitada.is_(False))
             .where(QuestaoGerada.resposta.is_not(None))
         ).all()
+    linhas = [(c, m) for c, m, alternativas in linhas if _treina(alternativas)]
 
     from radar.conteudos import SEPARADOR
 
@@ -924,11 +965,12 @@ def contagem_por_no(nos) -> dict[str, int]:
         return {}
     criar_tabelas()
     with sessao() as s:
-        conteudos = s.scalars(
-            select(QuestaoGerada.conteudo)
+        linhas = s.execute(
+            select(QuestaoGerada.conteudo, QuestaoGerada.alternativas)
             .where(QuestaoGerada.rejeitada.is_(False))
             .where(QuestaoGerada.resposta.is_not(None))
             .where(QuestaoGerada.conteudo.is_not(None))).all()
+    conteudos = [c for c, alternativas in linhas if _treina(alternativas)]
     return {no: sum(1 for c in conteudos if c == no or c.startswith(no + SEPARADOR))
             for no in nos}
 
@@ -1236,7 +1278,7 @@ def _sortear(
 
     with sessao() as s:
         candidatas = list(s.scalars(consulta))
-    if so_certo_errado:
+    if so_certo_errado or not alvo.multipla_escolha_gerada_treina():
         candidatas = [q for q in candidatas if q.alternativas == ALTERNATIVAS_CE]
     if sem_repetir:
         ja_fiz = metricas.ultimas_das_geradas()

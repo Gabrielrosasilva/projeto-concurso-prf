@@ -2881,18 +2881,18 @@
   },
   {
     "chave": "070c3b74bce89ad2f15d31ceecf83b8f",
-    "classificada_em": "2026-11-25T03:02:19.124232+00:00",
-    "conferida_em": null,
-    "conferida_por": null,
-    "conteudo": "Legislação de Trânsito",
-    "dispositivo": "art. 123, I e II, do CTB",
-    "item_do_edital": "Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020",
+    "classificada_em": "2026-11-30T19:12:42.705135+00:00",
+    "conferida_em": "2026-11-30T19:12:42.679219+00:00",
+    "conferida_por": "Claude Code (claude-opus-5-5), conferida no texto vigente em 30/11/2026 (PRF-101, auditoria P-52)",
+    "conteudo": "Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XI - Do registro de veículos (arts. 120 a 129-B)",
+    "dispositivo": "art. 123, I e II, do CTB; Res. CONTRAN 1.027/2026, art. 13, III e IV",
+    "item_do_edital": null,
     "pegadinha": "O comando fala das resoluções (CRLV-e), mas a regra que decide é do CTB: é obrigatório expedir novo CRV tanto na transferência de propriedade quanto na mudança do município de domicílio ou residência do proprietário (art. 123, I e II).",
     "principal": true,
-    "procedencia": "Claude Code (claude-opus-5-5), reanálise às cegas, em 25/11/2026",
-    "status": "pendente",
+    "procedencia": "Claude Code (claude-opus-5-5), conferida no texto vigente em 30/11/2026 (PRF-101, auditoria P-52)",
+    "status": "completa",
     "tipo_de_questao": "literalidade da lei",
-    "trecho": "pendente até a sua conferência (decisão 171): primeira leitura Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as da Lei nº 14.071/2020 > Capítulo XI - Do registro de veículos (arts. 120 a 129-B) > CTB, art. 123; segunda, às cegas, Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 809/2020"
+    "trecho": "a primeira leitura (CTB, art. 123) confirmada no texto vigente: o comando cita as resoluções, mas a regra que decide é o CTB, art. 123, I e II, repetida na Res. CONTRAN 1.027/2026, art. 13, III e IV (a 809/2020, da segunda leitura, foi revogada); o gabarito E continua, com o aviso do leis.yml"
   },
   {
     "chave": "070ea60af92e3ce505983931815aaa19",
@@ -22123,6 +22123,21 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "2e42738924c95ac717803f4c1e624e4a",
+    "classificada_em": "2026-11-27T19:31:34.157759+00:00",
+    "conferida_em": "2026-11-27T19:31:58.611393+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Física > Energia cinética, energia potencial, atrito > Energia cinética > Energia mecânica",
+    "dispositivo": "Ec = 1.000 · 20² / 2 = 200.000 J",
+    "item_do_edital": "Energia cinética, energia potencial, atrito",
+    "pegadinha": "esquecer de converter 72 km/h para 20 m/s",
+    "principal": true,
+    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "cálculo",
+    "trecho": "Antes de iniciar o processo de frenagem, a energia mecânica do veículo era igual a 200.000 J."
   },
   {
     "chave": "2e42c60c13e3eb672da747e36ff04d0e",
@@ -80768,11 +80783,26 @@
     "dispositivo": null,
     "item_do_edital": null,
     "pegadinha": null,
-    "principal": true,
+    "principal": false,
     "procedencia": "mapa de nos PMSC -> PRF: duas leituras as cegas por agentes do Claude Code (claude-opus-5-5) e desempate do Claude Code, Etapa 3 da PRF, em 25/11/2026",
     "status": "completa",
     "tipo_de_questao": null,
     "trecho": null
+  },
+  {
+    "chave": "ac32b7522b84f0664a5916630405fb38",
+    "classificada_em": "2026-11-30T19:12:42.719549+00:00",
+    "conferida_em": "2026-11-30T19:12:42.713380+00:00",
+    "conferida_por": "Claude Code (claude-opus-5-5), conferida no texto vigente em 30/11/2026 (PRF-101, auditoria P-52)",
+    "conteudo": "Direito Penal > Princípios básicos > Princípio da legalidade",
+    "dispositivo": "CP, art. 1º; CF, art. 5º, XXXIX",
+    "item_do_edital": null,
+    "pegadinha": null,
+    "principal": true,
+    "procedencia": "Claude Code (claude-opus-5-5), conferida no texto vigente em 30/11/2026 (PRF-101, auditoria P-52)",
+    "status": "parcial",
+    "tipo_de_questao": "conceito",
+    "trecho": "legalidade PENAL (reserva legal, anterioridade e taxatividade): é Direito Penal (CP, art. 1º); a classificação em Constitucional (CF, art. 5º) ficou como associada"
   },
   {
     "chave": "ac3f9ffa868205e0e21da820a4617cda",
@@ -89518,21 +89548,6 @@
     "status": "parcial",
     "tipo_de_questao": null,
     "trecho": null
-  },
-  {
-    "chave": "be52f6edaf3b6d0055bc468fc1f58073",
-    "classificada_em": "2026-11-27T19:31:34.157759+00:00",
-    "conferida_em": "2026-11-27T19:31:58.611393+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Física > Energia cinética, energia potencial, atrito > Energia cinética > Energia mecânica",
-    "dispositivo": "Ec = 1.000 · 20² / 2 = 200.000 J",
-    "item_do_edital": "Energia cinética, energia potencial, atrito",
-    "pegadinha": "esquecer de converter 72 km/h para 20 m/s",
-    "principal": true,
-    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "cálculo",
-    "trecho": "Antes de iniciar o processo de frenagem, a energia mecânica do veículo era igual a 200.000 J."
   },
   {
     "chave": "be6cd8911513d8e64735ec196ac87c08",

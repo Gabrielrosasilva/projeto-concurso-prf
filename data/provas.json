@@ -4502,6 +4502,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/ABIN_17/arquivos/GAB_DEFINITIVO_378_ABIN_CB3_01.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "813_AGER_MT_008_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_ager_mato_grosso_2023_analista_regulador_engenharia_civil_prova_813_ager_mt_008_01_a4a7f0fe.pdf",
@@ -4514,6 +4515,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/AGER_MT_23/arquivos/813_AGER_MT_008_01.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "813_AGER_MT_012_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_ager_mato_grosso_2023_inspetor_regulador_prova_813_ager_mt_012_01_7b9eb94a.pdf",
@@ -4526,6 +4528,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/AGER_MT_23/arquivos/813_AGER_MT_012_01.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "813_AGER_MT_CB2_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_ager_mato_grosso_2023_inspetor_regulador_prova_813_ager_mt_cb2_01_62d47530.pdf",
@@ -4571,6 +4574,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/AGER_MT_23/arquivos/GAB_DEFINITIVO_813_AGER_MT_CB2_01.PDF"
   },
   {
+    "ano": 2026,
     "arquivo": "FA0BD745976857A98487E1EC9827BD55F9407ABF6B3F2E8B4458015371152D6C.pdf",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_ansa_2026_enfase_16_logistica_de_transporte_prova_fa0bd745976857a98487e1ec9827bd55f9407abf6b3f2_e3b06bd3.pdf",
@@ -4594,6 +4598,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/ANSA_26/arquivos/FF65B1E1DF91A39A7FF13E2A4361ECA1F90CC8883FF376178C7235C86315CC8F.pdf"
   },
   {
+    "ano": 2024,
     "arquivo": "951_ANTT_004_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_antt_2024_especialista_em_regulacao_de_servicos_de_tran_prova_951_antt_004_01_4a578e51.pdf",
@@ -4606,6 +4611,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/ANTT_23/arquivos/951_ANTT_004_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "951_ANTT_CB1_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_antt_2024_especialista_em_regulacao_de_servicos_de_tran_prova_951_antt_cb1_01_d95746fb.pdf",
@@ -5164,6 +5170,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/DETRAN_AL_26/arquivos/F6CE97F21DBCAA1F653CF30B5D2C42D1C18BF80FC8ACA8DDD045B3B6031EFF50.pdf"
   },
   {
+    "ano": 2024,
     "arquivo": "965_DPE_AC_001_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_dpe_ac_2024_defensor_publico_prova_965_dpe_ac_001_01_625d5dca.pdf",
@@ -5187,6 +5194,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/DPE_AC_24_DEFENSOR/arquivos/GAB_DEFINITIVO_965_DPE_AC_001_01.PDF"
   },
   {
+    "ano": 2022,
     "arquivo": "661_DPETO_001_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_dpe_to_2022_defensor_publico_substituto_prova_661_dpeto_001_01_223de9c9.pdf",
@@ -5283,6 +5291,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/FUB_16_1/arquivos/Gab_Definitivo_281FUB_012_01.pdf"
   },
   {
+    "ano": 2024,
     "arquivo": "924_ITAIPU_031_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_itaipu_binacional_2024_profissional_de_nivel_tecnico_i_funcao_agente_prova_924_itaipu_031_01_16314abc.pdf",
@@ -5295,6 +5304,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/ITAIPU_23/arquivos/924_ITAIPU_031_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "924_ITAIPU_CB3_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_itaipu_binacional_2024_profissional_de_nivel_tecnico_i_funcao_agente_prova_924_itaipu_cb3_01_ee5fb128.pdf",
@@ -5354,6 +5364,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/MJSP_21_PSS/arquivos/GAB_DEFINITIVO_642_MJSP_CG1_01.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "779_MPE_AM_001_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_mpe_am_2023_promotor_de_justica_substituto_prova_779_mpe_am_001_01_1546ad98.pdf",
@@ -5388,6 +5399,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/MP_AP_21_PROMOTOR/arquivos/GAB_DEFINITIVO_MATRIZ_590_MPAP_PROMOTOR.PDF"
   },
   {
+    "ano": 2021,
     "arquivo": "MATRIZ.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_mpe_ap_2021_promotor_de_justica_substituto_prova_matriz_eaa9ee38.pdf",
@@ -5400,6 +5412,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/MP_AP_21_PROMOTOR/arquivos/MATRIZ.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "782_MPPA_PROMOTOR_OBJ_001_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_mpe_pa_2023_promotor_de_justica_substituto_prova_782_mppa_promotor_obj_001_01_ae37b02d.pdf",
@@ -5498,6 +5511,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PC_AL_22_DELEGADO/arquivos/GAB_DEFINITIVO_705_DELEGADO_PC_AL_CG1_01.PDF"
   },
   {
+    "ano": 2025,
     "arquivo": "084_PC_CE_001_01.pdf",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_pc_ce_2025_delegado_de_policia_civil_prova_084_pc_ce_001_01_dc2ca273.pdf",
@@ -5721,6 +5735,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PC_RJ_21_DELEGADO/arquivos/GAB_DEFINITIVO_662_PCRJ_001_01.PDF"
   },
   {
+    "ano": 2022,
     "arquivo": "732_PCRO_002_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_pc_ro_2022_delegado_de_policia_prova_732_pcro_002_01_0b6be59e.pdf",
@@ -5844,6 +5859,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/GAB_DEFINITIVO_733_PCROAGENTE_CG2_01.PDF"
   },
   {
+    "ano": 2020,
     "arquivo": "523_PCSE_001_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_pc_se_2020_delegado_de_policia_curso_de_instrucao_prova_523_pcse_001_01_e7c88dbe.pdf",
@@ -5988,6 +6004,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/GAB_DEFINITIVO_605_PCSE_CG1_01.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "822_PETROBRAS_23_011_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_petrobras_2023_enfase_11_seguranca_do_trabalho_prova_822_petrobras_23_011_01_3abe2a73.pdf",
@@ -6000,6 +6017,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/822_PETROBRAS_23_011_01.PDF"
   },
   {
+    "ano": 2023,
     "arquivo": "822_PETROBRAS_23_CB1_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_petrobras_2023_enfase_11_seguranca_do_trabalho_prova_822_petrobras_23_cb1_01_7a4c9482.pdf",
@@ -6034,6 +6052,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/GAB_DEFINITIVO_822_PETROBRAS_23_CB1_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "950_PETROBRAS_23_003_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_petrobras_2024_tecnico_junior_enfase_logistica_de_transporte_prova_950_petrobras_23_003_01_c3ddb6d3.pdf",
@@ -6046,6 +6065,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/950_PETROBRAS_23_003_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "950_PETROBRAS_23_CB1_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_petrobras_2024_tecnico_junior_enfase_logistica_de_transporte_prova_950_petrobras_23_cb1_01_b2a90317.pdf",
@@ -6166,6 +6186,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PF_18/arquivos/MATRIZ_408_DGPPF014__PAG_9.PDF"
   },
   {
+    "ano": 2018,
     "arquivo": "MATRIZ_408_DGPPFCB1__PAG_4.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_policia_federal_2018_perito_criminal_federal_area_12_prova_matriz_408_dgppfcb1_pag_4_ab0df537.pdf",
@@ -6628,6 +6649,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/POLC_AL_22/arquivos/GAB_DEFINITIVO_701_POLC_AL_CB3_01_(CB3).PDF"
   },
   {
+    "ano": 2022,
     "arquivo": "697_POLITEC_PERITO_006_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_politec_ro_2022_ro_perito_criminal_area_6_ciencias_da_computa_prova_697_politec_perito_006_01_fb92aea5.pdf",
@@ -6640,6 +6662,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/POLITEC_RO_22/arquivos/697_POLITEC_PERITO_006_01.PDF"
   },
   {
+    "ano": 2022,
     "arquivo": "697_POLITEC_PERITO_CG2_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_politec_ro_2022_ro_perito_criminal_area_6_ciencias_da_computa_prova_697_politec_perito_cg2_01_7ce76156.pdf",
@@ -6699,6 +6722,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/POLITEC_RO_22/arquivos/GAB_DEFINITIVO_698_POLITEC_AGENTE_001_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "937_PCI_ADMINISTRATIVO_008_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_prefeitura_de_cachoeiro_de_itapemir_2024_auditor_fiscal_de_transportes_prova_937_pci_administrativo_008_01_e1f819ea.pdf",
@@ -6711,6 +6735,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_ADM/arquivos/937_PCI_ADMINISTRATIVO_008_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "937_PCI_ADMINISTRATIVO_019_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_prefeitura_de_cachoeiro_de_itapemir_2024_engenheiro_de_transito_e_trafego_prova_937_pci_administrativo_019_01_135d36e2.pdf",
@@ -6745,6 +6770,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_ADM/arquivos/GAB_DEFINITIVO_937_PCI_ADMINISTRATIVO_019_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "948_PCI_GCM_001_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_prefeitura_de_cachoeiro_de_itapemir_2024_guarda_municipal_prova_948_pci_gcm_001_01_c1f0c09c.pdf",
@@ -6757,6 +6783,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_GUARDA/arquivos/948_PCI_GCM_001_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "948_PCI_GCM_CB1_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_prefeitura_de_cachoeiro_de_itapemir_2024_guarda_municipal_prova_948_pci_gcm_cb1_01_0e9e7076.pdf",
@@ -6791,6 +6818,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_GUARDA/arquivos/GAB_DEFINITIVO_948_PCI_GCM_CB1_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "968_PREF_MOSSORO_ANALISTA_AUDITOR_006_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_prefeitura_de_mossoro_rn_2024_auditor_fiscal_de_tributos_municipais_especia_prova_968_pref_mossoro_analista_auditor_006_01_f2ffb55c.pdf",
@@ -6803,6 +6831,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/PREF_MOSSORO_RN_24/arquivos/968_PREF_MOSSORO_ANALISTA_AUDITOR_006_01.PDF"
   },
   {
+    "ano": 2024,
     "arquivo": "968_PREF_MOSSORO_ANALISTA_AUDITOR_CB2_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_prefeitura_de_mossoro_rn_2024_auditor_fiscal_de_tributos_municipais_especia_prova_968_pref_mossoro_analista_auditor_cb2_01_19d84830.pdf",
@@ -7225,6 +7254,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/SERIS_AL_21/arquivos/GAB_DEFINITIVO_597_SERIS_CG1_01.PDF"
   },
   {
+    "ano": 2021,
     "arquivo": "603_SESAU_CG1_01.PDF",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_sesau_al_2021_al_medico_especialidade_pediatria_prova_603_sesau_cg1_01_f0354899.pdf",
@@ -7248,6 +7278,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/GAB_DEFINITIVO_603_SESAU_CG1_01.PDF"
   },
   {
+    "ano": 2017,
     "arquivo": "355_TRF1_008_01.pdf",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_trf_1a_regiao_2017_tecnico_judiciario_seguranca_e_transporte_prova_355_trf1_008_01_fac5ed04.pdf",
@@ -7260,6 +7291,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/TRF1_17_SERVIDOR/arquivos/355_TRF1_008_01.pdf"
   },
   {
+    "ano": 2017,
     "arquivo": "355_TRF1_CB2_01.pdf",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_trf_1a_regiao_2017_tecnico_judiciario_seguranca_e_transporte_prova_355_trf1_cb2_01_580f9197.pdf",
@@ -7294,6 +7326,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/TRF1_17_SERVIDOR/arquivos/Gab_Definitivo_355_TRF1_CB2_01.pdf"
   },
   {
+    "ano": 2025,
     "arquivo": "050_TRT10_015_01.pdf",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_trt_10a_regiao_df_e_to_2025_tecnico_judiciario_area_administrativa_especi_prova_050_trt10_015_01_8c0dfdb8.pdf",
@@ -7306,6 +7339,7 @@
     "url": "https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/050_TRT10_015_01.pdf"
   },
   {
+    "ano": 2025,
     "arquivo": "050_TRT10_CB4_01.pdf",
     "banca": "CEBRASPE",
     "caminho": "provas/manual/cebraspe_trt_10a_regiao_df_e_to_2025_tecnico_judiciario_area_administrativa_especi_prova_050_trt10_cb4_01_c6bc2e0f.pdf",

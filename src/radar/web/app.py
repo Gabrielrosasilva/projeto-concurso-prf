@@ -7,7 +7,7 @@ import time
 from html import escape
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import urlencode, urlparse
+from urllib.parse import urlencode, urlparse, urlsplit
 
 from fastapi import FastAPI, Form, Query, Request
 from fastapi.exceptions import HTTPException, RequestValidationError
@@ -112,6 +112,36 @@ async def uma_conta_por_abertura(request: Request, call_next):
         return await call_next(request)
     with cache.requisicao():
         return await call_next(request)
+
+
+def de_outro_site(origem: str | None, host: str | None) -> bool:
+    """O formulario veio de uma pagina de OUTRO site? (auditoria P-55, CSRF)
+
+    Uma pagina qualquer da internet, aberta neste PC, pode mandar um
+    formulario escondido para o 127.0.0.1:8002 - e o navegador manda. O que a
+    denuncia e o `Origin` (ou, sem ele, o `Referer`) que o navegador poe no
+    POST: o endereco da pagina de onde ele saiu. Igual ao `Host` do pedido, o
+    formulario e do proprio radar. Sem nenhum dos dois (o `curl`, os testes)
+    nao ha navegador a enganar: passa. O "null" e o que o navegador manda
+    quando esconde a origem - de pagina do radar ele nao vem.
+    """
+    if not origem:
+        return False
+    if origem.strip() == "null":
+        return True
+    return urlsplit(origem).netloc.lower() != (host or "").lower()
+
+
+@app.middleware("http")
+async def so_formulario_do_proprio_radar(request: Request, call_next):
+    """Recusa o POST que veio de pagina de outro site (`de_outro_site`)."""
+    if request.method in ("GET", "HEAD", "OPTIONS"):
+        return await call_next(request)
+    origem = request.headers.get("origin") or request.headers.get("referer")
+    if de_outro_site(origem, request.headers.get("host")):
+        return HTMLResponse("<p>Não gravei: o pedido veio de uma página de outro site. "
+                            "Grave pelas telas do próprio radar.</p>", status_code=403)
+    return await call_next(request)
 
 # O design system (design.css) e servido como arquivo, e nao colado em cada
 # pagina: um lugar so para a cor e o espaco, e o navegador guarda em cache.

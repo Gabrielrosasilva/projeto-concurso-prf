@@ -29,6 +29,11 @@ principal:
   # numero separado (PRF-28: so o C/E foi aceito; PRF-81). Sem a chave, o
   # Qconcursos entra inteiro, como era na PP e na PMSC.
   formato_da_prova: certo_errado
+  # A multipla escolha GERADA por IA (as 1.404 herdadas da PMSC: sem
+  # explicacao e com a letra "a" certa em 47%; auditoria P-26 e P-51) fica
+  # fora do treino: o sorteio da IA so traz o Certo/Errado. Escolha do Gabriel
+  # em 30/11/2026 (PRF-101). Nada foi apagado: `sim` traz de volta.
+  multipla_escolha_gerada_treina: nao
   # Os minimos da objetiva, em pontos de nota liquida (+1/-1/0): abaixo de
   # qualquer um, eliminado (edital 2021, item 9.12.4; docs/edital.md). O
   # relatorio do simulado compara a nota de cada bloco com eles, na proporcao

@@ -2366,7 +2366,8 @@ def _mesmo_dispositivo(pedido: str, citado: str) -> bool:
     return False
 
 
-def _importar_questoes(lote: dict, respostas: list[dict], modelo: str) -> dict:
+def _importar_questoes(lote: dict, respostas: list[dict], modelo: str,
+                       mesmo_com_chute: bool = False) -> dict:
     por_id = {p["id"]: p for p in lote["pedidos"]}
     aceitas, recusas = [], []
     from radar.servico import conteudos as servico_conteudos
@@ -2418,6 +2419,15 @@ def _importar_questoes(lote: dict, respostas: list[dict], modelo: str) -> dict:
             if impressao_de(conferida["enunciado"]) in dos_exemplos:
                 recusas.append(f"{onde}: e a copia de um item real de exemplo")
                 continue
+            # "A banca costuma trocar..." e previsao: o padrao da banca sai do
+            # acervo, com o numero (PRF-101, auditoria P-47; a explicacao das
+            # reais ja recusava desde a PRF-83).
+            previsao = fichas.PREVISAO_DA_BANCA.search(" ".join(
+                t for t in (conferida["enunciado"], explicacao, pegadinha,
+                            como_ficaria_certo) if t))
+            if previsao:
+                recusas.append(f"{onde}: texto com cara de previsao ({previsao.group(0)!r})")
+                continue
 
             # As recusas de ESCOPO (Etapa 5). A garantia da §8 e esta: a IA
             # DECLARA o no e o dispositivo, e aqui se confere o que ela
@@ -2457,6 +2467,40 @@ def _importar_questoes(lote: dict, respostas: list[dict], modelo: str) -> dict:
                 **do_nivel,
             ))
 
+    # A quase repetida (PRF-101, auditoria P-50): o item de C/E com 95% ou mais
+    # das palavras de outro de mesmo gabarito (ja gravado ou deste lote) e o
+    # mesmo item - recusado; de 90% a 95%, entra com aviso, para eu conferir.
+    from radar.servico import qualidade_das_geradas
+    quase_iguais = []
+    if lote.get("tipo") == "certo_errado" and aceitas:
+        ja = qualidade_das_geradas.existentes_para_comparar()
+        sem_repetir = []
+        for posicao, nova in enumerate(aceitas, start=1):
+            texto = qualidade_das_geradas.palavras(nova.enunciado)
+            valor, qual = qualidade_das_geradas.mais_parecida(texto, nova.resposta, ja)
+            # O item deste lote vai como ("lote", posicao); a gerada, pelo id.
+            onde = (f"o {qual[1]}º item aceito deste lote" if isinstance(qual, tuple)
+                    else f"a gerada {qual}")
+            comeco = f"“{nova.enunciado[:60]}…”"
+            if valor >= qualidade_das_geradas.IGUAL:
+                recusas.append(f"{comeco}: {round(100 * valor)}% igual a {onde}")
+                continue
+            if valor >= qualidade_das_geradas.QUASE_IGUAL:
+                quase_iguais.append(f"{comeco}: {round(100 * valor)}% parecido com {onde}")
+            ja.append((("lote", posicao), texto, nova.resposta))
+            sem_repetir.append(nova)
+        aceitas = sem_repetir
+    # O indice de chute do lote (PRF-94, O-06): o tamanho entrega o gabarito?
+    # No limite ou acima, o lote NAO entra (PRF-101, auditoria P-12): treinar
+    # nele ensina uma regra que nao vale na prova. `mesmo_com_chute` grava.
+    indice = (qualidade_das_geradas.do_lote(aceitas)
+              if lote.get("tipo") == "certo_errado" else None)
+    recusado_pelo_chute = (indice is not None and indice >= qualidade_das_geradas.LIMITE
+                           and not mesmo_com_chute)
+    if recusado_pelo_chute:
+        recusas.append(f"o lote inteiro: indice de chute pelo tamanho de {indice}% "
+                       f"(o limite e {qualidade_das_geradas.LIMITE}%)")
+        aceitas_do_lote, aceitas = aceitas, []
     # Repetida dentro da resposta, ou ja gerada antes: nao entra duas vezes.
     gravadas = geradas.gravar(aceitas)
     repetidas = len(aceitas) - gravadas
@@ -2470,10 +2514,13 @@ def _importar_questoes(lote: dict, respostas: list[dict], modelo: str) -> dict:
         # de cada, e o Cebraspe chega perto disso (PRF-28).
         resultado["certos"] = sum(1 for q in aceitas if q.resposta == "c")
         resultado["errados"] = sum(1 for q in aceitas if q.resposta == "e")
-        # O indice de chute do lote (PRF-94, O-06): o tamanho entrega o
-        # gabarito? A tela de Gerar questoes mostra o do banco inteiro.
-        from radar.servico import qualidade_das_geradas
-        resultado["indice_de_chute"] = qualidade_das_geradas.do_lote(aceitas)
+        # A tela de Gerar questoes mostra o indice do banco inteiro.
+        resultado["indice_de_chute"] = indice
+        resultado["recusado_pelo_chute"] = recusado_pelo_chute
+        resultado["quase_iguais"] = quase_iguais
+        if recusado_pelo_chute:
+            resultado["certos"] = sum(1 for q in aceitas_do_lote if q.resposta == "c")
+            resultado["errados"] = sum(1 for q in aceitas_do_lote if q.resposta == "e")
     if any(p.get("niveis") for p in lote["pedidos"]):
         # A mistura e conferida e contada, nunca completada (decisao 151):
         # "pedi 3/4/3, veio 5/3/2". Conta as que passaram nas recusas.
@@ -2692,7 +2739,7 @@ def _importar_explicacoes(lote: dict, respostas: list[dict], modelo: str) -> dic
 
 
 def importar(resposta: Path, pedido: Path | None = None,
-             quando: datetime | None = None) -> dict:
+             quando: datetime | None = None, mesmo_com_chute: bool = False) -> dict:
     """Le a resposta, confere contra o lote do pedido, e grava o que presta.
 
     Devolve {"tipo", "gravadas", "repetidas", "recusas"}. Levanta ValueError
@@ -2754,5 +2801,5 @@ def importar(resposta: Path, pedido: Path | None = None,
     elif lote.get("tipo") == "partes_das_geradas":
         resultado = _importar_partes(lote, respostas, modelo)
     else:
-        resultado = _importar_questoes(lote, respostas, modelo)
+        resultado = _importar_questoes(lote, respostas, modelo, mesmo_com_chute)
     return {"tipo": lote.get("tipo"), "modelo": modelo, **resultado}

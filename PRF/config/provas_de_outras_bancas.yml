@@ -967,7 +967,7 @@ provas:
 # inventario do script (a PRF do edital de 2018 foi aplicada em 2019).
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2017  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE - 2017 - TRF - 1ª REGIÃO - Técnico Judiciário - Segurança e Transporte
   cargo: Técnico Judiciário - Segurança e Transporte
   caderno: https://cdn.cebraspe.org.br/concursos/TRF1_17_SERVIDOR/arquivos/355_TRF1_008_01.pdf
@@ -989,7 +989,7 @@ provas:
     120: Direito Administrativo
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2017  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE - 2017 - TRF - 1ª REGIÃO - Técnico Judiciário - Segurança e Transporte
   cargo: Técnico Judiciário - Segurança e Transporte
   caderno: https://cdn.cebraspe.org.br/concursos/TRF1_17_SERVIDOR/arquivos/355_TRF1_CB2_01.pdf
@@ -1042,7 +1042,7 @@ provas:
     1-14: Língua Portuguesa
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2018  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE - 2018 - Polícia Federal - Perito Criminal Federal - Área 12
   cargo: Perito Criminal Federal - Área 12
   caderno: https://cdn.cebraspe.org.br/concursos/PF_18/arquivos/MATRIZ_408_DGPPFCB1__PAG_4.PDF
@@ -1094,7 +1094,7 @@ provas:
     113-118: Legislação Especial
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2020  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2020 - PC-SE - Delegado de Polícia - Curso de Instrução
   cargo: Delegado de Polícia - Curso de Instrução
   caderno: https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/523_PCSE_001_01.PDF
@@ -1114,7 +1114,7 @@ provas:
     97-98: Legislação Especial
     115-118: Legislação Especial
 - banca: CEBRASPE
-  ano: null
+  ano: 2021  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2021 - MPE-AP - Promotor de Justiça Substituto
   cargo: Promotor de Justiça Substituto
   caderno: https://cdn.cebraspe.org.br/concursos/MP_AP_21_PROMOTOR/arquivos/MATRIZ.PDF
@@ -1149,7 +1149,7 @@ provas:
     92: Direito Constitucional
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2021  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2021 - SESAU - AL - Médico - Especialidade: Pediatria'
   cargo: 'AL - Médico - Especialidade: Pediatria'
   caderno: https://cdn.cebraspe.org.br/concursos/SESAU_AL_21/arquivos/603_SESAU_CG1_01.PDF
@@ -1163,7 +1163,7 @@ provas:
   materias:
     1-18: Língua Portuguesa
 - banca: CEBRASPE
-  ano: null
+  ano: 2022  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2022 - DPE-TO - Defensor Público Substituto
   cargo: Defensor Público Substituto
   caderno: https://cdn.cebraspe.org.br/concursos/DPE_TO_21_DEFENSOR/arquivos/661_DPETO_001_01.PDF
@@ -1195,7 +1195,7 @@ provas:
     89-91: Legislação Especial
     92: Legislação de Trânsito
 - banca: CEBRASPE
-  ano: null
+  ano: 2022  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2022 - PC-RO - Delegado de Polícia
   cargo: Delegado de Polícia
   caderno: https://cdn.cebraspe.org.br/concursos/PC_RO_22/arquivos/732_PCRO_002_01.PDF
@@ -1235,7 +1235,7 @@ provas:
     68-69: Direito Administrativo
     75: Direito Administrativo
 - banca: CEBRASPE
-  ano: null
+  ano: 2022  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2022 - POLITEC - RO - Perito Criminal - Área 6 (Ciências da Computação/Informática/Análise de Sistemas)
   cargo: RO - Perito Criminal - Área 6 (Ciências da Computação/Informática/Análise de Sistemas)
   caderno: https://cdn.cebraspe.org.br/concursos/POLITEC_RO_22/arquivos/697_POLITEC_PERITO_CG2_01.PDF
@@ -1248,7 +1248,7 @@ provas:
   materias:
     2-8: Raciocínio Lógico-Matemático
 - banca: CEBRASPE
-  ano: null
+  ano: 2022  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2022 - POLITEC - RO - Perito Criminal - Área 6 (Ciências da Computação/Informática/Análise de Sistemas)
   cargo: RO - Perito Criminal - Área 6 (Ciências da Computação/Informática/Análise de Sistemas)
   caderno: https://cdn.cebraspe.org.br/concursos/POLITEC_RO_22/arquivos/697_POLITEC_PERITO_006_01.PDF
@@ -1276,7 +1276,7 @@ provas:
     81: Informática
     86-88: Informática
 - banca: CEBRASPE
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2023 - AGER - Mato Grosso - Analista Regulador - Engenharia Civil
   cargo: Analista Regulador - Engenharia Civil
   caderno: https://cdn.cebraspe.org.br/concursos/AGER_MT_23/arquivos/813_AGER_MT_008_01.PDF
@@ -1293,7 +1293,7 @@ provas:
     40: Geopolítica
     58-60: Legislação de Trânsito
 - banca: CEBRASPE
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2023 - AGER - Mato Grosso - Inspetor Regulador
   cargo: Inspetor Regulador
   caderno: https://cdn.cebraspe.org.br/concursos/AGER_MT_23/arquivos/813_AGER_MT_CB2_01.PDF
@@ -1311,7 +1311,7 @@ provas:
     14: Ética e Cidadania
     23-24: Direito Constitucional
 - banca: CEBRASPE
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2023 - AGER - Mato Grosso - Inspetor Regulador
   cargo: Inspetor Regulador
   caderno: https://cdn.cebraspe.org.br/concursos/AGER_MT_23/arquivos/813_AGER_MT_012_01.PDF
@@ -1325,7 +1325,7 @@ provas:
     26-52: Direito Administrativo
     60: Legislação de Trânsito
 - banca: CEBRASPE
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2023 - MPE-AM - Promotor de Justiça Substituto
   cargo: Promotor de Justiça Substituto
   caderno: https://cdn.cebraspe.org.br/concursos/MPE_AM_22_PROMOTOR/arquivos/779_MPE_AM_001_01.PDF
@@ -1362,7 +1362,7 @@ provas:
     84: Legislação Especial
     95: Legislação Especial
 - banca: CEBRASPE
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2023 - MPE-PA - Promotor de Justiça Substituto
   cargo: Promotor de Justiça Substituto
   caderno: https://cdn.cebraspe.org.br/concursos/MP_PA_22_PROMOTOR/arquivos/782_MPPA_PROMOTOR_OBJ_001_01.PDF
@@ -1396,7 +1396,7 @@ provas:
     55: Legislação Especial
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2023 - Petrobras - Ênfase 11: Segurança do Trabalho'
   cargo: 'Ênfase 11: Segurança do Trabalho'
   caderno: https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/822_PETROBRAS_23_CB1_01.PDF
@@ -1413,7 +1413,7 @@ provas:
     40: Raciocínio Lógico-Matemático
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2023  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2023 - Petrobras - Ênfase 11: Segurança do Trabalho'
   cargo: 'Ênfase 11: Segurança do Trabalho'
   caderno: https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NM/arquivos/822_PETROBRAS_23_011_01.PDF
@@ -1427,7 +1427,7 @@ provas:
     43: Legislação de Trânsito
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - ANTT - Especialista em Regulação de Serviços de Transportes Terrestres – Especialidade: Engenharia - Conhecimentos Específicos'
   cargo: 'Especialista em Regulação de Serviços de Transportes Terrestres – Especialidade: Engenharia - Conhecimentos Específicos'
   caderno: https://cdn.cebraspe.org.br/concursos/ANTT_23/arquivos/951_ANTT_004_01.PDF
@@ -1449,7 +1449,7 @@ provas:
     112-115: Informática
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - ANTT - Especialista em Regulação de Serviços de Transportes Terrestres – Especialidade: Engenharia - Conhecimentos Específicos'
   cargo: 'Especialista em Regulação de Serviços de Transportes Terrestres – Especialidade: Engenharia - Conhecimentos Específicos'
   caderno: https://cdn.cebraspe.org.br/concursos/ANTT_23/arquivos/951_ANTT_CB1_01.PDF
@@ -1467,7 +1467,7 @@ provas:
     37-38: Direito Administrativo
     42-43: Ética e Cidadania
 - banca: CEBRASPE
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2024 - DPE-AC - Defensor Público
   cargo: Defensor Público
   caderno: https://cdn.cebraspe.org.br/concursos/DPE_AC_24_DEFENSOR/arquivos/965_DPE_AC_001_01.PDF
@@ -1503,7 +1503,7 @@ provas:
     62: Direito Constitucional
     70: Direitos Humanos
 - banca: CEBRASPE
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - ITAIPU BINACIONAL - Profissional de Nível Técnico I - Função: Agente de Segurança'
   cargo: 'Profissional de Nível Técnico I - Função: Agente de Segurança'
   caderno: https://cdn.cebraspe.org.br/concursos/ITAIPU_23/arquivos/924_ITAIPU_CB3_01.PDF
@@ -1518,7 +1518,7 @@ provas:
     11-13: Informática
     18-20: Raciocínio Lógico-Matemático
 - banca: CEBRASPE
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - ITAIPU BINACIONAL - Profissional de Nível Técnico I - Função: Agente de Segurança'
   cargo: 'Profissional de Nível Técnico I - Função: Agente de Segurança'
   caderno: https://cdn.cebraspe.org.br/concursos/ITAIPU_23/arquivos/924_ITAIPU_031_01.PDF
@@ -1539,7 +1539,7 @@ provas:
     50: Direito Processual Penal
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - Petrobras - Técnico Júnior - Ênfase: Logística de Transportes - Controle'
   cargo: 'Técnico Júnior - Ênfase: Logística de Transportes - Controle'
   caderno: https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/950_PETROBRAS_23_CB1_01.PDF
@@ -1553,7 +1553,7 @@ provas:
     21-40: Raciocínio Lógico-Matemático
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - Petrobras - Técnico Júnior - Ênfase: Logística de Transportes - Controle'
   cargo: 'Técnico Júnior - Ênfase: Logística de Transportes - Controle'
   caderno: https://cdn.cebraspe.org.br/concursos/PETROBRAS_23_NTJ/arquivos/950_PETROBRAS_23_003_01.PDF
@@ -1569,7 +1569,7 @@ provas:
     74-75: Direito Administrativo
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2024 - Prefeitura de Cachoeiro de Itapemirim - ES - Auditor Fiscal de Transportes
   cargo: Auditor Fiscal de Transportes
   caderno: https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_ADM/arquivos/937_PCI_ADMINISTRATIVO_008_01.PDF
@@ -1583,7 +1583,7 @@ provas:
     91-100: Legislação de Trânsito
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2024 - Prefeitura de Cachoeiro de Itapemirim - ES - Engenheiro de Trânsito e Tráfego
   cargo: Engenheiro de Trânsito e Tráfego
   caderno: https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_ADM/arquivos/937_PCI_ADMINISTRATIVO_019_01.PDF
@@ -1598,7 +1598,7 @@ provas:
     96-100: Legislação de Trânsito
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2024 - Prefeitura de Cachoeiro de Itapemirim - ES - Guarda Municipal
   cargo: Guarda Municipal
   caderno: https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_GUARDA/arquivos/948_PCI_GCM_CB1_01.PDF
@@ -1620,7 +1620,7 @@ provas:
     54-57: Legislação Especial
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2024 - Prefeitura de Cachoeiro de Itapemirim - ES - Guarda Municipal
   cargo: Guarda Municipal
   caderno: https://cdn.cebraspe.org.br/concursos/PREF_CACHOEIRO_24_GUARDA/arquivos/948_PCI_GCM_001_01.PDF
@@ -1638,7 +1638,7 @@ provas:
     81-85: Legislação de Trânsito
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - Prefeitura de Mossoró - RN - Auditor Fiscal de Tributos Municipais – Especialidade: Engenharia'
   cargo: 'Auditor Fiscal de Tributos Municipais – Especialidade: Engenharia'
   caderno: https://cdn.cebraspe.org.br/concursos/PREF_MOSSORO_RN_24/arquivos/968_PREF_MOSSORO_ANALISTA_AUDITOR_CB2_01.PDF
@@ -1659,7 +1659,7 @@ provas:
     40-41: Direito Constitucional
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2024  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2024 - Prefeitura de Mossoró - RN - Auditor Fiscal de Tributos Municipais – Especialidade: Engenharia'
   cargo: 'Auditor Fiscal de Tributos Municipais – Especialidade: Engenharia'
   caderno: https://cdn.cebraspe.org.br/concursos/PREF_MOSSORO_RN_24/arquivos/968_PREF_MOSSORO_ANALISTA_AUDITOR_006_01.PDF
@@ -1673,7 +1673,7 @@ provas:
   materias:
     97-98: Legislação Especial
 - banca: CEBRASPE
-  ano: null
+  ano: 2025  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: CESPE / CEBRASPE - 2025 - PC-CE - Delegado de Polícia Civil
   cargo: Delegado de Polícia Civil
   caderno: https://cdn.cebraspe.org.br/concursos/PC_CE_25_DELEGADO/arquivos/084_PC_CE_001_01.pdf
@@ -1706,7 +1706,7 @@ provas:
     45-46: Legislação Especial
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2025  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2025 - TRT - 10ª REGIÃO (DF e TO) - Técnico Judiciário – Área: Administrativa - Especialidade: Agente da Polícia Judiciall'
   cargo: 'Técnico Judiciário – Área: Administrativa - Especialidade: Agente da Polícia Judiciall'
   caderno: https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/050_TRT10_CB4_01.pdf
@@ -1726,7 +1726,7 @@ provas:
     1-8: Língua Portuguesa
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2025  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2025 - TRT - 10ª REGIÃO (DF e TO) - Técnico Judiciário – Área: Administrativa - Especialidade: Agente da Polícia Judiciall'
   cargo: 'Técnico Judiciário – Área: Administrativa - Especialidade: Agente da Polícia Judiciall'
   caderno: https://cdn.cebraspe.org.br/concursos/TRT10_24/arquivos/050_TRT10_015_01.pdf
@@ -1746,7 +1746,7 @@ provas:
     65: Direito Penal
 - banca: CEBRASPE
   formato: certo_errado
-  ano: null
+  ano: 2026  # o da aplicacao, no gabarito definitivo (PRF-101)
   orgao: 'CESPE / CEBRASPE - 2026 - ANSA - Ênfase 16: Logística de Transporte'
   cargo: 'Ênfase 16: Logística de Transporte'
   caderno: https://cdn.cebraspe.org.br/concursos/ANSA_26/arquivos/FA0BD745976857A98487E1EC9827BD55F9407ABF6B3F2E8B4458015371152D6C.pdf

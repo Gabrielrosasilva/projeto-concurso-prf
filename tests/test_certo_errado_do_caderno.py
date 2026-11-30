@@ -719,3 +719,24 @@ def test_a_prova_discursiva_sem_tracos_fecha_o_ultimo_item():
                "Redija um texto dissertativo que atenda ao que se pede a seguir:\n")
     itens = ce.itens_do_caderno(caderno, PALAVRAS)
     assert [i.afirmacao for i in itens] == ["A frequência ouvida será superior a 1.025 Hz."]
+
+
+def test_o_rotulo_solto_da_figura_fecha_o_item_e_abre_a_situacao_seguinte():
+    # PRF 2013 (PRF-101, auditoria P-45): o "hv" da figura do pendulo vinha
+    # entre o item 116 e a situacao do 117, sem recuo: a situacao grudava no 116.
+    caderno = ("Considerando que um veículo de 1.000 kg se mova, julgue os itens a seguir.\n"
+               "1 Antes de iniciar o processo de frenagem, a energia mecânica\n"
+               "do veículo era igual a 200.000 J.\n"
+               "hv\n"
+               "Uma bala de massa igual a 10 g foi disparada na direção de um bloco,\n"
+               "conforme ilustrado na figura acima.\n"
+               "Considerando essas informações, julgue o item abaixo.\n"
+               "2 A velocidade do conjunto após a colisão é superior a 2,0 m/s.\n")
+    itens = {i.numero: i for i in ce.itens_do_caderno(caderno, PALAVRAS)}
+    assert itens[1].afirmacao == ("Antes de iniciar o processo de frenagem, a energia "
+                                  "mecânica do veículo era igual a 200.000 J.")
+    assert itens[2].texto_base.startswith("Uma bala de massa igual a 10 g")
+    assert itens[2].comando == "Considerando essas informações, julgue o item abaixo."
+    # Sem a frase fechada antes, a letra solta e do texto: nada muda.
+    assert ce._sem_rotulo_solto_da_figura(["a velocidade v e a altura", "h", "Uma"]) == [
+        "a velocidade v e a altura", "h", "Uma"]

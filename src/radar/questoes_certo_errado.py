@@ -528,6 +528,33 @@ def _sem_titulo_da_parte(linhas: list[str]) -> list[str]:
     return saida
 
 
+#: A linha so com as letras que rotulam a figura ("hv", "h v": a altura e a
+#: velocidade no desenho do pendulo da PRF 2013). Minusculas, de uma a quatro.
+ROTULO_SOLTO_DA_FIGURA = re.compile(r"^\s*[a-z](?:\s?[a-z]){0,3}\s*$")
+
+
+def _sem_rotulo_solto_da_figura(linhas: list[str]) -> list[str]:
+    """Tira a linha do rotulo da figura que fica entre a frase fechada de um
+    item e a maiuscula do grupo seguinte, e poe o recuo de paragrafo na linha
+    de baixo: o item acaba ali, e o texto do grupo seguinte abre.
+
+    PRF-101 (auditoria P-45): na PRF 2013, o "hv" da figura do pendulo vinha
+    entre o item 116 e a situacao do 117 ("Uma bala de revolver..."), sem
+    recuo nenhum: a situacao grudava no 116, e o 117 ficava so com o comando.
+    """
+    linhas = list(linhas)       # o recuo vai na copia, e nao na lista de quem chamou
+    saida: list[str] = []
+    for indice, linha in enumerate(linhas):
+        seguinte = linhas[indice + 1] if indice + 1 < len(linhas) else ""
+        anterior = saida[-1] if saida else ""
+        if (ROTULO_SOLTO_DA_FIGURA.match(linha) and FIM_DE_FRASE.search(anterior)
+                and seguinte[:1].isupper() and not NUMERO_DO_ITEM.match(seguinte)):
+            linhas[indice + 1] = "  " + seguinte
+            continue
+        saida.append(linha)
+    return saida
+
+
 def _lixo_da_capa(linha: str) -> bool:
     """A linha da capa (antes do primeiro item) que nao e texto: a da fonte sem
     mapa ('!" #$$%& "', '0 / , )1 . , 23'), sem palavra nenhuma de tres letras,
@@ -597,6 +624,7 @@ def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
     linhas = _sem_numeracao_da_margem([linha for linha in linhas if linha.strip()])
     linhas = _sem_numero_colado(linhas)
     linhas = _sem_titulo_da_parte(linhas)
+    linhas = _sem_rotulo_solto_da_figura(linhas)
     if paragrafos:
         linhas = _marcar_paragrafos(linhas, paragrafos)
     inicios = []

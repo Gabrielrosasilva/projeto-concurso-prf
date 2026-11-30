@@ -195,3 +195,62 @@ def rejeitadas(limite: int = 30) -> tuple[dict[str, int], list[Rejeitada]]:
         contagem[chave] = contagem.get(chave, 0) + 1
     return contagem, [Rejeitada(q.id, _assunto(q.conteudo), q.enunciado, q.motivo_da_rejeicao)
                       for q in todas[:limite]]
+
+
+# --- a quase repetida (PRF-101, auditoria P-50) ------------------------------------
+#
+# A auditoria achou 12 pares de geradas com 90% ou mais das palavras em comum.
+# Sete eram a MESMA afirmacao reescrita ("Segundo a CF," / "Nos termos da CF,"),
+# em aulas diferentes: o mesmo item contado duas vezes. Os outros cinco eram
+# itens diferentes de verdade, que so a lei separa ("Estacionar" x "Parar", o
+# mesmo trecho com outra pergunta) - o jeito do Cebraspe e trocar um detalhe.
+# Por isso: com 95% ou mais, a importacao recusa; de 90% a 95%, ela entra e
+# o terminal avisa, para conferir e rejeitar como "Repetitiva" se for o caso.
+# So compara item de mesmo gabarito: o par certo/errado sobre a mesma frase e
+# o treino que o Cebraspe faz.
+
+#: Com isto ou mais das palavras em comum, e o mesmo item: recusado.
+IGUAL = 0.95
+#: Daqui ate o IGUAL, pode ser o mesmo item ou outro com um detalhe trocado.
+QUASE_IGUAL = 0.90
+
+_PALAVRA_OU_SINAL = re.compile(r"\w+|[^\w\s]")
+
+
+def palavras(texto: str) -> frozenset:
+    """As palavras, os numeros e os sinais do texto, sem repetir e em
+    minusculas: o sinal conta ("A ∪ B" e "A − B" sao afirmacoes diferentes)."""
+    return frozenset(_PALAVRA_OU_SINAL.findall((texto or "").lower()))
+
+
+def semelhanca(a: frozenset, b: frozenset) -> float:
+    """Quanto dos dois conjuntos e comum (Jaccard): 1 = as mesmas palavras."""
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def mais_parecida(texto: frozenset, resposta: str, existentes) -> tuple[float, object]:
+    """(semelhanca, ident) da existente de mesmo gabarito mais parecida com o
+    texto. `existentes` e [(ident, palavras, resposta)]. Pula logo a de
+    tamanho muito diferente: com menos de QUASE_IGUAL do tamanho da outra,
+    a semelhanca nao chega la."""
+    melhor, qual = 0.0, None
+    for ident, outras, outra_resposta in existentes:
+        if outra_resposta != resposta or not outras or not texto:
+            continue
+        if min(len(texto), len(outras)) / max(len(texto), len(outras)) < QUASE_IGUAL:
+            continue
+        valor = semelhanca(texto, outras)
+        if valor > melhor:
+            melhor, qual = valor, ident
+    return melhor, qual
+
+
+def existentes_para_comparar() -> list:
+    """[(id, palavras, resposta)] das geradas de C/E que valem."""
+    criar_tabelas()
+    with sessao() as s:
+        return [(q.id, palavras(q.enunciado), q.resposta) for q in s.scalars(
+            select(QuestaoGerada).where(QuestaoGerada.rejeitada.is_(False)))
+            if e_certo_errado(q.alternativas)]

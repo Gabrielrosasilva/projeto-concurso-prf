@@ -385,6 +385,14 @@ Regras:
 - metade certos, metade errados, mais ou menos. O item ERRADO tem de estar
   errado por um motivo so, que a lei mostra; o CERTO tem de estar certo
   inteiro, sem ambiguidade;
+- o TAMANHO nao pode entregar o gabarito: os certos e os errados do mesmo
+  tamanho, em media (nas provas do Cebraspe o errado e ate um pouco mais
+  longo). A palavra absoluta tambem nao: escreva certos com "apenas",
+  "somente", "sempre" quando a lei diz assim, e errados sem palavra absoluta;
+- como na prova: pelo menos um terco dos itens em situacao hipotetica, e
+  alguns com o enunciado longo (3 a 5 linhas);
+- a "pegadinha" fala do item, nunca da banca: nada de "a banca costuma",
+  "o Cebraspe adora" - o costume da banca sai das provas, com o numero;
 - NAO copie nem reescreva os itens de exemplo: eles mostram o estilo, e alguns
   ainda vou fazer como questao real;
 - se o pedido tem `ja_escritos`, esses itens JA EXISTEM e eu ja fiz ou vou

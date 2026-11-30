@@ -906,6 +906,11 @@ def gerar(
         None, "--importar",
         help="Lê a resposta de um --pedido, confere e grava o que presta",
     ),
+    mesmo_com_chute: bool = typer.Option(
+        False, "--mesmo-com-chute",
+        help="Com --importar: grava o lote de Certo/Errado mesmo com o índice de "
+             "chute pelo tamanho no limite (60%) ou acima",
+    ),
     certo_errado: bool = typer.Option(
         False, "--certo-errado",
         help="Com --pedido e --materia: itens de Certo/Errado do Cebraspe, um "
@@ -953,7 +958,7 @@ def gerar(
     from radar import config as configuracao, gerador
 
     if importar:
-        _importar_resposta_da_ia(Path(importar))
+        _importar_resposta_da_ia(Path(importar), mesmo_com_chute=mesmo_com_chute)
         return
 
     from radar import niveis
@@ -1326,13 +1331,13 @@ def _salvar_pedido_de_niveis(materia: str | None) -> None:
     )
 
 
-def _importar_resposta_da_ia(arquivo: Path) -> None:
+def _importar_resposta_da_ia(arquivo: Path, mesmo_com_chute: bool = False) -> None:
     """O `--importar`: confere a resposta e diz em voz alta o que recusou."""
     if not arquivo.exists():
         console.print(f"[red]Não achei {arquivo}.[/]")
         raise typer.Exit(code=1)
     try:
-        resultado = servico.manual.importar(arquivo)
+        resultado = servico.manual.importar(arquivo, mesmo_com_chute=mesmo_com_chute)
     except ValueError as erro:
         console.print(f"[red]Nada importado:[/] {erro}")
         raise typer.Exit(code=1) from erro
@@ -1361,6 +1366,19 @@ def _importar_resposta_da_ia(arquivo: Path) -> None:
             cor = "red" if indice >= LIMITE else "dim"
             console.print(f"[{cor}]Índice de chute pelo tamanho: {indice}% (nas reais, perto de "
                           f"50%; {LIMITE}% ou mais e o tamanho entrega o gabarito)[/]")
+        if resultado.get("quase_iguais"):
+            # PRF-101 (P-50): de 90% a 95% das palavras de outro item de mesmo
+            # gabarito. Entrou; se for o mesmo item, "Repetitiva" em /geradas.
+            console.print(f"[yellow]{len(resultado['quase_iguais'])} item(ns) parecido(s) "
+                          "com outro de mesmo gabarito[/] (confira; se for o mesmo item, "
+                          "rejeite como Repetitiva em /geradas):")
+            for linha in resultado["quase_iguais"][:20]:
+                console.print(f"  {escape(linha)}")
+        if resultado.get("recusado_pelo_chute"):
+            # PRF-101 (P-12): o lote que o tamanho entrega nao entra.
+            console.print("[red]Lote NÃO gravado:[/] o tamanho entrega o gabarito. Peça de "
+                          "novo (a instrução pede certos e errados do mesmo tamanho) ou, "
+                          "conferido, grave com [bold]--mesmo-com-chute[/].")
     if resultado["repetidas"]:
         console.print(f"[dim]{resultado['repetidas']} repetida(s), ignorada(s).[/]")
     if resultado.get("substituidas"):

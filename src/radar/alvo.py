@@ -302,6 +302,16 @@ def formato_da_prova() -> str | None:
     return str(formato) if formato else None
 
 
+def multipla_escolha_gerada_treina() -> bool:
+    """A multipla escolha escrita pela IA entra no sorteio do treino? Na PRF,
+    nao (PRF-101, auditoria P-26 e P-51: as 1.404 herdadas da PMSC nao tem
+    explicacao e a letra "a" e a certa em 47%). Sem a chave, sim, como era na
+    PP e na PMSC. O YAML le "nao" como texto e "no"/"false" como booleano: os
+    dois valem."""
+    valor = principal().get("multipla_escolha_gerada_treina", True)
+    return str(valor).strip().lower() not in ("nao", "não", "false", "no", "0")
+
+
 def minimos_da_objetiva() -> dict[str, int]:
     """{"I": 15, "II": 10, "III": 10, "total": 50}: a nota liquida minima de
     cada bloco e da objetiva (edital 2021, item 9.12.4). Vazio sem a chave

@@ -133,7 +133,9 @@ def diz_o_tema(faixa) -> bool:
 #: "cairá"), e isso nao e previsao (PRF-83).
 PREVISAO_DA_BANCA = re.compile(
     # A banca da PRF entrou na PRF-74: so "fepese" (a banca da PP) era recusada.
-    r"(?i)\b(fepese|cebraspe|cespe)\s+(sempre|costuma|adora|gosta|prefere|cobra muito)")
+    # PRF-101 (auditoria P-47): e "a banca costuma", sem o nome - 17 pegadinhas
+    # das geradas diziam assim.
+    r"(?i)\b(fepese|cebraspe|cespe|banca)\s+(sempre|costuma|adora|gosta|prefere|cobra muito)")
 PREVISAO = re.compile(
     r"(?i)vai cair|certamente|com certeza|sempre cobra|cai sempre|caira\b|cairá"
     rf"|{PREVISAO_DA_BANCA.pattern[4:]}")
