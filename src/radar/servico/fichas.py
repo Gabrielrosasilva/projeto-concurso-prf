@@ -783,6 +783,79 @@ def importar_traducoes(pedidos: list[dict], respostas: list[dict], modelo: str) 
             "termos_novos": entraram}
 
 
+# --- a dica da frase escondida (PRF-102) -------------------------------------------
+
+def frases_sem_dica(escritas: list[fichas.FichaEscrita], reservados: dict) -> dict:
+    """{id da ficha: [(onde, frase)]} das frases que citam uma questao
+    guardada e ainda nao tem dica. E o que o pedido de dicas leva."""
+    saida = {}
+    for escrita in escritas:
+        com_dica = {d.get("original") for d in escrita.dicas or []}
+        faltam = [(onde, frase) for onde, frase in fichas.frases_do_resumo(escrita)
+                  if fichas.dia_do_codigo_citado(fichas.texto_inteiro(frase), reservados)
+                  and fichas.texto_de_referencia(frase) not in com_dica]
+        if faltam:
+            saida[escrita.id] = faltam
+    return saida
+
+
+def importar_dicas(pedidos: list[dict], respostas: list[dict], modelo: str) -> dict:
+    """Confere cada dica contra o pedido (`fichas.conferir_dica`) e grava a
+    que presta na ficha, no lugar da dica velha da mesma frase. Recusa (e
+    conta): pedido ou frase que nao existe, resposta repetida, ficha que
+    sumiu, frase que mudou desde o pedido e tudo o que o `conferir_dica`
+    recusa."""
+    from radar import traducao
+
+    por_id = {p["id"]: p for p in pedidos}
+    escritas = carregar()
+    por_ficha = {e.id: e for e in escritas}
+    quando = agora().isoformat()
+    proibidas = traducao.palavroes()
+    gravadas, recusas, vistas = 0, [], set()
+    for resposta in respostas:
+        pedido = por_id.get(resposta.get("id"))
+        if pedido is None:
+            recusas.append(f"{resposta.get('id')}: não existe esse pedido no lote")
+            continue
+        if pedido["id"] in vistas:
+            recusas.append(f"{pedido['id']} ({pedido['tema']}): respondido duas vezes")
+            continue
+        vistas.add(pedido["id"])
+        escrita = por_ficha.get(pedido["ficha"])
+        if escrita is None:
+            recusas.append(f"{pedido['id']} ({pedido['tema']}): a ficha não existe mais")
+            continue
+        atuais = {fichas.texto_de_referencia(f) for _, f in fichas.frases_do_resumo(escrita)}
+        artigos_da_ficha = fichas.artigos_citados_na_ficha(escrita)
+        frases = {f["id"]: f for f in pedido["frases"]}
+        for bruta in resposta.get("dicas") or []:
+            bruta = bruta if isinstance(bruta, dict) else {}
+            onde = f"{pedido['id']}/{bruta.get('frase')}"
+            frase = frases.get(bruta.get("frase"))
+            if frase is None:
+                recusas.append(f"{onde}: não existe essa frase no pedido")
+                continue
+            if frase["original"] not in atuais:
+                recusas.append(f"{onde}: a frase mudou desde o pedido")
+                continue
+            try:
+                dica = fichas.conferir_dica(bruta, materia=escrita.materia,
+                                            artigos_da_ficha=artigos_da_ficha,
+                                            lista_de_palavroes=proibidas)
+            except fichas.FichaRecusada as erro:
+                recusas.append(f"{onde} ({pedido['tema']}): {erro}")
+                continue
+            escrita.dicas = [d for d in escrita.dicas or []
+                             if d.get("original") != frase["original"]]
+            escrita.dicas.append({"original": frase["original"], **dica,
+                                  "modelo": modelo, "criado_em": quando})
+            gravadas += 1
+    if gravadas:
+        gravar(escritas)
+    return {"gravadas": gravadas, "repetidas": 0, "recusas": recusas}
+
+
 # --- o botao "Resumo" das faixas (R2) -------------------------------------------------
 
 def enxuto_da_ficha(escrita: fichas.FichaEscrita,
@@ -797,7 +870,8 @@ def enxuto_da_ficha(escrita: fichas.FichaEscrita,
         visivel = {**escrita.traducao, "itens": traducao_dos_artigos.visiveis(
             escrita.traducao, escrita.resumo, artigos_do_tema(escrita))}
     return fichas.resumo_enxuto((escrita.resumo or {}).get("partes"), escrita.materia,
-                                visivel, carregar_glossario() if termos is None else termos)
+                                visivel, carregar_glossario() if termos is None else termos,
+                                escrita.dicas)
 
 
 @dataclass

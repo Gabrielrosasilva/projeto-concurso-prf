@@ -38,7 +38,7 @@ from radar.util import fuso_local, gravar_texto
 
 TIPOS = ("questoes", "macetes", "explicacoes", "classificacao", "fichas", "associados",
          "resumos", "novidades", "traducoes", "redacao_correcao", "redacao_ideias",
-         "redacao_reescrita", "certo_errado", "partes_das_geradas")
+         "redacao_reescrita", "certo_errado", "partes_das_geradas", "dicas")
 
 # Quantos macetes por materia. Tres cabe numa resposta so e obriga a IA a
 # escolher o que mais cai, em vez de listar tudo.
@@ -396,6 +396,26 @@ Responda SOMENTE um JSON, no formato:
 {"traducao": {"comece_por_aqui": [{"texto": "...", "fontes": ["..."]}], "normas": [{"norma": "...", "do_que_trata": "..."}], "itens": [{"artigo": "CP, art. 15", "na_real": {"texto": "...", "fontes": ["CP, art. 15"]}, "exemplo": {"texto": "...", "fontes": ["CP, art. 15"]}, "na_prova": {"texto": "...", "fontes": ["CP, art. 15", "CP, art. 14, II"]}}], "nao_confunda": [{"situacao": "...", "o_que_e": "...", "o_que_acontece": "...", "fontes": ["..."]}], "glossario": [{"termo": "...", "variantes": [], "significado": "...", "fontes": ["..."]}]}}"""
 
 
+# A dica da frase escondida (PRF-102, pedido do Gabriel de 30/11/2026).
+INSTRUCAO_DICA = """Voce recebe UM tema do meu resumo de estudo para Policial Rodoviario Federal (PRF, banca Cebraspe, itens de Certo/Errado). Algumas frases do resumo citam uma questao real que esta GUARDADA para um simulado que mede o meu nivel (o diagnostico ou o fechamento). Essas frases ficam escondidas, porque contam o que a questao dizia e a resposta dela; so que com elas some tambem a licao, e eu preciso estudar agora.
+
+Escreva, para CADA frase da lista "AS FRASES ESCONDIDAS", a DICA: a licao da frase, sem a questao. Um lembrete de estudo do tipo "Fator de seguranca da amarracao: no minimo 2 vezes o peso da carga".
+
+Regras:
+- a dica diz a REGRA que se aprende com a frase: o numero, o prazo, a excecao, quem faz o que, a diferenca entre duas coisas;
+- a dica NUNCA conta a questao: nada de "o item", "a questao", "o enunciado", "gabarito", certo ou errado de um item, codigo de questao ("2019-q84") ou ano e numero de prova. Sera RECUSADA;
+- a dica tambem nao diz o valor ou a palavra ERRADA que a questao usou: "no minimo 2 vezes o peso", e nunca "2 vezes, e nao 1,5"; "menor de 10 anos", e nunca "10, e nao 18". O certo, sozinho;
+- quando a frase so conta itens ou diz a ordem de leitura ("Comece pela Res. 945/2022: foram 4 dos 8 itens das provas da PRF"), a dica e a mesma frase sem os codigos e sem o que os itens diziam;
+- na linha do "Nao confunda" (situacao | o que e | o que acontece), a dica junta as tres colunas numa frase so;
+- a dica nao diz nada que a frase e "O QUE O RESUMO JA DIZ" nao digam: nada de regra nova, numero novo ou artigo novo;
+- `fontes`: o artigo (ou a regra) que sustenta a dica, escrito como no resumo ("Res. CONTRAN 945/2022, art. 4º"); so artigo que o resumo ja cita, nunca codigo de questao. Sem artigo seguro, use a fonte de artigo da propria frase;
+- sem previsao ("vai cair", "certamente", "a banca costuma") e sem palavrao;
+- curta: uma ou duas frases, no maximo 400 caracteres.
+
+Responda SOMENTE um JSON, no formato:
+{"dicas": [{"frase": "f1", "texto": "...", "fontes": ["..."]}]}"""
+
+
 def texto_do_perfil(perfil: dict) -> str:
     """O perfil do config/linguagem.yml como vai para a instrucao."""
     linhas = ["O JEITO (config/linguagem.yml, que eu edito):"]
@@ -428,6 +448,19 @@ def _como_responder(tipo: str, nivel: str | None = None) -> str:
             "data/resposta_ia.json e rode `radar gerar --importar data/resposta_ia.json`. "
             "Item sem pegadinha, item errado sem o como ficaria certo, ou id que nao e "
             "do pedido sera RECUSADO; o enunciado e o gabarito nao mudam."
+        )
+    if tipo == "dicas":
+        return (
+            "Este arquivo foi gerado por `radar fichas --pedido --dicas`. Para cada "
+            "item de `pedidos`, siga a `instrucao` usando o texto de `pedido`: uma "
+            "dica para cada frase da lista `frases` (pelo `id` dela, \"f1\"). "
+            "Responda TODOS num unico arquivo JSON, no formato de "
+            "`formato_da_resposta`: o mesmo `lote`, o `modelo` que escreveu (ex.: "
+            "\"claude-opus-5-5\") e o `id` de cada pedido com a lista `dicas` dele. "
+            "Salve como data/resposta_ia.json e rode `radar fichas --importar "
+            "data/resposta_ia.json`. Dica com codigo de questao, que fala do item, "
+            "da questao ou do gabarito, sem fonte, com artigo que o resumo nao cita, "
+            "com previsao ou palavrao sera RECUSADA."
         )
     if tipo == "traducoes":
         return (
@@ -581,6 +614,10 @@ def _formato(tipo: str) -> dict:
 
 
 def _formato_das_respostas(tipo: str) -> dict:
+    if tipo == "dicas":
+        dica = {"frase": "f1", "texto": "...", "fontes": ["Res. CONTRAN 945/2022, art. 4º"]}
+        return {"lote": "<o lote deste arquivo>",
+                "respostas": [{"id": "d1", "dicas": [dica]}]}
     if tipo == "partes_das_geradas":
         item = {"id": 123, "pegadinha": "...", "como_ficaria_certo": "...", "suspeita": ""}
         return {"lote": "<o lote deste arquivo>",
@@ -2100,6 +2137,48 @@ def pedido_de_traducoes(tema: str | None = None, materia: str | None = None,
     return _novo_lote("traducoes", pedidos)
 
 
+def pedido_de_dicas(hoje=None) -> dict:
+    """Um pedido de DICA por ficha (PRF-102): as frases do resumo que citam uma
+    questao guardada para o diagnostico ou o fechamento (a reserva de `hoje`)
+    e ainda nao tem dica. Junto vai o que o resumo ja diz dos artigos e das
+    regras: a dica so pode usar isso e a propria frase."""
+    from radar import fichas
+    from radar.servico import cronograma as diario
+    from radar.servico import fichas as servico_fichas
+
+    escritas = servico_fichas.carregar()
+    reservados = servico_fichas.codigos_reservados(hoje or diario.hoje_local())
+    faltam = servico_fichas.frases_sem_dica(escritas, reservados)
+
+    def linha(frase: dict) -> str:
+        return (f"{fichas.texto_de_referencia(frase)} "
+                f"[fonte: {'; '.join(frase.get('fontes') or [])}]")
+
+    pedidos = []
+    for escrita in escritas:
+        if escrita.id not in faltam:
+            continue
+        frases = [{"id": f"f{n}", "onde": onde, "original": fichas.texto_de_referencia(frase),
+                   "fontes": list(frase.get("fontes") or [])}
+                  for n, (onde, frase) in enumerate(faltam[escrita.id], start=1)]
+        partes = (escrita.resumo or {}).get("partes") or {}
+        ja_diz = [linha(f) for chave in ("artigos", "dominar", "basico")
+                  for f in partes.get(chave) or []]
+        corpo = [f"TEMA: {escrita.tema}", f"MATERIA: {escrita.materia}", "",
+                 "AS FRASES ESCONDIDAS (uma dica para cada uma, pelo id)"]
+        corpo += [f"  {f['id']} [{f['onde']}] {linha({'texto': f['original'], 'fontes': f['fontes']})}"
+                  for f in frases]
+        corpo += ["", "O QUE O RESUMO JA DIZ (os artigos e as regras do tema)"]
+        corpo += [f"  - {t}" for t in ja_diz] or ["  - nada além das frases acima"]
+        if escrita.memorizar:
+            corpo += ["", "O QUE A FICHA MANDA MEMORIZAR"]
+            corpo += [f"  - {t}" for t in escrita.memorizar]
+        pedidos.append({"id": f"d{len(pedidos) + 1}", "tema": escrita.tema,
+                        "materia": escrita.materia, "ficha": escrita.id, "frases": frases,
+                        "instrucao": INSTRUCAO_DICA, "pedido": "\n".join(corpo)})
+    return _novo_lote("dicas", pedidos)
+
+
 def _importar_fichas(lote: dict, respostas: list[dict], modelo: str) -> dict:
     from radar.servico import fichas as servico_fichas
 
@@ -2786,6 +2865,10 @@ def importar(resposta: Path, pedido: Path | None = None,
         from radar.servico import fichas as servico_fichas
 
         resultado = servico_fichas.importar_traducoes(lote["pedidos"], respostas, modelo)
+    elif lote.get("tipo") == "dicas":
+        from radar.servico import fichas as servico_fichas
+
+        resultado = servico_fichas.importar_dicas(lote["pedidos"], respostas, modelo)
     elif lote.get("tipo") == "classificacao":
         resultado = _importar_classificacao(lote, respostas, modelo)
     elif lote.get("tipo") == "associados":

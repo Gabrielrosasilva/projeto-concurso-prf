@@ -1346,7 +1346,7 @@ def _importar_resposta_da_ia(arquivo: Path, mesmo_com_chute: bool = False) -> No
              "classificacao": "classificação(ões)",
              "associados": "conceito(s) associado(s)",
              "fichas": "ficha(s)", "resumos": "resumo(s)",
-             "traducoes": "tradução(ões)",
+             "traducoes": "tradução(ões)", "dicas": "dica(s)",
              "niveis": "nível(is)",
              "partes_das_geradas": "questão(ões) com a pegadinha",
              "redacao_correcao": "correção(ões) de redação",
@@ -1447,6 +1447,11 @@ def _importar_resposta_da_ia(arquivo: Path, mesmo_com_chute: bool = False) -> No
         console.print("[dim]Dentro de cada ficha, em data/fichas.json (versionado). "
                       "Aparecem no \"Traduz pra mim\" de cada artigo do Resumo; "
                       "confira na ficha, em \"Conferi a tradução\".[/]")
+    elif resultado["tipo"] == "dicas":
+        # PRF-102: a dica mora na ficha e so aparece no lugar da frase escondida.
+        console.print("[dim]Dentro de cada ficha, em data/fichas.json (versionado). "
+                      "Aparecem no Resumo, no lugar da frase que cita questão guardada "
+                      "para o diagnóstico ou o fechamento.[/]")
     elif resultado["tipo"] == "macetes":
         console.print("[dim]Em data/macetes.json (versionado).[/]")
     elif resultado["tipo"] == "explicacoes":
@@ -3592,6 +3597,9 @@ def fichas(
     traducoes: bool = typer.Option(
         False, "--traducoes",
         help="Com --pedido: a TRADUÇÃO dos artigos (só matérias de lei; --tema, --materia)"),
+    dicas: bool = typer.Option(
+        False, "--dicas",
+        help="Com --pedido: a DICA de cada frase do resumo que cita questão guardada"),
 ) -> None:
     """A ficha de estudo de cada tema do cronograma (Etapa 6B, secao 11).
 
@@ -3605,6 +3613,9 @@ def fichas(
     Code e marcado como gerado por IA); --conferir marca a ficha como lida.
     --pedido --traducoes pede a traducao de cada artigo "do meu jeito" (decisao
     161), so nas materias de lei, pelo perfil do config/linguagem.yml.
+    --pedido --dicas pede a dica das frases que citam questao guardada para o
+    diagnostico ou o fechamento (PRF-102): a licao sem a questao, que a tela
+    mostra no lugar da frase escondida.
     """
     def _data(texto: str | None, nome: str) -> date | None:
         if not texto:
@@ -3669,6 +3680,20 @@ def fichas(
             return
         destino = servico.manual.salvar_pedido(lote)
         console.print(f"[green]{len(lote['pedidos'])} pedido(s) de explicação[/] em {destino}")
+        console.print(f"[dim]Lote {lote['lote']}. Responda pelo Claude Code e rode "
+                      f"{escape(fichas_puras.RADAR_NO_WINDOWS)} fichas --importar "
+                      f"data/resposta_ia.json[/]", soft_wrap=True)
+        return
+    if pedido and dicas:
+        lote = servico.manual.pedido_de_dicas()
+        if not lote["pedidos"]:
+            console.print("[yellow]Nada a pedir:[/] toda frase que cita questão guardada "
+                          "já tem dica.")
+            return
+        destino = servico.manual.salvar_pedido(lote)
+        total = sum(len(p["frases"]) for p in lote["pedidos"])
+        console.print(f"[green]{total} frase(s) em {len(lote['pedidos'])} ficha(s)[/] "
+                      f"pedem dica, em {destino}")
         console.print(f"[dim]Lote {lote['lote']}. Responda pelo Claude Code e rode "
                       f"{escape(fichas_puras.RADAR_NO_WINDOWS)} fichas --importar "
                       f"data/resposta_ia.json[/]", soft_wrap=True)

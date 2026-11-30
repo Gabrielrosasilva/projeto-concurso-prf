@@ -224,6 +224,11 @@ class FichaEscrita:
     #: procedencia e data proprias; o `artigos_do_resumo` e o que o resumo
     #: citava na importacao (para achar a traducao orfa, `traducao.orfas`).
     traducao: dict | None = None
+    #: As DICAS (PRF-102): a licao da frase que cita uma questao guardada para
+    #: uma rodada que mede, sem a questao. [{"original", "texto", "fontes",
+    #: "modelo", "criado_em"}]; o `original` e o texto da frase (o
+    #: `texto_de_referencia`), e e por ele que a tela acha a dica.
+    dicas: list | None = None
 
     @property
     def id(self) -> str:
@@ -235,9 +240,9 @@ class FichaEscrita:
 
     def para_dict(self) -> dict:
         dados = asdict(self)
-        # Sem resumo (ou sem traducao), a chave nao vai: as fichas sem ela
-        # ficam no arquivo exatamente como eram.
-        for chave in ("resumo", "traducao"):
+        # Sem resumo (ou sem traducao, ou sem dica), a chave nao vai: as fichas
+        # sem ela ficam no arquivo exatamente como eram.
+        for chave in ("resumo", "traducao", "dicas"):
             if dados.get(chave) is None:
                 dados.pop(chave, None)
         return dados
@@ -474,11 +479,115 @@ def cita_reservada(parte, reservados: dict):
     for nome in ("trechos", "situacao", "o_que_e", "o_que_acontece"):
         pedacos += [t.texto for t in (getattr(parte, nome, None) or [])]
     pedacos.append(getattr(parte, "texto", "") or "")
-    texto = " ".join(str(p) for p in pedacos)
-    for codigo, dia in reservados.items():
-        if re.search(rf"(?<![\w-]){re.escape(codigo)}(?!\w)", texto):
+    return dia_do_codigo_citado(" ".join(str(p) for p in pedacos), reservados)
+
+
+def dia_do_codigo_citado(texto: str, reservados: dict):
+    """O dia da primeira questao guardada que o texto cita; None se nenhuma."""
+    for codigo, dia in (reservados or {}).items():
+        if re.search(rf"(?<![\w-]){re.escape(codigo)}(?!\w)", texto or ""):
             return dia
     return None
+
+
+# --- a dica da frase escondida (PRF-102) ------------------------------------------
+#
+# A frase que cita uma questao guardada para o diagnostico ou o fechamento
+# some inteira (PRF-91), e com ela a licao. A DICA e a licao sem a questao: a
+# regra da lei, o numero, a excecao, como lembrete - nunca o que o item
+# dizia, o numero que ele trocou ou o gabarito. Assim eu estudo tudo agora, e
+# na rodada so acerto se souber a regra (pedido do Gabriel, 30/11/2026).
+
+#: As colunas da linha do "Nao confunda", na ordem da tela.
+COLUNAS_DA_LINHA = ("situacao", "o_que_e", "o_que_acontece")
+
+#: A dica e um lembrete: uma ou duas frases.
+TEXTO_MAXIMO_DA_DICA = 400
+
+#: O que denuncia a questao na dica: o item, a questao, o enunciado ou o
+#: gabarito. "Foram 4 dos 8 itens" pode (e contagem); "o item trocou", nao.
+#: "O item 7 da Parte Geral" tambem pode: o MBFT e numerado por item.
+DICA_CONTA_A_QUESTAO = re.compile(
+    r"\b(?:o|um|outro|esse|este|do|no|num|ao|pelo|cada|unico|primeiro|segundo|terceiro)"
+    r"\s+item\b(?!\s*\d)|\bquest(?:ao|oes)\b|\benunciado\b|\bgabarito\b"
+    r"|\bitens?\b(?!\s*\d)[^.;]{0,40}\btroc")
+
+
+def texto_de_referencia(parte: dict) -> str:
+    """O texto que liga a dica a frase: o da frase, ou as tres colunas da
+    linha do "Nao confunda". Mudou a frase, a dica velha nao serve mais."""
+    if "texto" in parte:
+        return _texto(parte.get("texto"))
+    return " | ".join(_texto(parte.get(coluna)) for coluna in COLUNAS_DA_LINHA)
+
+
+def frases_do_resumo(escrita: "FichaEscrita") -> list[tuple[str, dict]]:
+    """[(onde, frase)] de tudo o que o resumo da ficha mostra com fonte: as
+    partes do resumo, o "Comece por aqui", a traducao de cada artigo e o "Nao
+    confunda". `onde` e o nome que vai no pedido da dica."""
+    saida = []
+    for parte, nome in PARTES_DO_RESUMO:
+        saida += [(nome, f) for f in ((escrita.resumo or {}).get("partes") or {}).get(parte) or []]
+    traducao = escrita.traducao or {}
+    saida += [("Comece por aqui", f) for f in traducao.get("comece_por_aqui") or []]
+    for item in traducao.get("itens") or []:
+        for chave, nome in LINHAS_DA_TRADUCAO:
+            if isinstance(item.get(chave), dict):
+                saida.append((f"Traduz pra mim ({item.get('artigo')}), {nome}", item[chave]))
+    saida += [("Não confunda", linha) for linha in traducao.get("nao_confunda") or []]
+    return [(onde, f) for onde, f in saida if isinstance(f, dict)]
+
+
+def texto_inteiro(parte: dict) -> str:
+    """O texto da frase com as fontes: e onde se procura a questao citada."""
+    pedacos = [parte.get("texto")] + [parte.get(c) for c in COLUNAS_DA_LINHA]
+    return " ".join(str(p) for p in pedacos + list(parte.get("fontes") or []) if p)
+
+
+def conferir_dica(bruta, *, materia: str | None, artigos_da_ficha: list,
+                  lista_de_palavroes=()) -> dict:
+    """A dica que entra: {"texto", "fontes"}. Recusa (FichaRecusada) a que
+    conta a questao - codigo de questao, "o item", "a questao", "gabarito" -,
+    a que preve a banca, a sem fonte e, na materia de lei, a que cita artigo
+    que a ficha nao cita (a dica nao traz regra nova, regra 2 do CLAUDE.md)."""
+    from radar import traducao
+
+    if not isinstance(bruta, dict):
+        raise FichaRecusada("a dica tem de ser um objeto com texto e fontes")
+    texto = _texto(bruta.get("texto"))
+    fontes = _lista(bruta.get("fontes"))
+    if len(texto) < TEXTO_MINIMO_DA_FRASE:
+        raise FichaRecusada("dica sem texto")
+    if len(texto) > TEXTO_MAXIMO_DA_DICA:
+        raise FichaRecusada(f"dica com {len(texto)} caracteres: é um lembrete, no máximo "
+                            f"{TEXTO_MAXIMO_DA_DICA}")
+    if not fontes:
+        raise FichaRecusada("dica sem fonte")
+    juntas = " ".join([texto] + fontes)
+    if CODIGO_DA_QUESTAO.search(juntas):
+        raise FichaRecusada("a dica cita o código da questão")
+    achado = DICA_CONTA_A_QUESTAO.search(normalizar(texto))
+    if achado:
+        raise FichaRecusada(f"a dica conta a questão ({achado.group(0)!r})")
+    achado = PREVISAO.search(texto)
+    if achado:
+        raise FichaRecusada(f"a dica fala como previsão ({achado.group(0)!r})")
+    palavrao = traducao.palavrao_em(texto, lista_de_palavroes)
+    if palavrao:
+        raise FichaRecusada(f"a dica tem palavrão ({palavrao!r})")
+    if leis.exige_artigo(materia):
+        for fonte in fontes:
+            for citado in artigos.citados(fonte):
+                if not any(citado.lei == f.lei and citado.inicio <= f.fim
+                           and f.inicio <= citado.fim for f in artigos_da_ficha):
+                    raise FichaRecusada(f"a fonte {fonte!r} cita artigo que a ficha não cita")
+    return {"texto": texto, "fontes": fontes}
+
+
+def artigos_citados_na_ficha(escrita: "FichaEscrita") -> list:
+    """As faixas de artigo que as fontes do resumo e da traducao citam."""
+    return [faixa for _, frase in frases_do_resumo(escrita)
+            for fonte in frase.get("fontes") or [] for faixa in artigos.citados(fonte)]
 # O "§" nao tem fronteira de palavra antes dele: fica fora do \b.
 CITA_DISPOSITIVO = re.compile(r"(?i)(\barts?\.|\bart\b|\bregras?\s+\d|\bs[úu]mula|§)")
 
@@ -603,6 +712,9 @@ class FraseNaTela:
     texto: str
     fontes: list
     trechos: list            # [glossario.Trecho], o texto cortado aqui
+    #: A dica desta frase (PRF-102), outra FraseNaTela: a tela a mostra no
+    #: lugar da frase enquanto a questao citada estiver guardada.
+    dica: "FraseNaTela | None" = None
 
 
 @dataclass
@@ -632,6 +744,7 @@ class LinhaNaoConfunda:
     o_que_e: list
     o_que_acontece: list
     fontes: list
+    dica: FraseNaTela | None = None      # PRF-102, como na FraseNaTela
 
 
 @dataclass
@@ -684,19 +797,27 @@ class ResumoEnxuto:
         return [b.rotulo for b in self.blocos if b.traducao and not b.frases]
 
 
-def _na_tela(frase: dict, termos, vistos: set) -> FraseNaTela:
+def _na_tela(frase: dict, termos, vistos: set, dicas: dict | None = None) -> FraseNaTela:
     """A frase com o texto cortado nos termos do glossario: so o texto, nunca
     a fonte, e sem cortar o "2019-q51 (gabarito C)" que o `sem_gabarito`
-    esconde."""
+    esconde. Com a dica dela, se houver (`dicas`: {texto da frase: dica})."""
+    dica = (dicas or {}).get(texto_de_referencia(frase))
     return FraseNaTela(texto=frase["texto"], fontes=list(frase["fontes"]),
                        trechos=glossario.trechos(frase["texto"], termos, vistos,
+                                                 GABARITO_CITADO),
+                       dica=_dica_na_tela(dica, termos) if dica else None)
+
+
+def _dica_na_tela(dica: dict, termos) -> FraseNaTela:
+    return FraseNaTela(texto=dica["texto"], fontes=list(dica["fontes"]),
+                       trechos=glossario.trechos(dica["texto"], termos, set(),
                                                  GABARITO_CITADO))
 
 
-def _secao(frases, termos) -> list[FraseNaTela]:
+def _secao(frases, termos, dicas: dict | None = None) -> list[FraseNaTela]:
     """Uma parte do resumo e um bloco so: o termo marcado uma vez nela."""
     vistos: set = set()
-    return [_na_tela(f, termos, vistos) for f in frases]
+    return [_na_tela(f, termos, vistos, dicas) for f in frases]
 
 
 def artigo_da_frase(frase: dict) -> "artigos.Artigo | None":
@@ -717,7 +838,7 @@ def _peso_da_pegadinha(frase: dict) -> int:
 
 
 def resumo_enxuto(partes: dict | None, materia: str | None, traducao: dict | None = None,
-                  termos: list | None = None) -> ResumoEnxuto:
+                  termos: list | None = None, dicas: list | None = None) -> ResumoEnxuto:
     """As partes gravadas do resumo, arrumadas para a tela (decisao 161).
 
     Na materia de lei (o config/leis.yml), a frase de "artigos" ou de
@@ -729,10 +850,13 @@ def resumo_enxuto(partes: dict | None, materia: str | None, traducao: dict | Non
     tira os orfaos, `traducao.visiveis`): cada item vai para o bloco do seu
     artigo, e o artigo traduzido sem frase ganha o bloco so com o numero e a
     traducao. `termos` e o glossario: a 1a vez de cada termo em cada bloco
-    (um artigo, ou uma parte) e marcada.
+    (um artigo, ou uma parte) e marcada. `dicas` e a lista da ficha
+    (PRF-102): cada frase leva a sua, e a tela decide quando mostrar.
     """
     partes = partes or {}
     traducao = traducao or {}
+    por_texto = {d["original"]: d for d in dicas or []
+                 if isinstance(d, dict) and d.get("original") and d.get("texto")}
     de_lei = leis.exige_artigo(materia)
     # O glossario e da traducao, e a traducao e so das materias de lei:
     # Portugues e Raciocinio ficam so com o resumo enxuto (pedido de 12/10).
@@ -773,33 +897,37 @@ def resumo_enxuto(partes: dict | None, materia: str | None, traducao: dict | Non
     blocos = []
     for artigo in sorted(do_artigo, key=lambda a: (ordem_das_leis.index(a.lei), a.ordem)):
         vistos: set = set()
-        frases = [_na_tela(f, termos, vistos) for f in do_artigo[artigo]]
+        frases = [_na_tela(f, termos, vistos, por_texto) for f in do_artigo[artigo]]
         item = traduzidos.get(artigo)
-        linhas = ([(nome, _na_tela(item[chave], termos, vistos))
+        linhas = ([(nome, _na_tela(item[chave], termos, vistos, por_texto))
                    for chave, nome in LINHAS_DA_TRADUCAO if item.get(chave)]
                   if item else [])
         blocos.append(BlocoDoArtigo(artigo, frases, linhas))
 
     vistos_nc: set = set()
-    nao_confunda = [LinhaNaoConfunda(
-        *(glossario.trechos(linha.get(coluna) or "", termos, vistos_nc, GABARITO_CITADO)
-          for coluna in ("situacao", "o_que_e", "o_que_acontece")),
-        fontes=list(linha.get("fontes") or []))
-        for linha in (traducao.get("nao_confunda") or [] if de_lei else [])]
+    nao_confunda = []
+    for linha in (traducao.get("nao_confunda") or [] if de_lei else []):
+        dica = por_texto.get(texto_de_referencia(linha))
+        nao_confunda.append(LinhaNaoConfunda(
+            *(glossario.trechos(linha.get(coluna) or "", termos, vistos_nc, GABARITO_CITADO)
+              for coluna in COLUNAS_DA_LINHA),
+            fontes=list(linha.get("fontes") or []),
+            dica=_dica_na_tela(dica, termos) if dica else None))
 
     pegadinhas = sorted(partes.get("pegadinhas") or [], key=_peso_da_pegadinha)
     return ResumoEnxuto(
         de_lei=de_lei, blocos=blocos,
-        regras_chave=_secao(regras_chave, termos),
-        basico=_secao(partes.get("basico") or [], termos),
-        derruba=_secao(pegadinhas[:PEGADINHAS_EM_DESTAQUE], termos),
-        dominar=_secao(sobra, termos),
-        como_cobra=_secao(partes.get("como_cobra") or [], termos),
-        outras_pegadinhas=_secao(pegadinhas[PEGADINHAS_EM_DESTAQUE:], termos),
+        regras_chave=_secao(regras_chave, termos, por_texto),
+        basico=_secao(partes.get("basico") or [], termos, por_texto),
+        derruba=_secao(pegadinhas[:PEGADINHAS_EM_DESTAQUE], termos, por_texto),
+        dominar=_secao(sobra, termos, por_texto),
+        como_cobra=_secao(partes.get("como_cobra") or [], termos, por_texto),
+        outras_pegadinhas=_secao(pegadinhas[PEGADINHAS_EM_DESTAQUE:], termos, por_texto),
         nao_confunda=nao_confunda,
         traducao_procedencia=traducao.get("modelo") or "",
         traducao_conferida=traducao.get("conferido_em"),
-        comece=_secao(traducao.get("comece_por_aqui") or [] if de_lei else [], termos),
+        comece=_secao(traducao.get("comece_por_aqui") or [] if de_lei else [], termos,
+                      por_texto),
         titulos_das_normas={n["norma"]: n["do_que_trata"]
                             for n in (traducao.get("normas") or [] if de_lei else [])},
     )

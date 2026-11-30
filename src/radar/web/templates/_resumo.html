@@ -37,10 +37,19 @@
   <span class="ds-suave">🔒 Frase escondida: cita uma questão guardada para o simulado de {{ dia.strftime('%d/%m') }}. Ela aparece depois dele.</span>
 {%- endmacro %}
 
+{# A dica (PRF-102): no lugar da frase escondida, a licao dela sem a
+   questao - a regra, o numero, a excecao. A frase inteira volta depois do
+   simulado. A dica e escrita pela IA e conferida na importacao. #}
+{% macro dica(d, dia, respondidos) -%}
+  {{- trechos(d.trechos, respondidos) -}}
+  <span class="ds-resumo__fonte">Fonte: {{ d.fontes | join('; ') }} · 🔒 dica sem a questão guardada para o simulado de {{ dia.strftime('%d/%m') }}; a frase inteira aparece depois dele.</span>
+{%- endmacro %}
+
 {# Uma frase: o texto e a fonte embaixo (a fonte nunca ganha termo). #}
 {% macro frase(fr, respondidos, reservados={}) -%}
   {%- set dia = cita_reservada(fr, reservados) -%}
-  {%- if dia -%}{{ escondida(dia) }}{%- else -%}
+  {%- if dia and fr.dica -%}{{ dica(fr.dica, dia, respondidos) }}
+  {%- elif dia -%}{{ escondida(dia) }}{%- else -%}
   {{- trechos(fr.trechos, respondidos) -}}
   <span class="ds-resumo__fonte">Fonte: {{ fr.fontes | join('; ') | sem_gabarito(respondidos) }}</span>
   {%- endif -%}
@@ -99,7 +108,8 @@
               {% for l in e.nao_confunda %}
                 {% set dia = cita_reservada(l, reservados) %}
                 <tr>
-                  {% if dia %}<td colspan="3">{{ escondida(dia) }}</td>{% else %}
+                  {% if dia and l.dica %}<td colspan="3">{{ dica(l.dica, dia, respondidos) }}</td>
+                  {% elif dia %}<td colspan="3">{{ escondida(dia) }}</td>{% else %}
                   <td>{{ trechos(l.situacao, respondidos) }}</td>
                   <td>{{ trechos(l.o_que_e, respondidos) }}</td>
                   <td>{{ trechos(l.o_que_acontece, respondidos) }}<span class="ds-resumo__fonte">Fonte: {{ l.fontes | join('; ') | sem_gabarito(respondidos) }}</span></td>

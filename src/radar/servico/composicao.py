@@ -28,16 +28,20 @@ A regra, na ordem:
 
 A composicao e deterministica: os mesmos dados dao os mesmos numeros e as
 mesmas questoes (a semente e a faixa), e a rodada guarda a composicao usada em
-`Simulado.filtros["composicao"]`.
+`Simulado.filtros["composicao"]`. Antes da rodada, a faixa sorteia uma vez e
+guarda a lista (PRF-102, `data/sorteio_das_que_medem.json`): a reserva e a
+rodada usam essa lista, e ela nao muda com o treino.
 """
+import json
 import random
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
+from pathlib import Path
 
 from sqlalchemy import select
 
-from radar import cache
+from radar import cache, config
 from radar import conteudos as arvore
 from radar import incidencia
 from radar import prioridade as regra_da_prioridade
@@ -50,6 +54,7 @@ from radar.servico import conteudos as servico_conteudos
 from radar.servico import evidencia
 from radar.servico import incidencia as servico_incidencia
 from radar.servico.classificacoes import chave_de
+from radar.util import gravar_texto, ler_json
 
 #: Os dois grupos de assunto dentro de uma materia.
 COM_AMOSTRA, SEM_AMOSTRA = "com_amostra", "sem_amostra"
@@ -350,16 +355,64 @@ class Reserva:
         return sorted({self.dia_de[c] for c in chaves if c in self.dia_de})
 
 
+# --- o sorteio guardado (PRF-102) --------------------------------------------------
+#
+# A faixa que mede e ainda nao tem rodada (o diagnostico, o fechamento)
+# reservava "o que escolheria hoje". So que a escolha embaralha as questoes
+# nunca respondidas, e essa lista muda a cada treino: a reserva mudava de um
+# dia para o outro, e a frase do resumo que eu lia livre num dia podia citar a
+# questao que o fechamento passava a escolher no outro. Agora cada faixa
+# sorteia UMA vez e guarda a lista; a reserva e a rodada usam a lista guardada.
+
+def caminho_do_sorteio() -> Path:
+    return config.diretorio_dados() / "sorteio_das_que_medem.json"
+
+
+def sorteios_guardados() -> list[dict]:
+    """[{"faixa": identidade, "sorteado_em", "chaves"}]. Arquivo estragado
+    vira lista vazia (`util.ler_json` guarda a copia): a faixa sorteia de novo."""
+    dados = ler_json(caminho_do_sorteio(), {})
+    return [s for s in dados.get("sorteios") or []
+            if isinstance(s, dict) and isinstance(s.get("faixa"), dict)]
+
+
+def sorteio_da_faixa(data: date, bloco: str, indice: int, faixa) -> list[str] | None:
+    """As chaves guardadas desta faixa; None se ela ainda nao sorteou."""
+    procurada = identidade_da_faixa(data, bloco, indice, faixa)
+    for sorteio in sorteios_guardados():
+        if sorteio["faixa"] == procurada:
+            return list(sorteio.get("chaves") or [])
+    return None
+
+
+def _guardadas_das_outras(data: date, bloco: str, indice: int, faixa) -> set[str]:
+    """As chaves guardadas para as OUTRAS faixas que medem de `data` em
+    diante. A de faixa que ja tem rodada ja sai do estoque pela P07
+    (`usadas_pelas_que_medem`); a de faixa que passou sem rodada fica livre."""
+    propria = identidade_da_faixa(data, bloco, indice, faixa)
+    return {chave for sorteio in sorteios_guardados()
+            if sorteio["faixa"] != propria
+            and str(sorteio["faixa"].get("data") or "") >= data.isoformat()
+            for chave in sorteio.get("chaves") or []}
+
+
+def _guardar_sorteios(novos: list[dict]) -> None:
+    """Acrescenta os sorteios novos ao arquivo, sem mexer nos que ja estao la."""
+    sorteios = sorteios_guardados() + novos
+    gravar_texto(caminho_do_sorteio(),
+                 json.dumps({"sorteios": sorteios}, ensure_ascii=False, indent=2) + "\n")
+
+
 def reserva_das_que_medem(data: date, plano=None) -> Reserva:
     """O que o treino com questao real da FEPESE nao pode usar a partir de `data`.
 
     Duas coisas: a questao ainda nao respondida de uma rodada que mede ja
-    criada no ciclo, e a que a faixa que mede de `data` em diante, ainda sem
-    rodada, escolheria hoje. A segunda e a do fechamento de 07/11. A
-    composicao escolhe as nunca respondidas primeiro, pela semente da faixa:
-    como o treino nunca toca nas que ela escolheria, ela continua achando
-    questao nunca vista quando a rodada for criada - e a prova nova que entrar
-    no acervo continua podendo entrar nela.
+    criada no ciclo, e o sorteio guardado da faixa que mede de `data` em
+    diante, ainda sem rodada (o diagnostico e o fechamento). A faixa que nao
+    sorteou sorteia agora e guarda (PRF-102): as nunca respondidas primeiro,
+    pela semente da faixa, sem as do sorteio de outra faixa que mede - o
+    fechamento nao repete o diagnostico (P07). Como o treino nunca toca nas
+    guardadas, elas continuam nunca vistas quando a rodada for criada.
     """
     from radar import cronograma as plano_de_estudo
     from radar.servico import cronograma as servico_cronograma
@@ -392,24 +445,49 @@ def reserva_das_que_medem(data: date, plano=None) -> Reserva:
 
     dias_que_medem = [dia.data for dia in plano.dias if dia.data >= data
                       and any(mede(f) for f in dia.faixas())]
-    contexto = None
+    por_criar = []          # (dia, bloco, indice, faixa) das que medem sem rodada
     for dia in dias_que_medem:
         tela = servico_cronograma.tela_do_dia(dia)
         for bloco in tela.blocos or []:
             for indice, faixa in enumerate(bloco.faixas):
-                if not mede(faixa) or rodada_da_faixa(dia, bloco.chave, indice, faixa):
-                    continue
-                contexto = contexto or Contexto.ler()
-                composicao = compor(materias_da_faixa(faixa), faixa.questoes,
-                                    contexto=contexto)
-                escolhidas = escolher(composicao, contexto.estoque,
-                                      _semente(dia, bloco.chave, indice),
-                                      contexto.respondidas)
-                for c in escolhidas:
-                    reserva.chaves.add(c.chave)
-                    reserva.dia_de.setdefault(c.chave, dia)
-                if escolhidas and dia not in reserva.dias:
-                    reserva.dias.append(dia)
+                if mede(faixa) and not rodada_da_faixa(dia, bloco.chave, indice, faixa):
+                    por_criar.append((dia, bloco.chave, indice, faixa))
+
+    # A identidade vira texto so para servir de chave de dicionario.
+    def _id(dia, bloco, indice, faixa) -> str:
+        return json.dumps(identidade_da_faixa(dia, bloco, indice, faixa), sort_keys=True)
+
+    guardados = {json.dumps(s["faixa"], sort_keys=True): list(s.get("chaves") or [])
+                 for s in sorteios_guardados()}
+    ocupadas = {chave for faixa_ in por_criar for chave in guardados.get(_id(*faixa_), [])}
+    contexto, novos = None, []
+    for dia, bloco, indice, faixa in por_criar:
+        chaves = guardados.get(_id(dia, bloco, indice, faixa))
+        if chaves is None:
+            contexto = contexto or Contexto.ler()
+            # O estoque sem as guardadas para outra faixa que mede: a composicao
+            # tambem tem de ver o estoque menor, para dividir o que falta.
+            sem_as_outras = replace(contexto,
+                                    estoque=sem_as_usadas(contexto.estoque, ocupadas))
+            composicao = compor(materias_da_faixa(faixa), faixa.questoes,
+                                contexto=sem_as_outras)
+            chaves = [c.chave for c in escolher(composicao, sem_as_outras.estoque,
+                                                _semente(dia, bloco, indice),
+                                                contexto.respondidas)]
+            # Sorteio vazio (materia sem questao) nao se guarda: a questao que
+            # entrar no acervo depois ainda pode ser sorteada.
+            if chaves:
+                novos.append({"faixa": identidade_da_faixa(dia, bloco, indice, faixa),
+                              "sorteado_em": servico_cronograma.hoje_local().isoformat(),
+                              "chaves": chaves})
+                ocupadas |= set(chaves)
+        for chave in chaves:
+            reserva.chaves.add(chave)
+            reserva.dia_de.setdefault(chave, dia)
+        if chaves and dia not in reserva.dias:
+            reserva.dias.append(dia)
+    if novos:
+        _guardar_sorteios(novos)
     reserva.dias.sort()
     return reserva
 
@@ -564,7 +642,8 @@ def _respondidas() -> set[str]:
 
 
 def escolher(composicao: Composicao, estoque: dict[str, list[Candidata]],
-             semente: str, respondidas: set[str] | None = None) -> list[Candidata]:
+             semente: str, respondidas: set[str] | None = None,
+             guardadas: list[str] | None = None) -> list[Candidata]:
     """As questoes da rodada, na ordem do edital e assunto por assunto.
 
     Em cada assunto: do alvo antes do complementar, e a que eu nunca respondi
@@ -572,9 +651,14 @@ def escolher(composicao: Composicao, estoque: dict[str, list[Candidata]],
     para a mesma faixa dar sempre as mesmas questoes. Um enunciado so uma vez
     na rodada - a regra do simulado do alvo.
 
+    `guardadas` sao as chaves do sorteio guardado da faixa (PRF-102): elas vem
+    na frente, em cada assunto. Sao as que o resumo e a ficha esconderam desde
+    o sorteio; a rodada tem de usar justamente essas.
+
     Preenche o `subassuntos` de cada assunto com o que foi escolhido.
     """
     respondidas = respondidas if respondidas is not None else set()
+    guardadas_ = set(guardadas or ())
     sorteio = random.Random(semente)
     escolhidas: list[Candidata] = []
     usadas_chave: set[str] = set()
@@ -591,6 +675,11 @@ def escolher(composicao: Composicao, estoque: dict[str, list[Candidata]],
                 sorteio.shuffle(velhas)
                 grupos.append((novas, velhas))
             ordem = grupos[0][0] + grupos[1][0] + grupos[0][1] + grupos[1][1]
+            # O embaralhamento acima roda igual com ou sem o sorteio guardado:
+            # a ordem das outras nao muda, so as guardadas passam para a frente.
+            if guardadas_:
+                ordem = ([c for c in ordem if c.chave in guardadas_]
+                         + [c for c in ordem if c.chave not in guardadas_])
 
             do_assunto: list[Candidata] = []
             for c in ordem:
@@ -816,7 +905,7 @@ def planejar(data: date, bloco: str, indice: int, faixa,
     contexto = contexto or Contexto.ler()
     composicao = compor(materias_da_faixa(faixa), faixa.questoes, contexto=contexto)
     escolher(composicao, contexto.estoque, _semente(data, bloco, indice),
-             contexto.respondidas)
+             contexto.respondidas, sorteio_da_faixa(data, bloco, indice, faixa))
     return FaixaQueMede(composicao)
 
 
@@ -851,9 +940,14 @@ def criar_rodada(data: date, bloco: str, indice: int, faixa) -> Simulado | None:
         return existente
 
     contexto = Contexto.ler()
+    # PRF-102: sem as guardadas para OUTRA faixa que mede (se o sorteio desta
+    # nao bastar, ela nao completa com questao do fechamento), e o sorteio
+    # desta na frente - as questoes que ficaram escondidas no resumo.
+    contexto = replace(contexto, estoque=sem_as_usadas(
+        contexto.estoque, _guardadas_das_outras(data, bloco, indice, faixa)))
     composicao = compor(materias_da_faixa(faixa), faixa.questoes, contexto=contexto)
     escolhidas = escolher(composicao, contexto.estoque, _semente(data, bloco, indice),
-                          contexto.respondidas)
+                          contexto.respondidas, sorteio_da_faixa(data, bloco, indice, faixa))
     if not escolhidas:
         return None
 

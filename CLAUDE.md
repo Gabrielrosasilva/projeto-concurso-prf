@@ -68,7 +68,8 @@ So abra o arquivo que a tarefa pede.
     tela nenhuma refaz conta, template nenhum soma. A nota liquida
     (`NotaLiquida`) e o chute fora do acerto acumulado (`conta_no_acerto`).
   - `evidencia.py`: alvo, complementar e fora (uma regra, nunca somados).
-  - `composicao.py`: o que vai numa rodada que mede (so questao real).
+  - `composicao.py`: o que vai numa rodada que mede (so questao real); a
+    faixa sorteia uma vez e guarda em `data/sorteio_das_que_medem.json`.
   - `simulado.py`, `simulado_da_semana.py`, `simulado_avulso.py` (a tela Simulado), `estudo.py` (a fila de revisao,
     uma so), `erros.py` (o motivo do erro), `cronograma.py` (a tela Hoje),
     `fichas.py`, `certo_errado.py` (a regra do chute, o Certo x Errado),
@@ -86,7 +87,8 @@ So abra o arquivo que a tarefa pede.
   subassunto); tudo que aponta para conteudo usa o caminho do no. Nasce do
   edital pelo `edital_cebraspe.py` (`radar conteudos --semear --edital`).
 - `fichas.py`, `artigos.py`, `traducao.py`, `glossario.py`: a ficha, o resumo
-  e o "Traduz pra mim" de cada tema (`data/fichas.json`).
+  e o "Traduz pra mim" de cada tema (`data/fichas.json`), e a dica que fica
+  no lugar da frase que cita questao guardada (`radar fichas --pedido --dicas`).
 - Leitores de prova: `questoes_cebraspe.py`, `questoes_certo_errado.py` (o
   caderno de Certo/Errado do Cebraspe, direto do PDF: `ler_caderno`),
   `gabarito.py`, `destaques.py` (sublinhado e negrito do caderno),
