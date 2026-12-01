@@ -771,3 +771,28 @@ def test_a_legenda_solta_do_grafico_fecha_o_item_e_abre_o_texto_seguinte():
     com_item = ["41 X e Y são variáveis aleatórias independentes.", "42 𝐸ቂ 𝑋൅𝑌", "ଵ",
                 "Considerando que o conjunto de dados apresentado represente uma amostra"]
     assert ce._sem_legenda_solta_do_grafico(com_item) == com_item
+
+
+def test_a_justificativa_da_banca_nao_entra_no_item_nem_no_comando():
+    # O caderno "com justificativa" da DPDF e da PCDF (PRF-113, auditoria P-03):
+    # a justificativa na linha de baixo, grudada no fim do item, com a palavra
+    # sozinha no fim da linha, e o cabecalho "Matriz_CE" antes do grupo seguinte.
+    caderno = ("A respeito da administração pública, julgue os itens seguintes.\n"
+               "1 A descentralização cria órgãos sem personalidade.\n"
+               "JUSTIFICATIVA - ERRADO. Isso é desconcentração, e não\n"
+               "descentralização.\n"
+               "2 O poder disciplinar pune o servidor.JUSTIFICATIVA - CERTO. É\n"
+               "o poder que apura a infração funcional. A\n"
+               "doutrina concorda.\n"
+               "›› Matriz_CE CEBRASPE – PCDF-ESC – Aplicação: 2021\n"
+               "‹Ci›Cargo: Nome‹Cf› Página: 3\n"
+               "Em relação aos crimes contra a pessoa, julgue os próximos itens.\n"
+               "3 A calúnia imputa fato definido como crime.JUSTIFICATIVA\n"
+               "- CERTO. É o art. 138 do Código Penal.\n")
+    itens = {i.numero: i for i in ce.itens_do_caderno(caderno, PALAVRAS)}
+    assert itens[1].afirmacao == "A descentralização cria órgãos sem personalidade."
+    assert itens[2].afirmacao == "O poder disciplinar pune o servidor."
+    assert itens[3].afirmacao == "A calúnia imputa fato definido como crime."
+    assert itens[3].comando == "Em relação aos crimes contra a pessoa, julgue os próximos itens."
+    assert not any("JUSTIFICATIVA" in (i.comando or "") + (i.texto_base or "")
+                   for i in itens.values())

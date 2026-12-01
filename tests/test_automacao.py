@@ -32,6 +32,9 @@ def _rodar(*argumentos):
 
 # O namespace do Agendador. Toda etiqueta do XML vem prefixada com ele.
 NS = {"t": "http://schemas.microsoft.com/windows/2004/02/mit/task"}
+#: A hora em que o servidor "subiu", fixa (regra 6: teste sem a data de hoje).
+#: Nenhum teste a confere: so vai para o arquivo de PID.
+SUBIU_EM = datetime(2026, 11, 30, 8, 0)
 
 
 @pytest.fixture
@@ -225,7 +228,7 @@ def test_no_ar_e_none_quando_nao_ha_arquivo(pasta_de_dados):
 
 def test_no_ar_limpa_o_arquivo_de_processo_morto(pasta_de_dados, monkeypatch):
     """O arquivo sobra quando o PC desliga na tomada. Isso nao e erro meu."""
-    automacao.gravar_arquivo_do_pid(automacao.Servidor(999, 8000, datetime.now()))
+    automacao.gravar_arquivo_do_pid(automacao.Servidor(999, 8000, SUBIU_EM))
     monkeypatch.setattr(automacao, "processo_vivo", lambda pid: False)
 
     assert automacao.no_ar() is None
@@ -233,7 +236,7 @@ def test_no_ar_limpa_o_arquivo_de_processo_morto(pasta_de_dados, monkeypatch):
 
 
 def test_no_ar_acha_o_processo_vivo(pasta_de_dados, monkeypatch):
-    automacao.gravar_arquivo_do_pid(automacao.Servidor(999, 8080, datetime.now()))
+    automacao.gravar_arquivo_do_pid(automacao.Servidor(999, 8080, SUBIU_EM))
     monkeypatch.setattr(automacao, "processo_vivo", lambda pid: True)
 
     servidor = automacao.no_ar()
@@ -248,7 +251,7 @@ def test_arquivo_de_pid_estragado_vale_como_arquivo_ausente(pasta_de_dados):
 
 
 def test_parar_mata_o_processo_e_apaga_o_arquivo(pasta_de_dados, monkeypatch):
-    automacao.gravar_arquivo_do_pid(automacao.Servidor(4242, 8000, datetime.now()))
+    automacao.gravar_arquivo_do_pid(automacao.Servidor(4242, 8000, SUBIU_EM))
     monkeypatch.setattr(automacao, "processo_vivo", lambda pid: True)
     mortos = []
     monkeypatch.setattr(automacao, "_encerrar", mortos.append)
@@ -270,7 +273,7 @@ def test_parar_sem_nada_rodando_nao_mata_ninguem(pasta_de_dados, monkeypatch):
 
 def test_parar_nao_mata_pid_reaproveitado_por_outro_programa(pasta_de_dados, monkeypatch):
     """Numero de processo se reaproveita: o de ontem pode ser o Bloco de Notas."""
-    automacao.gravar_arquivo_do_pid(automacao.Servidor(4242, 8000, datetime.now()))
+    automacao.gravar_arquivo_do_pid(automacao.Servidor(4242, 8000, SUBIU_EM))
     monkeypatch.setattr(automacao, "processo_vivo", lambda pid: False)
     mortos = []
     monkeypatch.setattr(automacao, "_encerrar", mortos.append)
@@ -520,7 +523,7 @@ def test_subir_que_nao_responde_mostra_o_fim_do_log(pasta_de_dados, monkeypatch)
     monkeypatch.setattr(automacao, "no_ar", lambda: None)
     monkeypatch.setattr(cli, "porta_ocupada", lambda host, porta: False)
     monkeypatch.setattr(automacao, "subir",
-                        lambda porta, rede=False: automacao.Servidor(4242, porta, datetime.now()))
+                        lambda porta, rede=False: automacao.Servidor(4242, porta, SUBIU_EM))
     monkeypatch.setattr(automacao, "esperar_subir", lambda servidor: False)
     monkeypatch.setattr(automacao, "fim_do_log_da_web",
                         lambda: ["ModuleNotFoundError: No module named 'uvicorn'"])

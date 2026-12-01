@@ -670,6 +670,52 @@ def _ler_cabecalho(linhas: list[str], textos: dict[str, str],
     return comando, texto
 
 
+#: A linha que abre a justificativa da banca no caderno "com justificativa"
+#: (DPDF 2019, PCDF 2019 Escrivao e 2020 Agente): "JUSTIFICATIVA - ERRADO. A
+#: atribuicao de competencias...". Em caixa alta, como o Cebraspe imprime.
+#: A palavra pode ficar sozinha no fim da linha, com o "- CERTO" na de baixo
+#: (PCDF 2020 Agente, q58).
+JUSTIFICATIVA = re.compile(
+    r"^\s*JUSTIFICATIVA(?:\s*[-–—]\s*(?:CERTO|ERRADO|ANULAD[OA])\b|\s*$)")
+JUSTIFICATIVA_NO_MEIO = re.compile(
+    r"JUSTIFICATIVA(?:\s*[-–—]\s*(?:CERTO|ERRADO|ANULAD[OA])\b|\s*$)")
+#: O cabecalho da pagina do caderno "com justificativa" da PCDF ("›› Matriz_CE
+#: CEBRASPE – PCDF-ESC – Aplicação: 2021" e "‹Ci›Cargo: Nome‹Cf› Página: 3"):
+#: entre a justificativa e o comando do grupo seguinte, ele escondia o comeco
+#: do comando, e a justificativa virava o comando (PCDF 2019 Escrivao, q72).
+CABECALHO_DA_MATRIZ = re.compile(r"^\s*(?:››\s*Matriz_CE\b|‹Ci›\s*Cargo:)")
+
+
+def _linha_da_justificativa(trecho: list[str]) -> int | None:
+    """Em que linha do trecho do item comeca a justificativa da banca (nunca
+    na primeira, que e a do numero). None no caderno comum.
+
+    PRF-113 (auditoria P-03): o texto da banca ia inteiro para o item, com
+    a resposta a vista ("JUSTIFICATIVA - ERRADO"); os 105 itens desses tres
+    cadernos estavam fora do treino desde a PRF-91. A justificativa e da
+    banca (texto de terceiro): nao vai para arquivo nenhum do git.
+    """
+    for indice, linha in enumerate(trecho[1:], start=1):
+        if JUSTIFICATIVA.match(linha):
+            return indice
+    return None
+
+
+def _justificativa_na_linha_dela(linhas: list[str]) -> list[str]:
+    """Parte a linha em que a justificativa vem grudada no fim do item
+    ("...do poder de policia administrativo.JUSTIFICATIVA - ERRADO. A punicao"):
+    o item fica na linha de cima e a justificativa abre a de baixo, onde o
+    `_linha_da_justificativa` a acha (PCDF 2020 Agente, q53)."""
+    saida: list[str] = []
+    for linha in linhas:
+        achado = JUSTIFICATIVA_NO_MEIO.search(linha)
+        if achado and linha[:achado.start()].strip():
+            saida += [linha[:achado.start()].rstrip(), linha[achado.start():].strip()]
+        else:
+            saida.append(linha)
+    return saida
+
+
 def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
                      paragrafos: set[str] | None = None) -> list[ItemDoCaderno]:
     """Os itens do caderno, cada um com o comando e o texto do grupo dele.
@@ -679,12 +725,13 @@ def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
     `paragrafos`: as linhas que abrem paragrafo pelo pdfminer
     (`inicios_de_paragrafo`), para o caderno em que o pypdf perde o recuo."""
     linhas = [ESPACO_LIVRE.sub(" ", linha).rstrip() for linha in texto.splitlines()
-              if not MOBILIA_DO_CADERNO.match(linha)]
+              if not MOBILIA_DO_CADERNO.match(linha) and not CABECALHO_DA_MATRIZ.match(linha)]
     linhas = _sem_numeracao_da_margem([linha for linha in linhas if linha.strip()])
     linhas = _sem_numero_colado(linhas)
     linhas = _sem_titulo_da_parte(linhas)
     linhas = _sem_rotulo_solto_da_figura(linhas)
     linhas = _sem_legenda_solta_do_grafico(linhas)
+    linhas = _justificativa_na_linha_dela(linhas)
     if paragrafos:
         linhas = _marcar_paragrafos(linhas, paragrafos)
     inicios = []
@@ -707,8 +754,13 @@ def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
         fim = inicios[posicao + 1] if posicao + 1 < len(inicios) else len(linhas)
         trecho = linhas[inicio:fim]
         corte = _fim_do_item(trecho)
+        # O caderno "com justificativa" traz o porque da banca logo depois do
+        # item: a afirmacao acaba antes dele (P-03).
+        justificativa = _linha_da_justificativa(trecho)
+        fim_da_afirmacao = corte if justificativa is None else min(corte, justificativa)
         numero, resto = NUMERO_DO_ITEM.match(trecho[0]).groups()
-        afirmacao = religar(_juntar_linhas([resto or ""] + trecho[1:corte], palavras), palavras)
+        afirmacao = religar(_juntar_linhas([resto or ""] + trecho[1:fim_da_afirmacao], palavras),
+                            palavras)
         itens.append(ItemDoCaderno(int(numero), afirmacao, comando, texto_base))
         if corte < len(trecho):
             novo_comando, novo_texto = _ler_cabecalho(trecho[corte:], textos, palavras)
