@@ -740,3 +740,34 @@ def test_o_rotulo_solto_da_figura_fecha_o_item_e_abre_a_situacao_seguinte():
     # Sem a frase fechada antes, a letra solta e do texto: nada muda.
     assert ce._sem_rotulo_solto_da_figura(["a velocidade v e a altura", "h", "Uma"]) == [
         "a velocidade v e a altura", "h", "Uma"]
+
+
+def test_a_legenda_solta_do_grafico_fecha_o_item_e_abre_o_texto_seguinte():
+    # PRF 2013 (PRF-111): o grafico da funcao N(t) vinha entre o item 22 e o
+    # texto do grupo seguinte, sem recuo: o texto inteiro grudava no 22.
+    caderno = ("Considere o modelo F(t) = At + B e julgue os itens a seguir.\n"
+               "1 O valor da constante A em F(t) é superior a 14.500.\n"
+               "g\\L\n"
+               "3\n"
+               "2\n"
+               "1\n"
+               "concentração de álcool no sangue (g/L)\n"
+               "t0 t1 t2 t\n"
+               "Considere que o nível de concentração de álcool na corrente\n"
+               "sanguínea seja expresso por N. Com base nessas informações,\n"
+               "julgue os itens que se seguem.\n"
+               "2 O nível mais alto ocorreu em t = t1.\n")
+    itens = {i.numero: i for i in ce.itens_do_caderno(caderno, PALAVRAS)}
+    assert itens[1].afirmacao == "O valor da constante A em F(t) é superior a 14.500."
+    assert "Considere que o nível de concentração" in itens[2].comando
+    assert "g\\L" not in itens[2].comando
+    # O titulo curto de outro grafico depois da legenda fica como estava: a
+    # regra so vale quando o texto de depois e uma linha cheia (a PF de 2021,
+    # "Idade dos traficantes", e o que veio nela).
+    curto = ["1 Os dados armazenados são indivisíveis.", "3%", "53%32%", "Idade dos traficantes",
+             "15 a 19 anos"]
+    assert ce._sem_legenda_solta_do_grafico(curto) == curto
+    # A linha do item, mesmo cheia de simbolo, nunca e legenda (a PF de 2021, q42).
+    com_item = ["41 X e Y são variáveis aleatórias independentes.", "42 𝐸ቂ 𝑋൅𝑌", "ଵ",
+                "Considerando que o conjunto de dados apresentado represente uma amostra"]
+    assert ce._sem_legenda_solta_do_grafico(com_item) == com_item

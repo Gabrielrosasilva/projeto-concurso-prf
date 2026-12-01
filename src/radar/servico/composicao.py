@@ -403,6 +403,34 @@ def _guardar_sorteios(novos: list[dict]) -> None:
                  json.dumps({"sorteios": sorteios}, ensure_ascii=False, indent=2) + "\n")
 
 
+def rechavear_sorteios(trocas_de_chave: dict[str, set[str]]) -> int:
+    """Leva a chave guardada no sorteio da rodada que mede para o texto relido
+    (PRF-111), como a classificacao e a explicacao no `radar questoes
+    --refazer`.
+
+    A chave e o hash do texto da questao: relida com o leitor consertado, ela
+    muda, e a questao sumia da lista guardada - a reserva ficava com uma a
+    menos, a frase que a cita deixava de se esconder e a rodada, ao ser
+    criada, completava com outra. Com uma chave nova so, ela vai no lugar; com
+    mais de uma (a mesma questao lida diferente em dois cadernos), fica a
+    antiga, como na explicacao. Devolve quantas foram trocadas."""
+    sorteios = sorteios_guardados()
+    trocadas = 0
+    for sorteio in sorteios:
+        chaves = []
+        for chave in sorteio.get("chaves") or []:
+            novas = trocas_de_chave.get(chave)
+            if novas and len(novas) == 1:
+                chave = next(iter(novas))
+                trocadas += 1
+            chaves.append(chave)
+        sorteio["chaves"] = chaves
+    if trocadas:
+        gravar_texto(caminho_do_sorteio(),
+                     json.dumps({"sorteios": sorteios}, ensure_ascii=False, indent=2) + "\n")
+    return trocadas
+
+
 def reserva_das_que_medem(data: date, plano=None) -> Reserva:
     """O que o treino com questao real da FEPESE nao pode usar a partir de `data`.
 

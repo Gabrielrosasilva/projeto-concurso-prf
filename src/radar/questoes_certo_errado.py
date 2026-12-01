@@ -555,6 +555,65 @@ def _sem_rotulo_solto_da_figura(linhas: list[str]) -> list[str]:
     return saida
 
 
+#: A legenda do grafico tem linha curta; a frase do texto, linha cheia.
+LEGENDA_CURTA = 40
+#: No maximo quantas linhas de legenda entre o item e o texto do grupo.
+LINHAS_DA_LEGENDA = 8
+#: Palavra de tres letras ou mais: a primeira linha da legenda nao tem nenhuma.
+TEM_PALAVRA = re.compile(r"[^\W\d_]{3}")
+
+
+def _da_legenda(linha: str) -> bool:
+    """A linha pode ser da legenda do grafico: curta, sem maiuscula no comeco,
+    sem recuo e sem ser o comeco de um item ("42 E(X)...")."""
+    texto = linha.strip()
+    achado = NUMERO_DO_ITEM.match(linha)
+    return (bool(texto) and len(texto) <= LEGENDA_CURTA and not texto[:1].isupper()
+            and not linha.startswith("  ") and not (achado and achado.group(2)))
+
+
+def _sem_legenda_solta_do_grafico(linhas: list[str]) -> list[str]:
+    """Tira a legenda do grafico (varias linhas curtas) que fica entre a frase
+    fechada de um item e o texto do grupo seguinte, e poe o recuo de paragrafo
+    nesse texto: o item acaba ali.
+
+    PRF-111: na PRF 2013, o grafico da funcao N(t) vinha entre o item 22 e o
+    texto do grupo seguinte ("g\\L", "3", "2", "1", "concentração de álcool
+    no sangue (g/L)", "t0 t1 t2 t") e o "Considere que o nível..." vinha sem
+    recuo: o texto inteiro do grupo grudava no item 22. A regra e estreita de
+    proposito - comparada nos 105 cadernos do Cebraspe, so muda este: a
+    primeira linha da legenda nao tem palavra (o eixo, "g\\L"), sao de 2 a 8
+    linhas, a ultima nao fecha frase, e o texto de depois comeca com
+    maiuscula numa linha cheia (o titulo curto de outro grafico, "Idade dos
+    traficantes", e o que vem nele ficam como estavam). So depois do primeiro
+    item: a capa tem as suas linhas curtas."""
+    linhas = list(linhas)       # o recuo vai na copia, e nao na lista de quem chamou
+    saida: list[str] = []
+    ja_tem_item = False
+    indice = 0
+    while indice < len(linhas):
+        linha = linhas[indice]
+        anterior = saida[-1] if saida else ""
+        if (ja_tem_item and FIM_DE_FRASE.search(anterior) and _da_legenda(linha)
+                and not TEM_PALAVRA.search(linha)):
+            fim = indice
+            while (fim < len(linhas) and fim - indice < LINHAS_DA_LEGENDA
+                   and _da_legenda(linhas[fim])):
+                fim += 1
+            seguinte = linhas[fim] if fim < len(linhas) else ""
+            if (fim - indice >= 2 and not FIM_DE_FRASE.search(linhas[fim - 1])
+                    and seguinte[:1].isupper() and len(seguinte.strip()) > LEGENDA_CURTA
+                    and not NUMERO_DO_ITEM.match(seguinte)):
+                linhas[fim] = "  " + seguinte
+                indice = fim
+                continue
+        achado = NUMERO_DO_ITEM.match(linha)
+        ja_tem_item = ja_tem_item or bool(achado and achado.group(2))
+        saida.append(linha)
+        indice += 1
+    return saida
+
+
 def _lixo_da_capa(linha: str) -> bool:
     """A linha da capa (antes do primeiro item) que nao e texto: a da fonte sem
     mapa ('!" #$$%& "', '0 / , )1 . , 23'), sem palavra nenhuma de tres letras,
@@ -625,6 +684,7 @@ def itens_do_caderno(texto: str, palavras: set[str], primeiro: int = 1,
     linhas = _sem_numero_colado(linhas)
     linhas = _sem_titulo_da_parte(linhas)
     linhas = _sem_rotulo_solto_da_figura(linhas)
+    linhas = _sem_legenda_solta_do_grafico(linhas)
     if paragrafos:
         linhas = _marcar_paragrafos(linhas, paragrafos)
     inicios = []

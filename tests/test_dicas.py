@@ -138,6 +138,21 @@ def test_o_sorteio_estragado_vira_lista_vazia(banco_temporario):
     assert composicao.sorteios_guardados() == []
 
 
+def test_a_releitura_leva_a_chave_do_sorteio_guardado(banco_temporario):
+    # PRF-111: relida com o leitor consertado, a questao muda de chave; sem
+    # isto, ela sumia da lista guardada do fechamento.
+    faixa = {"data": "2027-03-20", "bloco": "manha", "indice": 0, "titulo": "Fechamento"}
+    composicao.caminho_do_sorteio().write_text(json.dumps({"sorteios": [
+        {"faixa": faixa, "sorteado_em": "2026-11-30", "chaves": ["velha", "outra", "dupla"]}]}),
+        encoding="utf-8")
+    trocadas = composicao.rechavear_sorteios({"velha": {"nova"}, "dupla": {"x", "y"}})
+    assert trocadas == 1
+    # Com duas chaves novas nao se sabe qual: fica a antiga, como na explicacao.
+    assert composicao.sorteios_guardados()[0]["chaves"] == ["nova", "outra", "dupla"]
+    assert composicao.sorteios_guardados()[0]["faixa"] == faixa
+    assert composicao.rechavear_sorteios({}) == 0
+
+
 # --- a dica: a conferencia --------------------------------------------------------
 
 DO_RESUMO = [artigos.Faixa("CP", (14, ""), (21, ""))]

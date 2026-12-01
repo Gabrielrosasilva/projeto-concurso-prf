@@ -777,6 +777,8 @@ class ResultadoExtracao:
     classificacoes_levadas: int = 0
     explicacoes_levadas: int = 0
     geradas_religadas: int = 0
+    #: PRF-111: a chave guardada no sorteio da rodada que mede, tambem levada.
+    sorteios_levados: int = 0
     #: O numero passou a ser de OUTRA questao: a classificacao nao vai junto.
     conteudo_trocado: int = 0
 
@@ -790,7 +792,8 @@ class ResultadoExtracao:
             texto += (f", {self.texto_mudou} com o texto mudado "
                       f"({self.classificacoes_levadas} classificação(ões) levada(s) "
                       f"para a chave nova, {self.explicacoes_levadas} explicação(ões) levada(s), "
-                      f"{self.geradas_religadas} gerada(s) religada(s))")
+                      f"{self.geradas_religadas} gerada(s) religada(s), "
+                      f"{self.sorteios_levados} no sorteio das rodadas que medem)")
         if self.conteudo_trocado:
             texto += (f", {self.conteudo_trocado} com outra questão no mesmo número "
                       f"(a classificação ficou na chave antiga)")
@@ -1311,10 +1314,11 @@ def _mesma_questao(antes: str, depois: str) -> bool:
 
 def _acompanhar_a_releitura(resultado: ResultadoExtracao, trocas_de_chave: dict,
                             trocas_de_impressao: dict) -> None:
-    """Leva a classificacao, a explicacao e a base das geradas para o texto
-    relido, e grava os arquivos versionados de onde o banco e reconstruido."""
+    """Leva a classificacao, a explicacao, a base das geradas e a chave do
+    sorteio das rodadas que medem para o texto relido, e grava os arquivos
+    versionados de onde o banco e reconstruido."""
     from radar import acervo
-    from radar.servico import classificacoes, explicacoes, geradas
+    from radar.servico import classificacoes, composicao, explicacoes, geradas
 
     with sessao() as s:
         em_uso = {leitor_de_questoes.chave_da_questao(q.enunciado, q.alternativas)
@@ -1325,6 +1329,9 @@ def _acompanhar_a_releitura(resultado: ResultadoExtracao, trocas_de_chave: dict,
     resultado.explicacoes_levadas = explicacoes.rechavear(
         trocas_de_chave, trocas_de_impressao, em_uso)
     resultado.geradas_religadas = geradas.rechavear(trocas_de_chave, trocas_de_impressao)
+    # PRF-111: a questao guardada para o diagnostico ou o fechamento sumia da
+    # lista guardada quando a chave mudava.
+    resultado.sorteios_levados = composicao.rechavear_sorteios(trocas_de_chave)
     if resultado.geradas_religadas:
         acervo.exportar_geradas()
 

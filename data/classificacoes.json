@@ -53085,6 +53085,21 @@
     "trecho": "o assunto do site de onde a questão saiu (o link da faixa)"
   },
   {
+    "chave": "6fe4a7751aad9c137997ee193201719f",
+    "classificada_em": "2026-11-27T19:31:29.161841+00:00",
+    "conferida_em": "2026-11-27T19:31:57.199615+00:00",
+    "conferida_por": "Claude Code, reanálise às cegas",
+    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica > Função afim",
+    "dispositivo": "A = (159.000 − 129.000)/2 = 15.000",
+    "item_do_edital": "Noção de função: funções afim, quadrática, exponencial e logarítmica",
+    "pegadinha": "",
+    "principal": true,
+    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
+    "status": "completa",
+    "tipo_de_questao": "cálculo",
+    "trecho": "O valor da constante A em F(t) é superior a 14.500."
+  },
+  {
     "chave": "6fee9b900366a148ad0f0fb4cb8d848b",
     "classificada_em": "2026-11-29T06:42:42.691229+00:00",
     "conferida_em": "2026-11-29T06:43:18.069029+00:00",
@@ -68038,21 +68053,6 @@
     "status": "completa",
     "tipo_de_questao": "literalidade da lei",
     "trecho": "aprovado ... em dois turnos, por três quintos dos votos"
-  },
-  {
-    "chave": "907725a514f9760d8c693d0ec770d66a",
-    "classificada_em": "2026-11-27T19:31:29.161841+00:00",
-    "conferida_em": "2026-11-27T19:31:57.199615+00:00",
-    "conferida_por": "Claude Code, reanálise às cegas",
-    "conteudo": "Raciocínio Lógico-Matemático > Noção de função > Funções afim, quadrática, exponencial e logarítmica > Função afim",
-    "dispositivo": "A = (159.000 − 129.000)/2 = 15.000",
-    "item_do_edital": "Noção de função: funções afim, quadrática, exponencial e logarítmica",
-    "pegadinha": "",
-    "principal": true,
-    "procedencia": "Claude Code, importado manualmente, em 27/11/2026",
-    "status": "completa",
-    "tipo_de_questao": "cálculo",
-    "trecho": "O valor da constante A em F(t) é superior a 14.500."
   },
   {
     "chave": "90814943bc87f3e87e84cb073f80058a",
