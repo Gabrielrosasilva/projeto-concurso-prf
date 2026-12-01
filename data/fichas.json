@@ -89682,10 +89682,17 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nas provas da PRF analisadas o tema não caiu; o único item do acervo é de outro concurso do Cebraspe (2021) e reproduziu a letra do art. 133, parágrafo único: o porte do CLA é dispensado quando o agente consegue consultar o sistema (CEBRASPE-2021-PRFCFP3-q32, gabarito C).",
+            "texto": "Nas provas da PRF, o tema caiu em 2021, com 1 item (logo abaixo); o outro item do acervo é de outro concurso do Cebraspe (2021) e reproduziu a letra do art. 133, parágrafo único: o porte do CLA é dispensado quando o agente consegue consultar o sistema (CEBRASPE-2021-PRFCFP3-q32, gabarito C).",
             "fontes": [
               "CTB, art. 133",
               "CEBRASPE-2021-PRFCFP3-q32 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "Na prova da PRF de 2021, 1 item sobre o CRLV-e: dizia que a emissão era obrigatória na transferência de propriedade e dispensável na mudança de Município de residência do proprietário (2021-q62, gabarito E); o novo certificado também é obrigatório na mudança de Município (art. 123, II). O item tinha em vista a Res. CONTRAN 809/2020, revogada pela 1.027/2026; o gabarito continua.",
+            "fontes": [
+              "2021-q62 (gabarito E)",
+              "CTB, art. 123"
             ]
           }
         ],
@@ -89720,32 +89727,17 @@
               "CTB, art. 129",
               "sem questão real"
             ]
-          }
-        ],
-        "basico": [
-          {
-            "texto": "Todo veículo automotor, articulado, reboque ou semirreboque é registrado e licenciado todo ano no órgão executivo de trânsito do Estado ou do DF.",
-            "fontes": [
-              "CTB, art. 120",
-              "CTB, art. 130"
-            ]
           },
           {
-            "texto": "Há novo CRV na transferência, na mudança de Município, na alteração de característica e na mudança de categoria; na transferência, em 30 dias.",
+            "texto": "Achar que o novo certificado só é obrigatório na venda: a mudança de Município de domicílio ou residência também o exige; só a mudança de endereço dentro do mesmo Município se resolve com a comunicação em 30 dias (2021-q62, gabarito E).",
             "fontes": [
+              "2021-q62 (gabarito E)",
               "CTB, art. 123"
-            ]
-          },
-          {
-            "texto": "Débitos vinculados ao veículo impedem o licenciamento, e o porte do CLA é obrigatório, salvo consulta ao sistema.",
-            "fontes": [
-              "CTB, art. 131, § 2º",
-              "CTB, art. 133"
             ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'basico' tirado (o tema caiu) e o item da PRF de 2021 incluido na PRF-108 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -90137,10 +90129,11 @@
           ]
         },
         {
-          "texto": "Comece pelo art. 133: o porte do CLA é obrigatório, mas dispensado se o agente consegue consultar o sistema. Foi o único item do acervo, de outro concurso: CEBRASPE-2021-PRFCFP3-q32.",
+          "texto": "Comece pelo art. 133: o porte do CLA é obrigatório, mas dispensado se o agente consegue consultar o sistema; foi o item de outro concurso do acervo (CEBRASPE-2021-PRFCFP3-q32). O da PRF de 2021 foi do novo CRV (art. 123), na linha seguinte.",
           "fontes": [
             "CTB, art. 133",
-            "CEBRASPE-2021-PRFCFP3-q32"
+            "CEBRASPE-2021-PRFCFP3-q32",
+            "CTB, art. 123"
           ]
         },
         {
@@ -90162,7 +90155,7 @@
         }
       ],
       "normas": [],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'basico' tirado (o tema caiu) e o item da PRF de 2021 incluido na PRF-108 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:51:05.227943+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -90431,7 +90424,27 @@
           ]
         }
       ]
-    }
+    },
+    "dicas": [
+      {
+        "original": "Na prova da PRF de 2021, 1 item sobre o CRLV-e: dizia que a emissão era obrigatória na transferência de propriedade e dispensável na mudança de Município de residência do proprietário (2021-q62, gabarito E); o novo certificado também é obrigatório na mudança de Município (art. 123, II). O item tinha em vista a Res. CONTRAN 809/2020, revogada pela 1.027/2026; o gabarito continua.",
+        "texto": "Novo CRV é obrigatório quando a propriedade é transferida e também quando o proprietário muda de Município (art. 123, I e II); mudou de endereço no mesmo Município, basta comunicar em 30 dias (§ 2º).",
+        "fontes": [
+          "CTB, art. 123"
+        ],
+        "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T02:06:12.411499+00:00"
+      },
+      {
+        "original": "Achar que o novo certificado só é obrigatório na venda: a mudança de Município de domicílio ou residência também o exige; só a mudança de endereço dentro do mesmo Município se resolve com a comunicação em 30 dias (2021-q62, gabarito E).",
+        "texto": "O novo CRV é obrigatório na transferência e também na mudança de Município de domicílio ou residência; dentro do mesmo Município, a mudança de endereço só se comunica em 30 dias.",
+        "fontes": [
+          "CTB, art. 123"
+        ],
+        "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T02:06:12.411499+00:00"
+      }
+    ]
   },
   {
     "tema": "CTB, Capítulos XIII e XIII-A: escolares e moto-frete (arts. 136 a 139-B)",
