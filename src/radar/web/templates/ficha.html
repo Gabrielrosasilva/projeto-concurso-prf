@@ -301,7 +301,7 @@
         {% for m in f.macetes %}
           <li>{{ s(f.origens.macetes) }} {{ m.regra }}
             {% if m.pegadinha %}<br><span class="ds-suave">Pegadinha: {{ m.pegadinha }}</span>{% endif %}
-            <br><span class="ds-suave">Questões reais que o sustentam: {{ m.do_tema | join(', ') }} · fonte: {{ m.fonte }} · {{ m.modelo }}</span>
+            <br><span class="ds-suave">Questões reais que o sustentam: {{ m.do_tema | join(', ') }}{{ ' (de prova de outra banca)' if m.de_outra_banca }} · fonte: {{ m.fonte }} · {{ m.modelo }}</span>
           </li>
         {% endfor %}
       </ul>

@@ -44,6 +44,8 @@ class MaceteDoCartao:
     #: As leis posteriores que atingem alguma das questoes em que o macete
     #: se apoia. O macete foi escrito sobre elas, e herda o aviso.
     mudancas: list = field(default_factory=list)
+    #: O macete veio de prova de outra banca (`de_outra_banca`).
+    de_outra_banca: bool = False
 
 
 @dataclass
@@ -120,6 +122,21 @@ def _chave_da_questao(prova_url: str, numero: int) -> tuple:
     return (prova_url, int(numero))
 
 
+def de_outra_banca(macete: dict) -> bool:
+    """O macete se apoia em prova de outra banca que nao a do alvo?
+
+    Pela `banca` que o macete grava desde a PRF-114 (a das questoes do
+    pedido). Os 45 de antes nao a tem: vieram das provas da FEPESE e da AOCP
+    dos projetos anteriores, e sao de outra banca. Antes (PRF-93), a tela
+    procurava "cebraspe" na FONTE, que e o artigo da lei: o macete do
+    Cebraspe com fonte "CTB, art. 165" sairia como de outra banca."""
+    from radar import alvo
+
+    bancas = alvo.bancas_do_principal()
+    banca = normalizar(macete.get("banca") or "")
+    return not (banca and bancas and banca == normalizar(bancas[0]))
+
+
 def _macete_aparece(macete: dict) -> bool:
     """So entra na tela o macete com fonte e com procedencia."""
     return bool((macete.get("fonte") or "").strip()) and bool(
@@ -171,7 +188,10 @@ def cartoes() -> list[Cartao]:
                 assunto=m.get("assunto") or None,
                 procedencia=m["modelo"], impressao=m["impressao"],
                 questoes=len(citadas), mudancas=mudancas,
+                de_outra_banca=de_outra_banca(m),
             ))
+        # Os da banca do alvo primeiro (PRF-114); a ordem do arquivo dentro de cada um.
+        cartao.macetes.sort(key=lambda m: m.de_outra_banca)
         resultado.append(cartao)
 
     return sorted(resultado, key=lambda c: (-c.questoes, c.materia))

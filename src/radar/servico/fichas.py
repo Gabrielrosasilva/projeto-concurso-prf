@@ -263,7 +263,9 @@ def contexto(hoje: date | None = None, plano=None,
         escritas=carregar() if escritas is None else escritas,
         provas_dos_padroes=servico_complementar.provas_dos_padroes(),
         explicacoes=manual.carregar_explicacoes(),
-        macetes=[m for m in manual.carregar_macetes() if cartoes._macete_aparece(m)],
+        # A banca do macete vai junto (PRF-114): a ficha diz o de outra banca.
+        macetes=[{**m, "de_outra_banca": cartoes.de_outra_banca(m)}
+                 for m in manual.carregar_macetes() if cartoes._macete_aparece(m)],
         mudancas_da_questao=leis.mudancas_da_questao,
         minimo_provas=incidencia.carregar_minimos().provas,
         respondidos=codigos_respondidos(),

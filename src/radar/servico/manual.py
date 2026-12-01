@@ -104,6 +104,36 @@ Responda SOMENTE um JSON, no formato:
 {"macetes": [{"assunto": "...", "regra": "...", "fonte": "art. 165 da Lei 9.503/1997", "pegadinha": "...", "questoes": ["2019-q66"]}]}""" % MACETES_POR_MATERIA
 
 
+#: Os macetes do Cebraspe, por assunto (PRF-114, auditoria P-30). Os 45 de
+#: antes vinham de provas da FEPESE e da AOCP (os projetos anteriores).
+INSTRUCAO_MACETE_CE = """Voce recebe itens reais de Certo/Errado do Cebraspe, com o gabarito oficial (c = Certo, e = Errado), todos do mesmo assunto do edital: os da prova da PRF primeiro, depois os de outros concursos da banca. Eu estudo para Policial Rodoviario Federal (PRF); na prova, um item errado anula um certo.
+
+Escreva macetes para julgar itens deste assunto.
+
+Regras:
+- cada macete e uma regra pratica curta, que ajuda a julgar itens como estes,
+  e nao um resumo da materia;
+- cada macete se apoia em PELO MENOS %d itens deste pedido, citados em
+  "questoes" pelos CODIGOS entre colchetes (ex.: "2021-q62",
+  "CEBRASPE-2019-PCDFESCRI-q70"). So codigos que estao neste pedido;
+- a "pegadinha" diz o que os itens citados trocam ou generalizam (o prazo, o
+  numero, quem e competente, o "salvo", o instituto vizinho, o "sempre"), com a
+  contagem ("em 3 dos itens citados, ..."). Nunca diga o que a banca "costuma",
+  "adora" ou "sempre faz": o padrao e o que os itens mostram, com o numero.
+  Sem troca que se repita, responda "";
+- diga a FONTE: o dispositivo VIGENTE ("CTB, art. 165, caput"), conferido no
+  texto de `leis/` (o arquivo de `onde_ler`, quando o pedido tem); fora de
+  Direito, a regra gramatical, logica ou o conceito. Sem fonte segura, nao
+  escreva o macete;
+- a lei pode ter mudado depois da prova: o macete segue o texto vigente, e se
+  um item citado ficou desatualizado, diga isso na regra;
+- no maximo %d macetes, so os que os itens sustentam: menos e melhor que um
+  macete fraco.
+
+Responda SOMENTE um JSON, no formato:
+{"macetes": [{"assunto": "...", "regra": "...", "fonte": "CTB, art. 165, caput", "pegadinha": "...", "questoes": ["2021-q62", "2019-q70"]}]}"""
+
+
 # Sem a banca no texto (PRF-74): a multipla escolha que eu erro e quase
 # sempre de OUTRA banca (FCC, UECE...), e a banca de cada uma ja vai no pedido.
 INSTRUCAO_EXPLICACAO = """Voce recebe UMA questao real de concurso publico brasileiro, de multipla escolha, com o gabarito oficial ja conferido (a banca vem no pedido). Eu errei esta questao.
@@ -1382,9 +1412,14 @@ def pedido_de_macetes(materia: str | None = None) -> dict:
     So as provas do alvo (2013 e 2019), e nao o reforco: macete e sobre o que
     a banca cobra de mim. Anulada fica de fora - a banca disse que ela nao tem
     resposta certa, e um macete apoiado nela ensinaria o erro.
+
+    Na PRF (prova de Certo/Errado), o pedido e por assunto, com o alvo e o
+    complementar aceito: `pedido_de_macetes_por_assunto`.
     """
     from radar import fichas
 
+    if alvo.formato_da_prova() == "certo_errado":
+        return pedido_de_macetes_por_assunto(materia)
     criar_tabelas()
     with sessao() as s:
         reais = geradas._reais_do_alvo(s, materia)
@@ -2610,6 +2645,117 @@ def _importar_questoes(lote: dict, respostas: list[dict], modelo: str,
     return resultado
 
 
+#: Itens reais num pedido de macete, no maximo: o assunto maior (interpretacao
+#: de texto) tem 176, e 60 bastam para achar o que se repete. Os da prova da
+#: PRF entram primeiro; depois os do complementar, do mais novo ao mais velho.
+ITENS_POR_PEDIDO_DE_MACETE = 60
+
+
+def pedido_de_macetes_por_assunto(materia: str | None = None) -> dict:
+    """Um pedido por assunto do edital, com os itens reais de Certo/Errado da
+    banca do alvo: a prova da PRF e o complementar aceito (PRF-114, P-30).
+
+    O assunto e o 2º nivel da arvore; o subassunto com itens bastantes
+    (`amostra.yml`, `itens_do_macete`) vira pedido proprio - sem isso, o CTB
+    inteiro daria 3 macetes. O que tem menos itens que o minimo nao vira
+    pedido: nao ha padrao para tirar macete. Ficam de fora a anulada, a de
+    multipla escolha, a de classificacao pendente (fora do treino, ou sem no)
+    e a guardada para o diagnostico e o fechamento: o macete aparece na
+    questao e na ficha, e contaria a pegadinha dela (P-22).
+    """
+    from collections import Counter
+
+    from radar import amostra, textos_de_lei
+    from radar import conteudos as arvore
+    from radar.models import Classificacao
+    from radar.servico import composicao
+    from radar.servico import cronograma as servico_cronograma
+    from radar.servico.classificacoes import PENDENTE, chave_de
+    from radar.servico.fichas import _codigo_da_prova
+    from sqlalchemy import select
+
+    minimos = amostra.carregar()
+    criar_tabelas()
+    with sessao() as s:
+        do_alvo = geradas._reais_do_alvo(s, materia)
+        do_complementar = geradas._do_complementar_aceito(s, materia)
+        principal = {c.chave: (c.conteudo, c.status) for c in s.scalars(
+            select(Classificacao).where(Classificacao.principal.is_(True)))}
+    guardadas = composicao.reserva_das_que_medem(servico_cronograma.hoje_local()).chaves
+
+    itens, vistas = [], set()
+    ordem = ([(q, "alvo") for q in sorted(do_alvo, key=lambda q: (-(q.ano or 0), q.numero))]
+             + [(q, "complementar") for q in sorted(do_complementar,
+                                                    key=lambda q: (-(q.ano or 0), q.numero))])
+    for q, evidencia in ordem:
+        if not questoes_certo_errado.e_certo_errado(q.alternativas):
+            continue
+        chave = chave_de(q)
+        no, status = principal.get(chave, (None, None))
+        if chave in vistas or chave in guardadas or not no or status == PENDENTE:
+            continue
+        vistas.add(chave)
+        itens.append((q, evidencia, arvore.partes(no)))
+
+    do_subassunto = Counter(arvore.SEPARADOR.join(p[:3]) for _q, _e, p in itens if len(p) >= 3)
+    grupos: dict[str, list] = {}
+    for q, evidencia, partes in itens:
+        sub = arvore.SEPARADOR.join(partes[:3]) if len(partes) >= 3 else None
+        grupo = (sub if sub and do_subassunto[sub] >= minimos.itens_do_macete
+                 else arvore.SEPARADOR.join(partes[:2]))
+        grupos.setdefault(grupo, []).append((q, evidencia))
+
+    bancas = alvo.bancas_do_principal()
+    instrucao = INSTRUCAO_MACETE_CE % (minimos.citadas_por_macete, MACETES_POR_MATERIA)
+    pedidos = []
+    for grupo, lista in sorted(grupos.items()):
+        if len(lista) < minimos.itens_do_macete:
+            continue
+        citaveis, blocos, textos = {}, [], {}
+        for q, evidencia in lista[:ITENS_POR_PEDIDO_DE_MACETE]:
+            # O mesmo codigo das fichas: o do caderno no alvo, e com o
+            # prefixo da banca e a sigla da prova no complementar.
+            codigo = (_codigo_da_prova(q.ano, q.numero) if evidencia == "alvo"
+                      else fichas.prefixo_do_complementar()
+                      + _codigo_da_prova(q.ano, q.numero, q.prova_url))
+            codigo = _codigo_unico(codigo, citaveis)
+            citaveis[codigo] = {"prova_url": q.prova_url, "numero": q.numero,
+                                "impressao": q.impressao, "ano": q.ano}
+            blocos.append(_item_do_macete(codigo, q, textos))
+        partes = arvore.partes(grupo)
+        lei = textos_de_lei.do_no(grupo)
+        apoio = "".join(f"[{id_}]\n{texto}\n\n" for texto, id_ in textos.items())
+        corpo = (f"ASSUNTO: {grupo}\n\n"
+                 + (f"TEXTOS DE APOIO (os itens dizem sobre qual)\n\n{apoio}" if apoio else "")
+                 + f"ITENS REAIS ({len(blocos)} de {len(lista)})\n\n" + "\n\n".join(blocos)
+                 + f"\n\nEscreva ate {MACETES_POR_MATERIA} macetes.")
+        pedidos.append({
+            "id": f"m{len(pedidos) + 1}", "materia": partes[0], "assunto": partes[-1],
+            "no": grupo, "banca": bancas[0] if bancas else None,
+            "minimo_de_citadas": minimos.citadas_por_macete,
+            **({"onde_ler": lei.arquivo} if lei is not None else {}),
+            "instrucao": instrucao, "pedido": corpo, "citaveis": citaveis,
+        })
+    return _novo_lote("macetes", pedidos)
+
+
+def _item_do_macete(codigo: str, questao, textos: dict[str, str]) -> str:
+    """O item de C/E inteiro no pedido de macete, com o gabarito.
+
+    Inteiro de proposito: o exemplo do pedido de questoes corta em 600 letras,
+    e no C/E o comando e a situacao vem antes - o corte levava a afirmacao,
+    que e o que se julga. O texto de apoio vai uma vez so por pedido (`textos`,
+    {texto: id}), e o item diz sobre qual."""
+    paragrafos = [" ".join(p.split()) for p in (questao.enunciado or "").split("\n\n")]
+    sobre = ""
+    texto_base = " ".join((getattr(questao, "texto_base", None) or "").split())
+    if texto_base:
+        sobre = f" (sobre o texto {textos.setdefault(texto_base, f'T{len(textos) + 1}')})"
+    gabarito = {"c": "Certo", "e": "Errado"}.get(questao.resposta, questao.resposta)
+    return f"[{codigo}]{sobre}\n" + "\n".join(p for p in paragrafos if p) + (
+        f"\nGABARITO OFICIAL: {gabarito}")
+
+
 def _impressao_do_macete(materia: str, regra: str) -> str:
     return hashlib.md5(
         f"{normalizar(materia)}|{normalizar(regra)}".encode("utf-8")
@@ -2683,13 +2829,31 @@ def _importar_macetes(lote: dict, respostas: list[dict], modelo: str) -> dict:
             if not codigos or any(c not in citaveis for c in codigos):
                 recusas.append(f"{onde}: cita questao que nao estava no pedido")
                 continue
+            # O macete do Cebraspe (PRF-114) se apoia em mais de um item: a
+            # pegadinha e o que se repete nos itens, e nao o que um so mostra.
+            minimo = int(pedido.get("minimo_de_citadas") or 1)
+            if len(set(codigos)) < minimo:
+                recusas.append(f"{onde}: cita {len(set(codigos))} item(ns); o minimo e {minimo}")
+                continue
+            pegadinha = " ".join(str(item.get("pegadinha") or "").split()) or None
+            # "O Cebraspe costuma..." e previsao: o padrao e o que os itens
+            # citados mostram, com o numero (P-47, a mesma regra das geradas).
+            previsao = fichas.PREVISAO_DA_BANCA.search(f"{regra} {pegadinha or ''}")
+            if previsao:
+                recusas.append(f"{onde}: texto com cara de previsao ({previsao.group(0)!r})")
+                continue
             aceitos.append({
                 "materia": pedido["materia"],
-                "assunto": " ".join(str(item.get("assunto") or "").split()) or None,
+                "assunto": (" ".join(str(item.get("assunto") or "").split())
+                            or pedido.get("assunto") or None),
                 "regra": regra,
                 "fonte": fonte,
-                "pegadinha": " ".join(str(item.get("pegadinha") or "").split()) or None,
+                "pegadinha": pegadinha,
                 "questoes": [{"codigo": c, **citaveis[c]} for c in codigos],
+                # A banca das questoes em que ele se apoia, e o no do pedido
+                # (PRF-114): e por ela que a tela diz "de prova de outra banca".
+                **({"banca": pedido["banca"]} if pedido.get("banca") else {}),
+                **({"no": pedido["no"]} if pedido.get("no") else {}),
                 "modelo": modelo,
                 "criado_em": quando,
                 "impressao": _impressao_do_macete(pedido["materia"], regra),

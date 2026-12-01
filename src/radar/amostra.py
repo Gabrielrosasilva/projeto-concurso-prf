@@ -102,6 +102,11 @@ class Minimos:
     amostra_do_lote: int = 10
     amostra_do_lote_extra: int = 10
 
+    #: Os macetes do Cebraspe (PRF-114, secao `acervo`): os itens reais de C/E
+    #: que um assunto precisa para virar pedido, e os que cada macete cita.
+    itens_do_macete: int = 8
+    citadas_por_macete: int = 2
+
     #: As primeiras respostas que o treino de IA precisa em cada nivel (secao
     #: `treino_ia`, decisao 152). Nunca se mistura com `por_nivel`: a gerada
     #: treina, e o minimo dela e outra regua.
@@ -170,6 +175,8 @@ def _ler(arquivo) -> Minimos:
         amostra_do_lote=int(acervo.get("amostra_do_lote", PADRAO.amostra_do_lote)),
         amostra_do_lote_extra=int(
             acervo.get("amostra_do_lote_extra", PADRAO.amostra_do_lote_extra)),
+        itens_do_macete=int(acervo.get("itens_do_macete", PADRAO.itens_do_macete)),
+        citadas_por_macete=int(acervo.get("citadas_por_macete", PADRAO.citadas_por_macete)),
         treino_ia=treino_ia,
     )
 

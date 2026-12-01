@@ -86,8 +86,8 @@
     {% endif %}
 
     {% for m in macetes %}
-      {# PRF-93 (P-30): os macetes vieram de provas da FEPESE e da AOCP; o de outra banca diz isso. #}
-          {% call bloco(m.origem, 'Macete relacionado' ~ ('' if 'cebraspe' in (m.fonte or '') | lower else ' · tirado de prova de outra banca')) %}
+      {# PRF-93 (P-30): o de prova de outra banca diz isso; desde a PRF-114, pela banca gravada no macete. #}
+          {% call bloco(m.origem, 'Macete relacionado' ~ ('' if not m.de_outra_banca else ' · tirado de prova de outra banca')) %}
         <p>{{ m.regra }}</p>
         {% if m.pegadinha %}<p><b>⚠ Pegadinha:</b> {{ m.pegadinha }}</p>{% endif %}
         <p class="convite">Fonte citada: {{ m.fonte }} · <a href="/macetes/{{ m.impressao }}/questoes">ver as questões reais</a></p>

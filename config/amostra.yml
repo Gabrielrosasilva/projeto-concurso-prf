@@ -51,6 +51,12 @@ acervo:
   # mais estas. Nenhum erro, o grupo passa; 2 ou mais, volta.
   amostra_do_lote: 10
   amostra_do_lote_extra: 10
+  # Os macetes do Cebraspe (PRF-114, auditoria P-30): o assunto (ou o
+  # subassunto) com menos itens reais de C/E que isto nao vira pedido - nao ha
+  # padrao para tirar macete -, e cada macete cita pelo menos `citadas_por_macete`
+  # itens do pedido: a pegadinha e o que os itens mostram, e nao um palpite.
+  itens_do_macete: 8
+  citadas_por_macete: 2
 
 desempenho:
   # Quantas respostas SEM CONSULTA cada nivel da arvore precisa ter para o

@@ -1120,7 +1120,9 @@ def _macetes_por_questao() -> dict[str, list]:
             continue
         for q in m.get("questoes") or []:
             chave = f"{q.get('prova_url')}#{q.get('numero')}"
-            por_questao.setdefault(chave, []).append({**m, "origem": origem.IA})
+            por_questao.setdefault(chave, []).append(
+                {**m, "origem": origem.IA,
+                 "de_outra_banca": servico.cartoes.de_outra_banca(m)})
     return por_questao
 
 

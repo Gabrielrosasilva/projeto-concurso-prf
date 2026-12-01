@@ -81,7 +81,7 @@
 
   <header class="ds-cabeca">
     <h1>Macetes</h1>
-    <p>O que a banca tem costume de cobrar, tirado das provas. Os macetes escritos vieram de provas de outras bancas (FEPESE e AOCP, dos projetos anteriores): o rótulo diz qual, e o padrão do Cebraspe pode ser outro.</p>
+    <p>O que a banca tem costume de cobrar, tirado das provas. Os macetes escritos saem dos itens reais do Cebraspe (a prova da PRF e outros concursos da banca), cada um com os itens em que se apoia. Os mais antigos vieram de provas de outras bancas (FEPESE e AOCP, dos projetos anteriores): o rótulo diz, e o padrão do Cebraspe pode ser outro.</p>
   </header>
 
   {# ============================================ central de macetes ===== #}
@@ -153,8 +153,8 @@
         {% endcall %}
 
         {% for m in c.macetes %}
-          {# PRF-93 (P-30): o macete escrito veio de prova de outra banca (FEPESE, AOCP). #}
-          {% call bloco(m.origem, 'Macete (IA)' ~ (' · ' ~ m.assunto if m.assunto else '') ~ ('' if 'cebraspe' in (m.fonte or '') | lower else ' · de prova de outra banca')) %}
+          {# PRF-93 (P-30): o de prova de outra banca diz isso; desde a PRF-114, pela banca gravada no macete. #}
+          {% call bloco(m.origem, 'Macete (IA)' ~ (' · ' ~ m.assunto if m.assunto else '') ~ ('' if not m.de_outra_banca else ' · de prova de outra banca')) %}
             <p class="regra">{{ m.regra }}</p>
             <p class="ds-suave">
               Fonte citada: {{ m.fonte }}

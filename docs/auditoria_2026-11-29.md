@@ -11,7 +11,8 @@ repositório, e não foi commitado.
 > 29/11/2026 (o que ficou para depois está na PRF-92 e na PRF-97). Em 30/11, a PRF-101 (Etapa 6,
 > os pendentes): P-12, P-26, P-44, P-45, P-47, P-50, P-51, P-52, P-53 (a limpeza; conferir os avisos é do Gabriel) e P-55;
 > o P-27 ficou de propósito (o C/E já tem a chave no enunciado). Em 01/12, a PRF-113: a releitura
-> do P-03 (86 itens de volta ao treino) e o relógio do `test_automacao` (P-56). O que ainda falta está em
+> do P-03 (86 itens de volta ao treino) e o relógio do `test_automacao` (P-56); e a PRF-114: os
+> macetes do Cebraspe (P-30, 227 por assunto). O que ainda falta está em
 > `docs/estado.md`, "Falta". Veja `docs/decisoes.md`. O resto deste relatório é o retrato de antes
 > das correções.
 
