@@ -108,6 +108,27 @@ def test_a_importacao_recusa_o_que_nao_presta_e_guarda_a_explicacao(lote, tmp_pa
         assert "claude-opus-5-5" in gravada.modelo
 
 
+def test_o_item_com_nivel_pedido_grava_o_nivel_e_recusa_o_que_nao_declarou(lote, tmp_path):
+    # PRF-118: o pedido de Certo/Errado leva o nivel, e o item declara o seu.
+    dados, caminho = lote
+    dados["pedidos"][0]["niveis"] = {"facil": 0, "media": 0, "dificil": 2}
+    caminho.write_text(json.dumps(dados), encoding="utf-8")
+
+    resultado = _importar(lote, [
+        _item(nivel="dificil", por_que_o_nivel="a exceção do inciso muda o julgamento"),
+        _item(enunciado="Outro item de treino sobre a CNH vencida, este sem nível.",
+              resposta="e"),
+    ], tmp_path)
+
+    assert resultado["gravadas"] == 1
+    assert "sem o nivel" in " | ".join(resultado["recusas"])
+    with sessao() as s:
+        gravada = s.scalar(select(QuestaoGerada))
+        assert gravada.nivel == "dificil"
+        assert gravada.por_que_o_nivel == "a exceção do inciso muda o julgamento"
+        assert "claude-opus-5-5" in gravada.nivel_procedencia
+
+
 def test_a_gerada_tem_em_branco_e_fica_fora_da_nota_liquida(lote, tmp_path):
     _importar(lote, [_item(), _item(enunciado="Outro item de treino sobre a "
                                               "CNH vencida, este errado.", resposta="e")],

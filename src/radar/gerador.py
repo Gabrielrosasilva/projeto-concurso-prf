@@ -506,10 +506,14 @@ def _chamar(
     )
 
 
-def instrucao_com_nivel(instrucao: str, contagem: dict | None) -> str:
+def instrucao_com_nivel(instrucao: str, contagem: dict | None,
+                        certo_errado: bool = False) -> str:
     """A instrucao mais o bloco do nivel, quando o pedido tem nivel. E o
-    mesmo texto no pedido em arquivo, na simulacao e na API (decisao 151)."""
-    return instrucao + "\n" + niveis.instrucao(contagem) if contagem else instrucao
+    mesmo texto no pedido em arquivo, na simulacao e na API (decisao 151).
+    No item de Certo/Errado, os criterios sao os dele (PRF-118)."""
+    if not contagem:
+        return instrucao
+    return instrucao + "\n" + niveis.instrucao(contagem, certo_errado)
 
 
 def _nivel_do_item(item: dict, contagem: dict | None) -> dict | None:

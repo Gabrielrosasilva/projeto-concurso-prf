@@ -997,8 +997,23 @@ def titulos_das_aulas() -> set[tuple[str, str]]:
             if faixa.tipo == "teoria"}
 
 
-def _geradas_de_certo_errado_por_id(nos: list[str]) -> dict[int, str]:
-    """{id: enunciado} das geradas de Certo/Errado valendo dentro dos nos."""
+def _geradas_de_certo_errado_por_id(nos: list[str],
+                                    nivel: str | None = None) -> dict[int, str]:
+    """{id: enunciado} das geradas de Certo/Errado valendo dentro dos nos; com
+    `nivel`, so as daquele nivel (PRF-118)."""
+    return {i: enunciado for i, enunciado, do_nivel in _geradas_de_certo_errado_dos_nos(nos)
+            if nivel is None or do_nivel == nivel}
+
+
+def _geradas_de_certo_errado(nos: list[str], nivel: str | None = None) -> int:
+    """Quantas geradas de Certo/Errado ja valem dentro dos nos (nao rejeitada,
+    com resposta): sao as que a faixa ja tem para sortear. Com `nivel`, so
+    as daquele nivel (PRF-118)."""
+    return len(_geradas_de_certo_errado_por_id(nos, nivel))
+
+
+def _geradas_de_certo_errado_dos_nos(nos: list[str]) -> list[tuple[int, str, str | None]]:
+    """(id, enunciado, nivel) das geradas de Certo/Errado valendo dentro dos nos."""
     from sqlalchemy import select
 
     from radar.conteudos import SEPARADOR
@@ -1008,38 +1023,19 @@ def _geradas_de_certo_errado_por_id(nos: list[str]) -> dict[int, str]:
     with sessao() as s:
         linhas = s.execute(
             select(QuestaoGerada.id, QuestaoGerada.conteudo, QuestaoGerada.alternativas,
-                   QuestaoGerada.enunciado)
+                   QuestaoGerada.enunciado, QuestaoGerada.nivel)
             .where(QuestaoGerada.rejeitada.is_(False))
             .where(QuestaoGerada.resposta.is_not(None))
             .where(QuestaoGerada.conteudo.is_not(None))).all()
-    return {i: enunciado for i, conteudo, alternativas, enunciado in linhas
+    return [(i, enunciado, nivel) for i, conteudo, alternativas, enunciado, nivel in linhas
             if questoes_certo_errado.e_certo_errado(alternativas)
-            and any(conteudo == n or conteudo.startswith(n + SEPARADOR) for n in nos)}
-
-
-def _geradas_de_certo_errado(nos: list[str]) -> int:
-    """Quantas geradas de Certo/Errado ja valem dentro dos nos (nao rejeitada,
-    com resposta): sao as que a faixa ja tem para sortear."""
-    from sqlalchemy import select
-
-    from radar.conteudos import SEPARADOR
-    from radar.models import QuestaoGerada
-
-    criar_tabelas()
-    with sessao() as s:
-        linhas = s.execute(
-            select(QuestaoGerada.conteudo, QuestaoGerada.alternativas)
-            .where(QuestaoGerada.rejeitada.is_(False))
-            .where(QuestaoGerada.resposta.is_not(None))
-            .where(QuestaoGerada.conteudo.is_not(None))).all()
-    return sum(1 for conteudo, alternativas in linhas
-               if questoes_certo_errado.e_certo_errado(alternativas)
-               and any(conteudo == n or conteudo.startswith(n + SEPARADOR) for n in nos))
+            and any(conteudo == n or conteudo.startswith(n + SEPARADOR) for n in nos)]
 
 
 def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
                            temas: list[str] | None = None,
-                           novas: int | None = None) -> dict:
+                           novas: int | None = None,
+                           nivel: str = niveis.MISTURADA) -> dict:
     """Um pedido por aula da materia que tem menos de `ate` itens de treino.
 
     Os itens de treino sao os reais de Certo/Errado do complementar dentro dos
@@ -1051,6 +1047,11 @@ def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
     Com `novas` (PRF-48), a conta e outra: completa a aula ate `novas` geradas
     que eu NUNCA fiz - e o botao "IA" da faixa, que nao repete. Ai o pedido
     leva as geradas que ja existem (`ja_escritos`), para a IA nao repetir.
+
+    O nivel (PRF-118): todo item novo declara o seu, como na multipla escolha
+    (decisao 151). Misturada divide os pedidos em partes iguais; com um nivel
+    so ("dificil"), a conta e so das geradas DAQUELE nivel - as reais nao tem
+    nivel, e nao entram nela.
     """
     from radar import fichas as fichas_puras
     from radar import textos_de_lei
@@ -1072,15 +1073,18 @@ def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
         nos = list(escrita.nos)
         reais = certo_errado.do_tema(nos)
         ja_escritos = {}
+        um_nivel = nivel if nivel in niveis.NIVEIS else None
         if novas is None:
-            ja = _geradas_de_certo_errado(nos)
-            quantas = ate - len(reais) - ja
+            ja = _geradas_de_certo_errado(nos, um_nivel)
+            quantas = ate - ja - (0 if um_nivel else len(reais))
         else:
             ja_escritos = _geradas_de_certo_errado_por_id(nos)
-            ja = sum(1 for i in ja_escritos if i not in ja_fiz)
+            do_nivel = _geradas_de_certo_errado_por_id(nos, um_nivel) if um_nivel else ja_escritos
+            ja = sum(1 for i in do_nivel if i not in ja_fiz)
             quantas = novas - ja
         if quantas <= 0:
             continue
+        contagem = niveis.dividir(quantas, nivel)
 
         ids = []
         for achado in (t for no in nos for t in textos_de_lei.todos_do_no(no)):
@@ -1125,7 +1129,9 @@ def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
             "escopo_dispositivos": nos,
             "base": "fonte_oficial" if ids else "item_do_edital",
             "evidencia_da_base": "nenhuma",
-            "niveis": None,
+            # Todo item novo declara o nivel (PRF-118); a importacao recusa o
+            # que vier sem ele.
+            "niveis": contagem,
             "reais_de_treino": len(reais),
             "geradas_que_ja_tem": len(ja_escritos) if novas is not None else ja,
             **({"geradas_que_nao_fiz": ja} if novas is not None else {}),
@@ -1134,9 +1140,12 @@ def pedido_de_certo_errado(materia: str, ate: int = ITENS_POR_AULA,
             # Os itens que a IA ja escreveu para a aula: o pedido e de itens
             # NOVOS, e a instrucao manda nao repetir nenhum (PRF-48).
             **({"ja_escritos": sorted(ja_escritos.values())} if ja_escritos else {}),
-            "instrucao": gerador.INSTRUCAO_CERTO_ERRADO, "pedido": corpo,
+            "instrucao": gerador.instrucao_com_nivel(gerador.INSTRUCAO_CERTO_ERRADO,
+                                                     contagem, certo_errado=True),
+            "pedido": corpo,
         })
     lote = _novo_lote("certo_errado", pedidos)
+    lote["nivel"] = nivel
     lote["ate"] = ate
     if novas is not None:
         lote["novas"] = novas
@@ -1282,11 +1291,14 @@ def _importar_partes(lote: dict, respostas: list[dict], modelo: str) -> dict:
 QUESTOES_POR_PEDIDO_DE_NIVEL = 40
 
 
-def instrucao_da_classificacao_de_nivel() -> str:
+def instrucao_da_classificacao_de_nivel(certo_errado: bool = False) -> str:
     """A instrucao da classificacao das geradas que nao tem nivel (decisao
-    151): os mesmos criterios do pedido de gerar, do `radar.niveis`."""
-    criterios = "\n".join(f"- {chave}: {nivel.criterio}"
-                          for chave, nivel in niveis.NIVEIS.items())
+    151): os mesmos criterios do pedido de gerar, do `radar.niveis`. O item
+    de Certo/Errado tem a instrucao e os criterios dele (PRF-118): a de
+    multipla escolha falava em alternativa marcada."""
+    if certo_errado:
+        return _instrucao_do_nivel_de_certo_errado()
+    criterios = "\n".join(niveis.criterios())
     return f"""Voce recebe questoes de TREINO que uma IA escreveu para um concurso publico brasileiro (banca FEPESE), com o gabarito que a propria IA deu.
 
 De a cada questao um NIVEL, pelos criterios abaixo, e justifique em uma linha.
@@ -1303,6 +1315,34 @@ Regras:
 - se, ao ler, voce desconfiar do gabarito ou da lei (a alternativa marcada nao
   e a certa, o artigo citado nao diz isso, a lei mudou), escreva o motivo em
   "suspeita"; senao, "". A suspeita so e listada para conferir: nada e
+  apagado nem corrigido por ela.
+
+Responda SOMENTE um JSON, no formato:
+{{"niveis": [{{"questao": "<a impressao>", "nivel": "media", "por_que_o_nivel": "...", "suspeita": ""}}]}}"""
+
+
+def _instrucao_do_nivel_de_certo_errado() -> str:
+    """A classificacao do item de Certo/Errado (PRF-118). "FEPESE" vira a
+    banca do alvo no `_novo_lote`, como nas outras instrucoes."""
+    criterios = "\n".join(niveis.criterios(certo_errado=True))
+    return f"""Voce recebe itens de Certo/Errado de TREINO que uma IA escreveu para um concurso publico brasileiro (banca FEPESE), cada um com o gabarito que a propria IA deu ("resposta": c = Certo, e = Errado).
+
+De a cada item um NIVEL, pelos criterios abaixo, e justifique em uma linha.
+
+{criterios}
+{niveis.CRITERIO_FORA_DO_DIREITO}
+
+Regras:
+- so o nivel: NAO reescreva o item nem o gabarito;
+- o nivel e o que o item E, pelo criterio - nao o que voce acha que ele
+  deveria ser; o gabarito nao decide o nivel (o item Certo tambem pode ser
+  dificil: a excecao dita certa);
+- "por_que_o_nivel": uma linha curta, dizendo o que no criterio o pos ali (a
+  letra de um artigo so, a troca sutil, os dois dispositivos, a excecao, o
+  caso concreto, a generalizacao);
+- se, ao ler, voce desconfiar do gabarito ou da lei (o item dado como Certo
+  esta errado, o artigo citado nao diz isso, a lei mudou), escreva o motivo
+  em "suspeita"; senao, "". A suspeita so e listada para conferir: nada e
   apagado nem corrigido por ela.
 
 Responda SOMENTE um JSON, no formato:
@@ -1334,24 +1374,32 @@ def pedido_de_niveis(materia: str) -> dict:
 
     criar_tabelas()
     with sessao() as s:
-        questoes = [
-            {"questao": q.impressao, "conteudo": q.conteudo, "artigo": q.artigo,
-             "enunciado": q.enunciado, "alternativas": q.alternativas,
-             "resposta": q.resposta}
-            for q in s.scalars(
-                select(QuestaoGerada)
-                .where(QuestaoGerada.materia == materia)
-                .where(QuestaoGerada.rejeitada.is_(False))
-                .where(QuestaoGerada.nivel.is_(None))
-                .order_by(QuestaoGerada.conteudo, QuestaoGerada.impressao))
-        ]
-    instrucao = instrucao_da_classificacao_de_nivel()
+        geradas_sem_nivel = list(s.scalars(
+            select(QuestaoGerada)
+            .where(QuestaoGerada.materia == materia)
+            .where(QuestaoGerada.rejeitada.is_(False))
+            .where(QuestaoGerada.nivel.is_(None))
+            .order_by(QuestaoGerada.conteudo, QuestaoGerada.impressao)))
+        # O item de Certo/Errado vai em pedido proprio, com a instrucao dele
+        # (PRF-118), e sem as "alternativas" (sao so Certo e Errado).
+        de_certo_errado, de_multipla_escolha = [], []
+        for q in geradas_sem_nivel:
+            if questoes_certo_errado.e_certo_errado(q.alternativas):
+                de_certo_errado.append(
+                    {"questao": q.impressao, "conteudo": q.conteudo, "artigo": q.artigo,
+                     "enunciado": q.enunciado, "resposta": q.resposta})
+            else:
+                de_multipla_escolha.append(
+                    {"questao": q.impressao, "conteudo": q.conteudo, "artigo": q.artigo,
+                     "enunciado": q.enunciado, "alternativas": q.alternativas,
+                     "resposta": q.resposta})
     pedidos = []
-    for numero, inicio in enumerate(range(0, len(questoes), QUESTOES_POR_PEDIDO_DE_NIVEL),
-                                    start=1):
-        pedidos.append({"id": f"n{numero}", "materia": materia,
-                        "instrucao": instrucao,
-                        "questoes": questoes[inicio:inicio + QUESTOES_POR_PEDIDO_DE_NIVEL]})
+    for questoes, certo_errado in ((de_multipla_escolha, False), (de_certo_errado, True)):
+        instrucao = instrucao_da_classificacao_de_nivel(certo_errado)
+        for inicio in range(0, len(questoes), QUESTOES_POR_PEDIDO_DE_NIVEL):
+            pedidos.append({"id": f"n{len(pedidos) + 1}", "materia": materia,
+                            "instrucao": instrucao,
+                            "questoes": questoes[inicio:inicio + QUESTOES_POR_PEDIDO_DE_NIVEL]})
     return _novo_lote("niveis", pedidos)
 
 

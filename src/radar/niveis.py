@@ -25,27 +25,49 @@ class Nivel:
     criterio: str
     #: "difíceis", para o "so havia N difíceis neste assunto".
     plural: str
+    #: O mesmo criterio para o item de Certo/Errado do Cebraspe (PRF-118): o
+    #: de cima fala de alternativas, e o item nao tem nenhuma.
+    criterio_certo_errado: str = ""
 
 
 #: Na ordem em que aparecem em todo lugar: seletor, saida, tabela.
 NIVEIS = {
     "facil": Nivel("facil", "Fácil",
                    "a letra de um artigo só; as erradas são claramente erradas.",
-                   "fáceis"),
+                   "fáceis",
+                   "o item repete a letra de um dispositivo só, ou a regra direta, "
+                   "e o erro, quando há, salta aos olhos de quem leu."),
     "media": Nivel("media", "Média",
                    "um caso simples, ou a letra da lei com UMA troca sutil "
                    "(prazo, número, \"permitido\" por \"vedado\").",
-                   "médias"),
+                   "médias",
+                   "um caso simples, ou a letra da lei com UMA troca sutil "
+                   "(prazo, número, \"pode\" por \"deve\", \"permitido\" por "
+                   "\"vedado\", um órgão por outro)."),
     "dificil": Nivel("dificil", "Difícil",
                      "junta dois dispositivos ou uma exceção (\"salvo\", "
                      "\"exceto\"), um caso em que um detalhe muda a resposta, e "
                      "as cinco alternativas plausíveis.",
-                     "difíceis"),
+                     "difíceis",
+                     "junta dois dispositivos ou uma exceção (\"salvo\", "
+                     "\"exceto\"), um caso concreto em que um detalhe muda o "
+                     "julgamento, ou a generalização sutil (\"sempre\", "
+                     "\"somente\", \"em qualquer caso\") que só quem domina a "
+                     "regra percebe."),
 }
 
-#: Em Portugues e Raciocinio Logico nao ha artigo: vale a regra.
-CRITERIO_FORA_DO_DIREITO = ("Em Português e Raciocínio Lógico, o mesmo espírito, "
-                            "pela regra em vez do artigo.")
+#: Nas materias sem lei nao ha artigo: vale a regra (ou o conceito). A PRF
+#: tem mais delas que a PP: Fisica, Informatica, Geopolitica, a lingua
+#: estrangeira (PRF-118).
+CRITERIO_FORA_DO_DIREITO = ("Nas matérias sem lei (Português, Raciocínio Lógico, "
+                            "Física, Informática, Geopolítica, a língua estrangeira), "
+                            "o mesmo espírito, pela regra ou pelo conceito em vez do artigo.")
+
+
+def criterios(certo_errado: bool = False) -> list[str]:
+    """As linhas "- facil: ..." dos tres niveis, no criterio do formato."""
+    return [f"- {chave}: {nivel.criterio_certo_errado if certo_errado else nivel.criterio}"
+            for chave, nivel in NIVEIS.items()]
 
 #: Os tres niveis juntos. E o padrao de todo seletor e do `--nivel`.
 MISTURADA = "misturada"
@@ -107,9 +129,10 @@ def descrever(contagem: dict[str, int]) -> str:
     return "/".join(str(contagem.get(chave, 0)) for chave in NIVEIS)
 
 
-def instrucao(contagem: dict[str, int]) -> str:
+def instrucao(contagem: dict[str, int], certo_errado: bool = False) -> str:
     """O bloco que entra na instrucao do pedido: quantas de cada nivel, os
-    criterios, e os dois campos que cada questao tem de declarar."""
+    criterios (os do item de Certo/Errado, quando e ele), e os dois campos
+    que cada questao tem de declarar."""
     pedidas = [f"{n} {chave}" for chave, n in contagem.items() if n]
     if len(pedidas) > 1:
         quantas = ", ".join(pedidas[:-1]) + " e " + pedidas[-1]
@@ -119,7 +142,7 @@ def instrucao(contagem: dict[str, int]) -> str:
         "",
         "NIVEL - cada questao tem um nivel, e este pedido diz quantas de cada:",
         f"  escreva exatamente: {quantas}.",
-        *[f"- {chave}: {nivel.criterio}" for chave, nivel in NIVEIS.items()],
+        *criterios(certo_errado),
         CRITERIO_FORA_DO_DIREITO,
         "Em cada questao, responda tambem:",
         '  "nivel": "facil", "media" ou "dificil" - o que a questao E, nao o que '

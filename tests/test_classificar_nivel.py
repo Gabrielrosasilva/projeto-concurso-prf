@@ -65,6 +65,27 @@ def test_o_pedido_leva_so_as_sem_nivel_e_valendo_da_materia(estoque):
     assert lote["formato_da_resposta"]["respostas"][0]["niveis"][0]["suspeita"] == ""
 
 
+def test_o_item_de_certo_errado_vai_em_pedido_proprio_com_os_criterios_dele(banco_temporario):
+    # PRF-118: a instrucao de multipla escolha falava em "alternativa marcada"
+    # e nas "cinco alternativas plausiveis"; o item do Cebraspe nao tem nenhuma.
+    from radar.questoes_certo_errado import ALTERNATIVAS
+
+    _gerada(1, DOLO, materia=DP)
+    _gerada(2, DOLO, materia=DP, alternativas=dict(ALTERNATIVAS), resposta="e")
+
+    multipla, item = manual.pedido_de_niveis(DP)["pedidos"]
+
+    assert [q["questao"] for q in multipla["questoes"]] == ["gerada1"]
+    assert [q["questao"] for q in item["questoes"]] == ["gerada2"]
+    assert "alternativas" not in item["questoes"][0] and item["questoes"][0]["resposta"] == "e"
+    assert "itens de Certo/Errado" in item["instrucao"]
+    assert "NAO reescreva o item nem o gabarito" in item["instrucao"]
+    for nivel in niveis.NIVEIS.values():
+        assert nivel.criterio_certo_errado in item["instrucao"]
+        assert nivel.criterio not in item["instrucao"]
+        assert nivel.criterio in multipla["instrucao"]
+
+
 def test_o_pedido_e_dividido_de_40_em_40(banco_temporario):
     for numero in range(1, 86):
         _gerada(numero, DOLO, materia=DP)

@@ -866,7 +866,8 @@ def gerar(
     nivel: str = typer.Option(
         "misturada", "--nivel",
         help="misturada | facil | media | dificil. Misturada são partes iguais, "
-             "a sobra na média (10 = 3/4/3)",
+             "a sobra na média (10 = 3/4/3). Com --certo-errado e um nível só, "
+             "a conta da aula é só dos itens daquele nível",
     ),
     teto: float = typer.Option(
         None, help="Teto de gasto em dólar. O comando para ao chegar nele"
@@ -974,7 +975,7 @@ def gerar(
         return
 
     if pedido and certo_errado:
-        _salvar_pedido_de_certo_errado(materia, ate, tema or None, novas)
+        _salvar_pedido_de_certo_errado(materia, ate, tema or None, novas, nivel)
         return
 
     if pedido and partes:
@@ -1258,9 +1259,13 @@ def _salvar_pedido_da_ia(materia: str | None, quantas: int, macetes: bool,
 
 def _salvar_pedido_de_certo_errado(materia: str | None, ate: int,
                                    temas: list[str] | None,
-                                   novas: int | None = None) -> None:
+                                   novas: int | None = None,
+                                   nivel: str = "misturada") -> None:
     """O `--pedido --certo-errado` (PRF-40): um pedido por aula da materia.
-    Com `--novas` (PRF-48), a conta e dos itens da IA que eu ainda nao fiz."""
+    Com `--novas` (PRF-48), a conta e dos itens da IA que eu ainda nao fiz;
+    com `--nivel dificil` (PRF-118), so dos daquele nivel."""
+    from radar import niveis
+
     if not materia:
         console.print("[red]Diga a matéria[/] (--materia): um lote por matéria, "
                       "na ordem das aulas do cronograma.")
@@ -1268,7 +1273,8 @@ def _salvar_pedido_de_certo_errado(materia: str | None, ate: int,
     if novas is not None and novas < 1:
         console.print("[red]--novas precisa ser 1 ou mais.[/]")
         raise typer.Exit(code=1)
-    lote = servico.manual.pedido_de_certo_errado(materia, ate, temas, novas)
+    lote = servico.manual.pedido_de_certo_errado(materia, ate, temas, novas, nivel)
+    do_nivel = (f" {niveis.NIVEIS[nivel].plural}" if nivel in niveis.NIVEIS else "")
     for titulo in lote["sem_aula"]:
         console.print(f"[red]Não achei a aula[/] {escape(titulo)!r} em {escape(materia)}: "
                       "o --tema é o título da aula de teoria no cronograma.")
@@ -1279,17 +1285,20 @@ def _salvar_pedido_de_certo_errado(materia: str | None, ate: int,
             raise typer.Exit(code=1)
         if novas is not None:
             console.print(f"[green]Toda aula pedida de {escape(materia)} já tem {novas} "
-                          "itens da IA que você ainda não fez.[/] Nada a pedir.")
+                          f"itens{do_nivel} da IA que você ainda não fez.[/] Nada a pedir.")
         else:
-            console.print(f"[green]Toda aula de {escape(materia)} já tem {ate} itens "
-                          "de treino.[/] Nada a pedir.")
+            console.print(f"[green]Toda aula de {escape(materia)} já tem {ate} itens"
+                          f"{do_nivel} de treino.[/] Nada a pedir.")
         return
     destino = servico.manual.salvar_pedido(lote)
     total = sum(p["quantas"] for p in lote["pedidos"])
     console.print(f"[green]{len(lote['pedidos'])} aula(s), {total} item(ns) de "
                   f"Certo/Errado a escrever[/] em {destino}")
+    console.print(f"Nível: [bold]{escape(niveis.rotulo(nivel))}[/] "
+                  f"({niveis.descrever({c: sum(p['niveis'][c] for p in lote['pedidos']) for c in niveis.NIVEIS})}"
+                  " fácil/média/difícil)")
     for p in lote["pedidos"]:
-        nao_fiz = (f", que você não fez {p['geradas_que_nao_fiz']}"
+        nao_fiz = (f",{do_nivel} que você não fez {p['geradas_que_nao_fiz']}"
                    if "geradas_que_nao_fiz" in p else "")
         console.print(f"  [dim]{p['data_da_aula']}[/]  {p['quantas']:3d}  "
                       f"[dim](reais {p['reais_de_treino']}, geradas {p['geradas_que_ja_tem']}"

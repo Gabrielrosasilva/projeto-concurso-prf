@@ -34,14 +34,14 @@ MATERIA = "Legislação de Trânsito"
 INFRACOES = f"{MATERIA} > Código de Trânsito Brasileiro > Capítulo XV - Das infrações"
 
 
-def _gerada(n, *, resposta="c", certo_errado=True, conteudo=INFRACOES) -> int:
+def _gerada(n, *, resposta="c", certo_errado=True, conteudo=INFRACOES, nivel=None) -> int:
     with sessao() as s:
         q = QuestaoGerada(
             modo="do_zero", modelo="Claude Code (claude-opus-5-5), em 26/11/2026",
             materia=MATERIA, conteudo=conteudo, enunciado=f"Item gerado número {n} da aula.",
             alternativas=(dict(ALTERNATIVAS) if certo_errado
                           else {"a": "um", "b": "dois", "c": "tres", "d": "quatro"}),
-            resposta=resposta, impressao=f"ger{n}", artigo="CTB, art. 162, V",
+            resposta=resposta, impressao=f"ger{n}", artigo="CTB, art. 162, V", nivel=nivel,
             explicacao=f"{'Certo' if resposta == 'c' else 'Errado'}: o porque do item {n}.")
         s.add(q)
         s.flush()
@@ -164,6 +164,40 @@ def test_o_pedido_com_novas_conta_so_as_que_eu_nao_fiz(banco_temporario, tmp_pat
     assert "ja_escritos" not in velho and velho["geradas_que_ja_tem"] == 5
     assert manual.pedido_de_certo_errado(MATERIA, temas=["Outra aula"],
                                          novas=50)["sem_aula"] == ["Outra aula"]
+
+
+def test_o_pedido_de_um_nivel_conta_so_as_daquele_nivel(banco_temporario, tmp_path,
+                                                        monkeypatch):
+    # PRF-118: "--nivel dificil --novas 15" completa a aula ate 15 dificeis que
+    # eu nunca fiz; as de outro nivel e as sem nivel nao contam, mas vao no
+    # `ja_escritos`, para a IA nao repetir.
+    from radar import niveis
+
+    shutil.copy2(config.RAIZ / "data" / "fichas.json", tmp_path / "fichas.json")
+    titulo = "CTB, infrações 1 (arts. 161 a 190)"
+    aula = SimpleNamespace(tipo="teoria", materia=MATERIA, titulo=titulo,
+                           conteudo=f"{MATERIA} > Lei nº 9.503/1997")
+    monkeypatch.setattr(manual, "_aulas", lambda materia, temas=None: [(date(2027, 1, 11), aula)])
+
+    (vazio,) = manual.pedido_de_certo_errado(MATERIA, novas=15, nivel="dificil")["pedidos"]
+    assert vazio["quantas"] == 15 and vazio["niveis"] == {"facil": 0, "media": 0, "dificil": 15}
+    for nivel in niveis.NIVEIS.values():
+        assert nivel.criterio_certo_errado in vazio["instrucao"]
+    assert "escreva exatamente: 15 dificil" in vazio["instrucao"]
+
+    parte = next(n for n in vazio["escopo_dispositivos"] if n.endswith("CTB, arts. 161 a 190"))
+    _gerada(1, conteudo=parte, nivel="dificil")
+    _gerada(2, conteudo=parte, nivel="dificil")
+    _gerada(3, conteudo=parte, nivel="facil")
+    _gerada(4, conteudo=parte)
+    lote = manual.pedido_de_certo_errado(MATERIA, novas=15, nivel="dificil")
+    (pedido,) = lote["pedidos"]
+    assert pedido["quantas"] == 13 and pedido["geradas_que_nao_fiz"] == 2
+    assert len(pedido["ja_escritos"]) == 4 and lote["nivel"] == "dificil"
+    # A misturada conta todas e divide o pedido em partes iguais.
+    (misturado,) = manual.pedido_de_certo_errado(MATERIA, novas=10)["pedidos"]
+    assert misturado["quantas"] == 6
+    assert misturado["niveis"] == {"facil": 2, "media": 2, "dificil": 2}
 
 
 def test_o_pedido_novo_exige_a_pegadinha_e_o_como_ficaria_certo(lote, tmp_path):
