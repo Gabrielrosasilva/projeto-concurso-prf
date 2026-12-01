@@ -6002,7 +6002,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "Dos 11 itens do pedido, o que mais apareceu foram os princípios (8: 1 da PRF de 2021 e 7 de outras provas do Cebraspe), 7 deles com gabarito C; o conceito do regime veio em 3 itens de outras provas. A PRF de 2013 somou 1 item, também do conceito: as prerrogativas da Administração.",
+            "texto": "Dos 14 itens do tema, o que mais apareceu foram os princípios (10: 1 da PRF de 2021 e 9 de outras provas do Cebraspe), 8 deles com gabarito C; o conceito do regime veio em 3 itens de outras provas, e a PRF de 2013 somou 1, também do conceito: as prerrogativas da Administração.",
             "fontes": [
               "2021-q90 (gabarito C)",
               "CEBRASPE-2023-POLCALAUX-q64 (gabarito C)",
@@ -6012,7 +6012,9 @@
               "CEBRASPE-2017-PMALSOLDASOL-q93 (gabarito C)",
               "CEBRASPE-2021-CBMALASP-q110 (gabarito C)",
               "CEBRASPE-2017-CBMALCOMBOFI-q106 (gabarito E)",
-              "2013-q62 (gabarito E)"
+              "2013-q62 (gabarito E)",
+              "CEBRASPE-2021-PMAL-q95 (gabarito C)",
+              "CEBRASPE-2018-PFESC-q26 (gabarito E)"
             ]
           },
           {
@@ -6030,9 +6032,10 @@
             ]
           },
           {
-            "texto": "O único item de princípio com gabarito E, em outra prova, trocou o apelido: chamou a moralidade de 'proibição de excesso'.",
+            "texto": "Os 2 itens de princípio com gabarito E, de outras provas, trocaram o princípio: um chamou a moralidade de 'proibição de excesso' (CEBRASPE-2017-CBMALCOMBOFI-q106), e o outro deu à autotutela o controle dos atos pelo Judiciário, que é a sindicabilidade (CEBRASPE-2018-PFESC-q26).",
             "fontes": [
-              "CEBRASPE-2017-CBMALCOMBOFI-q106 (gabarito E)"
+              "CEBRASPE-2017-CBMALCOMBOFI-q106 (gabarito E)",
+              "CEBRASPE-2018-PFESC-q26 (gabarito E)"
             ]
           },
           {
@@ -6090,10 +6093,19 @@
               "doutrina (regime jurídico-administrativo)",
               "doutrina (supremacia e indisponibilidade do interesse público)"
             ]
+          },
+          {
+            "texto": "Dar à autotutela o controle dos atos pelo Judiciário: na autotutela é a própria Administração que revê os seus atos, anulando o ilegal e revogando o inconveniente, quanto à legalidade e ao mérito (CEBRASPE-2021-PMAL-q95, gabarito C); o controle pelo Judiciário é a sindicabilidade (CEBRASPE-2018-PFESC-q26, gabarito E).",
+            "fontes": [
+              "CEBRASPE-2018-PFESC-q26 (gabarito E)",
+              "CEBRASPE-2021-PMAL-q95 (gabarito C)",
+              "Lei 9.784/1999, art. 53",
+              "CF, art. 5º, XXXV"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); os 2 itens de autotutela que entraram depois (a frase do 'unico item E' e as contagens) na PRF-110 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -6342,7 +6354,7 @@
           ]
         },
         {
-          "texto": "Depois, os princípios: o LIMPE da CF, art. 37, e a lista maior da Lei 9.784, art. 2º. Foram 8 dos 11 itens do pedido, e o item da PRF de 2021 foi de um princípio implícito, a sindicabilidade, que a CF garante no art. 5º, XXXV: ir à Justiça contra o abuso. O item da PRF de 2013 foi da doutrina do começo, as prerrogativas do regime.",
+          "texto": "Depois, os princípios: o LIMPE da CF, art. 37, e a lista maior da Lei 9.784, art. 2º. Foram 10 dos 14 itens do tema, e o item da PRF de 2021 foi de um princípio implícito, a sindicabilidade, que a CF garante no art. 5º, XXXV: ir à Justiça contra o abuso. O item da PRF de 2013 foi da doutrina do começo, as prerrogativas do regime.",
           "fontes": [
             "CF, art. 37",
             "Lei 9.784/1999, art. 2º",
@@ -6377,7 +6389,7 @@
           "do_que_trata": "os princípios do processo administrativo federal"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); os 2 itens de autotutela que entraram depois (a frase do 'unico item E' e as contagens) na PRF-110 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:13:37.668764+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
