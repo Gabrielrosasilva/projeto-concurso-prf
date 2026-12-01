@@ -25554,8 +25554,9 @@
         ],
         "como_cobra": [
           {
-            "texto": "As provas da PRF analisadas não trouxeram item deste tema; em outros concursos do Cebraspe, o furto foi o mais cobrado (6 itens), em situações hipotéticas: manobrista que devolve o carro, carro abandonado horas depois, vidro do próprio carro quebrado, furto mediante fraude e adulteração do medidor de energia.",
+            "texto": "Nas provas da PRF, o tema caiu só em 2013, com 2 itens (logo abaixo); em outros concursos do Cebraspe, o furto foi o mais cobrado (6 itens), em situações hipotéticas: manobrista que devolve o carro, carro abandonado horas depois, vidro do próprio carro quebrado, furto mediante fraude e adulteração do medidor de energia.",
             "fontes": [
+              "2013-q70 (gabarito E)",
               "CEBRASPE-2023-POLCALPER2-q44",
               "CEBRASPE-2023-POLCALPER-q58",
               "CEBRASPE-2021-PCALAGE-q89",
@@ -25579,6 +25580,21 @@
             "fontes": [
               "CEBRASPE-2019-PCDFESCRI-q71",
               "CEBRASPE-2018-PFAGE-q33"
+            ]
+          },
+          {
+            "texto": "Na prova da PRF de 2013, o roubo com arma em que um dos agentes foi preso com o celular da vítima e o outro fugiu com o dinheiro foi dado como tentado, e o item estava errado: pelo entendimento sumulado, basta a inversão da posse, e o roubo se consumou (2013-q70, gabarito E).",
+            "fontes": [
+              "2013-q70 (gabarito E)",
+              "CP, art. 157"
+            ]
+          },
+          {
+            "texto": "Também na PRF de 2013, um item trocava as definições: no furto mediante fraude a vítima entregaria a coisa, e no estelionato a fraude só reduziria a vigilância (2013-q73, gabarito E).",
+            "fontes": [
+              "2013-q73 (gabarito E)",
+              "CP, art. 155, § 4º, II",
+              "CP, art. 171"
             ]
           }
         ],
@@ -25631,10 +25647,25 @@
               "CEBRASPE-2019-PCDFESCRI-q71",
               "CP, art. 181, I"
             ]
+          },
+          {
+            "texto": "Chamar de tentado o roubo em que um agente foi preso e o outro fugiu com parte do que foi subtraído: houve a inversão da posse, e o roubo se consumou (2013-q70, gabarito E).",
+            "fontes": [
+              "2013-q70 (gabarito E)",
+              "CP, art. 157"
+            ]
+          },
+          {
+            "texto": "Trocar furto mediante fraude e estelionato: no furto, o engano distrai a vigilância e o próprio agente subtrai; no estelionato, a vítima, enganada, entrega a coisa (2013-q73, gabarito E).",
+            "fontes": [
+              "2013-q73 (gabarito E)",
+              "CP, art. 155, § 4º, II",
+              "CP, art. 171"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -26077,9 +26108,10 @@
           ]
         },
         {
-          "texto": "Este tema não apareceu nas provas da PRF de 2019 e 2021. Em outros concursos do Cebraspe, o furto foi o mais cobrado: furto de uso, furto mediante fraude e o vidro do próprio carro. Comece pelo art. 155.",
+          "texto": "Este tema não apareceu nas provas da PRF de 2019 e 2021; na de 2013, foram 2 itens, um de roubo e um de furto mediante fraude x estelionato. Em outros concursos do Cebraspe, o furto foi o mais cobrado: furto de uso, furto mediante fraude e o vidro do próprio carro. Comece pelo art. 155.",
           "fontes": [
             "CP, art. 155",
+            "2013-q70 (gabarito E)",
             "CEBRASPE-2023-POLCALPER2-q44",
             "CEBRASPE-2021-PCALAGE-q88",
             "CEBRASPE-2021-PCALESC-q87"
@@ -26106,7 +26138,7 @@
         }
       ],
       "normas": [],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:07:59.066297+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -26320,7 +26352,29 @@
           ]
         }
       ]
-    }
+    },
+    "dicas": [
+      {
+        "original": "Também na PRF de 2013, um item trocava as definições: no furto mediante fraude a vítima entregaria a coisa, e no estelionato a fraude só reduziria a vigilância (2013-q73, gabarito E).",
+        "texto": "Furto mediante fraude x estelionato: no furto, o engano distrai a vigilância e o próprio agente subtrai; no estelionato, a vítima, enganada, entrega a coisa.",
+        "fontes": [
+          "CP, art. 155, § 4º, II",
+          "CP, art. 171"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:28:09.051048+00:00"
+      },
+      {
+        "original": "Trocar furto mediante fraude e estelionato: no furto, o engano distrai a vigilância e o próprio agente subtrai; no estelionato, a vítima, enganada, entrega a coisa (2013-q73, gabarito E).",
+        "texto": "No furto mediante fraude, o próprio agente subtrai depois de distrair a vigilância; no estelionato, é a vítima, enganada, quem entrega a coisa.",
+        "fontes": [
+          "CP, art. 155, § 4º, II",
+          "CP, art. 171"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:28:09.051048+00:00"
+      }
+    ]
   },
   {
     "tema": "Crimes do funcionário público contra a Administração (arts. 312 a 327)",
@@ -37445,8 +37499,9 @@
         ],
         "como_cobra": [
           {
-            "texto": "As provas da PRF analisadas não trouxeram item deste tema; em outros concursos do Cebraspe, espécies e titularidade foram o mais cobrado (5 itens): MP titular, ação pública quando o crime atinge a União, fundações que agem, incondicionada que não depende da vítima e homicídio como ação incondicionada.",
+            "texto": "Nas provas da PRF, o tema caiu só em 2013, com 3 itens (logo abaixo); em outros concursos do Cebraspe, espécies e titularidade foram o mais cobrado (5 itens): MP titular, ação pública quando o crime atinge a União, fundações que agem, incondicionada que não depende da vítima e homicídio como ação incondicionada.",
             "fontes": [
+              "2013-q77 (gabarito C)",
               "CEBRASPE-2018-PMALSOLDA-q87",
               "CEBRASPE-2017-PMALSOLDASOL-q80",
               "CEBRASPE-2017-PMALSOLDASOL-q79",
@@ -37470,6 +37525,22 @@
             "fontes": [
               "CEBRASPE-2023-POLCALPER2-q46",
               "CEBRASPE-2017-PMALSOLDASOL-q77"
+            ]
+          },
+          {
+            "texto": "Na prova da PRF de 2013, o MP pode oferecer a denúncia mesmo sem o inquérito relatado pela autoridade policial (2013-q77, gabarito C).",
+            "fontes": [
+              "2013-q77 (gabarito C)",
+              "CPP, art. 39",
+              "CPP, art. 46"
+            ]
+          },
+          {
+            "texto": "Também na PRF de 2013: o MP que se convence, depois da instrução, da falta de prova de autoria não pode desistir da ação (2013-q76, gabarito C); e o dano contra ônibus de concessionária de serviço público foi dado como de ação condicionada à representação, e o item estava errado (2013-q78, gabarito E).",
+            "fontes": [
+              "2013-q76 (gabarito C)",
+              "2013-q78 (gabarito E)",
+              "CPP, art. 42"
             ]
           }
         ],
@@ -37523,10 +37594,18 @@
               "CEBRASPE-2018-PMALSOLDA-q92",
               "CPP, art. 38"
             ]
+          },
+          {
+            "texto": "Achar que a denúncia depende do inquérito relatado: o MP pode oferecê-la sem ele, com as peças de informação ou a representação que já tragam os elementos (2013-q77, gabarito C).",
+            "fontes": [
+              "2013-q77 (gabarito C)",
+              "CPP, art. 39",
+              "CPP, art. 46"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -38050,11 +38129,12 @@
           ]
         },
         {
-          "texto": "O tema não caiu nas provas da PRF analisadas. Em outros concursos do Cebraspe, o mais cobrado foi quem é o titular e quando a ação é pública (CEBRASPE-2018-PMALSOLDA-q87 e CEBRASPE-2017-PMALSOLDASOL-q80); depois, representação, retratação e decadência.",
+          "texto": "Na PRF, o tema caiu só em 2013, com 3 itens: a denúncia sem o inquérito, a desistência da ação pelo MP e a ação no crime de dano. Em outros concursos do Cebraspe, o mais cobrado foi quem é o titular e quando a ação é pública (CEBRASPE-2018-PMALSOLDA-q87 e CEBRASPE-2017-PMALSOLDASOL-q80); depois, representação, retratação e decadência.",
           "fontes": [
             "CPP, art. 24",
             "CPP, art. 25",
             "CPP, art. 38",
+            "2013-q77 (gabarito C)",
             "CEBRASPE-2018-PMALSOLDA-q87",
             "CEBRASPE-2017-PMALSOLDASOL-q80"
           ]
@@ -38091,7 +38171,7 @@
           "do_que_trata": "o MP titular e a ação subsidiária"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:08:50.042730+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -38349,7 +38429,19 @@
           ]
         }
       ]
-    }
+    },
+    "dicas": [
+      {
+        "original": "Também na PRF de 2013: o MP que se convence, depois da instrução, da falta de prova de autoria não pode desistir da ação (2013-q76, gabarito C); e o dano contra ônibus de concessionária de serviço público foi dado como de ação condicionada à representação, e o item estava errado (2013-q78, gabarito E).",
+        "texto": "Na ação pública, o MP não desiste da ação, nem convencido da falta de prova: pede a absolvição (CPP, art. 42). E a ação penal é pública, salvo quando a lei exige representação ou a declara privativa do ofendido (CP, art. 100).",
+        "fontes": [
+          "CPP, art. 42",
+          "CP, art. 100"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:28:09.051048+00:00"
+      }
+    ]
   },
   {
     "tema": "Diligências investigatórias, identificação criminal e termo circunstanciado",
@@ -45486,7 +45578,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "As provas da PRF analisadas não trouxeram item deste tema; em outros concursos do Cebraspe, a cadeia de custódia e a preservação do local foram o mais cobrado: 12 itens de 2023, sobre início da cadeia, etapas internas, fixação, coleta pelo perito oficial, descarte, alcance e a conduta da equipe policial no local do homicídio.",
+            "texto": "Nas provas da PRF, o tema caiu só em 2013, com 1 item, sobre a prova ilícita (logo abaixo); em outros concursos do Cebraspe, a cadeia de custódia e a preservação do local foram o mais cobrado: 12 itens de 2023, sobre início da cadeia, etapas internas, fixação, coleta pelo perito oficial, descarte, alcance e a conduta da equipe policial no local do homicídio.",
             "fontes": [
               "CEBRASPE-2023-POLCALPER-q29",
               "CEBRASPE-2023-POLCALPER-q30",
@@ -45517,6 +45609,13 @@
               "CEBRASPE-2023-POLCALPER-q28",
               "CEBRASPE-2023-POLCALPER-q26",
               "CEBRASPE-2023-POLCALPAP-q26"
+            ]
+          },
+          {
+            "texto": "Na prova da PRF de 2013, a prova ilícita: o item mandava juntar a prova declarada inadmissível em autos apartados, e estava errado (2013-q82, gabarito E).",
+            "fontes": [
+              "2013-q82 (gabarito E)",
+              "CPP, art. 157"
             ]
           }
         ],
@@ -45591,10 +45690,17 @@
               "CPP, art. 158-C",
               "sem questão real"
             ]
+          },
+          {
+            "texto": "Mandar a prova ilícita para autos apartados: ela é desentranhada do processo e, preclusa a decisão, inutilizada (2013-q82, gabarito E).",
+            "fontes": [
+              "2013-q82 (gabarito E)",
+              "CPP, art. 157"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -45916,7 +46022,7 @@
           ]
         },
         {
-          "texto": "A segunda é a cadeia de custódia (arts. 158-A a 158-F): o rastreio do vestígio, do local do crime até o descarte. As provas da PRF de 2019 e 2021 não trouxeram item deste tema; em outros concursos do Cebraspe de 2023, a cadeia e o local de crime foram o mais cobrado.",
+          "texto": "A segunda é a cadeia de custódia (arts. 158-A a 158-F): o rastreio do vestígio, do local do crime até o descarte. As provas da PRF de 2019 e 2021 não trouxeram item deste tema, e a de 2013 trouxe 1, sobre a prova ilícita; em outros concursos do Cebraspe de 2023, a cadeia e o local de crime foram o mais cobrado.",
           "fontes": [
             "CPP, art. 158-A",
             "CPP, art. 158-B",
@@ -45952,7 +46058,7 @@
           "do_que_trata": "a prova ilícita fora do processo"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:09:44.663076+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -46111,7 +46217,27 @@
           ]
         }
       ]
-    }
+    },
+    "dicas": [
+      {
+        "original": "Na prova da PRF de 2013, a prova ilícita: o item mandava juntar a prova declarada inadmissível em autos apartados, e estava errado (2013-q82, gabarito E).",
+        "texto": "Prova ilícita declarada inadmissível é desentranhada do processo e, preclusa a decisão, inutilizada por decisão judicial.",
+        "fontes": [
+          "CPP, art. 157"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:28:09.051048+00:00"
+      },
+      {
+        "original": "Mandar a prova ilícita para autos apartados: ela é desentranhada do processo e, preclusa a decisão, inutilizada (2013-q82, gabarito E).",
+        "texto": "A prova ilícita sai do processo: é desentranhada e, preclusa a decisão, inutilizada.",
+        "fontes": [
+          "CPP, art. 157"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:28:09.051048+00:00"
+      }
+    ]
   },
   {
     "tema": "Prova: meios de prova e busca e apreensão",
@@ -64315,19 +64441,40 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nenhum item nas provas da PRF. Os 3 itens, de outro concurso (2021), são todos da Lei 13.675: o rol dos integrantes operacionais (CEBRASPE-2021-DEPEN-q88, gabarito C), a natureza consultiva dos conselhos (CEBRASPE-2021-DEPEN-q89, gabarito E) e a autonomia dos institutos de perícia (CEBRASPE-2021-DEPEN-q99, gabarito E).",
+            "texto": "Nas provas da PRF, o tema caiu em 2013, com 4 itens da legislação da PRF (logo abaixo). Os 3 itens de outro concurso (2021) são todos da Lei 13.675: o rol dos integrantes operacionais (CEBRASPE-2021-DEPEN-q88, gabarito C), a natureza consultiva dos conselhos (CEBRASPE-2021-DEPEN-q89, gabarito E) e a autonomia dos institutos de perícia (CEBRASPE-2021-DEPEN-q99, gabarito E).",
             "fontes": [
+              "2013-q110 (gabarito C)",
+              "2013-q109 (gabarito E)",
               "CEBRASPE-2021-DEPEN-q88 (gabarito C)",
               "CEBRASPE-2021-DEPEN-q89 (gabarito E)",
               "CEBRASPE-2021-DEPEN-q99 (gabarito E)"
             ]
           },
           {
-            "texto": "A forma foi a letra da lei com uma palavra trocada: 'vinculante' no lugar de consultivo, numa situação hipotética (CEBRASPE-2021-DEPEN-q89), e 'financeira e administrativa' no lugar de 'técnica, científica e funcional' (CEBRASPE-2021-DEPEN-q99). Os Decretos 1.655/1995 e 11.348/2023 não têm item real no acervo.",
+            "texto": "A forma foi a letra da lei com uma palavra trocada: 'vinculante' no lugar de consultivo, numa situação hipotética (CEBRASPE-2021-DEPEN-q89), e 'financeira e administrativa' no lugar de 'técnica, científica e funcional' (CEBRASPE-2021-DEPEN-q99). O Decreto 11.348/2023 não tem item real no acervo; a legislação da PRF (Decreto 1.655/1995) veio nos itens da PRF de 2013.",
             "fontes": [
               "CEBRASPE-2021-DEPEN-q89 (gabarito E)",
               "CEBRASPE-2021-DEPEN-q99 (gabarito E)",
-              "Lei 13.675/2018, arts. 13, IV, e 20, § 2º"
+              "Lei 13.675/2018, arts. 13, IV, e 20, § 2º",
+              "2013-q110 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "Na prova da PRF de 2013, a legislação da PRF em situações: o patrulhamento das rodovias federais privatizadas continua com a PRF, mesmo com a concessão dos trechos a particulares (2013-q110, gabarito C); e o item que dava à chefia da PRF a lavratura do auto de prisão em flagrante do motorista preso com drogas numa abordagem estava errado (2013-q109, gabarito E).",
+            "fontes": [
+              "2013-q110 (gabarito C)",
+              "2013-q109 (gabarito E)",
+              "CF, art. 144, § 2º",
+              "Decreto 1.655/1995, art. 1º"
+            ]
+          },
+          {
+            "texto": "Também na PRF de 2013: o porte de arma do PRF limitado ao serviço (2013-q114, gabarito E) e a PRF interditando a obra que fechou uma faixa sem permissão e aplicando penalidades civis (2013-q111, gabarito E).",
+            "fontes": [
+              "2013-q114 (gabarito E)",
+              "2013-q111 (gabarito E)",
+              "Decreto 1.655/1995, art. 2º",
+              "CTB, art. 20"
             ]
           }
         ],
@@ -64366,10 +64513,18 @@
               "Decreto 11.348/2023, Anexo I, art. 58",
               "sem questão real"
             ]
+          },
+          {
+            "texto": "Achar que a concessão tira a rodovia federal do patrulhamento da PRF: a privatizada continua com ela (2013-q110, gabarito C).",
+            "fontes": [
+              "2013-q110 (gabarito C)",
+              "CF, art. 144, § 2º",
+              "Decreto 1.655/1995, art. 1º"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -64812,10 +64967,11 @@
           ]
         },
         {
-          "texto": "Como estudar: o tema não caiu nas provas da PRF de 2019 e 2021. Leia \"O básico\", depois os arts. 1º a 4º e 9º da lei devagar, os decretos e, no fim, a tabela \"Não confunda\".",
+          "texto": "Como estudar: o tema não caiu nas provas da PRF de 2019 e 2021, mas caiu na de 2013 (4 itens da legislação da PRF). Leia os arts. 1º a 4º e 9º da lei devagar, os decretos e, no fim, a tabela \"Não confunda\".",
           "fontes": [
             "Lei 13.675/2018, art. 1º",
-            "Lei 13.675/2018, art. 9º"
+            "Lei 13.675/2018, art. 9º",
+            "2013-q110 (gabarito C)"
           ]
         }
       ],
@@ -64841,7 +64997,7 @@
           "do_que_trata": "as competências de trânsito da PRF"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:11:29.213716+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -65044,7 +65200,19 @@
           ]
         }
       ]
-    }
+    },
+    "dicas": [
+      {
+        "original": "Também na PRF de 2013: o porte de arma do PRF limitado ao serviço (2013-q114, gabarito E) e a PRF interditando a obra que fechou uma faixa sem permissão e aplicando penalidades civis (2013-q111, gabarito E).",
+        "texto": "A identidade funcional do PRF confere livre porte de arma, nos termos da legislação em vigor; só a prioridade em transporte e comunicação é quando em serviço (Decreto 1.655/1995, art. 2º). Na rodovia federal, a PRF aplica advertência por escrito e multa (CTB, art. 20, III).",
+        "fontes": [
+          "Decreto 1.655/1995, art. 2º",
+          "CTB, art. 20"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:28:09.051048+00:00"
+      }
+    ]
   },
   {
     "tema": "Lei nº 13.869/2019",
@@ -69222,7 +69390,7 @@
       ],
       "comece_por_aqui": [
         {
-          "texto": "A Lei 9.099 criou o Juizado Especial Criminal para o crime pequeno: a contravenção e o crime com pena máxima de até 2 anos. A ideia é resolver rápido, com acordo, e sem prender. Não caiu nas provas da PRF de 2019 e 2021.",
+          "texto": "A Lei 9.099 criou o Juizado Especial Criminal para o crime pequeno: a contravenção e o crime com pena máxima de até 2 anos. A ideia é resolver rápido, com acordo, e sem prender. Não caiu nas provas da PRF de 2019 e 2021; na de 2013, foram 2 itens, junto com o Estatuto do Idoso.",
           "fontes": [
             "Lei 9.099/1995, art. 61",
             "Lei 9.099/1995, art. 62"
@@ -69261,7 +69429,7 @@
           "do_que_trata": "a Lei 9.099 nos crimes de trânsito"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:12:20.609728+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
