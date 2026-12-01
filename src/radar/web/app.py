@@ -1776,6 +1776,10 @@ def _pagina_da_redacao(request: Request, data: str | None = None, recado: str = 
             "historico": servico.redacao.historico(),
             "evolucao": servico.redacao.evolucao(),
             "ideias": servico.redacao.ultimas_ideias(vez.tema if vez else None),
+            # PRF-117: o tema de sabado so abre o "Me dá ideias" depois da correcao.
+            "ideias_liberadas": servico.redacao.ideias_liberadas(vez.tema) if vez else False,
+            "treino": (regras_da_redacao.carregar().get("treino") or {}),
+            "temas_do_plano": servico.redacao.temas_do_plano(dia),
             "tem_api": servico.redacao.tem_api(),
             "custo_correcao": custo_correcao,
             "custo_ideias": custo_ideias,

@@ -546,7 +546,9 @@ def test_os_modelos_reais_cobrem_os_temas_e_nao_inventam_numero():
     dados = json.loads((RAIZ / "data" / "redacoes_modelo.json").read_text(encoding="utf-8"))
     import yaml
     config_prf = yaml.safe_load((RAIZ / "PRF" / "config" / "redacao.yml").read_text(encoding="utf-8"))
-    temas = {t["tema"]: t for t in config_prf["temas"]}
+    # Os temas de treino de terca (PRF-117) nao tem modelo: a correcao e por partes,
+    # no Claude Code, e nao entra no historico.
+    temas = {t["tema"]: t for t in config_prf["temas"] if not regras.sim(t.get("treino"))}
     assert "claude-opus-5-5" in dados["procedencia"]
     assert {m["tema"] for m in dados["modelos"]} == set(temas)
     for modelo in dados["modelos"]:

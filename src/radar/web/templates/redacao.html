@@ -117,9 +117,20 @@
       {% else %}
         <p class="tema-da-vez">{{ vez.tema }}</p>
       {% endif %}
+      {% if vez.treino %}
+        {#- PRF-117: o treino de terca, com o Claude e por partes; nao entra na nota. #}
+        <p class="dica"><strong>Treino{% if vez.data %} de {{ vez.data.strftime('%d/%m') }}{% endif %}</strong>,
+          com ajuda e fora da nota: quem mede é a redação de sábado, e o tema dela aparece no sábado.</p>
+        {% if treino.regras %}<ul class="dica">{% for r in treino.regras %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+      {% else %}
       <p class="dica">De {{ vez.origem }}.{% if vez.data %} Para {{ vez.data.strftime('%d/%m') }}.{% endif %}
         {% if vez.textos %}Os textos dão ideia e embasamento: use-os, mas escreva com as suas palavras.
         {% else %}{{ e.sem_textos or ('O tema, pelo edital: ' ~ (e.tema or '')) }}{% endif %}</p>
+      {% endif %}
+      {% if not ideias_liberadas %}
+        <p class="dica">💡 O “Me dá ideias” deste tema abre depois da correção: a redação de sábado é para
+          valer, e ideia antes dela mascararia a nota.</p>
+      {% else %}
       <form method="post" action="/redacao/ideias" class="linha">
         <input type="hidden" name="tema" value="{{ vez.tema }}">
         <input type="hidden" name="data" value="{{ dia.isoformat() }}">
@@ -130,6 +141,7 @@
           {% else %}sem API: grava o pedido, e você responde pelo Claude Code{% endif %}
         </span>
       </form>
+      {% endif %}
     {% else %}
       <p class="ds-vazio">Sem tema para este dia: confira a lista <code>temas</code> do redacao.yml.</p>
     {% endif %}
@@ -284,7 +296,10 @@
 
   <section class="ds-cartao">
     <h2 class="ds-cartao__titulo">Os temas do plano</h2>
-    <ul>{% for t in regras.temas or [] %}<li>{{ t.data }} — {{ t.tema }}</li>{% endfor %}</ul>
+    {% set visiveis, escondidos = temas_do_plano %}
+    <ul>{% for t in visiveis %}<li>{{ t.data }} — {% if t.treino %}treino: {% endif %}{{ t.tema }}</li>{% endfor %}</ul>
+    {% if escondidos %}<p class="dica">E mais {{ escondidos }} tema(s) de sábado, que aparecem no dia: a redação de
+      sábado é para valer, num tema que você nunca viu.</p>{% endif %}
     {% set anteriores = regras.temas_anteriores or regras.temas_anteriores_da_aocp %}
     {% if anteriores %}
       <p><b>{{ regras.temas_anteriores_titulo or 'O que a banca já deu' }}</b>:</p>

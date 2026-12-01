@@ -5,8 +5,8 @@
 #   - Ciclo 2 (semanas 9 a 16): Espanhol, Informatica, Raciocinio, Fisica, Etica e
 #     Geopolitica (mais duas aulas de Portugues), e toda manha fecha com 15 itens de
 #     manutencao do Ciclo 1.
-# Duas teorias por dia util, revisoes R+7 e R+30 (4 semanas), Portugues toda noite, e
-# sabado com simulado e redacao. A logica esta em docs/metodo.md; os numeros, aqui.
+# Duas teorias por dia util, revisoes R+7 e R+30 (4 semanas), Portugues toda noite, o
+# treino de redacao de terca (PRF-117) e sabado com simulado e redacao. A logica esta em docs/metodo.md; os numeros, aqui.
 #
 # Como rodar (da raiz do projeto, com o banco data/radar.db):
 #   .venv\Scripts\python.exe PRF/cronograma/gerar_cronograma.py
@@ -484,32 +484,35 @@ TEMAS = [
     ("O transporte rodoviário de cargas e a segurança viária", "tema proposto pelo Claude", None),
     ("A educação para o trânsito como política pública", "tema proposto pelo Claude", None),
     ("O uso do celular ao volante e a segurança nas rodovias federais", "tema proposto pelo Claude", None),
+    # Semanas 7 a 12 (PRF-117): 6 dos 20 temas da PRF-71, no lugar da 2a versao dos temas
+    # 1 a 6. Todo sabado e tema novo, para a nota medir o que o Gabriel faz sozinho num
+    # tema que nunca viu; a reescrita fica no treino de terca e na do paragrafo mais fraco.
+    ("O sono e a fadiga ao volante como causa de sinistros nas rodovias federais", "tema proposto pelo Claude", None),
+    ("O controle do tempo de direção do motorista profissional como instrumento de segurança viária",
+     "tema proposto pelo Claude", None),
+    ("O tráfico de drogas e de armas pelas rodovias federais e a integração das forças de segurança",
+     "tema proposto pelo Claude", None),
+    ("As ultrapassagens proibidas e as colisões frontais nas rodovias de pista simples",
+     "tema proposto pelo Claude", None),
+    ("O socorro às vítimas de sinistros de trânsito: o Estado, a sociedade e o indivíduo",
+     "tema proposto pelo Claude", None),
+    ("O contrabando e o descaminho nas rodovias federais de fronteira", "tema proposto pelo Claude", None),
+    # Semanas 13 a 16.
     ("A proteção de crianças e adolescentes nas rodovias federais", "tema proposto pelo Claude", None),
     ("A preservação do meio ambiente e o transporte nas rodovias federais", "tema proposto pelo Claude", None),
     ("Os direitos humanos e a atuação da Polícia Rodoviária Federal", "tema proposto pelo Claude", None),
     ("Pedestres, ciclistas e motociclistas: os mais vulneráveis nas rodovias", "tema proposto pelo Claude", None),
 ]
-# Semanas 1 a 6: os temas 1 a 6. Semanas 7 a 12: a 2a versao deles (reescrever um tema
-# depois da correcao e o "revisar e editar" do docs/metodo.md). Semanas 13 a 16: temas novos.
-REESCRITA = range(7, 13)
-
-
-def tema_da_semana(semana: int) -> int:
-    """O indice em TEMAS: 1 a 6 -> 0 a 5; 7 a 12 -> 0 a 5 de novo; 13 a 16 -> 6 a 9."""
-    return semana - 1 if semana <= 6 else semana - 7
+assert len(TEMAS) == SEMANAS and len(set(TEMAS)) == SEMANAS
 
 
 def faixa_redacao(semana):
-    tema, origem, padrao = TEMAS[tema_da_semana(semana)]
-    if semana in REESCRITA:
-        primeira = INICIO + timedelta(weeks=semana - 7, days=5)
-        abertura = (f"2ª versão do tema de {primeira:%d/%m}: escreva de novo, sem olhar a primeira, usando o que a "
-                    "correção apontou; depois compare as duas notas na aba Redação.")
-    else:
-        abertura = f"É {origem}: a proposta, os textos motivadores e os três aspectos estão na aba Redação."
+    tema, origem, padrao = TEMAS[semana - 1]
     f = {"tipo": "portugues", "duracao": 60, "cronometrado": True, "materia": "Redação",
          "titulo": f"Redação da semana: {tema}",
-         "detalhe": (abertura + " 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 "
+         "detalhe": (f"É {origem}: a proposta, os textos motivadores e os três aspectos estão na aba Redação. "
+                     "Para valer: sem ajuda e sem o \"Me dá ideias\", que abre depois da correção. 10 min de "
+                     "roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 "
                      "linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "
                      "\"corrige a redação\" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; "
                      "abaixo de 10 elimina)."
@@ -517,6 +520,30 @@ def faixa_redacao(semana):
     if padrao:
         f["link"] = padrao
     return f
+
+
+# O TREINO DE TERCA (PRF-117, pedido do Gabriel em 01/12/2026): das semanas 2 a 16, toda
+# terca de manha (se for feriado, o proximo dia util), um tema proprio, com o Claude, por
+# partes. O tema e as regras vem do PRF/config/redacao.yml (`treino: sim` e `treino`), pela
+# data: o arquivo e a fonte, e o gerador confere que cada dia de treino tem o seu tema.
+REDACAO_YML = yaml.safe_load((RAIZ / "PRF/config/redacao.yml").read_text(encoding="utf-8"))
+REGRAS_DO_TREINO = REDACAO_YML["treino"]
+TEMAS_DE_TREINO = {date.fromisoformat(str(t["data"])): t["tema"] for t in REDACAO_YML["temas"]
+                   if str(t.get("treino") or "").casefold() == "sim"}
+TREINO_DESDE_A_SEMANA = 2
+
+
+def faixa_treino(semana, data):
+    if data not in TEMAS_DE_TREINO:
+        raise SystemExit(f"falta o tema de treino de {data} no PRF/config/redacao.yml")
+    regras = list(REGRAS_DO_TREINO["regras"])
+    relogio = semana >= REGRAS_DO_TREINO["relogio_desde_a_semana"]
+    if relogio:
+        regras.append(REGRAS_DO_TREINO["relogio"])
+    return {"tipo": "portugues", "duracao": REGRAS_DO_TREINO["minutos"], "cronometrado": relogio,
+            "materia": "Redação", "titulo": f"Redação de treino: {TEMAS_DE_TREINO[data]}",
+            "detalhe": ("Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão "
+                        "na aba Redação. " + " ".join(regras))}
 
 
 def faixa_sabado(semana, data_do_diagnostico):
@@ -607,6 +634,11 @@ diagnostico = INICIO + timedelta(days=5)
 for semana in range(1, SEMANAS + 1):
     segunda = INICIO + timedelta(weeks=semana - 1)
     ciclo = 1 if semana <= SEMANAS_DO_CICLO else 2
+    # O treino de redacao: a terca, ou o proximo dia util se ela for feriado (Carnaval).
+    dia_do_treino = None
+    if semana >= TREINO_DESDE_A_SEMANA:
+        dia_do_treino = next(segunda + timedelta(days=d) for d in range(1, 5)
+                             if segunda + timedelta(days=d) not in FERIADOS)
     for d in range(5):
         data = segunda + timedelta(days=d)
         (ma, ea), (mb, eb) = pares[indice]
@@ -617,6 +649,8 @@ for semana in range(1, SEMANAS + 1):
             materia = materia_da_manutencao(d, vez_do_direito)
             vez_do_direito += materia != T
             manha.append(faixa_manutencao(materia))
+        if data == dia_do_treino:
+            manha.append(faixa_treino(semana, data))
         # As revisoes seguem a conta dos dias uteis, de um ciclo para o outro: na semana 9,
         # o R+7 e o R+30 ainda sao de temas do Ciclo 1.
         noite = []
@@ -642,7 +676,8 @@ for semana in range(1, SEMANAS + 1):
                  "manha": [faixa_sabado(semana, diagnostico.isoformat()), faixa_redacao(semana),
                            {**CORRECAO, "duracao": 30, "titulo": "Correção do sábado",
                             "detalhe": ("Na Revisão do simulado, passe pelos erros, chutes e em branco com a "
-                                        "explicação aberta. A redação vai para o Claude Code.")}]})
+                                        "explicação aberta. A redação vai para o Claude Code; depois da correção, o \"Me dá ideias\" "
+                                        "do tema abre, para ver o que faltou.")}]})
 
 fim_do_1 = INICIO + timedelta(weeks=SEMANAS_DO_CICLO - 1, days=5)
 inicio_do_2 = fim_do_1 + timedelta(days=2)
@@ -663,17 +698,17 @@ plano = {
     "gatilho": {"sobe_com_dias_na_ideal": 4, "semana_ruim_com_dias_abaixo": 3, "desce_apos_semanas_ruins": 2},
     "semanas": {
         1: "Começo do Ciclo 1 (Trânsito, Português e os Direitos): duas teorias por manhã, a Aprendizagem e o Português à noite. Sábado: o diagnóstico (120 itens de todas as matérias) e a 1ª redação.",
-        2: "Entram as revisões R+7 à noite. Sábado: simulado de treino das matérias do Ciclo 1 e redação.",
+        2: "Entram as revisões R+7 à noite e o treino de redação de terça de manhã (tema próprio, com o Claude, fora da nota). Sábado: simulado de treino das matérias do Ciclo 1 e redação.",
         3: "Mesmo ritmo. Sábado: simulado de treino e redação.",
         4: "Mesmo ritmo. Sábado: simulado de treino e redação.",
         5: "Entra a revisão R+30 (4 semanas depois, no mesmo dia da semana) do que foi estudado na semana 1.",
         6: "Mesmo ritmo. Sábado: simulado de treino e redação.",
-        7: "Mesmo ritmo. No sábado, a redação passa a ser a 2ª versão de um tema já escrito.",
+        7: "Mesmo ritmo. Sábado: simulado de treino e redação (todo sábado é tema novo).",
         8: "Última semana do Ciclo 1. Sábado: o simulado do fim do ciclo, com 40 dos 60 itens de semanas anteriores.",
-        9: "Começa o Ciclo 2 (Espanhol, Informática, Raciocínio, Física, Ética e Geopolítica). Toda manhã fecha com 15 itens de manutenção do Ciclo 1, e as revisões do Ciclo 1 continuam à noite.",
+        9: "Começa o Ciclo 2 (Espanhol, Informática, Raciocínio, Física, Ética e Geopolítica). Toda manhã fecha com 15 itens de manutenção do Ciclo 1, e as revisões do Ciclo 1 continuam à noite. O treino de redação de terça passa a ter 40 min para escrever.",
         10: "Mesmo ritmo. Sábado: simulado de treino com metade dos itens de semanas anteriores (o Ciclo 1 junto) e redação.",
-        11: "Mesmo ritmo. Sábado: simulado de treino e redação.",
-        12: "Mesmo ritmo. Sábado: simulado de treino e a última 2ª versão de redação.",
+        11: "Mesmo ritmo; o treino de redação vai para quarta. Sábado: simulado de treino e redação.",
+        12: "Mesmo ritmo. Sábado: simulado de treino e redação.",
         13: "A revisão R+30 passa a ser de temas do Ciclo 2. Sábado: tema novo de redação.",
         14: "Mesmo ritmo. Sábado: simulado de treino e tema novo de redação.",
         15: "Mesmo ritmo. Sábado: simulado de treino e tema novo de redação.",
@@ -707,6 +742,8 @@ CABECALHO = """# O cronograma da PRF, Ciclos 1 e 2, dia a dia, no formato do con
 # Pode editar a mao: e dado, nao codigo.
 # PRF-88 (29/11/2026): o comeco veio de 04/01/2027 para 30/11/2026, pedido do Gabriel; os
 # feriados sao calculados pelo gerador.
+# PRF-117 (01/12/2026, pedido do Gabriel): o treino de redacao de terca (semanas 2 a 16) e todo
+# sabado com tema novo (as semanas 7 a 12 eram a 2a versao dos temas 1 a 6).
 #
 # A DIVISAO (PRF-38, pedido do Gabriel em 26/11/2026): as materias vao em duas metades de 8
 # semanas, para cada assunto ter aula propria em vez de passar por todas por cima.
@@ -721,7 +758,10 @@ CABECALHO = """# O cronograma da PRF, Ciclos 1 e 2, dia a dia, no formato do con
 #     rotulo que o radar conhece; seguem de um ciclo para o outro), a Aprendizagem sem consulta
 #     dos temas da manha, o Portugues de todo dia e a correcao;
 #   - sabado: o diagnostico (semana 1), o simulado de treino ou o fechamento (semana 16, comparado
-#     com o diagnostico), cronometrados, e a redacao da semana; domingo e folga;
+#     com o diagnostico), cronometrados, e a redacao da semana (para valer, tema novo);
+#     domingo e folga;
+#   - terca de manha, das semanas 2 a 16: o treino de redacao com o Claude, tema proprio,
+#     fora da nota (PRF-117);
 #   - a rampa: a primeira Aprendizagem da noite tem 15 itens no nivel 1 e 20 no nivel 2;
 #     o gatilho sobe o nivel com 4 dias completos na semana e nenhum zerado.
 #

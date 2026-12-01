@@ -237,7 +237,7 @@ def test_os_textos_motivadores_sao_literais_da_lei():
     textos = {}
     dados = yaml.safe_load((CONFIG_PRF / "redacao.yml").read_text(encoding="utf-8"))
     for tema in dados["temas"]:
-        for x in tema["textos"]:
+        for x in tema.get("textos") or []:    # o tema de treino nao tem texto (PRF-117)
             if x.get("tipo") == "ia":       # o texto curto da IA: test_os_textos_da_ia_...
                 continue
             prefixo = next((p for p in LEIS_LOCAIS if x["lei"].startswith(p)), None)
@@ -279,14 +279,109 @@ def test_o_texto_da_ia_aparece_com_o_selo_e_vai_no_pedido(prf):
 
 # --- os 20 temas novos (PRF-71) ------------------------------------------------
 
-def test_os_temas_novos_vao_de_marco_a_agosto_um_por_sabado(prf):
-    """Depois do Ciclo 2 o cronograma acaba (semana 16); a aba acha o tema pela data."""
+def _temas_de_sabado(dados):
+    return [t for t in dados["temas"] if not regras.sim(t.get("treino"))]
+
+
+def test_os_temas_novos_vao_nos_sabados_7_a_12_e_de_marco_a_junho(prf):
+    """PRF-117: 6 dos 20 temas da PRF-71 foram para as semanas 7 a 12 (no lugar da 2a
+    versao), e os 14 outros vao de 27/3 a 26/6/2027. Depois do Ciclo 2 o cronograma
+    acaba (semana 16); a aba acha o tema pela data."""
     dados = yaml.safe_load((CONFIG_PRF / "redacao.yml").read_text(encoding="utf-8"))
-    novos = [t for t in dados["temas"] if "2027-03-27" <= t["data"] <= "2027-08-07"]
-    datas = [date.fromisoformat(t["data"]) for t in novos]
-    assert len(novos) == 20 and all(d.weekday() == 5 for d in datas)
-    assert len(set(datas)) == 20 and len({t["tema"] for t in dados["temas"]}) == len(dados["temas"])
+    sabados = _temas_de_sabado(dados)
+    no_ciclo = [t for t in sabados if "2027-01-16" <= t["data"] <= "2027-02-20"]
+    depois = [t for t in sabados if t["data"] >= "2027-03-27"]
+    assert len(no_ciclo) == 6 and len(depois) == 14 and max(t["data"] for t in depois) == "2027-06-26"
+    novos = no_ciclo + depois
+    datas = [date.fromisoformat(t["data"]) for t in sabados]
+    assert all(d.weekday() == 5 for d in datas) and len(set(datas)) == len(datas) == 30
+    assert len({t["tema"] for t in dados["temas"]}) == len(dados["temas"])
     assert all(len(t["quesitos"]) == 3 and len(t["textos"]) == 3 for t in novos)
-    pagina = TestClient(app).get("/redacao?data=2027-04-10").text
+    pagina = TestClient(app).get("/redacao?data=2027-01-30").text
     assert "O tráfico de drogas e de armas pelas rodovias federais" in pagina
     assert "Lei nº 11.343/2006" in pagina and "TEXTO 3" in pagina
+
+
+# --- o treino de terca e o sabado para valer (PRF-117) ----------------------------
+
+CINTO = "O uso do cinto de segurança por todos os ocupantes dos veículos"
+
+
+def test_os_temas_de_treino_sao_15_dias_uteis_e_nenhum_e_tema_de_sabado():
+    dados = yaml.safe_load((CONFIG_PRF / "redacao.yml").read_text(encoding="utf-8"))
+    treino = [t for t in dados["temas"] if regras.sim(t.get("treino"))]
+    assert len(treino) == 15
+    datas = [date.fromisoformat(t["data"]) for t in treino]
+    # Terca, e a quarta 10/02/2027 (a terca e Carnaval).
+    assert all(d.weekday() == 1 or d == date(2027, 2, 10) for d in datas) and len(set(datas)) == 15
+    assert not {t["tema"] for t in treino} & {t["tema"] for t in _temas_de_sabado(dados)}
+    for t in treino:
+        assert "claude-opus-5-5" in t["origem"] and "01/12/2026" in t["origem"], t["tema"]
+        assert len(t["quesitos"]) == 3 and t["textos"] == [], t["tema"]
+        # So o tema e os 3 aspectos: nenhum artigo de lei, nenhum numero alem dos aspectos.
+        assert "art." not in t["comando"], t["tema"]
+        assert re.findall(r"\d+", t["comando"]) == ["1", "2", "3"], t["tema"]
+    assert dados["treino"]["regras"] and dados["treino"]["minutos"] == 60
+
+
+def test_de_segunda_a_sexta_a_aba_mostra_o_treino_e_nao_o_tema_de_sabado(prf):
+    cliente = TestClient(app)
+    for dia in ("2026-12-07", "2026-12-08", "2026-12-10"):       # segunda, terca e quinta
+        proposta = _proposta(cliente.get(f"/redacao?data={dia}").text)
+        assert "cinto de segurança" in proposta and "inovação legislativa" not in proposta, dia
+        assert COMANDO_2021 not in proposta and "fora da nota" in proposta, dia
+    proposta = _proposta(cliente.get("/redacao?data=2026-12-12").text)     # o sabado
+    assert COMANDO_2021 in proposta and "cinto de segurança" not in proposta
+
+
+#: Um pedaco do comando de 2021 (o repertorio, que toda pagina mostra, cita a Lei Seca).
+COMANDO_2021 = "efeitos da previsão de crimes de trânsito e da Lei Seca"
+
+
+def _proposta(pagina: str) -> str:
+    """O cartao do tema da vez (a lista dos temas do plano vem depois)."""
+    return pagina[:pagina.index("Os temas do plano")]
+
+
+def test_o_me_da_ideias_do_tema_de_sabado_so_abre_depois_da_correcao(prf):
+    cliente = TestClient(app)
+    pagina = cliente.get("/redacao?data=2026-12-12").text
+    assert 'action="/redacao/ideias"' not in pagina and "abre depois da correção" in pagina
+    resposta = cliente.post("/redacao/ideias", data={"tema": TEMA_2021, "data": "2026-12-12"},
+                            follow_redirects=False)
+    assert resposta.status_code == 400 and "abrem depois da correção" in resposta.text
+    # O comando `radar redacao --ideias` passa pelo mesmo pedido.
+    with pytest.raises(ValueError, match="depois da correção"):
+        servico_redacao.escrever_pedido(servico_redacao.TIPO_IDEIAS, TEMA_2021, date(2026, 12, 12))
+    # Com a redacao corrigida, abre.
+    (prf / "redacoes.json").write_text(json.dumps(
+        {"redacoes": [{"id": "r1", "tema": TEMA_2021, "data": "2026-12-12"}], "ideias": []}),
+        encoding="utf-8")
+    assert servico_redacao.ideias_liberadas(TEMA_2021)
+
+
+def test_o_me_da_ideias_do_treino_abre_sempre(prf):
+    cliente = TestClient(app)
+    assert 'action="/redacao/ideias"' in cliente.get("/redacao?data=2026-12-08").text
+    resposta = cliente.post("/redacao/ideias", data={"tema": CINTO, "data": "2026-12-08"},
+                            follow_redirects=False)
+    assert resposta.status_code == 303
+
+
+def test_a_lista_dos_temas_do_plano_esconde_os_sabados_que_nao_chegaram(prf):
+    pagina = TestClient(app).get("/redacao?data=2026-12-07").text
+    lista = pagina[pagina.index("Os temas do plano"):]
+    assert "2026-12-05 — O combate às infrações" in lista              # o sabado que passou
+    assert "treino: " + CINTO in lista                                  # o treino, sempre
+    assert "A fiscalização eletrônica de velocidade" not in lista       # o sabado de 19/12
+    assert "E mais 29 tema(s) de sábado" in lista
+
+
+def test_sem_a_chave_no_redacao_yml_tudo_fica_aberto(prf, monkeypatch):
+    # A copia PMSC (e o config/ dos testes) nao tem `sabado_para_valer`.
+    dados = regras.carregar()
+    monkeypatch.setattr(regras, "carregar", lambda: {k: v for k, v in dados.items()
+                                                     if k != "sabado_para_valer"})
+    assert servico_redacao.ideias_liberadas(TEMA_2021)
+    visiveis, escondidos = servico_redacao.temas_do_plano(date(2026, 12, 7))
+    assert escondidos == 0 and len(visiveis) == 45

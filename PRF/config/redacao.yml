@@ -119,12 +119,36 @@ repertorio:
   - "CTB, arts. 99 e 102: só transita o veículo com peso e dimensões nos limites do CONTRAN, e o veículo de carga deve estar equipado para evitar o derramamento da carga."
   - "Desde a Lei nº 14.599/2023, o CTB fala em \"sinistro de trânsito\" (art. 20, IV, por exemplo)."
 
+#: PRF-117 (pedido do Gabriel em 01/12/2026): a redacao de sabado e para valer, num tema
+#: que ele nunca viu. Com `sim`: o "Me dá ideias" do tema de sabado so abre depois da
+#: correcao, e a lista "Os temas do plano" da aba esconde os temas de sabado que ainda
+#: nao chegaram. Os de treino (`treino: sim`) ficam sempre. Sem a chave (a copia PMSC),
+#: tudo aberto, como antes.
+sabado_para_valer: sim
+
+#: O treino de terca de manha (PRF-117): tema proprio, com o Claude, por partes. NAO
+#: entra no historico nem na nota: quem mede e o sabado. Estas regras vao na faixa do
+#: cronograma (o gerador as le daqui) e sao as que o Claude Code segue quando o
+#: Gabriel mandar uma parte com "treino de redação".
+treino:
+  minutos: 60
+  regras:
+    - "Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude Code com \"treino de redação\" (foto ou digitada)."
+    - "Você escreve primeiro, o Claude comenta depois. Travou por mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra isso?), sem dar a resposta."
+    - "No máximo 2 correções por parte, e você reescreve a parte antes de seguir."
+    - "Comece pelos 3 focos da última correção de sábado: são a meta do treino."
+    - "No fim, 3 expressões ou ideias para o seu caderno."
+  # Da semana 9 em diante (o Ciclo 2), o treino ganha o relogio da prova.
+  relogio_desde_a_semana: 9
+  relogio: "Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários."
+
 temas:
-  # Os temas dos Ciclos 1 e 2 (PRF/config/cronograma.yml): um por sabado nas semanas
-  # 1 a 6 e 13 a 16; nas semanas 7 a 12 a faixa repete os temas 1 a 6 (a 2a versao,
-  # PRF-38), e a `data` aqui e a da 1a vez. O `tema` e IGUAL ao titulo da faixa depois
+  # Os temas dos Ciclos 1 e 2 (PRF/config/cronograma.yml): um por sabado, das semanas
+  # 1 a 16, todos diferentes (PRF-117: as semanas 7 a 12 eram a 2a versao dos temas 1 a
+  # 6, PRF-38; agora sao 6 dos 20 temas da PRF-71, e a reescrita fica no treino de
+  # terca e na do paragrafo mais fraco). O `tema` e IGUAL ao titulo da faixa depois
   # de "Redação da semana: ". Os `quesitos` sao os aspectos do comando, um conceito de
-  # 0 a 3 cada na correcao.
+  # 0 a 3 cada na correcao. Os temas de treino de terca (`treino: sim`) estao no fim.
   # Nos temas propostos pelo Claude, o 3o texto e curto e escrito pela IA, no estilo
   # dos fragmentos da prova (noticia, sem dica), sem numero: a banca usa noticia e
   # dado, e dado inventado nao entra (PRF-70, regra 2).
@@ -346,9 +370,10 @@ temas:
   # Os 20 temas novos (PRF-71), escritos em 27/11/2026 depois do aval do Gabriel:
   # 14 de transito e 6 das outras atribuicoes da PRF, um por sabado depois do Ciclo 2
   # (de 27/3 a 7/8/2027 desde a PRF-88, que trouxe tudo 35 dias antes; o cronograma ainda acaba na semana 16, e a aba acha o tema
-  # pela data). Os textos de lei sao literais das compilacoes da Camara (fontes/leis/ e
+  # pela data). PRF-117 (01/12/2026): os 6 primeiros foram para os sabados das semanas 7 a
+  # 12 (16/1 a 20/2/2027, no lugar da 2a versao), e os outros 14 vao de 27/3 a 26/6/2027. Os textos de lei sao literais das compilacoes da Camara (fontes/leis/ e
   # leis/), conferidos pelo tests/test_redacao_cebraspe.py; o 3o texto e o curto da IA.
-  - data: "2027-03-27"
+  - data: "2027-01-16"
     tema: "O sono e a fadiga ao volante como causa de sinistros nas rodovias federais"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do sono e da fadiga ao volante nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 por que o sono e a fadiga aumentam o risco de sinistros; 2 os fatores que levam condutores a dirigir cansados; 3 medidas do poder público, das empresas e dos próprios condutores para enfrentar o problema."
@@ -369,7 +394,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-04-03"
+  - data: "2027-01-23"
     tema: "O controle do tempo de direção do motorista profissional como instrumento de segurança viária"
     origem: "tema proposto pelo Claude, no formato do Cebraspe (o desenho da prova de 2021: o impacto e as causas)"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca das regras de tempo de direção e de descanso do motorista profissional e da segurança nas rodovias. Ao elaborar seu texto, aborde os seguintes aspectos: 1 o impacto das regras de tempo de direção e de descanso sobre os sinistros com veículos de carga e de passageiros e as possíveis causas desse impacto; 2 os obstáculos ao cumprimento dessas regras; 3 ações para garantir o descanso do motorista profissional."
@@ -390,7 +415,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-04-10"
+  - data: "2027-01-30"
     tema: "O tráfico de drogas e de armas pelas rodovias federais e a integração das forças de segurança"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do tráfico de drogas e de armas pelas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 por que as rodovias federais são usadas como rota pelo tráfico; 2 a atuação da Polícia Rodoviária Federal no enfrentamento desse crime; 3 a importância da integração entre os órgãos de segurança pública."
@@ -411,7 +436,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-04-17"
+  - data: "2027-02-06"
     tema: "As ultrapassagens proibidas e as colisões frontais nas rodovias de pista simples"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca das ultrapassagens proibidas e das colisões frontais nas rodovias de pista simples. Ao elaborar seu texto, aborde os seguintes aspectos: 1 por que a ultrapassagem indevida está entre as manobras mais perigosas nas rodovias de pista simples; 2 os fatores que levam o condutor a arriscar a ultrapassagem; 3 ações de fiscalização, de engenharia e de educação para reduzir esse tipo de sinistro."
@@ -432,7 +457,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-04-24"
+  - data: "2027-02-13"
     tema: "O socorro às vítimas de sinistros de trânsito: o Estado, a sociedade e o indivíduo"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do socorro às vítimas de sinistros de trânsito nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 a importância do atendimento rápido e adequado às vítimas; 2 o papel da Polícia Rodoviária Federal e dos serviços públicos de emergência; 3 os deveres e as atitudes esperadas do condutor e das demais pessoas que presenciam o sinistro."
@@ -453,7 +478,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-05-01"
+  - data: "2027-02-20"
     tema: "O contrabando e o descaminho nas rodovias federais de fronteira"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do contrabando e do descaminho nas rodovias federais, especialmente nas regiões de fronteira. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os prejuízos que o contrabando e o descaminho causam ao país; 2 a atuação da Polícia Rodoviária Federal na repressão a esses crimes; 3 medidas, além da repressão policial, que podem reduzir esses crimes."
@@ -474,7 +499,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-05-08"
+  - data: "2027-03-27"
     tema: "O exame toxicológico dos motoristas profissionais e a segurança nas rodovias"
     origem: "tema proposto pelo Claude, no formato do Cebraspe (o desenho da prova de 2021: o impacto e as causas)"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca da exigência do exame toxicológico para os condutores das categorias C, D e E. Ao elaborar seu texto, aborde os seguintes aspectos: 1 o impacto da exigência do exame toxicológico sobre a segurança nas rodovias e as possíveis causas desse impacto; 2 os limites do exame como instrumento de prevenção; 3 ações complementares para enfrentar o uso de substâncias psicoativas pelos motoristas profissionais."
@@ -495,7 +520,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-05-15"
+  - data: "2027-04-03"
     tema: "Os rachas e as manobras perigosas no trânsito e a resposta do Estado"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca dos rachas e das manobras perigosas nas vias públicas. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os riscos que os rachas e as manobras perigosas trazem para quem participa e para terceiros; 2 a resposta administrativa e penal prevista no Código de Trânsito Brasileiro e os seus limites; 3 ações de prevenção que vão além da punição."
@@ -516,7 +541,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-05-22"
+  - data: "2027-04-10"
     tema: "O tráfico de pessoas e a exploração sexual de crianças e adolescentes nas rodovias federais"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do enfrentamento ao tráfico de pessoas e à exploração sexual de crianças e adolescentes nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os fatores que tornam as rodovias espaços favoráveis a esses crimes; 2 a atuação da Polícia Rodoviária Federal na identificação e no resgate das vítimas; 3 o papel da sociedade e da rede de proteção no enfrentamento desses crimes."
@@ -537,7 +562,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-05-29"
+  - data: "2027-04-17"
     tema: "Os animais soltos nas rodovias federais e a segurança viária"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca dos animais soltos nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os riscos que os animais soltos representam para a segurança dos usuários das rodovias; 2 a responsabilidade dos proprietários dos animais e do poder público; 3 medidas de prevenção e de fiscalização para reduzir esses sinistros."
@@ -558,7 +583,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-06-05"
+  - data: "2027-04-24"
     tema: "A infraestrutura das rodovias e a responsabilidade do poder público pela segurança viária"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca da infraestrutura das rodovias federais e da segurança viária. Ao elaborar seu texto, aborde os seguintes aspectos: 1 a influência das condições da via, como pavimento, sinalização e traçado, na ocorrência de sinistros; 2 a responsabilidade do poder público pela segurança das rodovias; 3 a relação entre a infraestrutura e o comportamento dos condutores na prevenção de sinistros."
@@ -579,7 +604,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-06-12"
+  - data: "2027-05-01"
     tema: "O roubo de cargas e de veículos nas rodovias federais"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do roubo de cargas e de veículos nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os impactos desses crimes para os motoristas, para a economia e para a sociedade; 2 a atuação da Polícia Rodoviária Federal na prevenção e na repressão; 3 o papel da receptação e as medidas para combatê-la."
@@ -600,7 +625,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-06-19"
+  - data: "2027-05-08"
     tema: "A exigência do farol aceso durante o dia nas rodovias e a prevenção de sinistros"
     origem: "tema proposto pelo Claude, no formato do Cebraspe (o desenho da prova de 2021: o impacto e as causas)"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca da exigência de farol aceso durante o dia nas rodovias. Ao elaborar seu texto, aborde os seguintes aspectos: 1 o impacto da exigência do farol aceso durante o dia sobre os sinistros nas rodovias de pista simples e as possíveis causas desse impacto; 2 as dificuldades de compreensão e de fiscalização da regra; 3 outras ações para aumentar a visibilidade dos veículos e a segurança nas rodovias de pista simples."
@@ -621,7 +646,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-06-26"
+  - data: "2027-05-15"
     tema: "O transporte de produtos perigosos nas rodovias federais e o risco às comunidades"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do transporte rodoviário de produtos perigosos. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os riscos que o transporte de produtos perigosos representa para as pessoas e para o meio ambiente; 2 o papel da fiscalização da Polícia Rodoviária Federal nesse transporte; 3 as responsabilidades das empresas e dos motoristas e a preparação para emergências."
@@ -642,7 +667,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-07-03"
+  - data: "2027-05-22"
     tema: "A Polícia Rodoviária Federal no Sistema Único de Segurança Pública"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca da atuação da Polícia Rodoviária Federal no Sistema Único de Segurança Pública (Susp). Ao elaborar seu texto, aborde os seguintes aspectos: 1 a importância da integração entre os órgãos de segurança pública proposta pelo Susp; 2 a contribuição da Polícia Rodoviária Federal para a segurança pública além da fiscalização de trânsito; 3 os desafios para que a integração funcione na prática."
@@ -663,7 +688,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-07-10"
+  - data: "2027-05-29"
     tema: "O transporte clandestino de passageiros nas rodovias federais"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do transporte clandestino de passageiros nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os riscos do transporte clandestino para os passageiros e para os demais usuários das rodovias; 2 os fatores que levam as pessoas a utilizar esse tipo de transporte; 3 a atuação da Polícia Rodoviária Federal e outras medidas para enfrentar o problema."
@@ -684,7 +709,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-07-17"
+  - data: "2027-06-05"
     tema: "Os feriados prolongados e o aumento dos sinistros nas rodovias federais"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca dos feriados prolongados e dos sinistros nas rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os fatores que aumentam o risco de sinistros nos feriados prolongados; 2 as operações da Polícia Rodoviária Federal nesses períodos; 3 atitudes individuais que tornam as viagens mais seguras."
@@ -705,7 +730,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-07-24"
+  - data: "2027-06-12"
     tema: "A ética no serviço policial, o combate à corrupção e a confiança da sociedade"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca da ética no serviço policial e da confiança da sociedade na polícia. Ao elaborar seu texto, aborde os seguintes aspectos: 1 a importância da ética e da integridade para a atividade policial; 2 os prejuízos que a corrupção policial causa ao Estado e à sociedade; 3 mecanismos de prevenção e de controle da corrupção nas instituições policiais."
@@ -726,7 +751,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-07-31"
+  - data: "2027-06-19"
     tema: "A formação dos condutores e a segurança no trânsito"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca da formação dos condutores e da segurança no trânsito. Ao elaborar seu texto, aborde os seguintes aspectos: 1 a importância do processo de habilitação para a segurança no trânsito; 2 as deficiências de uma formação voltada apenas para a aprovação nos exames; 3 propostas para que a formação prepare melhor o condutor, inclusive para dirigir em rodovias."
@@ -747,7 +772,7 @@ temas:
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
 
-  - data: "2027-08-07"
+  - data: "2027-06-26"
     tema: "Tecnologia e inteligência na fiscalização das rodovias federais: eficiência e limites"
     origem: "tema proposto pelo Claude, no formato do Cebraspe"
     comando: "Considerando que os textos acima têm caráter unicamente motivador, redija um texto dissertativo acerca do uso de tecnologia e de inteligência na fiscalização das rodovias federais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 as vantagens do uso de tecnologia e de inteligência na fiscalização; 2 os limites legais e éticos desse uso, como a proteção da privacidade; 3 a importância da presença policial e do fator humano mesmo com o avanço tecnológico."
@@ -767,6 +792,164 @@ temas:
       - texto: "Câmeras leem placas ao longo das estradas, sistemas cruzam dados em segundos e alertas chegam ao celular do policial antes mesmo de o veículo suspeito passar pelo posto. A fiscalização mudou muito em pouco tempo. Junto com a eficiência, surgem perguntas que antes ninguém fazia: quem guarda essas imagens, por quanto tempo, e quem pode saber por onde cada cidadão andou?"
         tipo: ia
         fonte: "Texto escrito pela IA (Claude Code, claude-opus-5-5) em 27/11/2026, no estilo dos fragmentos da prova, sem dado estatístico (PRF-71)"
+
+  # Os 15 temas do TREINO DE TERCA (PRF-117), um por semana das semanas 2 a 16 (na do
+  # Carnaval, quarta 10/02). Escritos pelo Claude Code (claude-opus-5-5) em 01/12/2026,
+  # depois do aval do Gabriel. Nenhum repete os 30 de sabado: o sabado mede o que ele faz
+  # sozinho, num tema que nunca viu. So o tema e os 3 aspectos, sem texto motivador e
+  # sem numero nem artigo de lei (nada a conferir). A aba os mostra pela data, e por
+  # isso de segunda a sexta ela mostra o treino, e nao o tema de sabado. O gerador do
+  # cronograma (PRF/cronograma/gerar_cronograma.py) le a data e o tema daqui.
+  - data: "2026-12-08"
+    tema: "O uso do cinto de segurança por todos os ocupantes dos veículos"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca do uso do cinto de segurança por todos os ocupantes dos veículos. Ao elaborar seu texto, aborde os seguintes aspectos: 1 por que o cinto reduz a gravidade das lesões em um sinistro; 2 os motivos que levam motoristas e passageiros a não usar o cinto, sobretudo no banco de trás; 3 ações do poder público, da sociedade e do próprio condutor para ampliar o uso."
+    quesitos:
+      - "2.1 Por que o cinto reduz a gravidade das lesões"
+      - "2.2 Por que motoristas e passageiros deixam de usar o cinto"
+      - "2.3 Ações do poder público, da sociedade e do condutor"
+    textos: []
+  - data: "2026-12-15"
+    tema: "A direção defensiva como forma de prevenir sinistros nas rodovias"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da direção defensiva como forma de prevenir sinistros nas rodovias. Ao elaborar seu texto, aborde os seguintes aspectos: 1 o que caracteriza a direção defensiva; 2 os motivos que levam muitos condutores a não praticá-la; 3 atitudes do condutor e ações do poder público que favorecem a direção defensiva."
+    quesitos:
+      - "2.1 O que caracteriza a direção defensiva"
+      - "2.2 Por que muitos condutores não a praticam"
+      - "2.3 Atitudes do condutor e ações do poder público"
+    textos: []
+  - data: "2026-12-22"
+    tema: "As condições climáticas adversas e os riscos na condução pelas rodovias"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca das condições climáticas adversas e dos riscos na condução pelas rodovias. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os riscos que a chuva, a neblina e a pista molhada trazem à condução; 2 os erros mais comuns dos condutores nessas condições; 3 medidas do poder público e atitudes do condutor para reduzir esses riscos."
+    quesitos:
+      - "2.1 Os riscos da chuva, da neblina e da pista molhada"
+      - "2.2 Os erros mais comuns dos condutores nessas condições"
+      - "2.3 Medidas do poder público e atitudes do condutor"
+    textos: []
+  - data: "2026-12-29"
+    tema: "A agressividade ao volante e a violência no trânsito"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da agressividade ao volante e da violência no trânsito. Ao elaborar seu texto, aborde os seguintes aspectos: 1 as formas como a agressividade se manifesta no trânsito e as suas consequências; 2 os fatores que levam o condutor a agir com agressividade; 3 ações de educação e de fiscalização para enfrentar o problema."
+    quesitos:
+      - "2.1 As manifestações da agressividade e as consequências"
+      - "2.2 Os fatores que levam à agressividade"
+      - "2.3 Ações de educação e de fiscalização"
+    textos: []
+  - data: "2027-01-05"
+    tema: "O impacto dos sinistros de trânsito sobre o sistema público de saúde"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca do impacto dos sinistros de trânsito sobre o sistema público de saúde. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os efeitos dos sinistros sobre os hospitais e os serviços de emergência; 2 as consequências para as vítimas, as famílias e a sociedade; 3 a prevenção de sinistros como política de saúde pública."
+    quesitos:
+      - "2.1 Os efeitos sobre os hospitais e os serviços de emergência"
+      - "2.2 As consequências para as vítimas, as famílias e a sociedade"
+      - "2.3 A prevenção como política de saúde pública"
+    textos: []
+  - data: "2027-01-12"
+    tema: "Os condutores idosos e a segurança no trânsito"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca dos condutores idosos e da segurança no trânsito. Ao elaborar seu texto, aborde os seguintes aspectos: 1 as mudanças que a idade pode trazer para a condução; 2 a importância da mobilidade e da autonomia para a pessoa idosa; 3 medidas que conciliem a segurança viária e o direito de dirigir."
+    quesitos:
+      - "2.1 As mudanças que a idade pode trazer para a condução"
+      - "2.2 A mobilidade e a autonomia da pessoa idosa"
+      - "2.3 Medidas que conciliem a segurança e o direito de dirigir"
+    textos: []
+  - data: "2027-01-19"
+    tema: "O enfrentamento da violência contra a mulher e o papel das forças de segurança"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca do enfrentamento da violência contra a mulher e do papel das forças de segurança. Ao elaborar seu texto, aborde os seguintes aspectos: 1 as formas de violência contra a mulher e os motivos que dificultam a denúncia; 2 o papel das forças de segurança no acolhimento das vítimas e na prevenção; 3 ações da sociedade para romper o ciclo da violência."
+    quesitos:
+      - "2.1 As formas de violência e o que dificulta a denúncia"
+      - "2.2 O papel das forças de segurança no acolhimento e na prevenção"
+      - "2.3 Ações da sociedade para romper o ciclo da violência"
+    textos: []
+  - data: "2027-01-26"
+    tema: "O uso de câmeras corporais pelos policiais"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca do uso de câmeras corporais pelos policiais. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os benefícios das câmeras para a transparência da ação policial e para a sociedade; 2 a proteção que as imagens oferecem ao próprio policial; 3 os cuidados com a privacidade e com o uso das imagens."
+    quesitos:
+      - "2.1 Os benefícios para a transparência e para a sociedade"
+      - "2.2 A proteção que as imagens dão ao policial"
+      - "2.3 Os cuidados com a privacidade e com o uso das imagens"
+    textos: []
+  - data: "2027-02-02"
+    tema: "A atuação das forças de segurança em desastres naturais e emergências nas rodovias"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da atuação das forças de segurança em desastres naturais e emergências nas rodovias. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os riscos que enchentes, deslizamentos e incêndios trazem para quem usa as rodovias; 2 o papel da Polícia Rodoviária Federal nessas situações; 3 a integração entre os órgãos públicos e a participação da sociedade na resposta às emergências."
+    quesitos:
+      - "2.1 Os riscos de enchentes, deslizamentos e incêndios nas rodovias"
+      - "2.2 O papel da Polícia Rodoviária Federal nessas situações"
+      - "2.3 A integração dos órgãos públicos e a participação da sociedade"
+    textos: []
+  - data: "2027-02-10"
+    tema: "A acessibilidade e a mobilidade das pessoas com deficiência no trânsito"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da acessibilidade e da mobilidade das pessoas com deficiência no trânsito. Ao elaborar seu texto, aborde os seguintes aspectos: 1 as barreiras que as pessoas com deficiência encontram nos deslocamentos; 2 a mobilidade como condição para o exercício de outros direitos; 3 ações do poder público e da sociedade para garantir a acessibilidade."
+    quesitos:
+      - "2.1 As barreiras nos deslocamentos"
+      - "2.2 A mobilidade como condição para outros direitos"
+      - "2.3 Ações do poder público e da sociedade"
+    textos: []
+  - data: "2027-02-16"
+    tema: "A saúde mental dos profissionais de segurança pública"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da saúde mental dos profissionais de segurança pública. Ao elaborar seu texto, aborde os seguintes aspectos: 1 os fatores da atividade policial que afetam a saúde mental; 2 os efeitos do adoecimento sobre o profissional, a instituição e a sociedade; 3 medidas de prevenção e de cuidado."
+    quesitos:
+      - "2.1 Os fatores da atividade policial que afetam a saúde mental"
+      - "2.2 Os efeitos sobre o profissional, a instituição e a sociedade"
+      - "2.3 Medidas de prevenção e de cuidado"
+    textos: []
+  - data: "2027-02-23"
+    tema: "A participação da sociedade na segurança pública"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da participação da sociedade na segurança pública. Ao elaborar seu texto, aborde os seguintes aspectos: 1 o que significa a segurança pública ser dever do Estado e responsabilidade de todos; 2 as formas de participação do cidadão; 3 os limites dessa participação e o papel que cabe só às forças de segurança."
+    quesitos:
+      - "2.1 Dever do Estado e responsabilidade de todos"
+      - "2.2 As formas de participação do cidadão"
+      - "2.3 Os limites da participação e o papel das forças de segurança"
+    textos: []
+  - data: "2027-03-02"
+    tema: "O combate ao trabalho em condições análogas à de escravo e a fiscalização nas rodovias"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca do combate ao trabalho em condições análogas à de escravo e da fiscalização nas rodovias. Ao elaborar seu texto, aborde os seguintes aspectos: 1 o que caracteriza essa forma de exploração e por que ela persiste; 2 a contribuição da fiscalização nas rodovias para identificar o transporte de trabalhadores aliciados; 3 ações do Estado e da sociedade para prevenir a exploração e acolher as vítimas."
+    quesitos:
+      - "2.1 O que caracteriza a exploração e por que ela persiste"
+      - "2.2 A fiscalização nas rodovias e o transporte de trabalhadores aliciados"
+      - "2.3 Ações do Estado e da sociedade para prevenir e acolher"
+    textos: []
+  - data: "2027-03-09"
+    tema: "Os sistemas de segurança dos veículos e a redução da gravidade dos sinistros"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca dos sistemas de segurança dos veículos e da redução da gravidade dos sinistros. Ao elaborar seu texto, aborde os seguintes aspectos: 1 como equipamentos como o air bag e os freios que não travam as rodas reduzem a gravidade dos sinistros; 2 os riscos de o condutor confiar demais na tecnologia; 3 o papel da manutenção e da fiscalização para que esses sistemas funcionem."
+    quesitos:
+      - "2.1 Como os equipamentos reduzem a gravidade dos sinistros"
+      - "2.2 Os riscos de confiar demais na tecnologia"
+      - "2.3 A manutenção e a fiscalização"
+    textos: []
+  - data: "2027-03-16"
+    tema: "A desinformação nas redes sociais e a confiança nas instituições de segurança pública"
+    treino: sim
+    origem: "tema de treino escrito pelo Claude (claude-opus-5-5, 01/12/2026, PRF-117)"
+    comando: "Redija um texto dissertativo acerca da desinformação nas redes sociais e da confiança nas instituições de segurança pública. Ao elaborar seu texto, aborde os seguintes aspectos: 1 como a desinformação se espalha e afeta a percepção sobre a segurança; 2 os prejuízos para o trabalho policial e para a confiança da sociedade; 3 ações das instituições e dos cidadãos para enfrentar a desinformação."
+    quesitos:
+      - "2.1 Como a desinformação se espalha e afeta a percepção"
+      - "2.2 Os prejuízos para o trabalho policial e para a confiança"
+      - "2.3 Ações das instituições e dos cidadãos"
+    textos: []
 
 # As discursivas que a propria PRF ja deu, com o padrao de resposta definitivo
 # (os links sao os de docs/aprovados_prf.md, abertos em 25/11/2026).

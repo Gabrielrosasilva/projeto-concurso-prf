@@ -174,9 +174,43 @@ def test_toda_aula_do_ciclo_2_tem_ficha_com_resumo(plano):
     assert faltam == []
 
 
-def test_todo_sabado_tem_redacao_com_um_tema_do_redacao_yml(plano):
-    temas = {t["tema"] for t in yaml.safe_load(REDACAO.read_text(encoding="utf-8"))["temas"]}
+def _temas_do_redacao_yml():
+    from radar import redacao as regras_da_redacao
+    temas = yaml.safe_load(REDACAO.read_text(encoding="utf-8"))["temas"]
+    de_treino = {t["tema"]: t["data"] for t in temas if regras_da_redacao.sim(t.get("treino"))}
+    de_sabado = {t["tema"] for t in temas if t["tema"] not in de_treino}
+    return de_sabado, de_treino
+
+
+def test_todo_sabado_tem_redacao_com_um_tema_novo_do_redacao_yml(plano):
+    # PRF-117: todo sabado e tema novo (as semanas 7 a 12 eram a 2a versao dos temas 1 a 6).
+    de_sabado, _ = _temas_do_redacao_yml()
+    vistos = []
     for sabado in _sabados(plano):
         redacao = [f for f in sabado.manha if f.materia == "Redação"]
         assert len(redacao) == 1, sabado.data
-        assert redacao[0].titulo.removeprefix("Redação da semana: ") in temas, sabado.data
+        tema = redacao[0].titulo.removeprefix("Redação da semana: ")
+        assert tema in de_sabado, sabado.data
+        vistos.append(tema)
+    assert len(set(vistos)) == 16
+
+
+def test_o_treino_de_redacao_e_toda_terca_de_manha_das_semanas_2_a_16(plano):
+    # PRF-117: um treino por semana, com tema proprio do redacao.yml (pela data), nunca o
+    # de sabado; na semana do Carnaval vai para quarta. Relogio da semana 9 em diante.
+    _, de_treino = _temas_do_redacao_yml()
+    por_semana = {}
+    for dia in _uteis(plano):
+        assert not any(f.titulo.startswith("Redação de treino") for f in dia.noite), dia.data
+        for f in dia.manha:
+            if f.titulo.startswith("Redação de treino: "):
+                assert dia.semana not in por_semana, dia.data
+                por_semana[dia.semana] = (dia, f)
+    assert sorted(por_semana) == list(range(2, 17))
+    for semana, (dia, f) in por_semana.items():
+        quarta_de_carnaval = dia.data.isoformat() == "2027-02-10"
+        assert dia.data.weekday() == 1 or quarta_de_carnaval, dia.data
+        tema = f.titulo.removeprefix("Redação de treino: ")
+        assert de_treino.get(tema) == dia.data.isoformat(), dia.data
+        assert f.materia == "Redação" and f.duracao == 60 and f.cronometrado == (semana >= 9)
+        assert "fora da nota" in f.detalhe and "treino de redação" in f.detalhe

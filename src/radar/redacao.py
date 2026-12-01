@@ -37,7 +37,8 @@ DESCONTO_POR_LINHA = 0.20
 
 #: Os titulos de faixa que trazem o tema depois dos dois-pontos. A
 #: "Redacao 1: o que a AOCP cobra..." e aula, e nao tema: nao entra.
-PREFIXOS_DE_TEMA = ("Redação da semana:", "Redação do simulado:")
+#: "Redação de treino:" e o treino de terca da PRF (PRF-117).
+PREFIXOS_DE_TEMA = ("Redação da semana:", "Redação do simulado:", "Redação de treino:")
 
 #: A materia das faixas de redacao no cronograma.
 MATERIA = "Redação"
@@ -196,6 +197,18 @@ class TemaDaVez:
     #: "redija... sobre o tema...", ou a pergunta "A ou B?"), decisao PMSC-23.
     #: Vazio: a tela usa a frase generica.
     comando: str = ""
+    #: O tema e do treino de terca (PRF-117): com ajuda, fora da nota.
+    treino: bool = False
+
+
+def sim(valor) -> bool:
+    """O "sim" do arquivo de config (o YAML le `sim` como texto, e `true` como True)."""
+    return valor is True or str(valor or "").strip().casefold() == "sim"
+
+
+def e_de_treino(tema: str, temas: list[dict]) -> bool:
+    """O tema e um dos de treino (`treino: sim`, PRF-117), e nao um de sabado."""
+    return sim(_item_do_tema(tema, temas).get("treino"))
 
 
 def _data(valor) -> date | None:
@@ -267,6 +280,7 @@ def tema_da_vez(dia: date, titulos_do_dia: list[str], temas: list[dict],
     if vez is not None:
         vez.textos = textos_do_tema(vez.tema, temas)
         vez.comando = comando_do_tema(vez.tema, temas)
+        vez.treino = e_de_treino(vez.tema, temas)
     return vez
 
 

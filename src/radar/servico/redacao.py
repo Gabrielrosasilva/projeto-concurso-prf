@@ -136,6 +136,51 @@ def modelo_do_tema(tema: str | None) -> dict | None:
     return None
 
 
+def sabado_para_valer() -> bool:
+    """PRF-117 (pedido do Gabriel em 01/12/2026): a redacao de sabado mede o que ele
+    faz sozinho, num tema que nunca viu (`sabado_para_valer: sim` no redacao.yml)."""
+    return regras_da_redacao.sim(regras_da_redacao.carregar().get("sabado_para_valer"))
+
+
+def ideias_liberadas(tema: str) -> bool:
+    """O "Me dá ideias" pode ser pedido para este tema?
+
+    Com o sabado para valer, ideia antes da redacao mascara a nota: o tema de
+    sabado so libera depois que tem redacao corrigida, e o de treino
+    (`treino: sim`) libera sempre. Sem a chave (a copia PMSC), sempre.
+    """
+    if not sabado_para_valer():
+        return True
+    dados = regras_da_redacao.carregar()
+    if regras_da_redacao.e_de_treino(tema, dados.get("temas") or []):
+        return True
+    procurado = " ".join((tema or "").split())
+    return any(" ".join(str(r.get("tema") or "").split()) == procurado for r in ler()["redacoes"])
+
+
+#: O que a tela e o comando dizem quando o "Me dá ideias" ainda nao abre.
+IDEIAS_SO_DEPOIS = ("as ideias deste tema abrem depois da correção: a redação de sábado é para "
+                    "valer, e ideia antes dela mascararia a nota (PRF-117)")
+
+
+def _conferir_ideias_liberadas(tema: str) -> None:
+    if not ideias_liberadas(tema):
+        raise ValueError(IDEIAS_SO_DEPOIS)
+
+
+def temas_do_plano(dia: date) -> tuple[list[dict], int]:
+    """Os temas do redacao.yml, por data, para a lista da aba, e quantos ficaram
+    escondidos: com o sabado para valer, o tema de sabado que ainda nao chegou
+    nao aparece (so o treino aparece antes do dia)."""
+    temas = sorted(regras_da_redacao.carregar().get("temas") or [],
+                   key=lambda t: str(t.get("data") or ""))
+    if not sabado_para_valer():
+        return temas, 0
+    visiveis = [t for t in temas if regras_da_redacao.sim(t.get("treino"))
+                or str(t.get("data") or "") <= dia.isoformat()]
+    return visiveis, len(temas) - len(visiveis)
+
+
 def ultimas_ideias(tema: str | None = None) -> dict | None:
     """As ideias mais novas (do tema, quando ele vem)."""
     ideias = ler()["ideias"]
@@ -245,6 +290,8 @@ def escrever_pedido(tipo: str, tema: str, data: date, texto: str | None = None,
     novo substitui o anterior) e devolve o caminho."""
     if tipo == TIPO_CORRECAO:
         _conferir_texto(texto, linhas)
+    if tipo == TIPO_IDEIAS:
+        _conferir_ideias_liberadas(tema)
     return _gravar_lote(montar_lote(tipo, tema, data, texto, linhas, origem))
 
 
@@ -473,6 +520,7 @@ def corrigir_pela_api(texto: str, linhas: int, tema: str, data: date, sessao=Non
 def ideias_pela_api(tema: str, data: date, sessao=None) -> dict:
     if not tem_api():
         raise ValueError("a chave da API está desligada: use o caminho sem API")
+    _conferir_ideias_liberadas(tema)
     corpo = _chamar(TIPO_IDEIAS, f"TEMA: {tema}", sessao)
     ideias = regras_da_redacao.conferir_ideias(corpo.get("ideias", corpo))
     registro = {"id": uuid.uuid4().hex[:12], "data": data.isoformat(), "tema": tema,

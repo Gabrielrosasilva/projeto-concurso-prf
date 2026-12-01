@@ -9,6 +9,8 @@
 # Pode editar a mao: e dado, nao codigo.
 # PRF-88 (29/11/2026): o comeco veio de 04/01/2027 para 30/11/2026, pedido do Gabriel; os
 # feriados sao calculados pelo gerador.
+# PRF-117 (01/12/2026, pedido do Gabriel): o treino de redacao de terca (semanas 2 a 16) e todo
+# sabado com tema novo (as semanas 7 a 12 eram a 2a versao dos temas 1 a 6).
 #
 # A DIVISAO (PRF-38, pedido do Gabriel em 26/11/2026): as materias vao em duas metades de 8
 # semanas, para cada assunto ter aula propria em vez de passar por todas por cima.
@@ -23,7 +25,10 @@
 #     rotulo que o radar conhece; seguem de um ciclo para o outro), a Aprendizagem sem consulta
 #     dos temas da manha, o Portugues de todo dia e a correcao;
 #   - sabado: o diagnostico (semana 1), o simulado de treino ou o fechamento (semana 16, comparado
-#     com o diagnostico), cronometrados, e a redacao da semana; domingo e folga;
+#     com o diagnostico), cronometrados, e a redacao da semana (para valer, tema novo);
+#     domingo e folga;
+#   - terca de manha, das semanas 2 a 16: o treino de redacao com o Claude, tema proprio,
+#     fora da nota (PRF-117);
 #   - a rampa: a primeira Aprendizagem da noite tem 15 itens no nivel 1 e 20 no nivel 2;
 #     o gatilho sobe o nivel com 4 dias completos na semana e nenhum zerado.
 #
@@ -64,21 +69,23 @@ gatilho:
 semanas:
   1: 'Começo do Ciclo 1 (Trânsito, Português e os Direitos): duas teorias por manhã, a Aprendizagem e o Português
     à noite. Sábado: o diagnóstico (120 itens de todas as matérias) e a 1ª redação.'
-  2: 'Entram as revisões R+7 à noite. Sábado: simulado de treino das matérias do Ciclo 1 e redação.'
+  2: 'Entram as revisões R+7 à noite e o treino de redação de terça de manhã (tema próprio, com o Claude, fora da
+    nota). Sábado: simulado de treino das matérias do Ciclo 1 e redação.'
   3: 'Mesmo ritmo. Sábado: simulado de treino e redação.'
   4: 'Feriado: sexta 25/12, Natal (a meta reduzida conta como dia cheio). Mesmo ritmo. Sábado: simulado de treino
     e redação.'
   5: 'Feriado: sexta 01/01, Ano-Novo (a meta reduzida conta como dia cheio). Entra a revisão R+30 (4 semanas depois,
     no mesmo dia da semana) do que foi estudado na semana 1.'
   6: 'Mesmo ritmo. Sábado: simulado de treino e redação.'
-  7: Mesmo ritmo. No sábado, a redação passa a ser a 2ª versão de um tema já escrito.
+  7: 'Mesmo ritmo. Sábado: simulado de treino e redação (todo sábado é tema novo).'
   8: 'Última semana do Ciclo 1. Sábado: o simulado do fim do ciclo, com 40 dos 60 itens de semanas anteriores.'
   9: Começa o Ciclo 2 (Espanhol, Informática, Raciocínio, Física, Ética e Geopolítica). Toda manhã fecha com 15
-    itens de manutenção do Ciclo 1, e as revisões do Ciclo 1 continuam à noite.
+    itens de manutenção do Ciclo 1, e as revisões do Ciclo 1 continuam à noite. O treino de redação de terça passa
+    a ter 40 min para escrever.
   10: 'Mesmo ritmo. Sábado: simulado de treino com metade dos itens de semanas anteriores (o Ciclo 1 junto) e redação.'
-  11: 'Feriado: segunda 08/02, Carnaval; terça 09/02, Carnaval (a meta reduzida conta como dia cheio). Mesmo ritmo.
-    Sábado: simulado de treino e redação.'
-  12: 'Mesmo ritmo. Sábado: simulado de treino e a última 2ª versão de redação.'
+  11: 'Feriado: segunda 08/02, Carnaval; terça 09/02, Carnaval (a meta reduzida conta como dia cheio). Mesmo ritmo;
+    o treino de redação vai para quarta. Sábado: simulado de treino e redação.'
+  12: 'Mesmo ritmo. Sábado: simulado de treino e redação.'
   13: 'A revisão R+30 passa a ser de temas do Ciclo 2. Sábado: tema novo de redação.'
   14: 'Mesmo ritmo. Sábado: simulado de treino e tema novo de redação.'
   15: 'Mesmo ritmo. Sábado: simulado de treino e tema novo de redação.'
@@ -447,7 +454,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caíram 3 itens deste assunto; nas
-      outras do Cebraspe do radar, 2.'
+      outras do Cebraspe do radar, 3.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm
   - tipo: questoes
@@ -471,7 +478,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caíram 5 itens deste assunto; nas
-      outras do Cebraspe do radar, 13.'
+      outras do Cebraspe do radar, 11.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm
   - tipo: questoes
@@ -644,16 +651,16 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: O combate às infrações de trânsito nas rodovias federais brasileiras'
     detalhe: 'É a discursiva da PRF de 2019: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina). Depois, compare com o padrão de resposta
-      definitivo (o link).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina). Depois, compare com o padrão de resposta definitivo (o link).'
     link: https://cdn.cebraspe.org.br/concursos/PRF_18/arquivos/PRF_18___PADRO_DE_RESPOSTAS_DEFINITIVO.PDF
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2026-12-07'
   semana: 2
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -669,7 +676,7 @@ dias:
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Parte 1 de 3 deste capítulo: os itens de questão vêm
       do capítulo inteiro (o radar não separa por artigo). Nas provas da PRF caíram 5 itens deste assunto; nas outras
-      do Cebraspe do radar, 6.'
+      do Cebraspe do radar, 7.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
   - tipo: questoes
@@ -822,6 +829,18 @@ dias:
       de cada item, no acerto e no erro.'
     consulta: true
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: O uso do cinto de segurança por todos os ocupantes dos veículos'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -1051,7 +1070,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caíram 7 itens deste assunto; nas
-      outras do Cebraspe do radar, 21.'
+      outras do Cebraspe do radar, 22.'
     onde: videoaula
     nos:
     - Direito Penal > Crimes > Crimes contra a Administração Pública
@@ -1268,16 +1287,16 @@ dias:
     titulo: 'Redação da semana: A inovação legislativa como instrumento para a redução dos acidentes de transporte
       terrestre (ATT)'
     detalhe: 'É a discursiva da PRF de 2021: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina). Depois, compare com o padrão de resposta
-      definitivo (o link).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina). Depois, compare com o padrão de resposta definitivo (o link).'
     link: https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/PRF_21_PADRAO_DE_RESPOSTA_DEFINITIVO.PDF
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2026-12-14'
   semana: 3
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -1290,7 +1309,7 @@ dias:
     titulo: Lei nº 13.869/2019
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 2 itens deste assunto; nas outras do Cebraspe do radar, 11.'
+      Nas provas da PRF caíram 2 itens deste assunto; nas outras do Cebraspe do radar, 10.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -1461,6 +1480,18 @@ dias:
     - Direito Constitucional > Defesa do Estado e das instituições democráticas > Organização da segurança pública
     - Direito Constitucional > Defesa do Estado e das instituições democráticas > Atribuições constitucionais da
       Polícia Rodoviária Federal
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: A direção defensiva como forma de prevenir sinistros nas rodovias'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -1668,7 +1699,7 @@ dias:
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Parte 2 de 3 deste capítulo: os itens de questão vêm
       do capítulo inteiro (o radar não separa por artigo). Nas provas da PRF caíram 5 itens deste assunto; nas outras
-      do Cebraspe do radar, 6.'
+      do Cebraspe do radar, 7.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
   - tipo: questoes
@@ -1806,7 +1837,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caiu 1 item deste assunto; nas outras
-      do Cebraspe do radar, 19.'
+      do Cebraspe do radar, 18.'
     onde: videoaula
     nos:
     - Direito Penal > Crimes > Crimes contra a pessoa
@@ -1916,14 +1947,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: A fiscalização eletrônica de velocidade e a redução dos sinistros de trânsito'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2026-12-21'
   semana: 4
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -1966,7 +1998,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caíram 3 itens deste assunto; nas
-      outras do Cebraspe do radar, 18.'
+      outras do Cebraspe do radar, 17.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm
   - tipo: questoes
@@ -2082,7 +2114,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caíram 3 itens deste assunto; nas
-      outras do Cebraspe do radar, 24.'
+      outras do Cebraspe do radar, 25.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
   - tipo: questoes
@@ -2095,6 +2127,18 @@ dias:
       de cada item, no acerto e no erro.'
     consulta: true
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: As condições climáticas adversas e os riscos na condução pelas rodovias'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -2314,7 +2358,7 @@ dias:
     titulo: Reescrita de frases e parágrafos
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 8 itens deste assunto; nas outras do Cebraspe do radar, 87.'
+      Nas provas da PRF caíram 9 itens deste assunto; nas outras do Cebraspe do radar, 89.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -2528,14 +2572,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: O transporte rodoviário de cargas e a segurança viária'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2026-12-28'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2551,7 +2596,7 @@ dias:
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Parte 3 de 3 deste capítulo: os itens de questão vêm
       do capítulo inteiro (o radar não separa por artigo). Nas provas da PRF caíram 5 itens deste assunto; nas outras
-      do Cebraspe do radar, 6.'
+      do Cebraspe do radar, 7.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
   - tipo: questoes
@@ -2712,6 +2757,18 @@ dias:
     nos:
     - Língua Portuguesa > Domínio da estrutura morfossintática do período > Regência verbal e nominal
     - Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego do sinal indicativo de crase
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: A agressividade ao volante e a violência no trânsito'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -3096,7 +3153,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caíram 2 itens deste assunto; nas
-      outras do Cebraspe do radar, 17.'
+      outras do Cebraspe do radar, 16.'
     onde: videoaula
     nos:
     - Direito Penal > Crimes > Crimes contra o patrimônio
@@ -3215,14 +3272,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: A educação para o trânsito como política pública'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-04'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3271,7 +3329,7 @@ dias:
     titulo: 'Coesão: referência e conectores'
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 6 itens deste assunto; nas outras do Cebraspe do radar, 77.'
+      Nas provas da PRF caíram 6 itens deste assunto; nas outras do Cebraspe do radar, 78.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -3406,6 +3464,18 @@ dias:
       de cada item, no acerto e no erro.'
     consulta: true
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: O impacto dos sinistros de trânsito sobre o sistema público de saúde'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -3494,7 +3564,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caiu 1 item deste assunto; nas outras
-      do Cebraspe do radar, 13.'
+      do Cebraspe do radar, 14.'
     onde: videoaula
     link: https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm
   - tipo: questoes
@@ -3517,7 +3587,7 @@ dias:
     titulo: Ato administrativo
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 2 itens deste assunto; nas outras do Cebraspe do radar, 19.'
+      Nas provas da PRF caíram 2 itens deste assunto; nas outras do Cebraspe do radar, 20.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -3648,7 +3718,7 @@ dias:
     titulo: Classes de palavras e emprego de tempos e modos verbais
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 5 itens deste assunto; nas outras do Cebraspe do radar, 29.'
+      Nas provas da PRF caíram 5 itens deste assunto; nas outras do Cebraspe do radar, 30.'
     onde: videoaula
     nos:
     - Língua Portuguesa > Domínio da estrutura morfossintática do período > Emprego das classes de palavras
@@ -3917,14 +3987,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: O uso do celular ao volante e a segurança nas rodovias federais'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-11'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4113,6 +4184,18 @@ dias:
       de cada item, no acerto e no erro.'
     consulta: true
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: Os condutores idosos e a segurança no trânsito'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -4316,7 +4399,7 @@ dias:
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Leia o texto vigente de cada resolução: várias foram revogadas e trocadas por outra (docs/resolucoes_contran.md
       diz qual ler). O Cebraspe cobra a letra: o número, o prazo, a exceção. Nas provas da PRF caíram 2 itens deste
-      assunto; nas outras do Cebraspe do radar, 0.'
+      assunto; nas outras do Cebraspe do radar, 1.'
     onde: videoaula
     nos:
     - Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 561/2015,
@@ -4469,7 +4552,7 @@ dias:
     titulo: Coordenação, subordinação e colocação pronominal
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 4 itens deste assunto; nas outras do Cebraspe do radar, 37.'
+      Nas provas da PRF caíram 5 itens deste assunto; nas outras do Cebraspe do radar, 39.'
     onde: videoaula
     nos:
     - Língua Portuguesa > Domínio da estrutura morfossintática do período > Relações de coordenação entre orações
@@ -4602,18 +4685,17 @@ dias:
     duracao: 60
     cronometrado: true
     materia: Redação
-    titulo: 'Redação da semana: O combate às infrações de trânsito nas rodovias federais brasileiras'
-    detalhe: '2ª versão do tema de 05/12: escreva de novo, sem olhar a primeira, usando o que a correção apontou;
-      depois compare as duas notas na aba Redação. 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo
-      à mão até 30 linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige
-      a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina). Depois,
-      compare com o padrão de resposta definitivo (o link).'
-    link: https://cdn.cebraspe.org.br/concursos/PRF_18/arquivos/PRF_18___PADRO_DE_RESPOSTAS_DEFINITIVO.PDF
+    titulo: 'Redação da semana: O sono e a fadiga ao volante como causa de sinistros nas rodovias federais'
+    detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-18'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4833,6 +4915,18 @@ dias:
     nos:
     - Direito Penal > Ilicitude
     - Direito Penal > Culpabilidade
+  - tipo: portugues
+    duracao: 60
+    cronometrado: false
+    materia: Redação
+    titulo: 'Redação de treino: O enfrentamento da violência contra a mulher e o papel das forças de segurança'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -4952,7 +5046,7 @@ dias:
     titulo: Regime jurídico-administrativo
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caiu 1 item deste assunto; nas outras do Cebraspe do radar, 10.'
+      Nas provas da PRF caíram 2 itens deste assunto; nas outras do Cebraspe do radar, 12.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -5076,7 +5170,7 @@ dias:
     titulo: Correspondência oficial (Manual de Redação da Presidência)
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 5 itens deste assunto; nas outras do Cebraspe do radar, 15.'
+      Nas provas da PRF caíram 5 itens deste assunto; nas outras do Cebraspe do radar, 16.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -5175,8 +5269,8 @@ dias:
     titulo: 'CTB, Capítulos X, XI e XII: circulação internacional, registro e licenciamento (arts. 118 a 135)'
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF não caiu item deste assunto; nas
-      outras do Cebraspe do radar, 1.'
+      Leia o texto da lei (o link): o Cebraspe cobra a letra. Nas provas da PRF caiu 1 item deste assunto; nas outras
+      do Cebraspe do radar, 1.'
     onde: videoaula
     nos:
     - Legislação de Trânsito > Lei nº 9.503/1997 (Código de Trânsito Brasileiro) e suas alterações, inclusive as
@@ -5344,19 +5438,18 @@ dias:
     duracao: 60
     cronometrado: true
     materia: Redação
-    titulo: 'Redação da semana: A inovação legislativa como instrumento para a redução dos acidentes de transporte
-      terrestre (ATT)'
-    detalhe: '2ª versão do tema de 12/12: escreva de novo, sem olhar a primeira, usando o que a correção apontou;
-      depois compare as duas notas na aba Redação. 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo
-      à mão até 30 linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige
-      a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina). Depois,
-      compare com o padrão de resposta definitivo (o link).'
-    link: https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/PRF_21_PADRAO_DE_RESPOSTA_DEFINITIVO.PDF
+    titulo: 'Redação da semana: O controle do tempo de direção do motorista profissional como instrumento de segurança
+      viária'
+    detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-25'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5503,7 +5596,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 4 itens deste assunto;
-      nas outras do Cebraspe do radar, 6.'
+      nas outras do Cebraspe do radar, 5.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -5549,6 +5642,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: O uso de câmeras corporais pelos policiais'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -5644,7 +5749,7 @@ dias:
     titulo: Ética no setor público
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 12 itens deste assunto; nas outras do Cebraspe do radar, 7.'
+      Nas provas da PRF caíram 12 itens deste assunto; nas outras do Cebraspe do radar, 8.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -5921,7 +6026,7 @@ dias:
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 4 itens deste assunto;
-      nas outras do Cebraspe do radar, 6.'
+      nas outras do Cebraspe do radar, 5.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -6052,16 +6157,18 @@ dias:
     duracao: 60
     cronometrado: true
     materia: Redação
-    titulo: 'Redação da semana: A fiscalização eletrônica de velocidade e a redução dos sinistros de trânsito'
-    detalhe: '2ª versão do tema de 19/12: escreva de novo, sem olhar a primeira, usando o que a correção apontou;
-      depois compare as duas notas na aba Redação. 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo
-      à mão até 30 linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige
-      a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+    titulo: 'Redação da semana: O tráfico de drogas e de armas pelas rodovias federais e a integração das forças
+      de segurança'
+    detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-01'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6204,7 +6311,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF não caiu item deste assunto;
-      nas outras do Cebraspe do radar, 2.'
+      nas outras do Cebraspe do radar, 1.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -6249,6 +6356,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: A atuação das forças de segurança em desastres naturais e emergências nas rodovias'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -6358,7 +6477,7 @@ dias:
     titulo: Regras de conduta e promoção da ética no serviço público
     detalhe: 'Teto de 40 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 11 itens deste assunto; nas outras do Cebraspe do radar, 4.'
+      Nas provas da PRF caíram 11 itens deste assunto; nas outras do Cebraspe do radar, 5.'
     onde: videoaula
   - tipo: questoes
     questoes: 12
@@ -6459,7 +6578,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 4 itens deste assunto;
-      nas outras do Cebraspe do radar, 6.'
+      nas outras do Cebraspe do radar, 5.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -6588,7 +6707,7 @@ dias:
     titulo: 'Interpretação de texto 3: tipos e gêneros textuais'
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caíram 17 itens deste assunto; nas outras do Cebraspe do radar, 187.'
+      Nas provas da PRF caíram 17 itens deste assunto; nas outras do Cebraspe do radar, 188.'
     onde: videoaula
     nos:
     - Língua Portuguesa > Compreensão e interpretação de textos de gêneros variados
@@ -6746,16 +6865,17 @@ dias:
     duracao: 60
     cronometrado: true
     materia: Redação
-    titulo: 'Redação da semana: O transporte rodoviário de cargas e a segurança viária'
-    detalhe: '2ª versão do tema de 26/12: escreva de novo, sem olhar a primeira, usando o que a correção apontou;
-      depois compare as duas notas na aba Redação. 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo
-      à mão até 30 linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige
-      a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+    titulo: 'Redação da semana: As ultrapassagens proibidas e as colisões frontais nas rodovias de pista simples'
+    detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-08'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6769,8 +6889,8 @@ dias:
     titulo: Noção de função
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 7 itens deste assunto;
-      nas outras do Cebraspe do radar, 6.'
+      Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 8 itens deste assunto;
+      nas outras do Cebraspe do radar, 2.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -7026,8 +7146,8 @@ dias:
     titulo: Funções afim, quadrática, exponencial e logarítmica
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 7 itens deste assunto;
-      nas outras do Cebraspe do radar, 6.'
+      Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 8 itens deste assunto;
+      nas outras do Cebraspe do radar, 2.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -7083,6 +7203,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: A acessibilidade e a mobilidade das pessoas com deficiência no trânsito'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -7449,16 +7581,17 @@ dias:
     duracao: 60
     cronometrado: true
     materia: Redação
-    titulo: 'Redação da semana: A educação para o trânsito como política pública'
-    detalhe: '2ª versão do tema de 02/01: escreva de novo, sem olhar a primeira, usando o que a correção apontou;
-      depois compare as duas notas na aba Redação. 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo
-      à mão até 30 linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige
-      a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+    titulo: 'Redação da semana: O socorro às vítimas de sinistros de trânsito: o Estado, a sociedade e o indivíduo'
+    detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-15'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7472,7 +7605,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 5 itens deste assunto;
-      nas outras do Cebraspe do radar, 25.'
+      nas outras do Cebraspe do radar, 23.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -7600,7 +7733,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caíram 2 itens deste assunto;
-      nas outras do Cebraspe do radar, 10.'
+      nas outras do Cebraspe do radar, 8.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -7644,6 +7777,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: A saúde mental dos profissionais de segurança pública'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -8146,16 +8291,17 @@ dias:
     duracao: 60
     cronometrado: true
     materia: Redação
-    titulo: 'Redação da semana: O uso do celular ao volante e a segurança nas rodovias federais'
-    detalhe: '2ª versão do tema de 09/01: escreva de novo, sem olhar a primeira, usando o que a correção apontou;
-      depois compare as duas notas na aba Redação. 10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo
-      à mão até 30 linhas, 10 min revisando pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige
-      a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+    titulo: 'Redação da semana: O contrabando e o descaminho nas rodovias federais de fronteira'
+    detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-22'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8344,6 +8490,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: A participação da sociedade na segurança pública'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -8827,14 +8985,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: A proteção de crianças e adolescentes nas rodovias federais'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-03-01'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8971,7 +9130,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF caiu 1 item deste assunto;
-      nas outras do Cebraspe do radar, 2.'
+      nas outras do Cebraspe do radar, 1.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -9016,6 +9175,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: O combate ao trabalho em condições análogas à de escravo e a fiscalização nas rodovias'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -9505,14 +9676,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: A preservação do meio ambiente e o transporte nas rodovias federais'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-03-08'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9699,6 +9871,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: Os sistemas de segurança dos veículos e a redução da gravidade dos sinistros'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -9907,7 +10091,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF não caiu item deste assunto;
-      nas outras do Cebraspe do radar, 6.'
+      nas outras do Cebraspe do radar, 4.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -10183,14 +10367,15 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: Os direitos humanos e a atuação da Polícia Rodoviária Federal'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-03-15'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10204,7 +10389,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF não caiu item deste assunto;
-      nas outras do Cebraspe do radar, 14.'
+      nas outras do Cebraspe do radar, 12.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -10331,7 +10516,7 @@ dias:
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
       Matéria do zero: comece pelo conceito e por um exemplo resolvido. Nas provas da PRF não caiu item deste assunto;
-      nas outras do Cebraspe do radar, 19.'
+      nas outras do Cebraspe do radar, 14.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
@@ -10374,6 +10559,18 @@ dias:
       errar vai para o caderno de erros e volta na revisão.'
     consulta: false
     onde: radar
+  - tipo: portugues
+    duracao: 60
+    cronometrado: true
+    materia: Redação
+    titulo: 'Redação de treino: A desinformação nas redes sociais e a confiança nas instituições de segurança pública'
+    detalhe: 'Treino com ajuda, fora da nota (quem mede é o sábado): o tema e os três aspectos estão na aba Redação.
+      Escreva à mão, por partes: introdução, aspecto 1, aspecto 2, aspecto 3 e conclusão. Mande cada parte no Claude
+      Code com "treino de redação" (foto ou digitada). Você escreve primeiro, o Claude comenta depois. Travou por
+      mais de 5 minutos: o Claude pergunta (por que isso acontece? quem poderia agir? que caso da rodovia mostra
+      isso?), sem dar a resposta. No máximo 2 correções por parte, e você reescreve a parte antes de seguir. Comece
+      pelos 3 focos da última correção de sábado: são a meta do treino. No fim, 3 expressões ou ideias para o seu
+      caderno. Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários.'
   noite:
   - tipo: revisao
     rotulo: R+7
@@ -10880,11 +11077,12 @@ dias:
     materia: Redação
     titulo: 'Redação da semana: Pedestres, ciclistas e motociclistas: os mais vulneráveis nas rodovias'
     detalhe: 'É tema proposto pelo Claude: a proposta, os textos motivadores e os três aspectos estão na aba Redação.
-      10 min de roteiro (um parágrafo para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando
-      pontuação e acento. Correção: a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC
-      - 4 x NE/TL; um conceito de 0 a 3 por aspecto; abaixo de 10 elimina).'
+      Para valer: sem ajuda e sem o "Me dá ideias", que abre depois da correção. 10 min de roteiro (um parágrafo
+      para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
+      a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
+      a 3 por aspecto; abaixo de 10 elimina).'
   - tipo: correcao
     duracao: 30
     titulo: Correção do sábado
     detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code.
+      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.

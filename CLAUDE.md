@@ -101,6 +101,9 @@ So abra o arquivo que a tarefa pede.
   local, sem IA (`radar infracoes-do-ctb --gravar`, modo "da_lei").
 - `continuo.py`: o dia depois do fim do plano (ciclo continuo) e a reta final
   (`data_da_prova` no `cronograma.yml`). `monitor_de_leis.py`: `radar leis-conferir`.
+- `redacao.py` + `PRF/config/redacao.yml`: a aba Redacao. O sabado e para valer (`sabado_para_valer`).
+  Quando o Gabriel mandar uma parte com "treino de redacao", siga o `treino` de la
+  (o tema e o `treino: sim` da data): comente, nao de a ideia antes, nao grave na nota.
 - `taf.py` + `PRF/config/taf.yml`: os pontos do TAF (edital 2021); a aba TAF (`/taf`) e o
   `servico/preparacao_fisica.py` (`data/preparacao_fisica.json`, fora do git).
 - A questao e reconhecida pela CHAVE (enunciado + alternativas), nunca so pela
