@@ -445,6 +445,15 @@ body.ds {
 .ds-botao--secundario:hover { border-color: var(--cor-acao); filter: none; }
 .ds-botao--perigo { background: var(--cor-vermelho); color: var(--cor-superficie); }
 .ds-botao--ia     { background: var(--selo-ia);      color: var(--cor-superficie); }
+/* O externo abre outro site (o Qconcursos, PRF-115): o azul da acao em tom
+   claro e com contorno, para se ver ao lado dos secundarios sem parecer a
+   acao principal da faixa. */
+.ds-botao--externo {
+  background: var(--cor-acao-fundo);
+  color: var(--cor-acao);
+  border: 1px solid var(--cor-acao);
+}
+.ds a.ds-botao--externo { color: var(--cor-acao); }
 .ds-botao--pequeno { padding: var(--esp-1) var(--esp-3); font-size: var(--tam-xs); }
 .ds-link-acao { font-size: var(--tam-sm); font-weight: var(--peso-medio); text-decoration: none; }
 .ds-link-acao:hover { text-decoration: underline; }

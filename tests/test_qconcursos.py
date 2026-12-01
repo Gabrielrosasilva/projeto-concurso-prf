@@ -75,17 +75,40 @@ def test_sem_o_arquivo_nenhum_tema_tem_link(tmp_path):
     assert qconcursos.carregar(tmp_path / "nao_existe.yml") == {}
 
 
-def test_a_faixa_pelo_titulo_e_so_a_do_qconcursos(tmp_path):
+def _faixa(titulo, tipo="questoes", onde="qconcursos"):
+    return SimpleNamespace(titulo=titulo, tipo=tipo, onde=onde, materia="Língua Portuguesa")
+
+
+def test_a_faixa_pelo_titulo_e_so_a_de_questoes(tmp_path):
     links = qconcursos.carregar(_arquivo(tmp_path))
 
-    def faixa(titulo, onde="qconcursos"):
-        return SimpleNamespace(titulo=titulo, onde=onde, materia="Língua Portuguesa")
-
     # O prefixo sai, como na ficha: a revisao do tema ganha o mesmo link.
-    assert qconcursos.da_faixa(faixa("R+7: Vozes do verbo"), links).disciplina == 1
-    # A teoria do mesmo tema nao e no Qconcursos: sem link.
-    assert qconcursos.da_faixa(faixa("Vozes do verbo", onde="lei"), links) is None
+    assert qconcursos.da_faixa(_faixa("R+7: Vozes do verbo", tipo="revisao"), links).disciplina == 1
+    # A teoria do mesmo tema nao tem questao: sem link.
+    assert qconcursos.da_faixa(_faixa("Vozes do verbo", tipo="teoria", onde="lei"), links) is None
     assert qconcursos.da_faixa(None, links) is None
+
+
+def test_a_faixa_de_questoes_no_radar_tambem_ganha_o_link(tmp_path):
+    # PRF-115: na PRF as questoes sao no radar (onde: radar), e o botao do
+    # Qconcursos fica ao lado do "Treinar no radar" para fazer mais no site.
+    links = qconcursos.carregar(_arquivo(tmp_path))
+
+    link = qconcursos.da_faixa(_faixa("Fixação: Vozes do verbo", onde="radar"), links)
+
+    assert link.assuntos == ((16180, "3.6 Flexão de voz (ativa, passiva, reflexiva)"),)
+
+
+def test_o_tema_da_disciplina_inteira_vai_sem_assunto_no_link(tmp_path):
+    caminho = tmp_path / "qconcursos.yml"
+    caminho.write_text('banca: 2\ntemas:\n  - tema: "ECA"\n    disciplina: 233\n',
+                       encoding="utf-8")
+
+    link = qconcursos.do_tema("ECA", qconcursos.carregar(caminho))
+
+    assert link.assuntos == () and link.nomes == []
+    assert link.url.endswith("discipline_ids%5B%5D=233&examining_board_ids%5B%5D=2"
+                             "&exclude_nullified=true&exclude_outdated=true&per_page=20")
 
 
 def test_o_arquivo_real_cobre_todo_tema_do_cronograma_que_vai_ao_qconcursos():

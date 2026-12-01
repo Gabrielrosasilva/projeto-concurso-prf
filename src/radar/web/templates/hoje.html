@@ -562,7 +562,7 @@
    140) ou, sem ele, o filtro escrito do plano. #}
 {%- macro filtro_do_tema(a) -%}
 {%- set la = link_do_qconcursos(a.nome) -%}
-{%- if la %}<br><a href="{{ la.url }}" target="_blank" rel="noopener">abrir no Qconcursos</a> <span class="sub">({{ la.nomes | join('; ') }})</span>
+{%- if la %}<br><a href="{{ la.url }}" target="_blank" rel="noopener">abrir no Qconcursos</a> <span class="sub">({{ la.nomes | join('; ') if la.nomes else 'a disciplina inteira' }})</span>
 {%- elif a.filtro %}<br><span class="sub">Filtro: {{ a.filtro }}</span>{% endif -%}
 {%- endmacro -%}
 
@@ -1188,16 +1188,13 @@
                   <details class="detalhe-dobra"><summary><p class="detalhe">{{ f.detalhe }}</p></summary></details>
                 {% endif %}
                 {% set de_redacao = f.materia == 'Redação' %}
-                {% set acoes_a_vista = f.link or lq or de_redacao or (not de_questoes and (ficha or res)) %}
+                {% set acoes_a_vista = f.link or de_redacao or (not de_questoes and (ficha or res)) %}
                 {% if acoes_a_vista %}
                   <p class="links">
                     {# A faixa de Redacao da copia PMSC leva a aba dela (decisao PMSC-5). #}
                     {% if de_redacao %}<a class="botao-anotar" href="/redacao?data={{ t.data.isoformat() }}"><span aria-hidden="true">✍</span> Abrir na aba Redação</a>{% endif %}
                     {% if f.link %}<a class="botao-lei" href="{{ f.link }}" target="_blank" rel="noopener"><span aria-hidden="true">⚖️</span> {{ rotulo_da_lei(f.link) }}</a>{% endif %}
                     {% if not de_questoes %}{{ ficha_e_resumo }}{% endif %}
-                    {# O link do Qconcursos do tema (decisao 140): o filtro pronto,
-                       com os assuntos do proprio site; os nomes ficam no "mais". #}
-                    {% if lq %}<a class="botao-anotar" href="{{ lq.url }}" target="_blank" rel="noopener" title="{{ banca_do_alvo() }}, sem anuladas nem desatualizadas · {{ lq.nomes | join('; ') }}"><span aria-hidden="true">🔎</span> Abrir no Qconcursos</a>{% endif %}
                   </p>
                 {% endif %}
                 {# PRF-93 (O-09): o pre-teste - 5 itens de C/E da IA, nunca feitos,
@@ -1408,9 +1405,9 @@
                 {% set pd = pedidas_das_faixas.get((b.chave, indice_da_faixa_aqui)) if pedidas_das_faixas else none %}
                 {% set so_falta = ' · o que falta da faixa' if pd and pd.so_o_que_falta else '' %}
                 {% set ia_traz = [ia.novos, (pd.quantas if pd else gf.questoes) or ia.novos, 30] | min if ia else 0 %}
-                {% if fp or ob or gf %}
+                {% if fp or ob or gf or lq %}
                   <div class="treinar-rapido">
-                    <span class="rotulo">Treinar no radar:</span>
+                    {% if fp or ob or gf %}<span class="rotulo">Treinar no radar:</span>{% endif %}
                     {% if fp and fp.sugeridas %}
                       <form method="post" action="/fepese/treinar">
                         {% for no in fp.nos %}<input type="hidden" name="conteudos" value="{{ no }}">{% endfor %}
@@ -1475,6 +1472,11 @@
                                 title="Traz {{ fp.certo_errado_sugeridos }} itens reais de Certo/Errado do Cebraspe{{ so_falta }}: primeiro os que você nunca fez, depois os que já fez · {{ fp.certo_errado_novos }} novos de {{ fp.certo_errado }} deste tema">Certo ou Errado · {{ fp.certo_errado_sugeridos }} <span class="novas">({{ fp.certo_errado_novos }} {{ 'novo' if fp.certo_errado_novos == 1 else 'novos' }} de {{ fp.certo_errado }})</span></button>
                       </form>
                     {% endif %}
+                    {# O link do Qconcursos do tema (decisao 140; PRF-115): o filtro
+                       pronto, com os assuntos do proprio site, no fim da linha -
+                       e fora do radar, e o que eu fizer la vai no "fiz fora do
+                       radar" da faixa. Os nomes dos assuntos ficam no "mais". #}
+                    {% if lq %}<a class="ds-botao ds-botao--externo ds-botao--pequeno" href="{{ lq.url }}" target="_blank" rel="noopener" title="Abre o site numa aba nova: {{ banca_do_alvo() }}, sem anuladas nem desatualizadas · {{ lq.nomes | join('; ') if lq.nomes else 'a disciplina inteira' }}. O que fizer lá, anote em “fiz fora do radar”."><span aria-hidden="true">🔎</span> Abrir no Qconcursos <span aria-hidden="true">↗</span></a>{% endif %}
                   </div>
                   {# Abaixo da linha: o Certo/Errado da IA acabando, com o comando
                      de gerar mais (PRF-48). Aberto quando nao ha nenhum novo. #}
@@ -1680,7 +1682,7 @@
                     {% for n in caiu.notas %}<br><span class="sub">⚠ {{ n }}</span>{% endfor %}</p>
                 {% endif %}
 
-                  {% if lq %}<p class="filtro">No Qconcursos: {{ banca_do_alvo() }}, sem anuladas nem desatualizadas · {{ lq.nomes | join('; ') }}</p>{% endif %}
+                  {% if lq %}<p class="filtro">No Qconcursos: {{ banca_do_alvo() }}, sem anuladas nem desatualizadas · {{ lq.nomes | join('; ') if lq.nomes else 'a disciplina inteira' }}</p>{% endif %}
                 {# As questoes reais de outras bancas do tema (decisao 166):
                    medem o meu acerto no no, com a origem ao lado, e nunca o
                    que a FEPESE cobra. A conta e do servico; aqui so se desenha. #}

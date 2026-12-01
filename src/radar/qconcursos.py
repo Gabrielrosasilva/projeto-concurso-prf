@@ -3,8 +3,8 @@
 A faixa dizia "No Qconcursos: Direito Constitucional > direitos e deveres
 individuais e coletivos" - um caminho escrito de cabeca no plano, que nao
 existe no site, e o que existe trazia o art. 5º inteiro. Agora o tema aponta os
-assuntos do proprio site, e a faixa abre o filtro pronto: a FEPESE, sem anulada
-nem desatualizada, so os assuntos do tema.
+assuntos do proprio site, e a faixa abre o filtro pronto: a banca do arquivo
+(na PRF, o Cebraspe), sem anulada nem desatualizada, so os assuntos do tema.
 
 O radar nao consulta o Qconcursos (os termos proibem raspagem): os numeros
 moram no config/qconcursos.yml, tirados das listas que eu copiei do site, e
@@ -17,6 +17,7 @@ from urllib.parse import urlencode
 import yaml
 
 from radar import cache, config
+from radar import cronograma as plano_de_estudo
 from radar.fichas import chave_do_tema, tema_da_faixa
 
 ENDERECO = "https://www.qconcursos.com/questoes-de-concursos/questoes"
@@ -82,9 +83,13 @@ def do_tema(tema: str | None, links: dict[str, LinkDoTema] | None = None) -> Lin
 
 
 def da_faixa(faixa, links: dict[str, LinkDoTema] | None = None) -> LinkDoTema | None:
-    """O link da faixa que manda ao Qconcursos, pelo tema do titulo (sem o
-    prefixo, como a ficha: "R+7: Vozes do verbo" e o tema "Vozes do verbo").
-    A faixa de teoria do mesmo tema nao ganha link: ela nao e no Qconcursos."""
-    if faixa is None or getattr(faixa, "onde", None) != "qconcursos":
+    """O link da faixa de questoes, pelo tema do titulo (sem o prefixo, como a
+    ficha: "R+7: Vozes do verbo" e o tema "Vozes do verbo").
+
+    Toda faixa que guarda acerto ganha o link, e nao so a marcada
+    `onde: qconcursos` (PRF-115): na PRF as questoes sao no radar, e o botao
+    fica ao lado do "Treinar no radar" para fazer mais no site. A faixa de
+    teoria do mesmo tema nao ganha link: nela nao se faz questao."""
+    if faixa is None or not plano_de_estudo.tem_acerto(faixa):
         return None
     return do_tema(tema_da_faixa(faixa.titulo, getattr(faixa, "materia", None)), links)
