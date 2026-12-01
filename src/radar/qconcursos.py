@@ -33,12 +33,18 @@ class LinkDoTema:
     disciplina: int
     assuntos: tuple = ()          # ((numero, nome no site), ...)
     aviso: str | None = None
+    # O tema que o site divide entre disciplinas (PRF-116: a contagem no
+    # Raciocinio Logico e a estatistica na Estatistica). O site junta as
+    # disciplinas no mesmo filtro, uma depois da outra no endereco - o
+    # formato do link que o Gabriel copiou com Matematica e Estatistica.
+    mais_disciplinas: tuple = ()
 
     @property
     def url(self) -> str:
         """O endereco do filtro, no formato que o proprio site gera."""
         parametros = [
-            ("discipline_ids[]", self.disciplina),
+            ("discipline_ids[]", numero) for numero in (self.disciplina, *self.mais_disciplinas)
+        ] + [
             ("examining_board_ids[]", self.banca),
             ("exclude_nullified", "true"),
             ("exclude_outdated", "true"),
@@ -67,8 +73,13 @@ def _ler(arquivo: Path) -> dict[str, LinkDoTema]:
     banca = int(dados["banca"])
     links = {}
     for item in dados.get("temas") or []:
+        # `disciplina: 4` ou, quando o tema passa por mais de uma, `[4, 13]`.
+        disciplinas = item["disciplina"]
+        if not isinstance(disciplinas, list):
+            disciplinas = [disciplinas]
         link = LinkDoTema(
-            tema=item["tema"], banca=banca, disciplina=int(item["disciplina"]),
+            tema=item["tema"], banca=banca, disciplina=int(disciplinas[0]),
+            mais_disciplinas=tuple(int(numero) for numero in disciplinas[1:]),
             assuntos=tuple((int(numero), str(nome))
                            for numero, nome in (item.get("assuntos") or {}).items()),
             aviso=item.get("aviso"))

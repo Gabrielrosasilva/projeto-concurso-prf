@@ -14,15 +14,18 @@
 # conferir; quem vale e o numero.
 #
 # PROCEDENCIA do mapa tema -> assuntos: Claude Code (claude-opus-5-5), em
-# 01/12/2026 (PRF-115), lendo o tema, os nos do edital de cada ficha e as
-# listas. E julgamento: confira o primeiro clique de cada materia.
+# 01/12/2026 (PRF-115 e PRF-116), lendo o tema, os nos do edital e a ficha de
+# cada tema e as listas. E julgamento: confira o primeiro clique de cada
+# materia.
 #
 # Para corrigir um tema: troque os numeros e o nome (copiados da lista do site,
 # nunca de cabeca). O tema e reconhecido pelo titulo da faixa sem o prefixo
 # ("Fixação: ", "Aprendizagem: ", "R+7: "...), sem acento e sem caixa, como a
-# ficha. Um tema tem uma disciplina so: o radar monta um filtro por disciplina.
-# Tema sem `assuntos` abre a disciplina inteira (a lei que tem disciplina
-# propria no site).
+# ficha. O tema que o site reparte entre disciplinas leva a lista delas
+# (`disciplina: [4, 13]`), na ordem do endereco - o formato do link que o
+# Gabriel copiou com Matematica e Estatistica (PRF-116); cada disciplina da
+# lista tem assunto. Tema sem `assuntos` abre a disciplina inteira (a lei que
+# tem disciplina propria no site).
 #
 # `aviso`: quando o assunto do site e mais largo que o tema (ou falta parte do
 # tema no site), a faixa diz o que pular - o link traz mais do que voce
@@ -32,62 +35,47 @@
 # (nao se sabe se o site traz os filhos pelo pai); quando um filho fica de
 # fora, o aviso diz qual.
 #
-# As listas de Portugues (1) e do ECA (233) sao as da PMSC (so os assuntos que
-# ela usou): com a lista inteira, copiada com o Cebraspe, os temas de
-# Portugues ficam mais certos.
+# Listas copiadas em duas vezes: as 14 primeiras as 17h e Portugues (inteiro),
+# Matematica, Estatistica e Direito Ambiental as 18h (PRF-116). O ECA (233)
+# nao tem lista: o tema e a lei inteira.
 
 # Sem link (a faixa fica so com o "Treinar no radar"):
 #   Lei nº 5.553/1968 e Lei nº 12.037/2009
 #     -> Nenhuma das listas tem a Lei 5.553/68 nem a Lei 12.037/09; elas devem estar em outra disciplina do site, que não foi copiada.
-#   Lei nº 9.605/1998 e suas alterações: Capítulos III e V
-#     -> Nenhuma das listas tem a Lei 9.605/98; ela deve estar na disciplina Direito Ambiental do site, que não foi copiada.
 #   Rede de transporte no Brasil: modais e principais infraestruturas
 #     -> A Geografia do site não tem assunto de transportes ou modais; faltaria achar e copiar a disciplina do site que tenha esse assunto.
-#   Porcentagem
-#     -> O Raciocínio Lógico do site não tem assunto de porcentagem (só o largo 18 Raciocínio Matemático); faltaria a disciplina Matemática do site, que não foi copiada.
-#   Taxas de variação de grandezas
-#     -> O Raciocínio Lógico do site não tem razão, proporção nem regra de três; faltaria a disciplina Matemática do site, que não foi copiada.
-#   Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares
-#     -> o Raciocínio Lógico do site só tem "19 Matrizes, Determinantes e Sistemas Lineares", que traria matrizes e determinantes; as equações ficam na disciplina Matemática do site, não copiada.
-#   Noção de função
-#     -> O Raciocínio Lógico do site não tem assunto de funções; faltaria a disciplina Matemática do site, que não foi copiada.
-#   Funções afim, quadrática, exponencial e logarítmica
-#     -> O Raciocínio Lógico do site não tem assunto de funções; faltaria a disciplina Matemática do site, que não foi copiada.
-#   Progressão aritmética e progressão geométrica
-#     -> O Raciocínio Lógico do site só tem sequências lógicas (usadas no tema das regularidades), não PA e PG; faltaria a disciplina Matemática do site, que não foi copiada.
 #   Ética e democracia: exercício da cidadania
 #     -> Nenhuma das listas tem a LAI (Lei 12.527/2011 e Decreto 7.724/2012) nem a Lei 12.813/2013 (conflito de interesses); devem estar em outra disciplina do site, que não foi copiada.
 #   Promoção da transparência ativa e do acesso à informação (Lei nº 12.527/2011 e Decreto nº 7.724/2012)
 #     -> Nenhuma das listas tem a LAI (Lei 12.527/2011) nem o Decreto 7.724/2012; ela deve estar em outra disciplina do site, que não foi copiada.
 #   Tratamento de conflitos de interesses e nepotismo (Lei nº 12.813/2013 e Decreto nº 7.203/2010)
 #     -> Nenhuma das listas tem a Lei 12.813/2013 (conflito de interesses) nem o Decreto 7.203/2010 (nepotismo); devem estar em outra disciplina do site, que não foi copiada.
-#   Leitura e interpretação de tabelas e gráficos apresentados em diferentes linguagens e representações
-#     -> Nenhuma lista do grupo tem leitura de tabelas e gráficos; faltaria a disciplina Matemática (ou Estatística) do site, que não foi copiada.
-#   Cálculo de médias e análise de desvios de conjuntos de dados
-#     -> Nenhuma lista do grupo tem médias e desvios; faltaria a disciplina Matemática (ou Estatística) do site, que não foi copiada.
 #   Organização do Estado Brasileiro
-#     -> A Geografia do site não tem assunto de organização do Estado; o mais perto é Organização Político-Administrativa do Estado, de Direito Constitucional, disciplina fora deste grupo.
+#     -> A Geografia do site não tem assunto de organização do Estado; o Direito Constitucional tem (11 Organização Político-Administrativa do Estado), mas com questões de direito, e não de geopolítica.
 
 # Cebraspe (o numero do filtro Banca do site, o mesmo em todos os links copiados).
 banca: 2
 
 # Os numeros das disciplinas no site e de onde veio a lista de assuntos de cada uma.
 disciplinas:
-  "Português": 1   # lista PARCIAL: a da PMSC, em PRF/config/qconcursos_nos.yml
+  "Português": 1   # qconcurso/Português.txt
   "Direito Administrativo": 2   # qconcurso/Direito Administrativo.txt
   "Direito Constitucional": 3   # qconcurso/Direito Constitucional.txt
   "Raciocínio Lógico": 4   # qconcurso/Raciocínio Lógico-Matemático.txt
   "Direito Penal": 9   # qconcurso/Direito Penal.txt
   "Direito Processual Penal": 10   # qconcurso/Direito Processual Penal.txt
+  "Matemática": 13   # qconcurso/Matemática, e Estatística.txt (a primeira lista)
   "Espanhol": 17   # qconcurso/Espanhol.txt
   "Ética na Administração Pública": 25   # qconcurso/Ética e Cidadania.txt
+  "Estatística": 40   # qconcurso/Matemática, e Estatística.txt (a segunda lista)
   "Noções de Informática": 46   # qconcurso/informatica.txt
   "Geografia": 73   # qconcurso/Geografia.txt
+  "Direito Ambiental": 76   # qconcurso/Direito ambiental.txt
   "Redação Oficial": 174   # qconcurso/Redação Oficial.txt
   "Física": 198   # qconcurso/Fisica.txt
   "Legislação de Trânsito": 200   # qconcurso/legislação de transito.txt (o arquivo veio sem o link; o 200 e o do link da PRF/origens_legislacao_transito_cebraspe.json)
   "Direitos Humanos": 214   # qconcurso/Direitos Humanos.txt
-  "Estatuto da Criança e do Adolescente (ECA)": 233   # lista PARCIAL: a da PMSC, em PRF/config/qconcursos_nos.yml
+  "Estatuto da Criança e do Adolescente (ECA)": 233   # sem lista: o tema e a lei inteira, a disciplina inteira
   "Legislação da PRF": 559   # qconcurso/Legislação da PRF.txt
 
 temas:
@@ -104,10 +92,15 @@ temas:
     disciplina: 1
     assuntos:
       19271: "15.1 Noções Gerais de Compreensão e Interpretação de Texto"
+      14661: "15.10 Figuras de Linguagem"
   - tema: "Português Cebraspe: interpretação e gramática"
     disciplina: 1
     assuntos:
       19271: "15.1 Noções Gerais de Compreensão e Interpretação de Texto"
+      14661: "15.10 Figuras de Linguagem"
+      14656: "15.2 Tipologia Textual"
+      20185: "15.4 Gêneros Textuais"
+      14658: "15.6 Variação Linguística"
       14647: "6 Pontuação"
       14648: "6.1 Uso da Vírgula"
       14649: "6.2 Uso do ponto e vírgula"
@@ -122,6 +115,8 @@ temas:
       14989: "15.14 Redação - Reescritura de texto"
       14657: "15.5 Significação Contextual de Palavras e Expressões. Sinônimos e Antônimos."
       16331: "15.7 Denotação e Conotação"
+      27231: "15.3 Tipos de Discurso: Direto, Indireto e Indireto Livre"
+      14624: "1.2 Parônimos e Homônimos"
       16011: "5.6 Regência"
       15727: "13 Crase"
       30912: "13.1 Crase"
@@ -129,6 +124,7 @@ temas:
       14988: "15.12 Coesão e coerência"
       16332: "5.9 Uso dos conectivos"
       16003: "2.9 Conjunções: Relação de causa e consequência"
+      16160: "4.5 Pronomes demonstrativos"
       14636: "2.3 Artigos"
       14628: "2.4 Numerais"
       14630: "2.5 Substantivos"
@@ -178,13 +174,11 @@ temas:
       16173: "4.9 Colocação Pronominal"
       14621: "1 Ortografia"
       14622: "1.1 Grafia e Emprego de Iniciais Maiúsculas"
-      14624: "1.2 Parônimos e Homônimos"
       15648: "1.3 Emprego do hífen"
       25201: "1.4 Acentuação Gráfica: Proparoxítonas, Paroxítonas, Oxítonas e Hiatos"
       25202: "1.5 Acentuação Gráfica: acento diferencial"
       15729: "14.1 Por que- porque/ porquê/ por quê"
       15732: "14.15 Mal-Mau"
-    aviso: "A lista copiada do Português é parcial: faltam, por exemplo, os assuntos de tipos e gêneros textuais."
 
   # --- Legislação de Trânsito ----------------------------------------------------
   - tema: "CTB, crimes de trânsito 1: disposições gerais (arts. 291 a 301)"
@@ -212,7 +206,7 @@ temas:
 
   # --- Direito Administrativo ----------------------------------------------------
   - tema: "Agentes públicos"
-    disciplina: 2
+    disciplina: [2, 559]
     assuntos:
       1269: "19 Agentes públicos e Lei 8.112 de 1990"
       15948: "19.1 Cargo, emprego, função"
@@ -226,7 +220,7 @@ temas:
       15956: "19.9 Responsabilidades do servidor"
       9: "19.10 Lei nº 8.112-1990 - Regime jurídico dos servidores públicos federais"
       16820: "6.4 Inquérito Administrativo - PAD"
-    aviso: "A carreira de PRF (Lei 9.654/1998, Leis 12.855/2013 e 13.712/2018, Decreto 8.282/2014) fica na disciplina Legislação da PRF do site, fora deste link."
+      18856: "3 Lei nº 9.654/1998 – Cria a Carreira de Policial Rodoviário Federal."
 
   # --- Direito Penal -------------------------------------------------------------
   - tema: "Princípios básicos"
@@ -294,12 +288,15 @@ temas:
 
   # --- Direitos Humanos ----------------------------------------------------------
   - tema: "Direitos humanos na Constituição Federal"
-    disciplina: 214
+    disciplina: [214, 3]
     assuntos:
       18821: "9.1 Incorporação de tratados internacionais de direitos humanos no direito brasileiro (EC n.º 45)"
       19051: "9.2 Incidente de Deslocamento de Competência - Federalização dos Crimes Graves contra os Direitos Humanos"
       18765: "1.5 Categorias e gerações dos direitos humanos"
-    aviso: "Os arts. 3º, 4º e 5º da CF estão na disciplina Direito Constitucional do site: o link traz os tratados (EC 45), o IDC e as gerações dos direitos."
+      8608: "3.1 Fundamentos da República"
+      16262: "3.3 Objetivos Fundamentais da República"
+      16263: "3.4 Princípios de Direito Constitucional Internacional"
+    aviso: "O art. 5º fica no tema Direitos e deveres individuais: o link traz os arts. 1º, 3º e 4º da CF e, de Direitos Humanos, os tratados (EC 45), o IDC e as gerações dos direitos."
 
   # --- Direito Constitucional ----------------------------------------------------
   - tema: "Garantias e remédios constitucionais (art. 5º)"
@@ -442,9 +439,10 @@ temas:
 
   # --- Direito Constitucional ----------------------------------------------------
   - tema: "Segurança pública e a PRF (art. 144 da CF)"
-    disciplina: 3
+    disciplina: [3, 559]
     assuntos:
       16306: "21.3 Forças Armadas e Segurança Pública"
+      18854: "1 Perfil Constitucional – Funções Institucionais – Art. 144 da Constituição Federal."
     aviso: "O site junta Forças Armadas e segurança pública num assunto só: o link traz também o art. 142 (pule)."
 
   # --- Legislação de Trânsito ----------------------------------------------------
@@ -628,6 +626,8 @@ temas:
       14989: "15.14 Redação - Reescritura de texto"
       14657: "15.5 Significação Contextual de Palavras e Expressões. Sinônimos e Antônimos."
       16331: "15.7 Denotação e Conotação"
+      27231: "15.3 Tipos de Discurso: Direto, Indireto e Indireto Livre"
+      14624: "1.2 Parônimos e Homônimos"
 
   # --- Legislação de Trânsito ----------------------------------------------------
   - tema: "CTB, normas gerais de circulação e conduta 2 (arts. 46 a 67)"
@@ -759,7 +759,8 @@ temas:
       14988: "15.12 Coesão e coerência"
       16332: "5.9 Uso dos conectivos"
       16003: "2.9 Conjunções: Relação de causa e consequência"
-    aviso: "O site junta coesão e coerência num assunto só. O item 'a que termo se refere' também pode estar nos assuntos de pronomes, que ficaram no tema de classes de palavras."
+      16160: "4.5 Pronomes demonstrativos"
+    aviso: "O site junta coesão e coerência num assunto só. Os outros pronomes que retomam termos (pessoais, relativos) ficaram no tema de classes de palavras."
 
   # --- Legislação de Trânsito ----------------------------------------------------
   - tema: "CTB, Capítulo IX - Dos veículos (arts. 96 a 117)"
@@ -768,6 +769,14 @@ temas:
       18868: "9 Veículos: Classificação, Características e Dimensões"
       18870: "10 Segurança dos Veículos: Requisitos, Condições e Equipamentos Obrigatórios"
       18872: "11 Identificação do veículo"
+
+  # --- Legislação Especial -------------------------------------------------------
+  - tema: "Lei nº 9.605/1998 e suas alterações: Capítulos III e V"
+    disciplina: 76
+    assuntos:
+      18431: "6.4 Responsabilidade penal ambiental"
+      18545: "6.5 Lei de Crimes Ambientais - Lei nº 9.605 de 1998"
+    aviso: "O site não separa os capítulos: o link traz a Lei 9.605 inteira; fique na apreensão (Cap. III, art. 25) e nos crimes (Cap. V, arts. 29 a 69-A)."
 
   # --- Direito Constitucional ----------------------------------------------------
   - tema: "Poder Executivo"
@@ -832,6 +841,7 @@ temas:
       16171: "4.2 Pronomes pessoais oblíquos"
       20181: "4.3 Pronome de tratamento"
       16159: "4.4 Pronomes possessivos"
+      16160: "4.5 Pronomes demonstrativos"
       16161: "4.6 Pronomes relativos"
       16187: "4.7 Pronomes Indefinidos"
       16172: "4.8 Pronomes Interrogativos"
@@ -944,11 +954,12 @@ temas:
 
   # --- Legislação Especial -------------------------------------------------------
   - tema: "Lei nº 9.099/1995 e suas alterações"
-    disciplina: 10
+    disciplina: [10, 9]
     assuntos:
       6423: "18.4 Procedimento comum sumaríssimo - Lei nº 9.099 de 1995 - Lei dos Juizados Especiais Criminais - JECRIM"
       18901: "7.1 Termo Circunstanciado de Ocorrência - TCO"
-    aviso: "Falta a parte cível da lei (não está nas listas), e o assunto 40.17 do Direito Penal do site, que também trata dos Juizados Criminais."
+      34750: "40.17 Juizados Especiais Criminais (Lei 9.099/95)"
+    aviso: "O site não tem assunto para a parte cível da lei (arts. 3º a 59): o link traz a parte criminal."
 
   # --- Língua Portuguesa ---------------------------------------------------------
   - tema: "Coordenação, subordinação e colocação pronominal"
@@ -1215,6 +1226,12 @@ temas:
       32064: "15 Código de Conduta da Alta Administração Federal"
     aviso: "Moralidade (art. 37), deveres da Lei 8.112 e governança (Decreto 9.203) não têm assunto na Ética do site: o link traz só os códigos de ética e de conduta."
 
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Porcentagem"
+    disciplina: 13
+    assuntos:
+      20321: "1.9 Porcentagem"
+
   # --- Língua Estrangeira (Inglês ou Espanhol) -----------------------------------
   - tema: "Espanhol 2: itens gramaticais do texto"
     disciplina: 17
@@ -1233,7 +1250,7 @@ temas:
 
   # --- Direito Administrativo ----------------------------------------------------
   - tema: "Manutenção do Ciclo 1: Direito Administrativo"
-    disciplina: 2
+    disciplina: [2, 559]
     assuntos:
       1269: "19 Agentes públicos e Lei 8.112 de 1990"
       15948: "19.1 Cargo, emprego, função"
@@ -1291,7 +1308,15 @@ temas:
       16163: "2.3 Princípios - Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência"
       16164: "2.4 Princípios - Contraditório e Ampla Defesa e Segurança Jurídica"
       16165: "2.5 Princípios - Proporcionalidade, Razoabilidade, Motivação, Autotutela e Outros Princípios"
-    aviso: "A carreira de PRF fica na disciplina Legislação da PRF do site, fora deste link; licitação só pela Lei 14.133/2021."
+      18856: "3 Lei nº 9.654/1998 – Cria a Carreira de Policial Rodoviário Federal."
+    aviso: "Licitação só pela Lei 14.133/2021: as questões da Lei 8.666 (revogada) ficam de fora."
+
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Taxas de variação de grandezas"
+    disciplina: 13
+    assuntos:
+      20317: "1.5 Razão e Proporção; e Números Proporcionais"
+      20319: "1.7 Regra de Três"
 
   # --- Física --------------------------------------------------------------------
   - tema: "Movimento uniformemente variado"
@@ -1336,14 +1361,32 @@ temas:
 
   # --- Legislação Especial -------------------------------------------------------
   - tema: "Manutenção do Ciclo 1: Legislação Especial"
-    disciplina: 9
+    disciplina: [9, 10, 559, 76]
     assuntos:
       17457: "40.13 Lei de Tóxicos – Lei nº 11.343 de 2006"
       17461: "40.2 Lei do Abuso de Autoridade – Lei nº 4.898 de 1965 e Lei n° 13.869 de 2019"
       17462: "40.8 Lei dos Crimes de Tortura – Lei nº 9.455 de 1997"
       17455: "40.6 Lei de Crimes Hediondos – Lei nº 8.072 de 1990"
       17456: "40.11 Lei de Armas (Estatuto do Desarmamento) – Lei nº 10.826 de 2003 e Decretos Regulamentares"
-    aviso: "Ficam de fora: ECA, Leis 9.099 e 12.850 e SUSP/decretos (outras disciplinas do site); as Leis 5.553, 12.037 e 9.605 não têm assunto nas listas."
+      23515: "27 Lei de Organização Criminosa – Lei nº 12.850 de 2013"
+      6423: "18.4 Procedimento comum sumaríssimo - Lei nº 9.099 de 1995 - Lei dos Juizados Especiais Criminais - JECRIM"
+      18901: "7.1 Termo Circunstanciado de Ocorrência - TCO"
+      34750: "40.17 Juizados Especiais Criminais (Lei 9.099/95)"
+      18855: "2 Decreto nº 1.655/1995 – Define a competência da Polícia Rodoviária Federal."
+      18857: "4 Decreto nº 9.662 de 2019 - Estrutura e Quadro de Cargos e Funções do Ministério da Justiça e Segurança Pública"
+      18431: "6.4 Responsabilidade penal ambiental"
+      18545: "6.5 Lei de Crimes Ambientais - Lei nº 9.605 de 1998"
+    aviso: "Fica de fora o ECA (disciplina própria do site); a Lei 13.675 (SUSP) e as Leis 5.553 e 12.037 não têm assunto nas listas."
+
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Modelagem de situações-problema por meio de equações do 1º e 2º graus e sistemas lineares"
+    disciplina: 13
+    assuntos:
+      20301: "2.3 Problemas"
+      14556: "3.1 Função de 1º Grau ou Função Afim, Problemas com Equação e Inequações"
+      20297: "2.5 Equação de 2º Grau e Problemas de 2º Grau"
+      14566: "12.3 Sistemas Lineares"
+    aviso: "O 3.1 traz também a função afim (tema de funções): foque nos problemas com equação."
 
   # --- Ética e Cidadania ---------------------------------------------------------
   - tema: "Regras de conduta e promoção da ética no serviço público"
@@ -1560,8 +1603,11 @@ temas:
   - tema: "Interpretação de texto 3: tipos e gêneros textuais"
     disciplina: 1
     assuntos:
+      14656: "15.2 Tipologia Textual"
+      20185: "15.4 Gêneros Textuais"
+      14658: "15.6 Variação Linguística"
       19271: "15.1 Noções Gerais de Compreensão e Interpretação de Texto"
-    aviso: "A lista copiada do site não tem os assuntos de tipos e gêneros textuais: o link traz só a interpretação geral."
+    aviso: "O 15.1 traz a interpretação em geral; o foco do tema são o 15.2 e o 15.4."
 
   # --- Informática ---------------------------------------------------------------
   - tema: "Noções de vírus, worms, phishing e pragas virtuais"
@@ -1570,6 +1616,18 @@ temas:
       17730: "11.4 Malware (vírus, worms e pragas virtuais)"
       17731: "11.5 Ataques"
     aviso: "O 11.5 Ataques pode trazer ataques que não são golpe nem praga (negação de serviço, força bruta): pule."
+
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Noção de função"
+    disciplina: 13
+    assuntos:
+      14555: "3 Funções"
+      14556: "3.1 Função de 1º Grau ou Função Afim, Problemas com Equação e Inequações"
+      14559: "3.2 Função Exponencial"
+      14557: "3.3 Função de 2º Grau ou Função Quadrática e Inequações"
+      14560: "3.4 Logaritmos"
+      14561: "3.7 Função Logarítmica"
+    aviso: "Pule os filhos 3.5 e 3.6 (equação e inequação logarítmica) e 3.8 (função modular), que o edital não cita."
 
   # --- Geopolítica ---------------------------------------------------------------
   - tema: "Geografia e gestão ambiental"
@@ -1637,6 +1695,17 @@ temas:
       18901: "7.1 Termo Circunstanciado de Ocorrência - TCO"
     aviso: "Continua sem assunto no site: a identificação criminal (Lei 12.037/09) e a preservação do local de crime."
 
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Funções afim, quadrática, exponencial e logarítmica"
+    disciplina: 13
+    assuntos:
+      14556: "3.1 Função de 1º Grau ou Função Afim, Problemas com Equação e Inequações"
+      14559: "3.2 Função Exponencial"
+      14557: "3.3 Função de 2º Grau ou Função Quadrática e Inequações"
+      14560: "3.4 Logaritmos"
+      14561: "3.7 Função Logarítmica"
+    aviso: "Os assuntos 3.1 e 3.3 trazem também inequações e problemas com equação."
+
   # --- Ética e Cidadania ---------------------------------------------------------
   - tema: "Moralidade administrativa e governança pública"
     disciplina: 2
@@ -1665,7 +1734,7 @@ temas:
 
   # --- Direitos Humanos ----------------------------------------------------------
   - tema: "Manutenção do Ciclo 1: Direitos Humanos"
-    disciplina: 214
+    disciplina: [214, 3]
     assuntos:
       18821: "9.1 Incorporação de tratados internacionais de direitos humanos no direito brasileiro (EC n.º 45)"
       19051: "9.2 Incidente de Deslocamento de Competência - Federalização dos Crimes Graves contra os Direitos Humanos"
@@ -1675,7 +1744,9 @@ temas:
       18794: "6.2 Corte Interamericana de Direitos Humanos"
       18797: "7.2 Convenção Americana sobre Direitos Humanos (Pacto de San José)"
       18775: "5.2 Declaração Universal dos Direitos Humanos"
-    aviso: "Os arts. 3º, 4º e 5º da CF (do tema Direitos humanos na CF) estão em Direito Constitucional no site, fora deste link."
+      8608: "3.1 Fundamentos da República"
+      16262: "3.3 Objetivos Fundamentais da República"
+      16263: "3.4 Princípios de Direito Constitucional Internacional"
 
   # --- Informática ---------------------------------------------------------------
   - tema: "Aplicativos para segurança (antivírus, firewall, anti-spyware, VPN, etc.)"
@@ -1693,9 +1764,12 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Regularidades e padrões em sequências"
-    disciplina: 4
+    disciplina: [4, 13]
     assuntos:
       15463: "16 Sequências Lógicas de Números, Letras, Palavras e Figuras"
+      14562: "4 Progressões"
+      18902: "4.1 Progressão Aritmética - PA"
+      18903: "4.2 Progressão Geométrica - PG"
 
   # --- Língua Estrangeira (Inglês ou Espanhol) -----------------------------------
   - tema: "Espanhol 7: compreensão de texto"
@@ -1710,6 +1784,14 @@ temas:
       21953: "16.5 Significação Contextual de Palavras e Expressões | Significacción Contextual de Palabras y Expresiones"
       25732: "16.6 Homônimos | Homónimos"
       26453: "16.7 Tradução | Traducción"
+
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Progressão aritmética e progressão geométrica"
+    disciplina: 13
+    assuntos:
+      14562: "4 Progressões"
+      18902: "4.1 Progressão Aritmética - PA"
+      18903: "4.2 Progressão Geométrica - PG"
 
   # --- Física --------------------------------------------------------------------
   - tema: "Leis de Newton e suas aplicações"
@@ -1747,11 +1829,17 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Noções básicas de contagem, probabilidade e estatística"
-    disciplina: 4
+    disciplina: [4, 13, 40]
     assuntos:
       15455: "13 Análise Combinatória em Raciocínio Lógico"
       16021: "14 Probabilidade"
-    aviso: "O Raciocínio Lógico do site não tem estatística: o link traz só contagem e probabilidade."
+      14567: "6 Análise Combinatória em Matemática"
+      14568: "7 Probabilidade"
+      14580: "21 Estatística"
+      18278: "2.1 Probabilidade condicional, Teorema de Bayes e independência"
+      18267: "1.1 Tipos de variáveis"
+      18268: "1.2 Distribuições de frequência"
+      18270: "1.6 Medidas de Posição - Tendência Central (Media, Mediana e Moda)"
 
   # --- Física --------------------------------------------------------------------
   - tema: "Segunda lei de Newton"
@@ -1763,9 +1851,10 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Análise combinatória"
-    disciplina: 4
+    disciplina: [4, 13]
     assuntos:
       15455: "13 Análise Combinatória em Raciocínio Lógico"
+      14567: "6 Análise Combinatória em Matemática"
 
   # --- Língua Estrangeira (Inglês ou Espanhol) -----------------------------------
   - tema: "Espanhol 9: compreensão de texto"
@@ -1796,9 +1885,10 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Análise combinatória, parte 2"
-    disciplina: 4
+    disciplina: [4, 13]
     assuntos:
       15455: "13 Análise Combinatória em Raciocínio Lógico"
+      14567: "6 Análise Combinatória em Matemática"
 
   # --- Língua Estrangeira (Inglês ou Espanhol) -----------------------------------
   - tema: "Espanhol 10: itens gramaticais do texto"
@@ -1810,9 +1900,11 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Probabilidade"
-    disciplina: 4
+    disciplina: [4, 13, 40]
     assuntos:
       16021: "14 Probabilidade"
+      14568: "7 Probabilidade"
+      18278: "2.1 Probabilidade condicional, Teorema de Bayes e independência"
 
   # --- Física --------------------------------------------------------------------
   - tema: "Leis de Newton, parte 2: atrito e plano inclinado"
@@ -1848,9 +1940,11 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Probabilidade, parte 2"
-    disciplina: 4
+    disciplina: [4, 13, 40]
     assuntos:
       16021: "14 Probabilidade"
+      14568: "7 Probabilidade"
+      18278: "2.1 Probabilidade condicional, Teorema de Bayes e independência"
 
   # --- Física --------------------------------------------------------------------
   - tema: "Energia cinética, energia potencial, atrito"
@@ -1898,6 +1992,16 @@ temas:
       243: "10.3 Sítios de busca e pesquisa na Internet"
     aviso: "O site não tem assunto de grupos de discussão."
 
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Leitura e interpretação de tabelas e gráficos apresentados em diferentes linguagens e representações"
+    disciplina: [13, 40]
+    assuntos:
+      21769: "24 Análise de Tabelas e Gráficos"
+      18268: "1.2 Distribuições de frequência"
+      18269: "1.3 Gráficos estatísticos - Barras ou Colunas e Histograma"
+      26274: "1.4 Gráficos estatísticos - Polígono de Frequências e Ogiva"
+      26275: "1.5 Gráficos estatísticos - Pizza ou de Setores, Pontos e Ramo-e-folhas"
+
   # --- Geopolítica ---------------------------------------------------------------
   - tema: "Distribuição espacial da população no Brasil e movimentos migratórios internos"
     disciplina: 73
@@ -1918,6 +2022,15 @@ temas:
     disciplina: 17
     assuntos:
       14448: "15 Interpretação de Texto | Comprensión de Lectura"
+
+  # --- Raciocínio Lógico-Matemático ----------------------------------------------
+  - tema: "Cálculo de médias e análise de desvios de conjuntos de dados"
+    disciplina: [13, 40]
+    assuntos:
+      20320: "1.8 Médias"
+      18270: "1.6 Medidas de Posição - Tendência Central (Media, Mediana e Moda)"
+      18271: "1.7 Medidas de Dispersão (Amplitude, Desvio Médio, Variância, Desvio Padrão e Coeficiente de Variação)"
+    aviso: "O 1.6 da Estatística traz também mediana e moda."
 
   # --- Ética e Cidadania ---------------------------------------------------------
   - tema: "Ética e moral"
@@ -1958,10 +2071,18 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Áreas e volumes"
-    disciplina: 4
+    disciplina: [13, 4]
     assuntos:
+      19274: "9.10 Áreas e Perímetros"
+      19924: "11 Geometria Espacial"
+      19925: "11.1 Poliedros"
+      19929: "11.2 Prismas"
+      19927: "11.3 Pirâmides"
+      19928: "11.4 Cilindro"
+      19930: "11.5 Cone"
+      19931: "11.6 Esfera"
       15461: "20 Geometria Básica"
-    aviso: "Geometria Básica é mais larga (ângulos, triângulos): foque nas de área e volume."
+    aviso: "Geometria Básica (Raciocínio Lógico) traz também ângulos e triângulos: foque nas de área e volume."
 
   # --- Língua Estrangeira (Inglês ou Espanhol) -----------------------------------
   - tema: "Espanhol 15: compreensão de texto"
@@ -1971,10 +2092,19 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Métrica"
-    disciplina: 4
+    disciplina: [13, 4]
     assuntos:
+      20318: "1.6 Sistema de Unidade de Medidas"
+      19274: "9.10 Áreas e Perímetros"
+      19924: "11 Geometria Espacial"
+      19925: "11.1 Poliedros"
+      19929: "11.2 Prismas"
+      19927: "11.3 Pirâmides"
+      19928: "11.4 Cilindro"
+      19930: "11.5 Cone"
+      19931: "11.6 Esfera"
       15461: "20 Geometria Básica"
-    aviso: "O link traz geometria básica (áreas, volumes). Unidades de medida e estimativa ficam na disciplina Matemática do site, não copiada."
+    aviso: "Geometria Básica (Raciocínio Lógico) traz também ângulos e triângulos. O site não tem assunto para estimativa."
 
   # --- Física --------------------------------------------------------------------
   - tema: "Quantidade de movimento e conservação da quantidade de movimento, impulso"
@@ -2012,10 +2142,11 @@ temas:
 
   # --- Raciocínio Lógico-Matemático ----------------------------------------------
   - tema: "Análise e interpretação de diferentes representações de figuras planas, como desenhos, mapas e plantas"
-    disciplina: 4
+    disciplina: [4, 13]
     assuntos:
       15461: "20 Geometria Básica"
-    aviso: "O site não tem assunto próprio: Geometria Básica é a mais perto. Escalas de mapas e plantas ficam na disciplina Matemática do site, não copiada."
+      19274: "9.10 Áreas e Perímetros"
+    aviso: "O site não tem assunto para escalas, planificação e cortes: o link traz geometria básica e áreas e perímetros (plantas)."
 
   # --- Física --------------------------------------------------------------------
   - tema: "Colisões"

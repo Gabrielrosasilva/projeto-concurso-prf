@@ -34,6 +34,37 @@ def test_o_link_e_o_mesmo_que_o_site_gera():
     assert link.url == DO_SITE
 
 
+#: O link que o Gabriel copiou do site em 01/12/2026 com duas disciplinas
+#: (Matematica e Estatistica) e o Cebraspe (PRF-116).
+DO_SITE_COM_DUAS = ("https://www.qconcursos.com/questoes-de-concursos/questoes?"
+                    "discipline_ids%5B%5D=13&discipline_ids%5B%5D=40&examining_board_ids%5B%5D=2"
+                    "&exclude_nullified=true&exclude_outdated=true&per_page=20")
+
+
+def test_duas_disciplinas_vao_como_o_site_gera():
+    link = qconcursos.LinkDoTema(tema="x", banca=2, disciplina=13, mais_disciplinas=(40,))
+    assert link.url == DO_SITE_COM_DUAS
+
+
+def test_o_arquivo_aceita_a_lista_de_disciplinas(tmp_path):
+    caminho = tmp_path / "qconcursos.yml"
+    caminho.write_text(
+        "banca: 2\n"
+        "temas:\n"
+        '  - tema: "Contagem"\n'
+        "    disciplina: [4, 40]\n"
+        "    assuntos:\n"
+        '      15455: "13 Análise Combinatória em Raciocínio Lógico"\n'
+        '      18270: "1.6 Medidas de Posição"\n',
+        encoding="utf-8")
+
+    link = qconcursos.do_tema("Contagem", qconcursos.carregar(caminho))
+
+    assert (link.disciplina, link.mais_disciplinas) == (4, (40,))
+    assert "discipline_ids%5B%5D=4&discipline_ids%5B%5D=40&examining_board_ids" in link.url
+    assert link.url.endswith("&subject_ids%5B%5D=15455&subject_ids%5B%5D=18270")
+
+
 def test_varios_assuntos_vao_repetidos_no_link():
     link = qconcursos.LinkDoTema(tema="x", banca=61, disciplina=3,
                                  assuntos=((16323, "a"), (16327, "b")))
