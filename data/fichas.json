@@ -27146,8 +27146,10 @@
         ],
         "como_cobra": [
           {
-            "texto": "As provas da PRF analisadas não trouxeram item deste tema; em outros concursos do Cebraspe, a imputabilidade foi o mais cobrado (5 itens Certo/Errado): menor de 18 pelo critério biológico, doença mental que surge depois, emoção que não exclui e o jovem que completa 18 anos durante crime permanente.",
+            "texto": "Nas provas da PRF, o tema caiu só em 2013, com 2 itens (logo abaixo); em outros concursos do Cebraspe, a imputabilidade foi o mais cobrado (5 itens Certo/Errado): menor de 18 pelo critério biológico, doença mental que surge depois, emoção que não exclui e o jovem que completa 18 anos durante crime permanente.",
             "fontes": [
+              "2013-q68 (gabarito C)",
+              "2013-q67 (gabarito E)",
               "CEBRASPE-2023-POLCALPER-q56",
               "CEBRASPE-2021-SERISALPOL-q80",
               "CEBRASPE-2017-PMALSOLDASOL-q60",
@@ -27163,7 +27165,7 @@
             ]
           },
           {
-            "texto": "Em 2013, dois itens de Certo/Errado: pode haver tipicidade sem antijuridicidade e antijuridicidade sem culpabilidade (2013-q68, gabarito C); e o item que dizia que a embriaguez total por caso fortuito não excluía a imputabilidade de quem atropelou e matou um pedestre estava errado (2013-q67, gabarito E).",
+            "texto": "Na prova da PRF de 2013, dois itens de Certo/Errado: pode haver tipicidade sem antijuridicidade e antijuridicidade sem culpabilidade (2013-q68, gabarito C); e o item que dizia que a embriaguez total por caso fortuito não excluía a imputabilidade de quem atropelou e matou um pedestre estava errado (2013-q67, gabarito E).",
             "fontes": [
               "2013-q68 (gabarito C)",
               "2013-q67 (gabarito E)",
@@ -27250,7 +27252,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -44339,8 +44341,10 @@
         ],
         "como_cobra": [
           {
-            "texto": "As provas da PRF analisadas não trouxeram item deste tema; em outros concursos do Cebraspe, o mais cobrado foi a audiência de custódia fora do flagrante: 4 itens Certo, na temporária, na preventiva ou em toda modalidade de prisão; dois deles (CEBRASPE-2023-POLCALPER2-q50 e CEBRASPE-2023-POLCALPER-q67) atribuem a regra ao STF.",
+            "texto": "Nas provas da PRF, o tema caiu só em 2013, com 1 item: a temporária é decretada pelo juiz por representação da autoridade policial ou a requerimento do MP, e não de ofício (2013-q81, gabarito C). Em outros concursos do Cebraspe, o mais cobrado foi a audiência de custódia fora do flagrante: 4 itens Certo, na temporária, na preventiva ou em toda modalidade de prisão; dois deles (CEBRASPE-2023-POLCALPER2-q50 e CEBRASPE-2023-POLCALPER-q67) atribuem a regra ao STF.",
             "fontes": [
+              "2013-q81 (gabarito C)",
+              "Lei 7.960/1989, art. 2º",
               "CEBRASPE-2023-POLCALPER2-q50",
               "CEBRASPE-2023-POLCALAUX-q60",
               "CEBRASPE-2023-POLCALPER-q67",
@@ -44413,10 +44417,17 @@
               "CF, art. 5º, LXVI",
               "sem questão real"
             ]
+          },
+          {
+            "texto": "Dar ao juiz a temporária de ofício: ela é decretada por representação da autoridade policial ou a requerimento do MP (2013-q81, gabarito C).",
+            "fontes": [
+              "2013-q81 (gabarito C)",
+              "Lei 7.960/1989, art. 2º"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -44966,10 +44977,11 @@
           ]
         },
         {
-          "texto": "Depois, a preventiva (arts. 311 a 316): quem pede, quando cabe e o que a proíbe. As provas da PRF de 2019 e 2021 não trouxeram item deste tema; em outros concursos do Cebraspe, a preventiva e a audiência de custódia foram o mais cobrado.",
+          "texto": "Depois, a preventiva (arts. 311 a 316): quem pede, quando cabe e o que a proíbe. As provas da PRF de 2019 e 2021 não trouxeram item deste tema, e a de 2013 trouxe 1, sobre quem pede a temporária; em outros concursos do Cebraspe, a preventiva e a audiência de custódia foram o mais cobrado.",
           "fontes": [
             "CPP, art. 311",
             "CPP, art. 312",
+            "2013-q81 (gabarito C)",
             "CEBRASPE-2023-POLCALPER-q68 (gabarito E)",
             "CEBRASPE-2021-PCALESC-q97 (gabarito E)",
             "CEBRASPE-2023-POLCALPER-q67 (gabarito C)"
@@ -45009,7 +45021,7 @@
           "do_que_trata": "prazo da temporária nos crimes hediondos"
         }
       ],
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:09:31.335350+00:00",
       "conferido_em": null,
       "artigos_do_resumo": [
@@ -59917,8 +59929,9 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nas provas da PRF caíram 2 itens: em 2019, o vírus de script que pode rodar ao abrir a página, conforme a configuração do navegador (2019-q32, gabarito C); em 2021, o ransomware descrito com o modo de propagação do vírus (2021-q37, gabarito E).",
+            "texto": "Nas provas da PRF caíram 3 itens: em 2013, worm e vírus com as características trocadas (2013-q49, gabarito E); em 2019, o vírus de script que pode rodar ao abrir a página, conforme a configuração do navegador (2019-q32, gabarito C); em 2021, o ransomware descrito com o modo de propagação do vírus (2021-q37, gabarito E).",
             "fontes": [
+              "2013-q49 (gabarito E)",
               "2019-q32 (gabarito C)",
               "2021-q37 (gabarito E)"
             ]
@@ -60001,10 +60014,17 @@
             "fontes": [
               "CEBRASPE-2021-PCSEESC-q79 (gabarito E)"
             ]
+          },
+          {
+            "texto": "Trocar vírus e worm: o vírus insere cópias de si em arquivos e precisa do hospedeiro; o worm é autônomo e se replica sozinho pela rede (2013-q49, gabarito E).",
+            "fontes": [
+              "2013-q49 (gabarito E)",
+              "Cartilha de Segurança para Internet (CERT.br), códigos maliciosos"
+            ]
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T14:28:42.637217+00:00",
       "conferido_em": null
     },
@@ -60023,15 +60043,6 @@
         "texto": "Phishing, spear phishing e engenharia social são golpes contra a pessoa; spyware espiona; hoax é boato.",
         "fontes": [
           "Cartilha de Segurança para Internet (CERT.br), golpes na Internet",
-          "Cartilha de Segurança para Internet (CERT.br), códigos maliciosos"
-        ],
-        "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 30/11/2026",
-        "criado_em": "2026-11-30T20:39:58.067704+00:00"
-      },
-      {
-        "original": "Nas provas da PRF caíram 2 itens: em 2019, o vírus de script que pode rodar ao abrir a página, conforme a configuração do navegador (2019-q32, gabarito C); em 2021, o ransomware descrito com o modo de propagação do vírus (2021-q37, gabarito E).",
-        "texto": "Nas provas da PRF caíram 2 itens, um de vírus de script e outro de ransomware: o vírus se propaga inserindo cópias em arquivos e age com a execução do hospedeiro; o ransomware torna os dados inacessíveis e exige resgate.",
-        "fontes": [
           "Cartilha de Segurança para Internet (CERT.br), códigos maliciosos"
         ],
         "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 30/11/2026",
@@ -60064,6 +60075,24 @@
         ],
         "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 30/11/2026",
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
+      },
+      {
+        "original": "Nas provas da PRF caíram 3 itens: em 2013, worm e vírus com as características trocadas (2013-q49, gabarito E); em 2019, o vírus de script que pode rodar ao abrir a página, conforme a configuração do navegador (2019-q32, gabarito C); em 2021, o ransomware descrito com o modo de propagação do vírus (2021-q37, gabarito E).",
+        "texto": "Nas provas da PRF caíram 3 itens: em 2013, a diferença entre worm e vírus; em 2019, o vírus de script, que pode rodar ao abrir a página, conforme a configuração do navegador; em 2021, o que define o ransomware.",
+        "fontes": [
+          "Cartilha de Segurança para Internet (CERT.br), códigos maliciosos"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:08:52.539309+00:00"
+      },
+      {
+        "original": "Trocar vírus e worm: o vírus insere cópias de si em arquivos e precisa do hospedeiro; o worm é autônomo e se replica sozinho pela rede (2013-q49, gabarito E).",
+        "texto": "Vírus x worm: o vírus insere cópias de si em arquivos e precisa do hospedeiro; o worm é autônomo e se replica sozinho pela rede.",
+        "fontes": [
+          "Cartilha de Segurança para Internet (CERT.br), códigos maliciosos"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:08:52.539309+00:00"
       }
     ]
   },
@@ -125197,6 +125226,14 @@
               "CEBRASPE-2018-PMALSOLDA-q119",
               "CEBRASPE-2024-PETROBRASTE2-q28"
             ]
+          },
+          {
+            "texto": "Na prova da PRF de 2013, o modelo linear F(t) = At + B de acidentes, com F(2007) = 129.000 e F(2009) = 159.000: a inclinação é (159.000 − 129.000)/2 = 15.000, acima de 14.500 (2013-q22, gabarito C), e a previsão para 2011, 189.000, coincide com o gráfico, sem diferença de mais de 8.000 (2013-q21, gabarito E).",
+            "fontes": [
+              "2013-q22 (gabarito C)",
+              "2013-q21 (gabarito E)",
+              "regra de funções - Lima, Carvalho, Wagner e Morgado, A Matemática do Ensino Médio, vol. 1"
+            ]
           }
         ],
         "pegadinhas": [
@@ -125232,7 +125269,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T14:28:42.637217+00:00",
       "conferido_em": null
     },
@@ -125281,6 +125318,15 @@
         ],
         "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 30/11/2026",
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
+      },
+      {
+        "original": "Na prova da PRF de 2013, o modelo linear F(t) = At + B de acidentes, com F(2007) = 129.000 e F(2009) = 159.000: a inclinação é (159.000 − 129.000)/2 = 15.000, acima de 14.500 (2013-q22, gabarito C), e a previsão para 2011, 189.000, coincide com o gráfico, sem diferença de mais de 8.000 (2013-q21, gabarito E).",
+        "texto": "Função afim como modelo: com dois valores dados, a inclinação A é a variação de F dividida pela variação de t, e a previsão para outro ano sai de F(t) = At + B; compare a previsão com o dado do gráfico antes de julgar.",
+        "fontes": [
+          "regra de funções - Lima, Carvalho, Wagner e Morgado, A Matemática do Ensino Médio, vol. 1"
+        ],
+        "modelo": "Claude Code, importado manualmente, em 30/11/2026",
+        "criado_em": "2026-12-01T00:08:52.539309+00:00"
       }
     ]
   },
