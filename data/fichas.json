@@ -27527,7 +27527,7 @@
             ]
           },
           {
-            "texto": "Em dois outros concursos do Cebraspe (sem ano no acervo), 8 itens Certo/Errado: tipicidade como só indício da ilicitude, imputabilidade com as duas capacidades, doença mental aferida no tempo do fato e um caso de quem volta depois da provocação e atira por vingança (sem legítima defesa real ou putativa, sem inexigibilidade, com atenuante).",
+            "texto": "Em dois outros concursos do Cebraspe (um de 2024 e um sem ano no acervo), 8 itens Certo/Errado: tipicidade como só indício da ilicitude, imputabilidade com as duas capacidades, doença mental aferida no tempo do fato e um caso de quem volta depois da provocação e atira por vingança (sem legítima defesa real ou putativa, sem inexigibilidade, com atenuante).",
             "fontes": [
               "CEBRASPE-2024-PREFCACHOGU2-q41",
               "CEBRASPE-2024-PREFCACHOGU2-q40",
@@ -27606,7 +27606,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-105 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -45918,7 +45918,7 @@
             ]
           },
           {
-            "texto": "Ônus, valoração e provas ilícitas vieram em 4 itens Certo/Errado de outro concurso do Cebraspe (sem ano no acervo): interceptação telefônica como meio de obtenção de prova, diligência de ofício do juiz, livre convencimento motivado e laudo de um só perito não oficial tratado como nulidade, e não como prova ilícita.",
+            "texto": "Ônus, valoração e provas ilícitas vieram em 4 itens Certo/Errado de outro concurso do Cebraspe, de 2020: interceptação telefônica como meio de obtenção de prova, diligência de ofício do juiz, livre convencimento motivado e laudo de um só perito não oficial tratado como nulidade, e não como prova ilícita.",
             "fontes": [
               "CEBRASPE-2020-PCSEDELEGDEL-q60",
               "CEBRASPE-2020-PCSEDELEGDEL-q61",
@@ -46023,7 +46023,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'básico' tirado (o tema caiu) corrigido na PRF-82 em 29/11/2026 (Claude Code, claude-opus-5-5); as frases que citavam questao que saiu do tema reescritas na PRF-104 em 30/11/2026 (Claude Code, claude-opus-5-5); a PRF 2013 nas frases que diziam que a PRF nao teve item do tema, na PRF-106 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -49860,7 +49860,7 @@
             ]
           },
           {
-            "texto": "Os outros 4 itens, de outros concursos, cobraram o conteúdo sem citar número de artigo: a presunção de inocência prevista na DUDH (CEBRASPE-2021-DEPEN-q63, gabarito C), a ideia falsa de que ela só fala de homens (CEBRASPE-2017-CBMALCOMBOF2-q24, gabarito E), a propriedade como direito absoluto (CEBRASPE-2017-TRF1SERVITEC-q93, item sem ano) e a presença de direitos sociais (CEBRASPE-2017-TRF1SERVITEC-q94, item sem ano).",
+            "texto": "Os outros 4 itens, de outros concursos, cobraram o conteúdo sem citar número de artigo: a presunção de inocência prevista na DUDH (CEBRASPE-2021-DEPEN-q63, gabarito C), a ideia falsa de que ela só fala de homens (CEBRASPE-2017-CBMALCOMBOF2-q24, gabarito E), a propriedade como direito absoluto (CEBRASPE-2017-TRF1SERVITEC-q93) e a presença de direitos sociais (CEBRASPE-2017-TRF1SERVITEC-q94).",
             "fontes": [
               "CEBRASPE-2021-DEPEN-q63 (gabarito C)",
               "CEBRASPE-2017-CBMALCOMBOF2-q24 (gabarito E)",
@@ -49905,7 +49905,7 @@
             ]
           },
           {
-            "texto": "Ler 'arbitrariamente privado' como direito de propriedade ilimitado: a privação legítima é possível e nem todo direito é absoluto (doutrina) (item sem ano de outro concurso, CEBRASPE-2017-TRF1SERVITEC-q93, gabarito E).",
+            "texto": "Ler 'arbitrariamente privado' como direito de propriedade ilimitado: a privação legítima é possível e nem todo direito é absoluto (doutrina) (item de outro concurso, CEBRASPE-2017-TRF1SERVITEC-q93, gabarito E).",
             "fontes": [
               "CEBRASPE-2017-TRF1SERVITEC-q93 (gabarito E)",
               "DUDH, arts. 17, 2, e 29, 2",
@@ -49913,7 +49913,7 @@
             ]
           },
           {
-            "texto": "Achar que a DUDH só traz liberdades individuais: ela prevê direitos sociais (item sem ano de outro concurso, CEBRASPE-2017-TRF1SERVITEC-q94, gabarito C).",
+            "texto": "Achar que a DUDH só traz liberdades individuais: ela prevê direitos sociais (item de outro concurso, CEBRASPE-2017-TRF1SERVITEC-q94, gabarito C).",
             "fontes": [
               "CEBRASPE-2017-TRF1SERVITEC-q94 (gabarito C)",
               "DUDH, arts. 22 a 26"
@@ -49928,7 +49928,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -62943,7 +62943,7 @@
             ]
           },
           {
-            "texto": "O procedimento teve 4 itens: laudo de constatação e perito (CEBRASPE-2021-DEPEN-q75, gabarito E; CEBRASPE-2020-PCSEDELEGDEL-q117), uso de veículo apreendido pela PRF (CEBRASPE-2021-SERISALPOL-q101, gabarito E) e competência da Justiça Federal, em item sem ano julgado por entendimento sem cópia local (CEBRASPE-2020-PCSEDELEGDEL-q115).",
+            "texto": "O procedimento teve 4 itens: laudo de constatação e perito (CEBRASPE-2021-DEPEN-q75, gabarito E; CEBRASPE-2020-PCSEDELEGDEL-q117), uso de veículo apreendido pela PRF (CEBRASPE-2021-SERISALPOL-q101, gabarito E) e competência da Justiça Federal, em item julgado por entendimento sem cópia local (CEBRASPE-2020-PCSEDELEGDEL-q115).",
             "fontes": [
               "CEBRASPE-2021-DEPEN-q75 (gabarito E)",
               "CEBRASPE-2021-SERISALPOL-q101 (gabarito E)",
@@ -63019,7 +63019,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -67150,7 +67150,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O que mais caiu foram os bancos de dados e a coleta genética: 3 dos 4 itens, todos de outros concursos. Acesso ao Banco Multibiométrico só com autorização judicial (CEBRASPE-2021-PFPAP-q36) e, em situações hipotéticas sem ano, a autoridade policial liberando perfis genéticos para estudo (CEBRASPE-2020-PCSEDELEGDEL-q97) e a coleta de material biológico dentro da identificação criminal (CEBRASPE-2020-PCSEDELEGDEL-q98).",
+            "texto": "O que mais caiu foram os bancos de dados e a coleta genética: 3 dos 4 itens, todos de outros concursos. Acesso ao Banco Multibiométrico só com autorização judicial (CEBRASPE-2021-PFPAP-q36) e, em situações hipotéticas de um concurso de 2020, a autoridade policial liberando perfis genéticos para estudo (CEBRASPE-2020-PCSEDELEGDEL-q97) e a coleta de material biológico dentro da identificação criminal (CEBRASPE-2020-PCSEDELEGDEL-q98).",
             "fontes": [
               "CEBRASPE-2021-PFPAP-q36 (gabarito C)",
               "CEBRASPE-2020-PCSEDELEGDEL-q97 (gabarito E)",
@@ -67182,14 +67182,14 @@
             ]
           },
           {
-            "texto": "Dar à autoridade policial o poder de liberar dados de perfis genéticos para estudos: os dados são sigilosos e só servem aos fins da lei ou de decisão judicial (item sem ano de outro concurso, CEBRASPE-2020-PCSEDELEGDEL-q97, gabarito E).",
+            "texto": "Dar à autoridade policial o poder de liberar dados de perfis genéticos para estudos: os dados são sigilosos e só servem aos fins da lei ou de decisão judicial (item de outro concurso, CEBRASPE-2020-PCSEDELEGDEL-q97, gabarito E).",
             "fontes": [
               "CEBRASPE-2020-PCSEDELEGDEL-q97 (gabarito E)",
               "Lei 12.037/2009, art. 5º-A, § 2º"
             ]
           },
           {
-            "texto": "Coleta de material biológico: é possível, mas só nas hipóteses dos incisos IV e VII do art. 3º (item sem ano de outro concurso, CEBRASPE-2020-PCSEDELEGDEL-q98, gabarito C).",
+            "texto": "Coleta de material biológico: é possível, mas só nas hipóteses dos incisos IV e VII do art. 3º (item de outro concurso, CEBRASPE-2020-PCSEDELEGDEL-q98, gabarito C).",
             "fontes": [
               "CEBRASPE-2020-PCSEDELEGDEL-q98 (gabarito C)",
               "Lei 12.037/2009, art. 5º, § 1º"
@@ -67211,7 +67211,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -67914,7 +67914,7 @@
         "criado_em": "2026-11-30T22:43:28.975027+00:00"
       },
       {
-        "original": "O que mais caiu foram os bancos de dados e a coleta genética: 3 dos 4 itens, todos de outros concursos. Acesso ao Banco Multibiométrico só com autorização judicial (CEBRASPE-2021-PFPAP-q36) e, em situações hipotéticas sem ano, a autoridade policial liberando perfis genéticos para estudo (CEBRASPE-2020-PCSEDELEGDEL-q97) e a coleta de material biológico dentro da identificação criminal (CEBRASPE-2020-PCSEDELEGDEL-q98).",
+        "original": "O que mais caiu foram os bancos de dados e a coleta genética: 3 dos 4 itens, todos de outros concursos. Acesso ao Banco Multibiométrico só com autorização judicial (CEBRASPE-2021-PFPAP-q36) e, em situações hipotéticas de um concurso de 2020, a autoridade policial liberando perfis genéticos para estudo (CEBRASPE-2020-PCSEDELEGDEL-q97) e a coleta de material biológico dentro da identificação criminal (CEBRASPE-2020-PCSEDELEGDEL-q98).",
         "texto": "O que mais caiu neste tema foram os bancos de dados e a coleta genética: o acesso da autoridade policial e do MP ao Banco Multibiométrico é pedido ao juiz; os dados de perfil genético são sigilosos e só servem aos fins da lei ou de decisão judicial; e a coleta de material biológico entra na identificação criminal só nos incisos IV e VII do art. 3º.",
         "fontes": [
           "Lei 12.037/2009, art. 7º-C, § 11",
@@ -67925,7 +67925,7 @@
         "criado_em": "2026-11-30T22:43:28.975027+00:00"
       },
       {
-        "original": "Dar à autoridade policial o poder de liberar dados de perfis genéticos para estudos: os dados são sigilosos e só servem aos fins da lei ou de decisão judicial (item sem ano de outro concurso, CEBRASPE-2020-PCSEDELEGDEL-q97, gabarito E).",
+        "original": "Dar à autoridade policial o poder de liberar dados de perfis genéticos para estudos: os dados são sigilosos e só servem aos fins da lei ou de decisão judicial (item de outro concurso, CEBRASPE-2020-PCSEDELEGDEL-q97, gabarito E).",
         "texto": "Os dados de perfis genéticos são sigilosos e só servem aos fins da lei ou de decisão judicial; quem permite ou promove o uso para outro fim responde civil, penal e administrativamente.",
         "fontes": [
           "Lei 12.037/2009, art. 5º-A, § 2º"
@@ -70321,7 +70321,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O que mais caiu foi a Lei de Tortura: 5 dos 7 itens, 2 deles da PRF (2013 e 2021). Na PRF de 2021, uma situação com policiais rodoviários num posto dizia que qualquer sofrimento, de qualquer intensidade, bastava para a tortura (2021-q115, gabarito E); em outras provas do Cebraspe, a lista fechada dos fins da tortura-discriminação (CEBRASPE-s/a-PCSEDELEGDE2-q108), a lista do aumento de pena (CEBRASPE-2024-PREFCACHOGU2-q56), ambos itens sem ano de outro concurso, e a letra do § 7º sobre o regime inicial fechado (CEBRASPE-2021-DEPEN-q76, de outro concurso).",
+            "texto": "O que mais caiu foi a Lei de Tortura: 5 dos 7 itens, 2 deles da PRF (2013 e 2021). Na PRF de 2021, uma situação com policiais rodoviários num posto dizia que qualquer sofrimento, de qualquer intensidade, bastava para a tortura (2021-q115, gabarito E); em outras provas do Cebraspe, a lista fechada dos fins da tortura-discriminação (CEBRASPE-s/a-PCSEDELEGDE2-q108), a lista do aumento de pena (CEBRASPE-2024-PREFCACHOGU2-q56) e a letra do § 7º sobre o regime inicial fechado (CEBRASPE-2021-DEPEN-q76, de outro concurso).",
             "fontes": [
               "2021-q115 (gabarito E)",
               "CEBRASPE-2021-DEPEN-q76 (gabarito C)",
@@ -70330,7 +70330,7 @@
             ]
           },
           {
-            "texto": "A Lei 8.072 teve 2 itens. Na PRF de 2021, o item trocou o dispositivo do rol: tratou como hediondo o furto DE explosivo praticado por três pessoas com divisão de tarefas (2021-q110, gabarito E); num item sem ano de outro concurso, a letra do art. 2º: sem fiança, e o juiz decide sobre apelar em liberdade (CEBRASPE-2024-PREFCACHOGU2-q57).",
+            "texto": "A Lei 8.072 teve 2 itens. Na PRF de 2021, o item trocou o dispositivo do rol: tratou como hediondo o furto DE explosivo praticado por três pessoas com divisão de tarefas (2021-q110, gabarito E); num item de outro concurso, a letra do art. 2º: sem fiança, e o juiz decide sobre apelar em liberdade (CEBRASPE-2024-PREFCACHOGU2-q57).",
             "fontes": [
               "2021-q110 (gabarito E)",
               "CEBRASPE-2024-PREFCACHOGU2-q57 (gabarito C)",
@@ -70378,7 +70378,7 @@
             ]
           },
           {
-            "texto": "Período noturno como aumento de 1/6 a 1/3 na tortura: não está na lista do § 4º (item sem ano de outro concurso, CEBRASPE-2024-PREFCACHOGU2-q56, gabarito E).",
+            "texto": "Período noturno como aumento de 1/6 a 1/3 na tortura: não está na lista do § 4º (item de outro concurso, CEBRASPE-2024-PREFCACHOGU2-q56, gabarito E).",
             "fontes": [
               "CEBRASPE-2024-PREFCACHOGU2-q56 (gabarito E)",
               "Lei 9.455/1997, art. 1º, § 4º"
@@ -70392,7 +70392,7 @@
             ]
           },
           {
-            "texto": "Hediondo impede apelar em liberdade: não; a lei veda a fiança e deixa o juiz decidir fundamentadamente sobre a apelação em liberdade (item sem ano de outro concurso, CEBRASPE-2024-PREFCACHOGU2-q57, gabarito C).",
+            "texto": "Hediondo impede apelar em liberdade: não; a lei veda a fiança e deixa o juiz decidir fundamentadamente sobre a apelação em liberdade (item de outro concurso, CEBRASPE-2024-PREFCACHOGU2-q57, gabarito C).",
             "fontes": [
               "CEBRASPE-2024-PREFCACHOGU2-q57 (gabarito C)",
               "Lei 8.072/1990, art. 2º, II e § 3º"
@@ -70400,7 +70400,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -70870,7 +70870,7 @@
     },
     "dicas": [
       {
-        "original": "A Lei 8.072 teve 2 itens. Na PRF de 2021, o item trocou o dispositivo do rol: tratou como hediondo o furto DE explosivo praticado por três pessoas com divisão de tarefas (2021-q110, gabarito E); num item sem ano de outro concurso, a letra do art. 2º: sem fiança, e o juiz decide sobre apelar em liberdade (CEBRASPE-2024-PREFCACHOGU2-q57).",
+        "original": "A Lei 8.072 teve 2 itens. Na PRF de 2021, o item trocou o dispositivo do rol: tratou como hediondo o furto DE explosivo praticado por três pessoas com divisão de tarefas (2021-q110, gabarito E); num item de outro concurso, a letra do art. 2º: sem fiança, e o juiz decide sobre apelar em liberdade (CEBRASPE-2024-PREFCACHOGU2-q57).",
         "texto": "A Lei 8.072 teve 2 itens: um da PRF, sobre qual furto está no rol, e outro sobre a letra do art. 2º. No rol está o furto qualificado pelo emprego de explosivo (art. 1º, IX); e o art. 2º diz: sem fiança, e o juiz decide fundamentadamente se o réu pode apelar em liberdade.",
         "fontes": [
           "Lei 8.072/1990, art. 1º, IX",
@@ -70966,7 +70966,7 @@
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
       },
       {
-        "original": "Hediondo impede apelar em liberdade: não; a lei veda a fiança e deixa o juiz decidir fundamentadamente sobre a apelação em liberdade (item sem ano de outro concurso, CEBRASPE-2024-PREFCACHOGU2-q57, gabarito C).",
+        "original": "Hediondo impede apelar em liberdade: não; a lei veda a fiança e deixa o juiz decidir fundamentadamente sobre a apelação em liberdade (item de outro concurso, CEBRASPE-2024-PREFCACHOGU2-q57, gabarito C).",
         "texto": "Nos crimes hediondos a fiança é vedada, mas é o juiz quem decide, fundamentadamente, se o réu pode apelar em liberdade.",
         "fontes": [
           "Lei 8.072/1990, art. 2º, II e § 3º"
@@ -70994,7 +70994,7 @@
         "criado_em": "2026-11-30T22:43:28.975027+00:00"
       },
       {
-        "original": "O que mais caiu foi a Lei de Tortura: 5 dos 7 itens, 2 deles da PRF (2013 e 2021). Na PRF de 2021, uma situação com policiais rodoviários num posto dizia que qualquer sofrimento, de qualquer intensidade, bastava para a tortura (2021-q115, gabarito E); em outras provas do Cebraspe, a lista fechada dos fins da tortura-discriminação (CEBRASPE-s/a-PCSEDELEGDE2-q108), a lista do aumento de pena (CEBRASPE-2024-PREFCACHOGU2-q56), ambos itens sem ano de outro concurso, e a letra do § 7º sobre o regime inicial fechado (CEBRASPE-2021-DEPEN-q76, de outro concurso).",
+        "original": "O que mais caiu foi a Lei de Tortura: 5 dos 7 itens, 2 deles da PRF (2013 e 2021). Na PRF de 2021, uma situação com policiais rodoviários num posto dizia que qualquer sofrimento, de qualquer intensidade, bastava para a tortura (2021-q115, gabarito E); em outras provas do Cebraspe, a lista fechada dos fins da tortura-discriminação (CEBRASPE-s/a-PCSEDELEGDE2-q108), a lista do aumento de pena (CEBRASPE-2024-PREFCACHOGU2-q56) e a letra do § 7º sobre o regime inicial fechado (CEBRASPE-2021-DEPEN-q76, de outro concurso).",
         "texto": "O que mais apareceu foi a Lei de Tortura: 5 dos 7 itens levantados (2 deles da PRF), sobre o sofrimento físico ou mental, a intensidade do sofrimento na tortura-castigo, a lista fechada dos fins da tortura-discriminação, as causas de aumento de pena e o regime inicial fechado.",
         "fontes": [
           "Lei 9.455/1997, art. 1º"
@@ -71238,7 +71238,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O que mais caiu foi a fauna: 3 dos 5 itens (os outros 2 são da flora, 1 deles da PRF de 2013). Na PRF de 2019, situação hipotética de autuação por suposto crime contra a fauna, afirmando que o autuado 'necessariamente' responderia (2019-q115, gabarito E); em outro concurso, apanha de espécime à noite em unidade de conservação, com a pena aumentada (CEBRASPE-2021-PFAGE-q36, gabarito C); e, num item sem ano de outro concurso, o abate para proteger lavouras, que o art. 37 (na Seção I, da fauna) só admite com autorização (CEBRASPE-2024-PREFMOSSOAUD-q98, gabarito C).",
+            "texto": "O que mais caiu foi a fauna: 3 dos 5 itens (os outros 2 são da flora, 1 deles da PRF de 2013). Na PRF de 2019, situação hipotética de autuação por suposto crime contra a fauna, afirmando que o autuado 'necessariamente' responderia (2019-q115, gabarito E); em outro concurso, apanha de espécime à noite em unidade de conservação, com a pena aumentada (CEBRASPE-2021-PFAGE-q36, gabarito C); e, num item de outro concurso, o abate para proteger lavouras, que o art. 37 (na Seção I, da fauna) só admite com autorização (CEBRASPE-2024-PREFMOSSOAUD-q98, gabarito C).",
             "fontes": [
               "2019-q115 (gabarito E)",
               "CEBRASPE-2021-PFAGE-q36 (gabarito C)",
@@ -71249,7 +71249,7 @@
             ]
           },
           {
-            "texto": "A forma foi a situação hipotética (2019-q115, CEBRASPE-2021-PFAGE-q36) ou a frase quase literal da lei, em itens sem ano de outro concurso: a mesma pena para quem recebe sem exigir licença e para quem transporta sem licença (CEBRASPE-2024-PREFMOSSOAUD-q97) e a autorização expressa no abate que protege lavouras (CEBRASPE-2024-PREFMOSSOAUD-q98).",
+            "texto": "A forma foi a situação hipotética (2019-q115, CEBRASPE-2021-PFAGE-q36) ou a frase quase literal da lei, em itens de outro concurso: a mesma pena para quem recebe sem exigir licença e para quem transporta sem licença (CEBRASPE-2024-PREFMOSSOAUD-q97) e a autorização expressa no abate que protege lavouras (CEBRASPE-2024-PREFMOSSOAUD-q98).",
             "fontes": [
               "2019-q115 (gabarito E)",
               "CEBRASPE-2021-PFAGE-q36 (gabarito C)",
@@ -71280,14 +71280,14 @@
             ]
           },
           {
-            "texto": "O item junta quem recebe sem exigir licença (caput) e quem transporta sem licença (parágrafo único): a pena é a mesma (item sem ano de outro concurso, CEBRASPE-2024-PREFMOSSOAUD-q97, gabarito C).",
+            "texto": "O item junta quem recebe sem exigir licença (caput) e quem transporta sem licença (parágrafo único): a pena é a mesma (item de outro concurso, CEBRASPE-2024-PREFMOSSOAUD-q97, gabarito C).",
             "fontes": [
               "CEBRASPE-2024-PREFMOSSOAUD-q97 (gabarito C)",
               "Lei 9.605/1998, art. 46"
             ]
           },
           {
-            "texto": "Abate para proteger lavouras sem autorização: a excludente exige que seja legal e expressamente autorizado pela autoridade competente (item sem ano de outro concurso, CEBRASPE-2024-PREFMOSSOAUD-q98, gabarito C).",
+            "texto": "Abate para proteger lavouras sem autorização: a excludente exige que seja legal e expressamente autorizado pela autoridade competente (item de outro concurso, CEBRASPE-2024-PREFMOSSOAUD-q98, gabarito C).",
             "fontes": [
               "CEBRASPE-2024-PREFMOSSOAUD-q98 (gabarito C)",
               "Lei 9.605/1998, art. 37, II"
@@ -71303,7 +71303,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 27/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-27T13:05:04.743786+00:00",
       "conferido_em": null
     },
@@ -82649,7 +82649,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O que mais caiu foi o tempo de direção do art. 67-C: 3 dos 4 itens do tema, 2 da PRF (2019-q79, gabarito C; 2021-q78, gabarito E) e 1 de outro concurso do Cebraspe, sem ano no acervo (CEBRASPE-2023-PETROBRASENF-q43, gabarito E).",
+            "texto": "O que mais caiu foi o tempo de direção do art. 67-C: 3 dos 4 itens do tema, 2 da PRF (2019-q79, gabarito C; 2021-q78, gabarito E) e 1 de outro concurso do Cebraspe (CEBRASPE-2023-PETROBRASENF-q43, gabarito E).",
             "fontes": [
               "CTB, art. 67-C",
               "2019-q79 (gabarito C)",
@@ -82714,7 +82714,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -82984,7 +82984,7 @@
     },
     "dicas": [
       {
-        "original": "O que mais caiu foi o tempo de direção do art. 67-C: 3 dos 4 itens do tema, 2 da PRF (2019-q79, gabarito C; 2021-q78, gabarito E) e 1 de outro concurso do Cebraspe, sem ano no acervo (CEBRASPE-2023-PETROBRASENF-q43, gabarito E).",
+        "original": "O que mais caiu foi o tempo de direção do art. 67-C: 3 dos 4 itens do tema, 2 da PRF (2019-q79, gabarito C; 2021-q78, gabarito E) e 1 de outro concurso do Cebraspe (CEBRASPE-2023-PETROBRASENF-q43, gabarito E).",
         "texto": "O que mais apareceu foi o tempo de direção do art. 67-C: 3 dos 4 itens do tema, 2 deles da PRF e 1 de outro concurso do Cebraspe.",
         "fontes": [
           "CTB, art. 67-C"
@@ -83282,7 +83282,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O tema teve 4 itens: 1 da PRF e 3 de outros concursos do Cebraspe. O que mais apareceu foi a exceção da lei, em 3 itens: cortina com retrovisores dos dois lados (2021-q57, gabarito C), carga além dos limites com autorização especial (CEBRASPE-2017-TRF1SERVITEC-q53, gabarito E) e passageiro em veículo de carga onde não há ônibus (CEBRASPE-2024-PREFCACHOAUD-q92, gabarito C); os dois últimos sem ano no acervo.",
+            "texto": "O tema teve 4 itens: 1 da PRF e 3 de outros concursos do Cebraspe. O que mais apareceu foi a exceção da lei, em 3 itens: cortina com retrovisores dos dois lados (2021-q57, gabarito C), carga além dos limites com autorização especial (CEBRASPE-2017-TRF1SERVITEC-q53, gabarito E) e passageiro em veículo de carga onde não há ônibus (CEBRASPE-2024-PREFCACHOAUD-q92, gabarito C).",
             "fontes": [
               "CTB, art. 111, II",
               "CTB, art. 101",
@@ -83342,7 +83342,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -83918,7 +83918,7 @@
     },
     "dicas": [
       {
-        "original": "O tema teve 4 itens: 1 da PRF e 3 de outros concursos do Cebraspe. O que mais apareceu foi a exceção da lei, em 3 itens: cortina com retrovisores dos dois lados (2021-q57, gabarito C), carga além dos limites com autorização especial (CEBRASPE-2017-TRF1SERVITEC-q53, gabarito E) e passageiro em veículo de carga onde não há ônibus (CEBRASPE-2024-PREFCACHOAUD-q92, gabarito C); os dois últimos sem ano no acervo.",
+        "original": "O tema teve 4 itens: 1 da PRF e 3 de outros concursos do Cebraspe. O que mais apareceu foi a exceção da lei, em 3 itens: cortina com retrovisores dos dois lados (2021-q57, gabarito C), carga além dos limites com autorização especial (CEBRASPE-2017-TRF1SERVITEC-q53, gabarito E) e passageiro em veículo de carga onde não há ônibus (CEBRASPE-2024-PREFCACHOAUD-q92, gabarito C).",
         "texto": "O tema teve 4 itens: 1 da PRF e 3 de outros concursos do Cebraspe. O que mais apareceu foi a exceção da lei (3 itens): cortina permitida com retrovisores dos dois lados (art. 111, II), carga fora dos limites com autorização especial (art. 101) e passageiro em veículo de carga onde não há linha regular de ônibus (art. 108).",
         "fontes": [
           "CTB, art. 111, II",
@@ -85225,7 +85225,7 @@
             ]
           },
           {
-            "texto": "Um item reproduziu a cassação por dirigir com o direito suspenso (CEBRASPE-2021-PRFCFP3-q28, gabarito C); outro, sem ano no acervo, tornou automático o cadastro no RNPC (CEBRASPE-2024-PREFCACHOAUD-q96, gabarito E).",
+            "texto": "Um item reproduziu a cassação por dirigir com o direito suspenso (CEBRASPE-2021-PRFCFP3-q28, gabarito C); outro tornou automático o cadastro no RNPC (CEBRASPE-2024-PREFCACHOAUD-q96, gabarito E).",
             "fontes": [
               "CTB, art. 263",
               "CTB, art. 268-A",
@@ -85291,7 +85291,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5)",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; os itens da PRF 2013 do tema incluidos na PRF-107 em 30/11/2026 (Claude Code, claude-opus-5-5); o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -86067,7 +86067,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O que mais caiu foi a retenção do art. 270: 3 dos 5 itens, todos de outro concurso do Cebraspe (CEBRASPE-2026-DETRANALASS2-q61, CEBRASPE-2021-PRFCFP2-q30 e CEBRASPE-2024-PREFCACHOAUD-q91, este sem ano no acervo), e os três tornaram obrigatório o que a lei deixa condicionado.",
+            "texto": "O que mais caiu foi a retenção do art. 270: 3 dos 5 itens, todos de outros concursos do Cebraspe (CEBRASPE-2026-DETRANALASS2-q61, CEBRASPE-2021-PRFCFP2-q30 e CEBRASPE-2024-PREFCACHOAUD-q91), e os três tornaram obrigatório o que a lei deixa condicionado.",
             "fontes": [
               "CTB, art. 270",
               "CEBRASPE-2026-DETRANALASS2-q61 (gabarito E)",
@@ -86124,7 +86124,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -87741,7 +87741,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nas provas da PRF analisadas o tema não caiu; os 3 itens do acervo são de outros concursos do Cebraspe e ficaram no Capítulo I. O que mais caiu foi o art. 1º, com 2 itens: o conceito de trânsito (CEBRASPE-2026-DETRANALANA-q52, gabarito E) e a responsabilidade objetiva (CEBRASPE-2024-PREFCACHOGUA-q83, gabarito C, item sem ano no acervo).",
+            "texto": "Nas provas da PRF analisadas o tema não caiu; os 3 itens do acervo são de outros concursos do Cebraspe e ficaram no Capítulo I. O que mais caiu foi o art. 1º, com 2 itens: o conceito de trânsito (CEBRASPE-2026-DETRANALANA-q52, gabarito E) e a responsabilidade objetiva (CEBRASPE-2024-PREFCACHOGUA-q83, gabarito C).",
             "fontes": [
               "CTB, art. 1º",
               "CEBRASPE-2026-DETRANALANA-q52 (gabarito E)",
@@ -87814,7 +87814,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -88726,7 +88726,7 @@
             ]
           },
           {
-            "texto": "Os outros 3, de outro concurso do Cebraspe e sem ano no acervo, ficaram no Capítulo VIII, enquanto a PRF (2019-q68) ficou no Capítulo VII: competência do Contran (CEBRASPE-2024-PREFCACHOENG-q97, gabarito C), as três exigências do polo atrativo (CEBRASPE-2024-PREFCACHOENG-q99, gabarito C) e o evento com uma exigência inventada, a taxa (CEBRASPE-2024-PREFCACHOENG-q96, gabarito E).",
+            "texto": "Os outros 3, de outro concurso do Cebraspe (2024), ficaram no Capítulo VIII, enquanto a PRF (2019-q68) ficou no Capítulo VII: competência do Contran (CEBRASPE-2024-PREFCACHOENG-q97, gabarito C), as três exigências do polo atrativo (CEBRASPE-2024-PREFCACHOENG-q99, gabarito C) e o evento com uma exigência inventada, a taxa (CEBRASPE-2024-PREFCACHOENG-q96, gabarito E).",
             "fontes": [
               "CTB, art. 91",
               "CTB, art. 93",
@@ -88772,7 +88772,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -89446,7 +89446,7 @@
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
       },
       {
-        "original": "Os outros 3, de outro concurso do Cebraspe e sem ano no acervo, ficaram no Capítulo VIII, enquanto a PRF (2019-q68) ficou no Capítulo VII: competência do Contran (CEBRASPE-2024-PREFCACHOENG-q97, gabarito C), as três exigências do polo atrativo (CEBRASPE-2024-PREFCACHOENG-q99, gabarito C) e o evento com uma exigência inventada, a taxa (CEBRASPE-2024-PREFCACHOENG-q96, gabarito E).",
+        "original": "Os outros 3, de outro concurso do Cebraspe (2024), ficaram no Capítulo VIII, enquanto a PRF (2019-q68) ficou no Capítulo VII: competência do Contran (CEBRASPE-2024-PREFCACHOENG-q97, gabarito C), as três exigências do polo atrativo (CEBRASPE-2024-PREFCACHOENG-q99, gabarito C) e o evento com uma exigência inventada, a taxa (CEBRASPE-2024-PREFCACHOENG-q96, gabarito E).",
         "texto": "Os outros 3, de outro concurso do Cebraspe, ficaram no Capítulo VIII, e o da PRF no Capítulo VII: a competência do Contran na engenharia de tráfego (art. 91), as três exigências do polo atrativo (art. 93) e o que se exige para obra ou evento na via (art. 95).",
         "fontes": [
           "CTB, art. 91",
@@ -90579,7 +90579,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "O que mais caiu foi quem autoriza e quem pode exigir mais: 2 dos 5 itens do tema (CEBRASPE-2024-PREFCACHOAUD-q95 e CEBRASPE-2024-PREFCACHOAUD-q97, de outro concurso do Cebraspe, sem ano no acervo) cobraram a letra dos arts. 136, 139-A e 139-B; o único item da PRF (2019-q85) foi sobre a carga do moto-frete.",
+            "texto": "O que mais caiu foi quem autoriza e quem pode exigir mais: 2 dos 5 itens do tema (CEBRASPE-2024-PREFCACHOAUD-q95 e CEBRASPE-2024-PREFCACHOAUD-q97, de outro concurso do Cebraspe, de 2024) cobraram a letra dos arts. 136, 139-A e 139-B; o único item da PRF (2019-q85) foi sobre a carga do moto-frete.",
             "fontes": [
               "CTB, art. 136",
               "CTB, art. 139-B",
@@ -90646,7 +90646,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -91015,7 +91015,7 @@
     },
     "dicas": [
       {
-        "original": "O que mais caiu foi quem autoriza e quem pode exigir mais: 2 dos 5 itens do tema (CEBRASPE-2024-PREFCACHOAUD-q95 e CEBRASPE-2024-PREFCACHOAUD-q97, de outro concurso do Cebraspe, sem ano no acervo) cobraram a letra dos arts. 136, 139-A e 139-B; o único item da PRF (2019-q85) foi sobre a carga do moto-frete.",
+        "original": "O que mais caiu foi quem autoriza e quem pode exigir mais: 2 dos 5 itens do tema (CEBRASPE-2024-PREFCACHOAUD-q95 e CEBRASPE-2024-PREFCACHOAUD-q97, de outro concurso do Cebraspe, de 2024) cobraram a letra dos arts. 136, 139-A e 139-B; o único item da PRF (2019-q85) foi sobre a carga do moto-frete.",
         "texto": "O que mais caiu foi quem autoriza e quem pode exigir mais: 2 dos 5 itens do tema, na letra dos arts. 136, 139-A e 139-B; na PRF caiu 1 item, sobre a carga do moto-frete. Autoriza o órgão executivo de trânsito do Estado ou do DF.",
         "fontes": [
           "CTB, art. 136",
@@ -93067,7 +93067,7 @@
             ]
           },
           {
-            "texto": "Do Capítulo XX, os 2 itens são de outro concurso do Cebraspe, sem ano no acervo, e, ao contrário da PRF (2021-q59), cobraram a letra do CTB: a lista de crimes da certidão reproduzida certa (CEBRASPE-2024-PREFCACHOGUA-q82, gabarito C) e o destino das multas reduzido a um só item com 'exclusivamente' (CEBRASPE-2024-PREFCACHOENG-q100, gabarito E). O art. 320 foi reescrito pela Lei 15.153/2025, e o item continua Errado.",
+            "texto": "Do Capítulo XX, os 2 itens são de outro concurso do Cebraspe, de 2024, e, ao contrário da PRF (2021-q59), cobraram a letra do CTB: a lista de crimes da certidão reproduzida certa (CEBRASPE-2024-PREFCACHOGUA-q82, gabarito C) e o destino das multas reduzido a um só item com 'exclusivamente' (CEBRASPE-2024-PREFCACHOENG-q100, gabarito E). O art. 320 foi reescrito pela Lei 15.153/2025, e o item continua Errado.",
             "fontes": [
               "CTB, art. 329",
               "CTB, art. 320",
@@ -93112,7 +93112,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -95143,7 +95143,7 @@
         ],
         "como_cobra": [
           {
-            "texto": "Nas provas da PRF de 2019 e 2021 não caiu item válido desta parte. Os 2 itens do acervo são de outros concursos do Cebraspe (um de 2026 e um sem ano, CEBRASPE-2017-TRF1SERVITEC-q54) e cobraram a gravidade: lentidão em via arterial, em situação hipotética, é média (art. 219, certo) e não parar antes da linha férrea é gravíssima (art. 212, certo).",
+            "texto": "Nas provas da PRF de 2019 e 2021 não caiu item válido desta parte. Os 2 itens do acervo são de outros concursos do Cebraspe (um de 2026 e um de 2017, CEBRASPE-2017-TRF1SERVITEC-q54) e cobraram a gravidade: lentidão em via arterial, em situação hipotética, é média (art. 219, certo) e não parar antes da linha férrea é gravíssima (art. 212, certo).",
             "fontes": [
               "CEBRASPE-2026-DETRANALASS2-q58 (gabarito C)",
               "CEBRASPE-2017-TRF1SERVITEC-q54 (gabarito C)",
@@ -95161,7 +95161,7 @@
         ],
         "pegadinhas": [
           {
-            "texto": "Rebaixar ou trocar a gravidade: a lentidão do art. 219 é média (achada a partir da máxima da via, fora da faixa da direita e sem justificativa), e não parar antes da linha férrea é gravíssima, só com multa (item sem ano, CEBRASPE-2017-TRF1SERVITEC-q54).",
+            "texto": "Rebaixar ou trocar a gravidade: a lentidão do art. 219 é média (achada a partir da máxima da via, fora da faixa da direita e sem justificativa), e não parar antes da linha férrea é gravíssima, só com multa (item de outro concurso, CEBRASPE-2017-TRF1SERVITEC-q54).",
             "fontes": [
               "CEBRASPE-2026-DETRANALASS2-q58 (gabarito C)",
               "CEBRASPE-2017-TRF1SERVITEC-q54 (gabarito C)",
@@ -95221,7 +95221,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -95902,7 +95902,7 @@
     },
     "dicas": [
       {
-        "original": "Nas provas da PRF de 2019 e 2021 não caiu item válido desta parte. Os 2 itens do acervo são de outros concursos do Cebraspe (um de 2026 e um sem ano, CEBRASPE-2017-TRF1SERVITEC-q54) e cobraram a gravidade: lentidão em via arterial, em situação hipotética, é média (art. 219, certo) e não parar antes da linha férrea é gravíssima (art. 212, certo).",
+        "original": "Nas provas da PRF de 2019 e 2021 não caiu item válido desta parte. Os 2 itens do acervo são de outros concursos do Cebraspe (um de 2026 e um de 2017, CEBRASPE-2017-TRF1SERVITEC-q54) e cobraram a gravidade: lentidão em via arterial, em situação hipotética, é média (art. 219, certo) e não parar antes da linha férrea é gravíssima (art. 212, certo).",
         "texto": "Nas provas da PRF de 2019 e 2021 não caiu item válido desta parte; em outros concursos, cobrou-se a gravidade: andar abaixo da metade da máxima da via, retardando o trânsito, fora da faixa da direita, é média (art. 219), e não parar antes de transpor linha férrea é gravíssima (art. 212).",
         "fontes": [
           "CTB, art. 212",
@@ -95912,7 +95912,7 @@
         "criado_em": "2026-11-30T22:43:28.975027+00:00"
       },
       {
-        "original": "Rebaixar ou trocar a gravidade: a lentidão do art. 219 é média (achada a partir da máxima da via, fora da faixa da direita e sem justificativa), e não parar antes da linha férrea é gravíssima, só com multa (item sem ano, CEBRASPE-2017-TRF1SERVITEC-q54).",
+        "original": "Rebaixar ou trocar a gravidade: a lentidão do art. 219 é média (achada a partir da máxima da via, fora da faixa da direita e sem justificativa), e não parar antes da linha férrea é gravíssima, só com multa (item de outro concurso, CEBRASPE-2017-TRF1SERVITEC-q54).",
         "texto": "Guarde a gravidade: andar abaixo da metade da máxima da via, retardando o trânsito, fora da faixa da direita e sem tráfego ou clima que justifique, é média (art. 219); não parar antes de transpor linha férrea é gravíssima, só com multa (art. 212).",
         "fontes": [
           "CTB, art. 212",
@@ -98090,7 +98090,7 @@
             ]
           },
           {
-            "texto": "O art. 61 apareceu ainda em 2 itens de outros concursos do Cebraspe: a arterial com 60 km/h na tabela e 50 km/h por sinalização (2026, certo) e a coletora com 60 km/h (item sem ano, CEBRASPE-2024-PREFCACHOENG-q61, errado: são 40).",
+            "texto": "O art. 61 apareceu ainda em 2 itens de outros concursos do Cebraspe: a arterial com 60 km/h na tabela e 50 km/h por sinalização (2026, certo) e a coletora com 60 km/h (item de 2024, CEBRASPE-2024-PREFCACHOENG-q61, errado: são 40).",
             "fontes": [
               "CEBRASPE-2026-DETRANALASS2-q55 (gabarito C)",
               "CEBRASPE-2024-PREFCACHOENG-q61 (gabarito E)",
@@ -98098,7 +98098,7 @@
             ]
           },
           {
-            "texto": "Os demais itens, todos de outros concursos do Cebraspe e errados, negaram a letra: pôr coletora e local entre as vias rurais (2026), dizer que o vestuário de proteção do motociclista deixou de ser obrigatório e que rebanho conduzido por guia não pode circular (sem ano no acervo: CEBRASPE-2024-PREFCACHOGUA-q81 e CEBRASPE-2024-PREFCACHOGUA-q84).",
+            "texto": "Os demais itens, todos de outros concursos do Cebraspe e errados, negaram a letra: pôr coletora e local entre as vias rurais (2026), dizer que o vestuário de proteção do motociclista deixou de ser obrigatório e que rebanho conduzido por guia não pode circular (de 2024: CEBRASPE-2024-PREFCACHOGUA-q81 e CEBRASPE-2024-PREFCACHOGUA-q84).",
             "fontes": [
               "CEBRASPE-2026-DETRANALANA-q51 (gabarito E)",
               "CEBRASPE-2024-PREFCACHOGUA-q81 (gabarito E)",
@@ -98124,7 +98124,7 @@
             ]
           },
           {
-            "texto": "Trocar os números urbanos: 60 km/h é da arterial, como no item de 2026, e 40 da coletora - o item sem ano CEBRASPE-2024-PREFCACHOENG-q61 deu 60 à coletora e estava errado.",
+            "texto": "Trocar os números urbanos: 60 km/h é da arterial, como no item de 2026, e 40 da coletora - o item de 2024, CEBRASPE-2024-PREFCACHOENG-q61, deu 60 à coletora e estava errado.",
             "fontes": [
               "CEBRASPE-2026-DETRANALASS2-q55 (gabarito C)",
               "CEBRASPE-2024-PREFCACHOENG-q61 (gabarito E)",
@@ -98149,7 +98149,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -98816,7 +98816,7 @@
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
       },
       {
-        "original": "O art. 61 apareceu ainda em 2 itens de outros concursos do Cebraspe: a arterial com 60 km/h na tabela e 50 km/h por sinalização (2026, certo) e a coletora com 60 km/h (item sem ano, CEBRASPE-2024-PREFCACHOENG-q61, errado: são 40).",
+        "original": "O art. 61 apareceu ainda em 2 itens de outros concursos do Cebraspe: a arterial com 60 km/h na tabela e 50 km/h por sinalização (2026, certo) e a coletora com 60 km/h (item de 2024, CEBRASPE-2024-PREFCACHOENG-q61, errado: são 40).",
         "texto": "O art. 61 apareceu ainda em 2 itens de outros concursos do Cebraspe. Nas urbanas sem placa, a arterial tem 60 km/h e a coletora, 40; e a sinalização pode fixar velocidade maior ou menor que a da tabela.",
         "fontes": [
           "CTB, art. 61, § 1º, I, e § 2º"
@@ -98843,7 +98843,7 @@
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
       },
       {
-        "original": "Trocar os números urbanos: 60 km/h é da arterial, como no item de 2026, e 40 da coletora - o item sem ano CEBRASPE-2024-PREFCACHOENG-q61 deu 60 à coletora e estava errado.",
+        "original": "Trocar os números urbanos: 60 km/h é da arterial, como no item de 2026, e 40 da coletora - o item de 2024, CEBRASPE-2024-PREFCACHOENG-q61, deu 60 à coletora e estava errado.",
         "texto": "Urbanas sem placa: 80 km/h na via de trânsito rápido, 60 na arterial, 40 na coletora e 30 na local.",
         "fontes": [
           "CTB, art. 61, § 1º, I"
@@ -99064,7 +99064,7 @@
             ]
           },
           {
-            "texto": "Os nomes que os itens usam (Denatran no de 2019; Senatran e um ministério nos de 2021) não estão no CTB: o art. 9º deixa a designação ao Presidente, e o art. 19 fala só em órgão máximo executivo de trânsito da União. Um item de outro concurso do Cebraspe, sem ano no acervo (CEBRASPE-2024-PREFCACHOENG-q98), copiou o art. 19, V, e estava certo.",
+            "texto": "Os nomes que os itens usam (Denatran no de 2019; Senatran e um ministério nos de 2021) não estão no CTB: o art. 9º deixa a designação ao Presidente, e o art. 19 fala só em órgão máximo executivo de trânsito da União. Um item de outro concurso do Cebraspe, de 2024 (CEBRASPE-2024-PREFCACHOENG-q98), copiou o art. 19, V, e estava certo.",
             "fontes": [
               "2019-q70 (gabarito E)",
               "CEBRASPE-2021-PRFCFP3-q18 (gabarito C)",
@@ -99114,7 +99114,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -99581,7 +99581,7 @@
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
       },
       {
-        "original": "Os nomes que os itens usam (Denatran no de 2019; Senatran e um ministério nos de 2021) não estão no CTB: o art. 9º deixa a designação ao Presidente, e o art. 19 fala só em órgão máximo executivo de trânsito da União. Um item de outro concurso do Cebraspe, sem ano no acervo (CEBRASPE-2024-PREFCACHOENG-q98), copiou o art. 19, V, e estava certo.",
+        "original": "Os nomes que os itens usam (Denatran no de 2019; Senatran e um ministério nos de 2021) não estão no CTB: o art. 9º deixa a designação ao Presidente, e o art. 19 fala só em órgão máximo executivo de trânsito da União. Um item de outro concurso do Cebraspe, de 2024 (CEBRASPE-2024-PREFCACHOENG-q98), copiou o art. 19, V, e estava certo.",
         "texto": "O CTB não dá nome ao ministério nem ao órgão executivo: o art. 9º deixa ao Presidente designar o ministério da coordenação máxima, e o art. 19 fala só em órgão máximo executivo de trânsito da União, que, entre outros, supervisiona projetos e programas visando à uniformidade de procedimento (V).",
         "fontes": [
           "CTB, art. 9º",
@@ -99804,7 +99804,7 @@
             ]
           },
           {
-            "texto": "O órgão municipal apareceu em 3 itens de outros concursos do Cebraspe: atuando com a PM conveniada (2026) e, em dois itens sem ano no acervo, na letra do art. 24 sobre veículos de propulsão humana e tração animal (CEBRASPE-2024-PREFCACHOAUD-q94) e estacionamento rotativo pago (CEBRASPE-2024-PREFCACHOAUD-q99) - os três certos.",
+            "texto": "O órgão municipal apareceu em 3 itens de outros concursos do Cebraspe: atuando com a PM conveniada (2026) e, em dois itens de 2024, na letra do art. 24 sobre veículos de propulsão humana e tração animal (CEBRASPE-2024-PREFCACHOAUD-q94) e estacionamento rotativo pago (CEBRASPE-2024-PREFCACHOAUD-q99) - os três certos.",
             "fontes": [
               "CEBRASPE-2026-DETRANALASS2-q64 (gabarito C)",
               "CEBRASPE-2024-PREFCACHOAUD-q94 (gabarito C)",
@@ -99855,7 +99855,7 @@
           }
         ]
       },
-      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026",
+      "modelo": "Claude Code (claude-opus-5-5), importado manualmente, em 26/11/2026; o 'sem ano' tirado dos codigos que ja tem ano, na PRF-109 em 30/11/2026 (Claude Code, claude-opus-5-5)",
       "criado_em": "2026-11-26T22:45:42.832087+00:00",
       "conferido_em": null
     },
@@ -100302,7 +100302,7 @@
         "criado_em": "2026-11-30T20:39:58.067704+00:00"
       },
       {
-        "original": "O órgão municipal apareceu em 3 itens de outros concursos do Cebraspe: atuando com a PM conveniada (2026) e, em dois itens sem ano no acervo, na letra do art. 24 sobre veículos de propulsão humana e tração animal (CEBRASPE-2024-PREFCACHOAUD-q94) e estacionamento rotativo pago (CEBRASPE-2024-PREFCACHOAUD-q99) - os três certos.",
+        "original": "O órgão municipal apareceu em 3 itens de outros concursos do Cebraspe: atuando com a PM conveniada (2026) e, em dois itens de 2024, na letra do art. 24 sobre veículos de propulsão humana e tração animal (CEBRASPE-2024-PREFCACHOAUD-q94) e estacionamento rotativo pago (CEBRASPE-2024-PREFCACHOAUD-q99) - os três certos.",
         "texto": "O órgão municipal se cobra pela letra do art. 24: o estacionamento rotativo pago (X), o registro e o licenciamento dos veículos de propulsão humana e de tração animal (XVII) e a autorização para conduzi-los (XVIII); e a PM fiscaliza o trânsito quando e conforme convênio (art. 23, III).",
         "fontes": [
           "CTB, art. 24, X, XVII e XVIII",
