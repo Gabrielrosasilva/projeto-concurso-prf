@@ -59,8 +59,12 @@ def test_o_resumo_certo_passa_com_cada_frase_e_a_fonte():
     ({"pegadinhas": [_f("Pegadinha de questão de outro tema.", "2013-q99")]}, "não é deste tema"),
     ({"como_cobra": [_f("Cobrou a letra, com o gabarito errado.", "2019-q53 (gabarito A)")]},
      "gabarito oficial"),
-    ({"como_cobra": [_f("A banca cobra muito a letra da lei.", "CP, art. 13")]},
+    # PRF-112: a frase deste caso nao pode ter cara de previsao. Desde a
+    # PRF-101 (auditoria P-47), "a banca cobra muito" e recusado antes, como
+    # previsao (o caso de baixo), e o teste deixava de ver o "sem questao real".
+    ({"como_cobra": [_f("Cobrou a letra da lei.", "CP, art. 13")]},
      "sem a questão real"),
+    ({"como_cobra": [_f("A banca cobra muito a letra da lei.", "2019-q53")]}, "previsão"),
     ({"pegadinhas": [_f("Uma confusão sem questão e sem a marca.", "CP, art. 13")]},
      "cite a questão real"),
     ({"artigos": [_f("O dever de agir do garantidor.", "doutrina")]}, "sem o dispositivo"),
@@ -81,8 +85,9 @@ def test_sem_questao_real_como_cobra_e_a_frase_exata_e_o_basico_e_obrigatorio():
     partes = _conferir({**sem, "basico": [_f("Leia o art. 13 e o § 2º.", "CP, art. 13")]},
                        codigos={}, caiu=False, basico_obrigatorio=True)
     assert partes["como_cobra"][0]["texto"] == FRASE_SEM_EVIDENCIA
+    # PRF-112: frase sem cara de previsao ("a banca gosta" cai antes, PRF-101).
     with pytest.raises(fichas.FichaRecusada, match="frase de evidência insuficiente"):
-        _conferir({**sem, "como_cobra": [_f("A banca gosta da letra da lei.", "acervo")]},
+        _conferir({**sem, "como_cobra": [_f("Cobrou a letra da lei.", "acervo")]},
                   codigos={}, caiu=False, basico_obrigatorio=False)
     # Sem base para afirmar (uma prova so, ou sem contagem), o basico e opcional.
     assert "basico" not in _conferir(sem, codigos={}, caiu=False, basico_obrigatorio=False)
