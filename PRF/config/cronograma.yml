@@ -9515,22 +9515,22 @@ dias:
 - data: '2027-03-05'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
-  minima: Só a teoria e a fixação de Ortografia oficial e acentuação gráfica.
+  minima: 'Só a teoria e a fixação de Reescrita 2: treino dos comandos do Cebraspe.'
   manha:
   - tipo: teoria
     duracao: 50
     materia: Língua Portuguesa
-    conteudo: Língua Portuguesa > Domínio da ortografia oficial
-    titulo: Ortografia oficial e acentuação gráfica
+    conteudo: Língua Portuguesa > Reescrita de frases e parágrafos do texto
+    titulo: 'Reescrita 2: treino dos comandos do Cebraspe'
     detalhe: 'Teto de 50 min, uma fonte só: a ficha do radar (aba Fichas) e, se não entender, uma videoaula gratuita
       curta. Não releia nem grife: entendeu, feche e vá para as questões - testar-se fixa mais que reler (docs/metodo.md).
-      Nas provas da PRF caiu 1 item deste assunto; nas outras do Cebraspe do radar, 10.'
+      Nas provas da PRF caíram 9 itens deste assunto; nas outras do Cebraspe do radar, 89.'
     onde: videoaula
   - tipo: questoes
     questoes: 15
     materia: Língua Portuguesa
-    conteudo: Língua Portuguesa > Domínio da ortografia oficial
-    titulo: 'Fixação: Ortografia oficial e acentuação gráfica'
+    conteudo: Língua Portuguesa > Reescrita de frases e parágrafos do texto
+    titulo: 'Fixação: Reescrita 2: treino dos comandos do Cebraspe'
     detalhe: '15 itens de Certo/Errado do tema, com a ficha aberta: fixam, não medem. Leia o painel de explicação
       de cada item, no acerto e no erro.'
     consulta: true
@@ -9608,8 +9608,8 @@ dias:
     questoes: 20
     rampa: aprendizagem
     materia: Língua Portuguesa
-    conteudo: Língua Portuguesa > Domínio da ortografia oficial
-    titulo: 'Aprendizagem: Ortografia oficial e acentuação gráfica'
+    conteudo: Língua Portuguesa > Reescrita de frases e parágrafos do texto
+    titulo: 'Aprendizagem: Reescrita 2: treino dos comandos do Cebraspe'
     detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
       do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
     consulta: false
@@ -10268,8 +10268,8 @@ dias:
     origem: '2027-03-05'
     questoes: 10
     materia: Língua Portuguesa
-    conteudo: Língua Portuguesa > Domínio da ortografia oficial
-    titulo: 'R+7: Ortografia oficial e acentuação gráfica'
+    conteudo: Língua Portuguesa > Reescrita de frases e parágrafos do texto
+    titulo: 'R+7: Reescrita 2: treino dos comandos do Cebraspe'
     detalhe: 'Revisão espaçada: 10 itens do tema estudado em 05/03, sem consulta e sem reler antes - o teste é a
       revisão (docs/metodo.md).'
     onde: radar

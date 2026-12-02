@@ -121189,6 +121189,215 @@
     }
   },
   {
+    "tema": "Reescrita 2: treino dos comandos do Cebraspe",
+    "materia": "Língua Portuguesa",
+    "assunto": "Reescrita de frases e parágrafos do texto",
+    "subassunto": null,
+    "elemento": "Treino por tipo de mudança: troca de palavra (significação), substituição de trecho e reorganização de orações e períodos, conferindo em cada uma o sentido e a correção",
+    "tipo_elemento": "padrão de interpretação",
+    "nos": [
+      "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Significação das palavras",
+      "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Substituição de palavras ou de trechos de texto",
+      "Língua Portuguesa > Reescrita de frases e parágrafos do texto > Reorganização da estrutura de orações e de períodos do texto"
+    ],
+    "por_que_estes_nos": "A ficha 'Reescrita de frases e parágrafos' (semana 4) ensina o método e cobre o assunto inteiro; esta segunda sessão volta ao assunto para treinar, tipo de mudança por tipo de mudança, e por isso usa os três subassuntos que têm item: significação das palavras (3 do alvo, 32 do complementar), substituição de palavras ou de trechos (2/17) e reorganização da estrutura de orações e períodos (4/28). O quarto subassunto, reescrita em outros gêneros e níveis de formalidade, não tem questão no acervo e fica de fora. Os três nós são irmãos: nenhum contém o outro.",
+    "ler_exatamente": "Esta ficha (uns 15 minutos) e, antes, a ficha 'Reescrita de frases e parágrafos' (método e listas do que mantém e do que altera o sentido), se já tiver passado de um mês desde a primeira sessão. Não há lei: o texto de referência é a gramática (fonte sugerida). Exercício (25 minutos, o centro da sessão): pegue 6 itens de reescrita já resolvidos no radar, dois de cada tipo (palavra, trecho, ordem das orações). Cubra a explicação e, para cada item, escreva em uma linha o que mudou, se o sentido ficou igual e se a frase nova está correta. Só então confira. Depois, nas questões de fixação, repita o mesmo roteiro de três perguntas em todos os itens.",
+    "como_pesquisar": [
+      "reescrita de frases mantendo o sentido e a correção gramatical concurso",
+      "substituição de trecho por pronome ou conectivo sem alterar o sentido",
+      "inversão de orações e deslocamento de termos altera o sentido pontuação"
+    ],
+    "entender": [
+      "Todo item de reescrita vira três testes: o sentido continua o mesmo? a frase nova está gramaticalmente correta? e o que o comando manda preservar (coerência, relações sintáticas) foi preservado? Um teste que falha basta para o item ser Errado.",
+      "Significação das palavras: o sinônimo tem de servir naquele contexto, e não só no dicionário. A palavra trocada pode mudar a intensidade (afirmar x garantir), a certeza (poderia x deveria) ou o tipo de ação (impedir x dificultar).",
+      "Substituição de trecho: ao trocar um trecho por um pronome ('isso', 'o', 'lhe') ou por uma expressão equivalente, confira o que o novo termo retoma, se concorda em gênero e número e se a regência continua certa. Trocar 'o' por 'lhe' (ou o contrário) muda a regência do verbo.",
+      "Reorganização de orações e períodos: mudar a ordem pode manter o sentido ou inverter causa e consequência, condição e resultado. Antes de aceitar, pergunte qual oração depende de qual e se o conectivo novo mantém essa relação.",
+      "Pontuação é parte da reescrita: a vírgula que entra ou sai pode transformar uma oração adjetiva restritiva em explicativa, ou separar sujeito do verbo. Uma reescrita 'igual' com vírgula a mais ou a menos pode estar errada.",
+      "Palavras de foco ('só', 'apenas', 'até', 'inclusive', 'também') mudam o alcance da frase conforme a posição: ao deslocá-las, releia o que ficou ligado a elas."
+    ],
+    "memorizar": [
+      "Roteiro de três perguntas para todo item: (1) o sentido é o mesmo? (2) a frase nova está correta? (3) a relação entre as ideias (causa, condição, concessão, tempo, finalidade) foi mantida?",
+      "Conectivos e o valor que carregam: porque e pois (causa ou explicação); embora e ainda que (concessão); se e caso (condição); para que (finalidade); quando e assim que (tempo). Trocar um por outro de valor diferente altera o sentido.",
+      "Modo e tempo do verbo guardam o grau de certeza: o futuro do pretérito indica hipótese ou probabilidade; o presente do indicativo afirma como fato.",
+      "A mudança de voz verbal (ativa, passiva analítica, passiva sintética) mantém o sentido quando o tempo verbal é o mesmo e quem pratica e quem sofre a ação continuam os mesmos."
+    ],
+    "pegadinhas": [
+      "Sinônimo de dicionário que não serve na frase: a troca é possível em geral, mas muda a intensidade ou o sentido naquele contexto.",
+      "Trocar um conectivo por outro 'parecido' de valor diferente (causa por explicação, concessão por oposição pura, condição por tempo).",
+      "Passar para a voz passiva mudando o tempo ou o modo do verbo, ou trocando quem pratica a ação.",
+      "Substituir um trecho por um pronome que retoma outro termo, ou que muda a regência do verbo.",
+      "Inverter a ordem das orações de modo a inverter também a relação de causa e consequência.",
+      "Reescrita que mantém o sentido mas fere a gramática: o comando exige as duas coisas, e basta uma falhar.",
+      "Vírgula posta ou retirada que transforma a oração adjetiva restritiva em explicativa (ou o contrário) e muda o sentido."
+    ],
+    "fonte_sugerida": "Cunha e Cintra, Nova Gramática do Português Contemporâneo (os capítulos de conjunções, orações subordinadas e pontuação).",
+    "modelo": "Claude Code (claude-sonnet-5-5), importado manualmente, em 01/12/2026",
+    "criado_em": "2026-12-02T02:58:58.891424+00:00",
+    "conferida_em": null,
+    "resumo": {
+      "partes": {
+        "dominar": [
+          {
+            "texto": "O item de reescrita é uma lista de testes (correção gramatical, sentidos, relações sintáticas ou coerência): só é Certo se a reescrita passar em todos os que o comando lista; um que falhe basta para ser Errado.",
+            "fontes": [
+              "2021-q10 (gabarito E)",
+              "CEBRASPE-2026-DETRANALASS-q4 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Troca de palavra: o sinônimo vale se servir naquele trecho, não no dicionário em geral. 'Viceja' por 'germina' foi aceito pelo contexto, e 'competindo' por 'cabendo' também (esta, de outro concurso).",
+            "fontes": [
+              "2019-q1 (gabarito C)",
+              "CEBRASPE-2025-TRT10TEC2-q3 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "O conectivo carrega a relação entre as ideias e o tempo e o modo do verbo carregam o grau de certeza: trocar uma condição por um tempo, ou uma hipótese por um fato, muda o sentido.",
+            "fontes": [
+              "2019-q11 (gabarito E)",
+              "2021-q10 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Ao reorganizar ou juntar períodos, confira se cada oração continua ligada à mesma ideia: uma junção que acrescenta nexo novo ('uma vez que') ou um verbo que muda o que a frase afirma altera os sentidos.",
+            "fontes": [
+              "2021-q20 (gabarito E)",
+              "CEBRASPE-2026-DETRANALASS-q7 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Uma reescrita pode mudar a forma e manter o sentido: de voz ativa para passiva com nominalização, ou de infinitivo para oração desenvolvida com 'se'.",
+            "fontes": [
+              "CEBRASPE-2023-PETROBRASEN2-q4 (gabarito C)",
+              "CEBRASPE-2026-ANSA-q14 (gabarito C)"
+            ]
+          }
+        ],
+        "artigos": [
+          {
+            "texto": "Voz passiva sintética: o verbo concorda com o sujeito paciente, mesmo que pareça estranho. 'É necessário que se conheçam a frequência de consumo e os fatores associados' está correto (sujeito composto).",
+            "fontes": [
+              "voz passiva sintética - Cunha e Cintra, Nova Gramática do Português Contemporâneo",
+              "CEBRASPE-2026-ANSA-q15 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "A preposição 'de' não se contrai com o artigo que inicia o sujeito de um infinitivo: 'a capacidade de os indivíduos se moverem' está correto, sem 'dos'.",
+            "fontes": [
+              "Manual de Redação da Presidência da República, 3ª ed., item 11.2",
+              "CEBRASPE-2026-DETRANALASS-q8 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "'O que' é pronome relativo e se liga à oração anterior: não abre período novo depois de ponto, e por isso não substitui o demonstrativo 'Isso' nessa posição.",
+            "fontes": [
+              "pronome relativo - Cunha e Cintra, Nova Gramática do Português Contemporâneo",
+              "2021-q15 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Parônimos têm sentidos diferentes: 'irrupção' é entrada súbita e violenta, e não deve ser confundida com 'erupção'.",
+            "fontes": [
+              "Manual de Redação da Presidência da República, 3ª ed., item 12.1",
+              "2021-q17 (gabarito C)"
+            ]
+          }
+        ],
+        "como_cobra": [
+          {
+            "texto": "Nas três provas da PRF, 9 itens do tema pedem reescrita ou sentido de palavra, e 6 têm gabarito Errado. Os Certos foram a reescrita de 2013-q9 e as trocas de palavra de 2019-q1 e 2021-q17.",
+            "fontes": [
+              "2013-q1 (gabarito E)",
+              "2013-q9 (gabarito C)",
+              "2013-q13 (gabarito E)",
+              "2019-q1 (gabarito C)",
+              "2019-q11 (gabarito E)",
+              "2021-q10 (gabarito E)",
+              "2021-q15 (gabarito E)",
+              "2021-q17 (gabarito C)",
+              "2021-q20 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Em 2013-q13 a reescrita troca 'são condenados' por 'consideram-se condenados' e 'maior parte' por 'quase todo'; em 2013-q9, a reescrita 'Há tempos, considerava-se legítimo que se espancassem mulheres' foi dada como correta.",
+            "fontes": [
+              "2013-q13 (gabarito E)",
+              "2013-q9 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "Em 2019-q11 e 2021-q10 a reescrita trocou a relação entre as ideias: uma condição virou tempo ('Quando prestamos'), e uma comparação ('Como na Europa') virou causa ('Porque').",
+            "fontes": [
+              "2019-q11 (gabarito E)",
+              "2021-q10 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Em 2021-q20 a troca de 'A conversão ... é relacionada à organização' por 'Converter ... concatena a organização' atribui à conversão um papel que o texto não afirma.",
+            "fontes": [
+              "2021-q20 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Em outros concursos do Cebraspe, o comando lista o que preservar (sentidos, correção e relações sintáticas) e o item pode ser Errado por um só deles, como a reescrita do último período em CEBRASPE-2026-DETRANALASS-q4 (outro concurso).",
+            "fontes": [
+              "CEBRASPE-2026-DETRANALASS-q4 (gabarito E)"
+            ]
+          }
+        ],
+        "pegadinhas": [
+          {
+            "texto": "Conectivo parecido, mas de valor diferente: condição por tempo e comparação por causa, ou nexo novo ao juntar períodos.",
+            "fontes": [
+              "2019-q11 (gabarito E)",
+              "2021-q10 (gabarito E)",
+              "CEBRASPE-2026-DETRANALASS-q7 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Hipótese que vira fato: 'teria representado' trocado por 'representou' muda o grau de certeza do texto.",
+            "fontes": [
+              "2021-q10 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Sinônimo que existe no dicionário, mas não no trecho: 'podem' lido como permissão, 'dimensão' como ampliação, 'longeva' como distante, 'eviscerados' como com as vísceras expostas.",
+            "fontes": [
+              "2013-q1 (gabarito E)",
+              "CEBRASPE-2026-DETRANALANA2-q5 (gabarito E)",
+              "CEBRASPE-2024-PREFCACHOGU2-q6 (gabarito E)",
+              "CEBRASPE-2023-POLCALAUX-q5 (gabarito E)"
+            ]
+          },
+          {
+            "texto": "Forma que parece errada mas está correta: 'de os indivíduos se moverem' sem contração, 'conheçam' no plural com sujeito composto, e a vírgula antes de 'na qual'.",
+            "fontes": [
+              "CEBRASPE-2026-DETRANALASS-q8 (gabarito C)",
+              "CEBRASPE-2026-ANSA-q15 (gabarito C)",
+              "CEBRASPE-2023-POLCALAUX-q6 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "Parônimo confundido: 'irrupção' lida como 'erupção'.",
+            "fontes": [
+              "2021-q17 (gabarito C)"
+            ]
+          },
+          {
+            "texto": "'O que' no lugar de 'Isso' no início de um período, e 'deve respeitar' no lugar de 'submete-se', que acrescenta obrigação e muda a regência.",
+            "fontes": [
+              "2021-q15 (gabarito E)",
+              "CEBRASPE-2024-PETROBRASTE2-q13 (gabarito E)"
+            ]
+          }
+        ]
+      },
+      "modelo": "Claude Code (claude-sonnet-5-5), importado manualmente, em 01/12/2026",
+      "criado_em": "2026-12-02T02:59:48.231131+00:00",
+      "conferido_em": null
+    }
+  },
+  {
     "tema": "Reescrita de frases e parágrafos",
     "materia": "Língua Portuguesa",
     "assunto": "Reescrita de frases e parágrafos do texto",

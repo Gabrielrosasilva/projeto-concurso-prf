@@ -245,7 +245,10 @@ CIDADANIA = no(E, "Ética e democracia")
 CICLO_2 = {
     P: [
         aula("Interpretação de texto 3: tipos e gêneros textuais", COMPREENSAO, COMPREENSAO, no(P, "Reconhecimento de tipos")),
-        aula("Ortografia oficial e acentuação gráfica", no(P, "Domínio da ortografia")),
+        # PRF-120 (pedido do Gabriel, 01/12/2026): a 2a sessao de Reescrita no lugar da
+        # Ortografia (1 item nas 3 provas da PRF contra 9 de Reescrita). A ortografia
+        # segue nos 10 itens diarios de Portugues.
+        aula("Reescrita 2: treino dos comandos do Cebraspe", no(P, "Reescrita")),
     ],
     "Língua Estrangeira (Inglês ou Espanhol)": [
         aula(f"Espanhol {k}: " + ("compreensão de texto" if k % 2 else "itens gramaticais do texto"),
