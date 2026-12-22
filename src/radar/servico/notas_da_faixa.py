@@ -20,6 +20,7 @@ do "fiz" da faixa. Sem o "fiz", a nota grava e a soma espera por ele; se o
 "fiz" chega depois com menos erros, ele grava assim mesmo - o numero que
 conta nao espera a nota -, e a nota fica marcada ate eu corrigir.
 """
+import re
 from dataclasses import dataclass, field
 from datetime import date
 
@@ -164,16 +165,72 @@ def anotar(data: date, bloco: str, indice: int, titulo: str,
                 return None
             estado = EstadoDoDia(data=data, faixas_feitas=[])
             s.add(estado)
-        # A nota velha da mesma posicao sai, com qualquer titulo: a de outro
-        # titulo nao vale mais para a faixa que esta ali.
+        # Sai so a nota desta faixa (mesma posicao E mesmo titulo). A de outro
+        # titulo na mesma posicao e de uma faixa que o cronograma.yml trocou:
+        # ela fica, com o tema dela, porque anotacao nao se apaga (PRF-122). A
+        # tela nao a confunde: a chave da nota tem o titulo.
         ficam = [n for n in (estado.notas_das_faixas or [])
-                 if not (n.get("bloco") == bloco and n.get("indice") == indice)]
+                 if not _e_desta_faixa(n, bloco, indice, faixa.titulo)]
         if nova is not None:
             ficam.append(nova)
         # Lista nova: o SQLAlchemy so percebe a coluna JSON trocada.
         estado.notas_das_faixas = ficam or None
         estado.atualizado_em = agora()
     return _da_linha(data, nova, check) if nova else None
+
+
+def _e_desta_faixa(linha: dict, bloco: str, indice: int, titulo: str) -> bool:
+    return (linha.get("bloco") == bloco and linha.get("indice") == indice
+            and (linha.get("titulo") or "") == titulo)
+
+
+def gravar_texto(data: date, bloco: str, indice: int, titulo: str, texto: str | None,
+                 *, plano=None, hoje: date | None = None) -> NotaDaFaixa | None:
+    """Grava SO o texto da nota, sem mexer no resto (PRF-122).
+
+    E o que a tela chama enquanto eu escrevo: o texto nao espera o botao. Os
+    chutes, o "entendi" e os motivos ficam como estavam - eles continuam no
+    botao Salvar, porque a soma dos motivos e conferida com o "fiz", e uma
+    recusa dela nao pode levar o texto junto.
+
+    Texto vazio numa nota que so tinha texto tira a nota (a mesma regra do
+    `anotar`: tudo vazio). Devolve a nota como ficou, ou None.
+    """
+    hoje = hoje or diario.hoje_local()
+    plano = plano or plano_de_estudo.carregar()
+    faixa = diario._faixa_para_marcar(data, bloco, indice, titulo, plano, hoje)
+    texto = (texto or "").strip()
+    if len(texto) > TAMANHO_DA_NOTA:
+        raise RegistroInvalido(
+            f"A nota passou de {TAMANHO_DA_NOTA} caracteres ({len(texto)}).")
+
+    criar_tabelas()
+    with sessao() as s:
+        estado = s.scalar(select(EstadoDoDia).where(EstadoDoDia.data == data))
+        if estado is None:
+            if not texto:
+                return None
+            estado = EstadoDoDia(data=data, faixas_feitas=[])
+            s.add(estado)
+        notas = [dict(n) for n in (estado.notas_das_faixas or [])]
+        atual = next((n for n in notas if _e_desta_faixa(n, bloco, indice, faixa.titulo)), None)
+        if atual is None:
+            if not texto:
+                return None
+            atual = {"bloco": bloco, "indice": indice, "titulo": faixa.titulo,
+                     "materia": faixa.materia, "chutes": None, "entendi": None}
+            notas.append(atual)
+        atual["nota"] = texto
+        atual["anotado_em"] = agora().isoformat()
+        sobrou = (atual.get("chutes") is not None or atual.get("entendi")
+                  or atual.get("motivos") or texto)
+        if not sobrou:
+            notas.remove(atual)
+        # Lista nova: o SQLAlchemy so percebe a coluna JSON trocada.
+        estado.notas_das_faixas = notas or None
+        estado.atualizado_em = agora()
+        check = _check_da_posicao(estado, bloco, indice, faixa.titulo)
+    return _da_linha(data, atual, check) if sobrou else None
 
 
 def _motivos(valores: dict | None) -> dict:
@@ -358,3 +415,188 @@ def do_tema(tema: str) -> NotasDoTema | None:
     """As notas de um tema (o da ficha), ou None."""
     chave = fichas.chave_do_tema(tema)
     return next((g for g in por_tema() if fichas.chave_do_tema(g.tema) == chave), None)
+
+
+# --- a anotacao que volta com o tema (PRF-122) -----------------------------------
+# O que eu escrevi de um tema volta quando o tema volta: na faixa da Hoje (a
+# fixacao, a revisao R+n, a manutencao), na pagina do resumo, na ficha e em
+# Meus erros. O tema e o titulo da faixa sem o prefixo ("Fixação: X" e
+# "R+7: X" sao o mesmo X), a mesma chave que a ficha usa - e a ficha carrega os
+# nos do tema. O no da faixa (`conteudo`) nao serve de chave: varios temas
+# dividem o mesmo (todo capitulo do CTB cai em "Lei nº 9.503/1997").
+#
+# Nada e gravado de novo para isso: a ligacao e feita na leitura, das notas
+# das faixas e das anotacoes do dia como estao no banco.
+
+#: O rotulo da anotacao do "Como foi o dia" na lista do tema.
+ROTULO_DO_DIA = "Anotação do dia"
+
+#: O nome curto do tema (o pedaco antes de " - ", ": " ou " (") so conta com
+#: pelo menos isto de letras: "CTB" ou "Lei" sozinhos casariam com qualquer
+#: anotacao.
+MINIMO_DO_NOME_CURTO = 8
+
+
+@dataclass
+class AnotacaoDoTema:
+    """Uma anotacao minha sobre um tema: a nota de uma faixa dele, ou a
+    anotacao do dia em que ele estava no plano (`do_dia`)."""
+
+    data: date
+    texto: str
+    do_dia: bool
+    #: O titulo da faixa, ou ROTULO_DO_DIA.
+    titulo: str
+    entendi_texto: str | None = None
+    chutes: int | None = None
+    bloco: str | None = None
+    indice: int | None = None
+    #: Quando a nota foi gravada (ISO), para ordenar duas do mesmo dia.
+    anotado_em: str = ""
+    #: O tema, escrito como na faixa (sem o prefixo).
+    tema: str = ""
+
+
+@dataclass
+class HistoricoDoTema:
+    """As anotacoes de um tema, da mais nova para a mais velha."""
+
+    tema: str
+    anotacoes: list
+
+    @property
+    def ultima(self) -> AnotacaoDoTema:
+        """A que aparece a vista: a nota de faixa mais nova. A anotacao do dia
+        fala do dia inteiro (varios temas), entao so vem na frente quando o
+        tema nao tem nota de faixa nenhuma."""
+        return next((a for a in self.anotacoes if not a.do_dia), self.anotacoes[0])
+
+    @property
+    def anteriores(self) -> list[AnotacaoDoTema]:
+        """As outras, para o "ver as anteriores"."""
+        ultima = self.ultima
+        return [a for a in self.anotacoes if a is not ultima]
+
+
+def _anotacoes_das_faixas(estado: EstadoDoDia) -> list[tuple[str, AnotacaoDoTema]]:
+    """(chave do tema, anotacao) de cada nota de faixa do dia que diz algo."""
+    saida = []
+    for linha in estado.notas_das_faixas or []:
+        nota = _da_linha(estado.data, linha)
+        if not (nota.nota or nota.entendi or nota.chutes is not None):
+            continue
+        chave = fichas.chave_do_tema(nota.tema)
+        if not chave:
+            continue
+        saida.append((chave, AnotacaoDoTema(
+            data=estado.data, texto=nota.nota, do_dia=False, titulo=nota.titulo,
+            entendi_texto=nota.entendi_texto, chutes=nota.chutes,
+            bloco=nota.bloco, indice=nota.indice,
+            anotado_em=linha.get("anotado_em") or "", tema=nota.tema)))
+    return saida
+
+
+def _cita(texto_normalizado: str, chave_do_tema: str) -> bool:
+    """A anotacao cita o tema pelo nome: o nome inteiro ("CTB, Capítulo
+    III-A - Da condução...") ou o curto ("CTB, Capítulo III-A"), sem caixa
+    e sem acento."""
+    curto = re.split(r" - |: | \(", chave_do_tema, maxsplit=1)[0].strip(" ,.;")
+    nomes = [chave_do_tema] + ([curto] if len(curto) >= MINIMO_DO_NOME_CURTO else [])
+    return any(nome in texto_normalizado for nome in nomes)
+
+
+def _anotacao_do_dia(estado: EstadoDoDia, plano) -> list[tuple[str, AnotacaoDoTema]]:
+    """(chave do tema, anotacao) da anotacao do dia, uma para cada tema do
+    plano daquele dia que ela CITA pelo nome.
+
+    Por que so os citados: o dia tem varios temas, e a anotacao costuma falar
+    de um ("CTB, Capítulo III-A ... não tem mais questões"). Ligada a todos, a
+    de 21/12 sobre o CTB aparecia no Portugues de todo dia (o ensaio de
+    22/12). A que nao cita tema nenhum fica no dia, na Hoje dele. Sem o dia no
+    cronograma, ela nao tem tema e fica de fora.
+    """
+    texto = (estado.anotacao_do_dia or "").strip()
+    dia = plano.dia(estado.data) if texto and plano is not None else None
+    if dia is None:
+        return []
+    normalizado = fichas.chave_do_tema(texto)
+    saida, vistas = [], set()
+    for faixa in dia.faixas():
+        if faixa.tipo == "pausa" or not faixa.materia:
+            continue
+        tema = fichas.tema_da_faixa(faixa.titulo, faixa.materia)
+        chave = fichas.chave_do_tema(tema)
+        if chave and chave not in vistas and _cita(normalizado, chave):
+            vistas.add(chave)
+            saida.append((chave, AnotacaoDoTema(
+                data=estado.data, texto=texto, do_dia=True, titulo=ROTULO_DO_DIA,
+                tema=tema)))
+    return saida
+
+
+def historicos(plano=None) -> dict[str, HistoricoDoTema]:
+    """{chave do tema: HistoricoDoTema} de todo tema com alguma anotacao.
+
+    Uma leitura do banco por tela. A mais nova primeiro; no mesmo dia, a nota
+    da faixa antes da anotacao do dia, e entre notas, a gravada por ultimo.
+    """
+    if plano is None:
+        try:
+            plano = plano_de_estudo.carregar()
+        except plano_de_estudo.ErroNoCronograma:
+            plano = None    # sem cronograma, so as notas das faixas
+    criar_tabelas()
+    with sessao() as s:
+        estados = list(s.scalars(select(EstadoDoDia).where(
+            EstadoDoDia.notas_das_faixas.is_not(None)
+            | EstadoDoDia.anotacao_do_dia.is_not(None))))
+    por_chave: dict[str, list] = {}
+    temas: dict[str, str] = {}
+    for estado in estados:
+        for chave, anotacao in _anotacoes_das_faixas(estado) + _anotacao_do_dia(estado, plano):
+            por_chave.setdefault(chave, []).append(anotacao)
+            temas.setdefault(chave, anotacao.tema)
+    saida = {}
+    for chave, lista in por_chave.items():
+        lista.sort(key=lambda a: (a.data, not a.do_dia, a.anotado_em), reverse=True)
+        saida[chave] = HistoricoDoTema(temas.get(chave, chave), lista)
+    return saida
+
+
+def do_tema_com_o_dia(tema: str, todos: dict | None = None,
+                      sem: tuple | None = None) -> HistoricoDoTema | None:
+    """O historico de um tema (o da ficha ou o titulo de uma faixa, com ou
+    sem prefixo), ou None.
+
+    `sem` = (data, bloco, indice) tira a nota daquela faixa e a anotacao
+    daquele dia: e a faixa que esta aberta, e o que eu escrevo nela aparece
+    na caixa dela, nao como "ultima vez".
+    """
+    todos = historicos() if todos is None else todos
+    achado = todos.get(fichas.chave_do_tema(fichas.tema_da_faixa(tema)))
+    if achado is None:
+        return None
+    anotacoes = achado.anotacoes
+    if sem is not None:
+        data, bloco, indice = sem
+        anotacoes = [a for a in anotacoes
+                     if not (a.data == data and (a.do_dia or (a.bloco, a.indice) == (bloco, indice)))]
+    return HistoricoDoTema(achado.tema, anotacoes) if anotacoes else None
+
+
+def historico_das_faixas(blocos, data: date, todos: dict | None = None) -> dict:
+    """{(bloco, indice): HistoricoDoTema} das faixas do dia cujo tema ja tem
+    anotacao - a de outra faixa ou de outro dia. E o "Última vez" da Hoje."""
+    todos = historicos() if todos is None else todos
+    if not todos:
+        return {}
+    saida = {}
+    for bloco in blocos:
+        for indice, faixa in enumerate(bloco.faixas):
+            if faixa.tipo == "pausa" or not faixa.materia:
+                continue
+            achado = do_tema_com_o_dia(fichas.tema_da_faixa(faixa.titulo, faixa.materia),
+                                       todos, sem=(data, bloco.chave, indice))
+            if achado is not None:
+                saida[(bloco.chave, indice)] = achado
+    return saida

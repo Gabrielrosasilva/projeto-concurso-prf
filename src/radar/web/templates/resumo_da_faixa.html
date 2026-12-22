@@ -14,12 +14,16 @@
 <body class="ds">
 {% from "_topo.html" import barra with context %}
 {% import "_resumo.html" as resumo_ui %}
+{% from "_notas_da_faixa.html" import ultima_vez %}
 {{ barra('hoje') }}
 <main class="ds-pagina">
   <p><a class="ds-link-acao" href="{{ volta }}">&larr; Voltar para a Hoje ({{ data | dia_mes }})</a></p>
   {% set lista = resumos.temas.values() | list %}
   <ul>
-    {% for r in lista %}<li><a href="#{{ r.id }}">📝 {{ r.tema }}</a> <span class="ds-suave">· {{ r.materia }}</span></li>{% endfor %}
+    {% for r in lista %}<li><a href="#{{ r.id }}">📝 {{ r.tema }}</a> <span class="ds-suave">· {{ r.materia }}</span>
+      {#- A ultima anotacao minha do tema (PRF-122). -#}
+      {% set h = ultima_do_tema(r.tema, historicos, sem=sem) if ultima_do_tema else none %}
+      {% if h %}{{ ultima_vez(h) }}{% endif %}</li>{% endfor %}
   </ul>
   {{ resumo_ui.janelas(resumos, volta=volta) }}
 </main>

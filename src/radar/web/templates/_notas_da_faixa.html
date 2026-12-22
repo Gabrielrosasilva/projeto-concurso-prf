@@ -24,3 +24,30 @@
   </ul>
 </div>
 {% endmacro %}
+
+{# A ultima anotacao do tema (PRF-122): o que eu escrevi dele da ultima vez,
+   quando ele volta - na faixa, no resumo, na ficha e em Meus erros. A conta
+   (qual e a ultima, quais sao as anteriores) vem do servico. #}
+{% macro _uma_anotacao(a) -%}
+  <span class="ds-ultima-vez__quando">{{ a.data.strftime('%d/%m') }}
+    · {% if a.do_dia %}anotação do dia{% else %}{{ a.titulo }}{% endif %}
+    {%- if a.entendi_texto %} · {{ a.entendi_texto | lower }}{% endif %}
+    {%- if a.chutes is not none %} · {{ a.chutes }} no chute{% endif %}</span>
+  {%- if a.texto %}<br><span class="ds-ultima-vez__texto">“{{ a.texto }}”</span>{% endif %}
+{%- endmacro %}
+
+{% macro ultima_vez(h) %}
+{% set u = h.ultima %}
+<div class="ds-ultima-vez">
+  <p><b>📝 Última vez ({{ u.data.strftime('%d/%m') }}{% if u.do_dia %}, anotação do dia{% endif %}):</b>
+    {% if u.texto %}<span class="ds-ultima-vez__texto">{{ u.texto }}</span>{% endif %}
+    {%- if u.entendi_texto %}{{ ' ·' if u.texto }} {{ u.entendi_texto | lower }}{% endif %}
+    {%- if u.chutes is not none %} · {{ u.chutes }} no chute{% endif %}</p>
+  {% if h.anteriores %}
+    <details>
+      <summary>ver as anteriores ({{ h.anteriores | length }})</summary>
+      <ul>{% for a in h.anteriores %}<li>{{ _uma_anotacao(a) }}</li>{% endfor %}</ul>
+    </details>
+  {% endif %}
+</div>
+{% endmacro %}

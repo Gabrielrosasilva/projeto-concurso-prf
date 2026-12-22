@@ -704,3 +704,26 @@ u.sublinhado {
   display: flex; justify-content: space-between; align-items: center; gap: var(--esp-2);
   margin-top: var(--esp-5); flex-wrap: wrap;
 }
+
+/* --- a ultima anotacao do tema (PRF-122) ---
+   O que eu escrevi do tema da ultima vez, quando ele volta: na faixa da Hoje,
+   no resumo, na ficha e em Meus erros. Discreto (e lembrete, nao conteudo):
+   a borda a esquerda e o tom suave; as anteriores ficam fechadas. */
+.ds-ultima-vez {
+  margin: var(--esp-2) 0; padding: var(--esp-2) var(--esp-3);
+  border-left: 3px solid var(--cor-borda); border-radius: var(--raio-sm);
+  background: var(--cor-superficie-2); font-size: var(--tam-sm);
+}
+.ds-ultima-vez p { margin: 0; }
+.ds-ultima-vez__quando { color: var(--cor-texto-suave); }
+.ds-ultima-vez__texto { white-space: pre-line; }
+.ds-ultima-vez details { margin-top: var(--esp-1); }
+.ds-ultima-vez summary { cursor: pointer; color: var(--cor-texto-suave); }
+.ds-ultima-vez ul { margin: var(--esp-1) 0 0; padding-left: var(--esp-5); }
+.ds-ultima-vez li { margin: var(--esp-1) 0; }
+
+/* O "salvo às 14:32" do campo que grava sozinho (PRF-122): miudo, ao lado
+   do rotulo; a recusa em vermelho, para nao passar por salvo. */
+.ds-salvo { font-size: var(--tam-xs); color: var(--cor-texto-suave); margin-left: var(--esp-2); }
+.ds-salvo--ok { color: var(--cor-verde); }
+.ds-salvo--erro { color: var(--cor-vermelho); }

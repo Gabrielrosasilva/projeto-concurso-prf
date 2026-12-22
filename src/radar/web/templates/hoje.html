@@ -542,6 +542,7 @@
 {% from "_componentes.html" import selo %}
 {% from "_certo_errado_da_ia.html" import certo_errado_da_ia with context %}
 {% import "_resumo.html" as resumo_ui %}
+{% from "_notas_da_faixa.html" import ultima_vez %}
 {{ barra('hoje') }}
 
 {%- macro link_do_dia(d) -%}
@@ -1173,6 +1174,11 @@
                   {% endif %}
                 </p>
                 </summary>
+
+                {# O que eu escrevi deste tema em outro dia ou em outra faixa
+                   (PRF-122): volta junto com o tema, a vista. #}
+                {% set uv = ultima_vez_das_faixas.get((b.chave, loop.index0)) if ultima_vez_das_faixas else none %}
+                {% if uv %}{{ ultima_vez(uv) }}{% endif %}
 
                 {# --- o que fazer agora --- #}
                 {% if f.artigos %}
@@ -1876,11 +1882,16 @@
                           <label><input type="radio" name="entendi" value="{{ chave }}" {{ 'checked' if nf and nf.entendi == chave }}> {{ rotulo }}</label>
                         {% endfor %}
                       </fieldset>
-                      <label class="texto-da-nota">Como eu fui
+                      {# O texto grava sozinho enquanto eu escrevo (PRF-122): os
+                         numeros e o "entendi" continuam no botao, porque a soma
+                         dos motivos e conferida com o "fiz". #}
+                      {% set id_do_aviso = 'salvo-' ~ b.chave ~ '-' ~ loop.index0 %}
+                      <label class="texto-da-nota">Como eu fui <span class="ds-salvo" id="{{ id_do_aviso }}">grava sozinho</span>
                         <textarea name="nota" maxlength="2000" rows="3"
+                                  data-grava-em="/hoje/faixa/nota/texto" data-aviso="{{ id_do_aviso }}"
                                   placeholder="Ex.: chutei as de concordância com sujeito composto; ainda não entendi, mas o chute foi bom.">{{ nf.nota if nf else '' }}</textarea></label>
                       <button class="ds-botao ds-botao--pequeno" type="submit">Salvar a nota</button>
-                      {% if nf %}<span class="sub">Para apagar, esvazie tudo e salve.</span>{% endif %}
+                      <span class="sub">O texto grava sozinho; chutes, motivos e “entendi” gravam no botão.{% if nf %} Para apagar, esvazie tudo e salve.{% endif %}</span>
                     </form>
                   </details>
                 {% endif %}
@@ -2035,7 +2046,18 @@
       <p class="ds-nota">Só dá para marcar hoje ou um dia que já passou.</p>
     {% endif %}
 
-    <form method="post" action="/hoje/registrar{% if cor %}?cor={{ cor }}{% endif %}">
+    {# A anotacao do dia grava sozinha (PRF-122), sem esperar a meta - o
+       grava_sozinho.js manda para /hoje/anotacao-do-dia. Ela fica fora do
+       fieldset da meta e pertence ao formulario dele (`form=`): sem o
+       JavaScript, o "Salvar a meta" ainda a leva. Ela volta junto com os
+       temas deste dia (o "Última vez" da faixa). #}
+    <label class="ds-campo" style="margin-bottom:var(--esp-3)">Anotação (opcional)
+      <span class="ds-salvo" id="salvo-do-dia">{{ 'grava sozinha, sem escolher a meta' if not t.futuro }}</span>
+      <textarea name="anotacao" maxlength="2000" form="form-da-meta" {% if t.futuro %}disabled{% endif %}
+                data-grava-em="/hoje/anotacao-do-dia" data-aviso="salvo-do-dia">{{ form.anotacao if form and form.anotacao else anotacao_do_dia }}</textarea>
+    </label>
+
+    <form id="form-da-meta" method="post" action="/hoje/registrar{% if cor %}?cor={{ cor }}{% endif %}">
       <input type="hidden" name="data" value="{{ t.data.isoformat() }}">
       <fieldset {% if t.futuro %}disabled class="bloqueado"{% endif %} style="border:0;padding:0;margin:0">
         {% if s and s.meta %}
@@ -2050,10 +2072,7 @@
             </label>
           {% endfor %}
         </fieldset>
-        <label class="ds-campo" style="margin-bottom:var(--esp-3)">Anotação (opcional)
-          <textarea name="anotacao" maxlength="2000">{{ valores.anotacao }}</textarea>
-        </label>
-        <button class="ds-botao salvar" type="submit">Salvar</button>
+        <button class="ds-botao salvar" type="submit">Salvar a meta</button>
         {% if r %}<span class="ds-pequeno ds-suave">&nbsp; anotado em {{ r.anotado_em | data }}</span>{% endif %}
       </fieldset>
     </form>
@@ -2130,5 +2149,6 @@
    lembra quais blocos eu deixei recolhidos. A tela funciona sem os dois. #}
 <script src="/estatico/cronometro.js" defer></script>
 <script src="/estatico/dobra.js" defer></script>
+<script src="/estatico/grava_sozinho.js" defer></script>
 </body>
 </html>

@@ -941,6 +941,9 @@ def _estado_como_linha(estado: EstadoDoDia) -> dict:
     # o arquivo inteiro sem nada novo nele.
     if estado.notas_das_faixas:
         linha["notas_das_faixas"] = list(estado.notas_das_faixas)
+    # A anotacao do dia (PRF-122), pela mesma regra: so no dia que tem.
+    if estado.anotacao_do_dia:
+        linha["anotacao_do_dia"] = estado.anotacao_do_dia
     return linha
 
 
@@ -987,6 +990,7 @@ def importar_estados(caminho: Path | None = None) -> int:
                 s.add(estado)
             estado.faixas_feitas = list(linha.get("faixas_feitas") or [])
             estado.notas_das_faixas = list(linha.get("notas_das_faixas") or []) or None
+            estado.anotacao_do_dia = linha.get("anotacao_do_dia") or None
             estado.plano_b = linha.get("plano_b")
             estado.atualizado_em = atualizado_em
             mudaram += 1

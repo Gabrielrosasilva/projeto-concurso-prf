@@ -141,9 +141,11 @@ def test_registrar_grava_e_volta_para_o_dia(cliente, monkeypatch):
 
     (r,) = servico.cronograma.registros(
         datetime(2026, 9, 28).date(), datetime(2026, 9, 28).date()).values()
-    # O registro guarda a meta e o recado; o numero vem da faixa, na hora.
-    assert (r.meta, r.questoes_feitas, r.acertos, r.anotacao) == (
-        "ideal", None, None, "rendeu")
+    # O registro guarda a meta; o numero vem da faixa, na hora. A anotacao
+    # que chega junto (pagina aberta antes da PRF-122) vai para o estado do
+    # dia, onde a tela a le.
+    assert (r.meta, r.questoes_feitas, r.acertos) == ("ideal", None, None)
+    assert servico.cronograma.estado_do_dia(date(2026, 9, 28)).anotacao_do_dia == "rendeu"
 
     texto = cliente.get("/hoje?data=2026-09-28").text
     assert "Editar o registro de 28/09" in texto
@@ -231,14 +233,15 @@ def test_a_home_antes_do_ciclo_diz_quando_comeca(cliente, monkeypatch):
     assert "Ver o primeiro dia" in texto
 
 
-def test_o_javascript_da_tela_sao_dois_arquivos_e_nada_inline(cliente):
-    """As duas excecoes (docs/decisoes.md): o cronometro (etapa A5) e a dobra
-    dos blocos (B.11). Dois arquivos, os dois `defer`, e NADA embutido na
-    pagina - a tela funciona sem os dois."""
+def test_o_javascript_da_tela_sao_tres_arquivos_e_nada_inline(cliente):
+    """As excecoes (docs/decisoes.md): o cronometro (etapa A5), a dobra dos
+    blocos (B.11) e o campo que grava sozinho (PRF-122). Tres arquivos, todos
+    `defer`, e NADA embutido na pagina - a tela funciona sem eles."""
     texto = cliente.get("/hoje?data=2026-09-28").text.lower()
-    assert texto.count("<script") == 2
+    assert texto.count("<script") == 3
     assert '<script src="/estatico/cronometro.js" defer></script>' in texto
     assert '<script src="/estatico/dobra.js" defer></script>' in texto
+    assert '<script src="/estatico/grava_sozinho.js" defer></script>' in texto
 
 
 # --- o gatilho olhando o futuro ----------------------------------------------

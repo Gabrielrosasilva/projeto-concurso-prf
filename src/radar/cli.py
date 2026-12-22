@@ -3227,16 +3227,22 @@ def hoje(
             raise typer.Exit(code=1)
         console.print("[green]Anotado como estudo extra.[/]")
 
+    # A anotacao nao espera a meta desde a PRF-122: ela mora no estado do dia,
+    # como na tela, e o --marcar so grava a meta.
+    if anotacao:
+        try:
+            servico.cronograma.anotar_o_dia(quando, anotacao, plano=plano)
+        except servico.cronograma.RegistroInvalido as erro:
+            console.print(f"[red]Não anotei:[/] {erro}")
+            raise typer.Exit(code=1)
+        console.print("[green]Anotação gravada.[/]")
     if marcar:
         try:
-            servico.cronograma.registrar(quando, marcar, anotacao, plano=plano)
+            servico.cronograma.registrar(quando, marcar, plano=plano)
         except servico.cronograma.RegistroInvalido as erro:
             console.print(f"[red]Não marquei:[/] {erro}")
             raise typer.Exit(code=1)
         console.print("[green]Marcado.[/]")
-    elif anotacao:
-        console.print("[red]Faltou --marcar[/] (ideal, reduzida, minima ou nao_fiz).")
-        raise typer.Exit(code=1)
 
     console.print(f"[bold]{cronograma.data_por_extenso(quando).capitalize()}[/]")
 
@@ -3371,6 +3377,9 @@ def hoje(
     registro = servico.cronograma.registros(quando, quando).get(quando)
     if registro:
         console.print(f"\n[bold]Como foi:[/] {_registro_legivel(registro)}")
+    estado = servico.cronograma.estado_do_dia(quando)
+    if estado and estado.anotacao_do_dia:
+        console.print(f"[bold]Anotação:[/] [dim]{escape(estado.anotacao_do_dia)}[/]")
 
 
 META_LEGIVEL = {"ideal": "Ideal", "reduzida": "Reduzida", "minima": "Mínima",
@@ -3458,10 +3467,9 @@ def _registro_legivel(registro) -> str:
     que o registro antigo guardava nao aparece mais (Etapa 1C)."""
     partes = [META_LEGIVEL.get(registro.meta, registro.meta)]
     partes.append(f"anotado em {formatar_data(registro.anotado_em)}")
-    texto = escape(" · ".join(partes))
-    if registro.anotacao:
-        texto += f"\n  [dim]{escape(registro.anotacao)}[/]"
-    return texto
+    # A anotacao do dia aparece pelo estado do dia (PRF-122), logo abaixo: a
+    # do registro e a copia de antes, e mostrar as duas repetiria o texto.
+    return escape(" · ".join(partes))
 
 
 @app.command()

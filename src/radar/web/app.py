@@ -11,7 +11,7 @@ from urllib.parse import urlencode, urlparse, urlsplit
 
 from fastapi import FastAPI, Form, Query, Request
 from fastapi.exceptions import HTTPException, RequestValidationError
-from fastapi.responses import HTMLResponse, RedirectResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse, Response
 from markupsafe import Markup
 
 from radar import acompanhando as meus_favoritos
@@ -1911,7 +1911,11 @@ def hoje_resumo(request: Request, data: str = "", bloco: str = "", indice: int =
     return templates.TemplateResponse(
         request=request, name="resumo_da_faixa.html",
         context={"resumos": resumos, "data": tela.data,
-                 "volta": f"/hoje?data={tela.data.isoformat()}#faixa-{bloco}-{indice}"},
+                 "volta": f"/hoje?data={tela.data.isoformat()}#faixa-{bloco}-{indice}",
+                 # A ultima anotacao de cada tema do resumo (PRF-122).
+                 "historicos": servico.notas_da_faixa.historicos(tela.plano),
+                 "ultima_do_tema": servico.notas_da_faixa.do_tema_com_o_dia,
+                 "sem": (tela.data, bloco, indice)},
     )
 
 
@@ -1946,6 +1950,7 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
     # que falta (decisao 185).
     respondidas_no_radar = (servico.metricas.no_radar_por_faixa(tela.data)
                             if tela.blocos else {})
+    estado = servico.cronograma.estado_do_dia(tela.data)
     pedidas = servico.cronograma.pedidas_das_faixas(tela.blocos, tela.feitas,
                                                     respondidas_no_radar)
     return templates.TemplateResponse(
@@ -2011,8 +2016,14 @@ def _pagina_de_hoje(request: Request, data: str | None, erro: str | None = None,
                 chave: servico.metricas.treino_ia_dos_nos(n.no for n in gf.nos)
                 for chave, gf in geradas_das_faixas.items() if gf.nos},
             # O "como foi" de cada faixa (decisao 142), pela chave do check.
-            "notas_das_faixas": (servico.notas_da_faixa.do_dia(
-                servico.cronograma.estado_do_dia(tela.data)) if tela.blocos else {}),
+            "notas_das_faixas": (servico.notas_da_faixa.do_dia(estado) if tela.blocos else {}),
+            # A anotacao do "Como foi o dia", que grava sozinha (PRF-122).
+            "anotacao_do_dia": (estado.anotacao_do_dia or "") if estado else "",
+            # O que eu escrevi do tema de cada faixa em outro dia ou em outra
+            # faixa (PRF-122): o "Última vez" da faixa.
+            "ultima_vez_das_faixas": (servico.notas_da_faixa.historico_das_faixas(
+                tela.blocos, tela.data, servico.notas_da_faixa.historicos(tela.plano))
+                if tela.blocos else {}),
             "ENTENDI": servico.notas_da_faixa.ENTENDI,
             "erro": erro,
             "erro_de_data": erro_de_data,
@@ -2115,13 +2126,62 @@ def hoje_registrar(
             raise servico.cronograma.RegistroInvalido(
                 "Escolha como foi o dia: Ideal, Reduzida, Mínima ou Não fiz."
             )
-        servico.cronograma.registrar_o_dia(quando, meta, anotacao.strip() or None)
+        # A anotacao grava sozinha desde a PRF-122 (`/hoje/anotacao-do-dia`),
+        # e o formulario da meta nao a leva mais. A que chegar por aqui (de
+        # uma pagina aberta antes da troca) vai para o mesmo lugar.
+        if anotacao.strip():
+            servico.cronograma.anotar_o_dia(quando, anotacao)
+        servico.cronograma.registrar_o_dia(quando, meta)
     except servico.cronograma.RegistroInvalido as erro:
         return _pagina_de_hoje(request, data, erro=str(erro), form=form, status=400)
 
     cor = request.query_params.get(PARAMETRO_DA_COR)
     destino = f"/hoje?data={quando.isoformat()}" + (f"&cor={cor}" if cor else "")
     return RedirectResponse(destino, status_code=303)
+
+
+def _hora_salvo() -> str:
+    """A hora do "salvo às", no relogio de Florianopolis."""
+    return servico.cronograma.agora_local().strftime("%H:%M")
+
+
+@app.post("/hoje/anotacao-do-dia")
+def hoje_anotacao_do_dia(data: str = Form(""), anotacao: str = Form("")):
+    """Grava a anotacao do "Como foi o dia" enquanto eu escrevo (PRF-122), sem
+    a meta. Responde JSON para a tela dizer "salvo" ou o motivo da recusa."""
+    try:
+        quando = date.fromisoformat(data)
+        servico.cronograma.anotar_o_dia(quando, anotacao)
+    # O RegistroInvalido e um ValueError: ele vem primeiro, com o recado dele.
+    except servico.cronograma.RegistroInvalido as erro:
+        return JSONResponse({"ok": False, "erro": str(erro)}, status_code=400)
+    except ValueError:
+        return JSONResponse({"ok": False, "erro": f"Data inválida: {data!r}."}, status_code=400)
+    return JSONResponse({"ok": True, "salvo_as": _hora_salvo()})
+
+
+@app.post("/hoje/faixa/nota/texto")
+def hoje_faixa_nota_texto(
+    data: str = Form(""),
+    bloco: str = Form(""),
+    indice: str = Form(""),
+    titulo: str = Form(""),
+    nota: str = Form(""),
+):
+    """Grava SO o texto do "como foi" da faixa enquanto eu escrevo (PRF-122).
+    Os chutes, o "entendi" e os motivos continuam no botao Salvar."""
+    try:
+        quando = date.fromisoformat(data)
+        posicao = _inteiro(indice, "A faixa")
+        if posicao is None:
+            raise servico.cronograma.RegistroInvalido("Faltou dizer qual faixa anotar.")
+        servico.notas_da_faixa.gravar_texto(quando, bloco, posicao, titulo, nota)
+    # O RegistroInvalido e um ValueError: ele vem primeiro, com o recado dele.
+    except servico.cronograma.RegistroInvalido as erro:
+        return JSONResponse({"ok": False, "erro": str(erro)}, status_code=400)
+    except ValueError:
+        return JSONResponse({"ok": False, "erro": f"Data inválida: {data!r}."}, status_code=400)
+    return JSONResponse({"ok": True, "salvo_as": _hora_salvo()})
 
 
 @app.post("/hoje/faixa")
@@ -2593,7 +2653,9 @@ def ficha_de_estudo(request: Request, ident: str, data: str = ""):
                  # O sinal de treino do tema (decisao 138), fora do acerto.
                  "treino_ia": servico.metricas.treino_ia_dos_nos(ficha.nos),
                  # O "como foi" das faixas deste tema (decisao 142).
-                 "notas": servico.notas_da_faixa.do_tema(ficha.tema)},
+                 "notas": servico.notas_da_faixa.do_tema(ficha.tema),
+                 # A ultima anotacao do tema, com as do dia (PRF-122).
+                 "historico": servico.notas_da_faixa.do_tema_com_o_dia(ficha.tema)},
     )
 
 
@@ -2934,6 +2996,9 @@ def revisao_secao(request: Request):
     return templates.TemplateResponse(
         request=request, name="meus_erros.html",
         context={"e": servico.meus_erros.montar(),
+                 # A ultima anotacao do tema de cada ficha (PRF-122).
+                 "historicos": servico.notas_da_faixa.historicos(),
+                 "ultima_do_tema": servico.notas_da_faixa.do_tema_com_o_dia,
                  # O treino do que eu confundi (PRF-93, O-08): os nos dos erros
                  # marcados "Confundi", numa rodada intercalada.
                  "confundidos": servico.confundi.nos_confundidos()},

@@ -642,6 +642,12 @@ class EstadoDoDia(Base):
     # de proposito: desmarcar a faixa nao apaga a nota, e da para escrever
     # antes de marcar. Nula nos dias de antes dela.
     notas_das_faixas: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
+    # A anotacao livre do "Como foi o dia" (PRF-122). Mora aqui, e nao no
+    # RegistroDoDia, porque o registro so nasce com a meta escolhida - e a
+    # anotacao tem que gravar sozinha, enquanto eu escrevo, antes da meta. A
+    # `registros_de_estudo.anotacao` de antes foi copiada para ca (passo 18)
+    # e ficou onde estava.
+    anotacao_do_dia: Mapped[str | None] = mapped_column(Text, nullable=True)
     atualizado_em: Mapped[datetime] = mapped_column(DataHoraUTC, default=agora)
 
     def __repr__(self) -> str:

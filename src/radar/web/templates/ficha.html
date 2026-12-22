@@ -63,6 +63,13 @@
     </div>
   </header>
 
+  {# A ultima anotacao minha deste tema, com as anteriores e as do dia
+     (PRF-122): o lembrete do que ficou da ultima vez, antes de estudar. #}
+  {% if historico %}
+    {% from "_notas_da_faixa.html" import ultima_vez %}
+    {{ ultima_vez(historico) }}
+  {% endif %}
+
   {{ legenda_dos_selos(('plano', 'oficial', 'acervo', 'automatico', 'ia')) }}
 
   {# R1: caiu ou nao caiu, prova a prova, e o complementar em linha separada.

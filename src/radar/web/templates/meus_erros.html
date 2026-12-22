@@ -35,6 +35,7 @@
 {% from "_componentes.html" import selo, aviso_gabarito %}
 {% from "_explicacao.html" import painel_da_explicacao %}
 {% from "_motivo.html" import botoes_do_motivo %}
+{% from "_notas_da_faixa.html" import ultima_vez %}
 {{ barra('revisao') }}
 
 <main class="ds-pagina">
@@ -87,6 +88,11 @@
         {# A ficha do no de cada erro (PRF-92, P-20), a mais errada primeiro. #}
         {% if a.fichas %}<span class="ds-pequeno">📖 O que estudar: {% for f in a.fichas %}<a href="/fichas/{{ f.ident }}">a ficha de {{ f.tema }}</a>{{ '; ' if not loop.last }}{% endfor %}</span>
         {% else %}<span class="ds-pequeno ds-suave">sem ficha escrita para este assunto</span>{% endif %}
+        {# A ultima anotacao minha do tema de cada ficha (PRF-122). #}
+        {% for f in a.fichas %}
+          {% set h = ultima_do_tema(f.tema, historicos) if ultima_do_tema else none %}
+          {% if h %}{% if a.fichas | length > 1 %}<p class="ds-pequeno ds-suave" style="margin:var(--esp-2) 0 0">{{ f.tema }}</p>{% endif %}{{ ultima_vez(h) }}{% endif %}
+        {% endfor %}
       </div>
 
       {% for erro in a.erros %}

@@ -303,6 +303,36 @@ def _passo_17() -> None:
     _exportar_sem_perder("geradas")
 
 
+def _passo_18() -> None:
+    """PRF-122 (22/12/2026): a anotacao do dia que grava sozinha.
+
+    Uma coluna nova, `estados_do_dia.anotacao_do_dia`, que vem do modelo. A
+    anotacao do "Como foi o dia" so gravava junto com a meta (o registro do
+    dia nao existe sem ela), e o que eu escrevia antes de escolher a meta se
+    perdia. Agora ela mora no estado do dia, que nasce sem meta.
+
+    O dado antigo: cada `registros_de_estudo.anotacao` com texto e COPIADA
+    para o estado do mesmo dia (criado, se o dia nao tinha estado). A copia so
+    entra onde a coluna nova esta vazia, e o original fica onde estava: nada
+    e apagado nem trocado.
+    """
+    from radar.db import sessao
+    from radar.models import EstadoDoDia, RegistroDoDia
+
+    with sessao() as s:
+        for registro in s.scalars(select(RegistroDoDia)):
+            texto = (registro.anotacao or "").strip()
+            if not texto:
+                continue
+            estado = s.scalar(select(EstadoDoDia).where(EstadoDoDia.data == registro.data))
+            if estado is None:
+                estado = EstadoDoDia(data=registro.data, faixas_feitas=[])
+                s.add(estado)
+            if not (estado.anotacao_do_dia or "").strip():
+                estado.anotacao_do_dia = registro.anotacao
+                estado.atualizado_em = agora()
+
+
 #: versao -> (o que muda, a funcao). A ordem e a dos numeros; passo aplicado
 #: nao se edita nunca mais: mudanca nova e passo novo.
 PASSOS = {
@@ -327,6 +357,7 @@ PASSOS = {
     15: ("A confiança de cada resposta (sei, acho, chute)", _passo_15),
     16: ("O motivo de rejeitar uma questão gerada", _passo_16),
     17: ("A gerada conferida na lei por mim", _passo_17),
+    18: ("A anotação do dia que grava sozinha, sem a meta", _passo_18),
 }
 VERSAO_ATUAL = max(PASSOS)
 

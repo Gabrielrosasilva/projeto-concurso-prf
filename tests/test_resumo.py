@@ -252,9 +252,10 @@ def test_o_botao_abre_a_janela_so_com_css_e_na_noite_em_como_cobra(com_resumo):
     assert "Fonte: CP, art. 13, § 2º" in html
     # O bonus (sem ficha) diz que o resumo nao foi escrito.
     assert "Resumo ainda não escrito para este tema." in html
-    # Nenhum JavaScript novo: so os dois de sempre, o cronometro e a dobra.
+    # Nenhum JavaScript para o resumo: so os tres de sempre, o cronometro, a
+    # dobra e o campo que grava sozinho (PRF-122).
     assert sorted(re.findall(r'<script[^>]*src="([^"]+)"', hoje)) == [
-        "/estatico/cronometro.js", "/estatico/dobra.js"]
+        "/estatico/cronometro.js", "/estatico/dobra.js", "/estatico/grava_sozinho.js"]
 
 
 def test_a_ficha_mostra_o_resumo_e_confere(com_resumo):

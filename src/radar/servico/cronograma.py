@@ -83,7 +83,12 @@ def registrar(
             registro = RegistroDoDia(data=data)
             s.add(registro)
         registro.meta = meta
-        registro.anotacao = anotacao
+        # Desde a PRF-122 a anotacao do dia mora no estado do dia
+        # (`anotar_o_dia`), e a tela nao a manda mais junto com a meta. Sem
+        # anotacao (None), a de antes fica como estava: escolher a meta nao
+        # apaga o que estava escrito.
+        if anotacao is not None:
+            registro.anotacao = anotacao
         registro.anotado_em = agora()
     return registro
 
@@ -503,6 +508,48 @@ def estado_do_dia(data: date) -> EstadoDoDia | None:
     criar_tabelas()
     with sessao() as s:
         return s.scalar(select(EstadoDoDia).where(EstadoDoDia.data == data))
+
+
+#: O tamanho da anotacao do dia: o mesmo da nota da faixa.
+TAMANHO_DA_ANOTACAO = 2000
+
+
+def anotar_o_dia(data: date, texto: str | None, *,
+                 plano: plano_de_estudo.Plano | None = None,
+                 hoje: date | None = None) -> str | None:
+    """Grava a anotacao do "Como foi o dia" (PRF-122), sem pedir a meta.
+
+    E o que a tela chama enquanto eu escrevo: a meta continua sendo escolha
+    minha, no botao Salvar, e a anotacao nao espera por ela. Mora no estado do
+    dia, que nasce sem meta. Texto vazio tira a anotacao. Devolve o texto
+    gravado (ou None, quando saiu).
+
+    A recusa e a mesma do registro: dia que nao chegou e dia fora do
+    cronograma.
+    """
+    hoje = hoje or hoje_local()
+    if data > hoje:
+        raise RegistroInvalido(
+            f"{data:%d/%m/%Y} ainda não chegou: só se anota hoje ou dia passado")
+    plano = plano or plano_de_estudo.carregar()
+    if plano.dia(data) is None:
+        raise RegistroInvalido(f"{data:%d/%m/%Y} não está no cronograma")
+    texto = (texto or "").strip() or None
+    if texto and len(texto) > TAMANHO_DA_ANOTACAO:
+        raise RegistroInvalido(
+            f"A anotação passou de {TAMANHO_DA_ANOTACAO} caracteres ({len(texto)}).")
+
+    criar_tabelas()
+    with sessao() as s:
+        estado = s.scalar(select(EstadoDoDia).where(EstadoDoDia.data == data))
+        if estado is None:
+            if texto is None:
+                return None
+            estado = EstadoDoDia(data=data, faixas_feitas=[])
+            s.add(estado)
+        estado.anotacao_do_dia = texto
+        estado.atualizado_em = agora()
+    return texto
 
 
 def faixas_feitas(dia, estado: EstadoDoDia | None) -> set[tuple[str, int]]:
