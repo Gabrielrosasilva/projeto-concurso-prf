@@ -195,10 +195,12 @@ def test_com_o_anki_religado_o_cabecalho_nao_fala_de_desativado(
 # navegador e JavaScript. O que estes testes seguram e o LIMITE disso: a dobra
 # funciona sem o arquivo, e o script so restaura e salva.
 
-def test_a_tela_tem_os_dois_scripts_e_so_eles(tela):
+def test_a_tela_tem_os_tres_scripts_e_so_eles(tela):
+    """O cronometro, a dobra e o campo que grava sozinho (PRF-122)."""
     fontes = re.findall(r'<script src="([^"]+)"', tela)
 
-    assert fontes == ["/estatico/cronometro.js", "/estatico/dobra.js"]
+    assert fontes == ["/estatico/cronometro.js", "/estatico/dobra.js",
+                      "/estatico/grava_sozinho.js"]
     # Nada embutido na pagina, e nenhum atributo de evento no HTML.
     assert re.findall(r"<script(?! src)", tela) == []
     assert "onclick=" not in tela and "onchange=" not in tela
