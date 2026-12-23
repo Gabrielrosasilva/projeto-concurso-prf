@@ -54,6 +54,7 @@
     <p>
       {% if de_ia %}<b>{{ FRASE_DA_QUESTAO_DE_IA }}</b> Questão escrita por IA é treino, e não medida do que a banca cobra.
       {% elif (simulado.filtros or {}).get('erros') %}Revisão dos meus erros.
+      {% elif estudado %}Simulado do que já estudei: só os {{ estudado.temas_estudados }} temas com o círculo marcado na Hoje. <b>Treina, não mede a prova inteira</b> - sai mais alto que a prova e fica fora da prontidão.
       {% elif (simulado.filtros or {}).get('compilado') %}Compilado de {{ simulado.filtros.get('compilado') }} pelo quadro do edital {{ simulado.filtros.get('ano_do_edital') or '' }} - só questões reais.
       {% else %}Questões reais das provas do acervo.{% endif %}
     </p>
@@ -138,30 +139,46 @@
       {{ selo('automatico') }}
     </div>
     <p class="ds-cartao__meta">Nota líquida das questões reais de Certo/Errado (certo +1, errado −1, branco 0). Em vermelho, as que ficaram abaixo da nota da rodada ({{ da_rodada.porcentagem }}% em {{ da_rodada.itens }} itens).</p>
+    {# PRF-123: certos, errados, em branco e chutes sempre juntos da nota. #}
+    <div class="ds-rolagem">
     <table>
-      <tr><th>Matéria</th><th class="n">Nota líquida</th><th class="n">Acerto bruto</th><th class="n">Itens</th></tr>
+      <tr><th>Matéria</th><th class="n">Nota líquida</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Em branco</th><th class="n">Chutes</th><th class="n">Acerto bruto</th><th class="n">Itens</th></tr>
       {% for materia, n in notas_por_materia %}
         <tr class="{{ 'abaixo' if n.porcentagem < da_rodada.porcentagem }}">
-          <td>{{ materia }}</td>
+          <td>{{ materia }}{% if n.itens < minimo_da_materia %} <span class="ds-suave ds-pequeno">· amostra pequena</span>{% endif %}</td>
           <td class="n">{{ n.nota }} ({{ n.porcentagem }}%)</td>
+          <td class="n">{{ n.certos }}</td>
+          <td class="n">{{ n.errados }}</td>
+          <td class="n">{{ n.em_branco }}</td>
+          <td class="n" title="dos chutes: {{ n.chutes_certos }} certos e {{ n.chutes_errados }} errados">{{ n.chutes }}</td>
           <td class="n">{{ n.bruto }}%</td>
-          <td class="n">{{ n.itens }}{% if n.em_branco %} <span class="ds-suave">({{ n.em_branco }} em branco)</span>{% endif %}</td>
+          <td class="n">{{ n.itens }}</td>
         </tr>
       {% endfor %}
     </table>
+    </div>
+    {% if notas_por_materia | selectattr('1.itens', 'lt', minimo_da_materia) | list %}
+      <p class="ds-pequeno" style="margin-bottom:0">"Amostra pequena": menos de {{ minimo_da_materia }} itens na matéria (o mínimo do <code>amostra.yml</code>). O número está aí, mas não diz como você está na matéria.</p>
+    {% endif %}
     {% if notas_por_bloco %}
       <h3 style="margin-top:var(--esp-4)">Por bloco, contra o mínimo do edital</h3>
+      <div class="ds-rolagem">
       <table>
-        <tr><th>Bloco</th><th class="n">Nota líquida</th><th class="n">Mínimo (proporcional)</th><th></th></tr>
+        <tr><th>Bloco</th><th class="n">Nota líquida</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Em branco</th><th class="n">Chutes</th><th class="n">Mínimo (proporcional)</th><th></th></tr>
         {% for b in notas_por_bloco %}
           <tr class="{{ 'abaixo' if b.abaixo_do_minimo }}">
             <td>{{ 'Objetiva inteira' if b.bloco == 'total' else 'Bloco ' ~ b.bloco }}</td>
             <td class="n">{{ b.nota.nota }} em {{ b.nota.itens }} ({{ b.nota.porcentagem }}%)</td>
+            <td class="n">{{ b.nota.certos }}</td>
+            <td class="n">{{ b.nota.errados }}</td>
+            <td class="n">{{ b.nota.em_branco }}</td>
+            <td class="n">{{ b.nota.chutes }}</td>
             <td class="n">{% if b.minimo is not none %}{{ b.minimo }} de {{ b.itens_na_prova }} ({{ b.minimo_em_porcentagem }}%){% else %}—{% endif %}</td>
             <td>{% if b.abaixo_do_minimo %}⚠ abaixo{% elif b.minimo is not none %}acima{% endif %}</td>
           </tr>
         {% endfor %}
       </table>
+      </div>
       <p class="ds-pequeno" style="margin-bottom:0">O edital de 2021 elimina com menos de 15 pontos no Bloco I, 10 no II, 10 no III ou 50 na objetiva (item 9.12.4). Numa rodada menor que a prova, a comparação é na proporção dos itens: uma estimativa do risco, não um resultado.</p>
     {% endif %}
   </section>
@@ -187,6 +204,50 @@
         </tr>
       {% endfor %}
     </table>
+  </section>
+  {% endif %}
+
+  {# ------------------------------- o Simulado do que ja estudei --- #}
+  {# PRF-123: a nota das reais de 1a vez separada da das que eu ja tinha
+     feito, e o historico de cada uma destas. A conta e do
+     servico.simulado_do_estudado; aqui so se desenha. #}
+  {% if estudado %}
+  <section class="ds-cartao" style="margin-top:var(--esp-4)">
+    <div class="ds-cartao__cabeca">
+      <h2 class="ds-cartao__titulo">1ª vez x já feitas</h2>
+      {{ selo('automatico') }}
+    </div>
+    {% set p = estudado.primeira_vez %}{% set j = estudado.ja_feitas %}
+    <table>
+      <tr><th></th><th class="n">Nota líquida</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Em branco</th><th class="n">Chutes</th><th class="n">Itens</th></tr>
+      <tr><td>De 1ª vez (nunca tinha visto)</td>
+        <td class="n">{% if p.itens %}{{ p.nota }} ({{ p.porcentagem }}%){% else %}—{% endif %}</td>
+        <td class="n">{{ p.certos }}</td><td class="n">{{ p.errados }}</td><td class="n">{{ p.em_branco }}</td><td class="n">{{ p.chutes }}</td><td class="n">{{ p.itens }}</td></tr>
+      <tr><td>Já feitas antes</td>
+        <td class="n">{% if j.itens %}{{ j.nota }} ({{ j.porcentagem }}%){% else %}—{% endif %}</td>
+        <td class="n">{{ j.certos }}</td><td class="n">{{ j.errados }}</td><td class="n">{{ j.em_branco }}</td><td class="n">{{ j.chutes }}</td><td class="n">{{ j.itens }}</td></tr>
+    </table>
+    <p class="ds-pequeno">A de 1ª vez é a que mais se parece com a prova: o item nunca visto. A já feita mede em parte a memória.
+      {% if estudado.temas_pendentes %} {{ estudado.temas_pendentes }} {{ 'tema ficou' if estudado.temas_pendentes == 1 else 'temas ficaram' }} de fora por estar sem círculo (a lista está na tela Simulado).{% endif %}</p>
+    {% if estudado.historico %}
+      <h3 style="margin-top:var(--esp-4)">O histórico das que você já tinha feito</h3>
+      <div class="ds-rolagem">
+      <table>
+        <tr><th class="n">Nº</th><th>Matéria</th><th>Antes</th><th>Agora</th><th></th></tr>
+        {% for h in estudado.historico %}
+          {% set marca = {'certo': '✓', 'errado': '✗', 'branco': '○'} %}
+          <tr class="{{ 'abaixo' if h.agora == 'errado' }}">
+            <td class="n">{{ h.ordem }}</td>
+            <td>{{ h.materia }}</td>
+            <td>{% for a in h.antes %}{{ marca[a.resultado] }} {{ a.dia.strftime('%d/%m') if a.dia else '' }}{{ ', ' if not loop.last }}{% endfor %}</td>
+            <td>{{ marca[h.agora] if h.agora else '—' }}</td>
+            <td>{{ h.frase }}</td>
+          </tr>
+        {% endfor %}
+      </table>
+      </div>
+      <p class="ds-pequeno" style="margin-bottom:0">✓ certo · ✗ errado · ○ em branco. Cada resposta de antes, a mais antiga primeiro (o mesmo item em outro caderno conta como a mesma questão).</p>
+    {% endif %}
   </section>
   {% endif %}
 

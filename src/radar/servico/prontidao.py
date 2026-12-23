@@ -156,14 +156,17 @@ def _pontos(resposta) -> int:
 
 def montar(plano=None) -> Prontidao:
     from radar import alvo
-    from radar.servico import aprovados, metricas
+    from radar.servico import aprovados, metricas, simulado_do_estudado
     from radar.servico.materias import _achar
 
     plano = plano or plano_de_estudo.carregar()
     minimo = regua.carregar().do_nivel("materia")
     criar_tabelas()
     with sessao() as s:
-        todas = metricas.respostas_de_certo_errado(s)
+        # O Simulado do que ja estudei fica fora (PRF-123): so tem os temas que
+        # eu ja fiz, e sai mais alto que a prova inteira.
+        fora = simulado_do_estudado.rodadas_do_estudado(s)
+        todas = [r for r in metricas.respostas_de_certo_errado(s) if r.simulado_id not in fora]
         chaves = metricas._chaves_das_questoes(s, {r.questao_id for r in todas})
         hoje = metricas.as_que_valem(todas, chaves)
         ids = list({r.questao_id for r in todas})

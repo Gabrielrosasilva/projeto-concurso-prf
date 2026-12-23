@@ -23,7 +23,8 @@
 #     fixacao em itens de Certo/Errado com a ficha aberta - testar-se, e nao reler;
 #   - noite: as revisoes espacadas (R+7 da semana 2 em diante, R+30 da semana 5: 4 semanas, o
 #     rotulo que o radar conhece; seguem de um ciclo para o outro), a Aprendizagem sem consulta
-#     dos temas da manha, o Portugues de todo dia e a correcao;
+#     dos temas da manha e o Portugues de todo dia (a correcao saiu em 23/12/2026, PRF-123:
+#     a correcao e questao por questao);
 #   - sabado: o diagnostico (semana 1), o simulado de treino ou o fechamento (semana 16, comparado
 #     com o diagnostico), cronometrados, e a redacao da semana (para valer, tema novo);
 #     domingo e folga;
@@ -2319,11 +2320,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2026-12-24'
   semana: 4
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2422,11 +2418,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2026-12-25'
   semana: 4
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2539,11 +2530,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2026-12-26'
   semana: 4
   manha:
@@ -2576,11 +2562,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2026-12-28'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2701,11 +2682,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2026-12-29'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2837,11 +2813,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2026-12-30'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2976,11 +2947,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2026-12-31'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3108,11 +3074,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-01'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3239,11 +3200,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-02'
   semana: 5
   manha:
@@ -3276,11 +3232,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-04'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3410,11 +3361,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-05'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3546,11 +3492,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-06'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3671,11 +3612,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-07'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3810,11 +3746,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-08'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3954,11 +3885,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-09'
   semana: 6
   manha:
@@ -3991,11 +3917,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-11'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4128,11 +4049,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-12'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4262,11 +4178,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-13'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4380,11 +4291,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-14'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4513,11 +4419,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-15'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4654,11 +4555,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-16'
   semana: 7
   manha:
@@ -4691,11 +4587,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-18'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4832,11 +4723,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-19'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5005,11 +4891,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-20'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5122,11 +5003,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-21'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5250,11 +5126,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-22'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5407,11 +5278,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-23'
   semana: 8
   manha:
@@ -5445,11 +5311,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-01-25'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5578,11 +5439,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-26'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5732,11 +5588,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-27'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5856,11 +5707,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-28'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5985,11 +5831,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-29'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6120,11 +5961,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-01-30'
   semana: 9
   manha:
@@ -6164,11 +6000,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-01'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6293,11 +6124,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-02'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6434,11 +6260,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-03'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6560,11 +6381,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-04'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6690,11 +6506,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-05'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6828,11 +6639,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-06'
   semana: 10
   manha:
@@ -6871,11 +6677,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-08'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7000,11 +6801,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-09'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7129,11 +6925,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-10'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7285,11 +7076,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-11'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7416,11 +7202,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-12'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7544,11 +7325,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-13'
   semana: 11
   manha:
@@ -7587,11 +7363,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-15'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7714,11 +7485,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-16'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7864,11 +7630,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-17'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7992,11 +7753,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-18'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8122,11 +7878,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-19'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8254,11 +8005,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-20'
   semana: 12
   manha:
@@ -8297,11 +8043,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-02-22'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8424,11 +8165,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-23'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8568,11 +8304,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-24'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8696,11 +8427,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-25'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8823,11 +8549,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-26'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8946,11 +8667,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-02-27'
   semana: 13
   manha:
@@ -8989,11 +8705,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-03-01'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9112,11 +8823,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-02'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9253,11 +8959,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-03'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9380,11 +9081,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-04'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9507,11 +9203,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-05'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9637,11 +9328,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-06'
   semana: 14
   manha:
@@ -9680,11 +9366,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-03-08'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9808,11 +9489,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-09'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9947,11 +9623,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-10'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10073,11 +9744,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-11'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10200,11 +9866,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-12'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10328,11 +9989,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-13'
   semana: 15
   manha:
@@ -10371,11 +10027,6 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.
 - data: '2027-03-15'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10498,11 +10149,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-16'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10635,11 +10281,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-17'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10781,11 +10422,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-18'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10909,11 +10545,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-19'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -11039,11 +10670,6 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
-  - tipo: correcao
-    duracao: 25
-    titulo: Correção
-    detalhe: Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é certa antes
-      de ler. No caderno de erros, uma regra por tema que você errou hoje.
 - data: '2027-03-20'
   semana: 16
   manha:
@@ -11081,8 +10707,3 @@ dias:
       para cada aspecto), 40 min escrevendo à mão até 30 linhas, 10 min revisando pontuação e acento. Correção:
       a foto da folha no Claude Code, com "corrige a redação" (Cebraspe: NPD = NC - 4 x NE/TL; um conceito de 0
       a 3 por aspecto; abaixo de 10 elimina).'
-  - tipo: correcao
-    duracao: 30
-    titulo: Correção do sábado
-    detalhe: Na Revisão do simulado, passe pelos erros, chutes e em branco com a explicação aberta. A redação vai
-      para o Claude Code; depois da correção, o "Me dá ideias" do tema abre, para ver o que faltou.

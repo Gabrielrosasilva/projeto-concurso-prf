@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-br" data-tema="{{ tema_da_pagina(request) }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <title>PRF &middot; Simulado do que já estudei &middot; Radar de Concursos</title>
+  {# A previa do Simulado do que ja estudei (PRF-123): o que vai entrar,
+     antes de eu confirmar. Os numeros sao do servico.simulado_do_estudado;
+     aqui so se desenha. Cor e espaco saem do design.css. #}
+  <link rel="stylesheet" href="/estatico/design.css">
+  <style>
+    .previa td.falta{color:var(--cor-aviso);font-weight:var(--peso-forte)}
+    .previa tr.total td{font-weight:var(--peso-forte)}
+    .dica{margin:var(--esp-2) 0 0;font-size:var(--tam-sm);color:var(--cor-texto-suave)}
+    .acoes{display:flex;gap:var(--esp-3);align-items:center;flex-wrap:wrap;margin-top:var(--esp-3)}
+    .acoes label{display:inline-flex;gap:var(--esp-1);align-items:center;font-size:var(--tam-sm)}
+  </style>
+  {% include "_topo_estilo.html" %}
+</head>
+<body class="ds">
+
+{% from "_topo.html" import barra with context %}
+{{ barra('estudar') }}
+{% from "_componentes.html" import selo %}
+
+<main class="ds-pagina">
+{% from "_topo.html" import abas_de_estudar %}
+  {{ abas_de_estudar('simulado') }}
+
+  <header class="ds-cabeca">
+    <h1>Simulado do que já estudei</h1>
+    <p><b>Treina, não mede a prova inteira:</b> só entram os temas que você já fez (o círculo
+      marcado na Hoje), e por isso a nota sai mais alta que a da prova. Ela fica fora da
+      prontidão.</p>
+  </header>
+
+  <section class="ds-cartao">
+    {% if previa.recusa %}
+      <p class="ds-nota"><b>{{ previa.recusa }}</b></p>
+    {% else %}
+      <div class="ds-cartao__cabeca">
+        <h2 class="ds-cartao__titulo">{{ previa.total }} questões</h2>
+        {{ selo('automatico') }}
+      </div>
+      <p class="ds-cartao__meta">
+        {{ previa.novas }} {{ 'nova' if previa.novas == 1 else 'novas' }},
+        {{ previa.a_rever }} que você errou, deixou em branco ou chutou,
+        {{ previa.repetidas }} {{ 'repetida' if previa.repetidas == 1 else 'repetidas' }} (você já tinha acertado)
+        {% if previa.de_ia %} e <b>{{ previa.de_ia }} de IA</b> {{ selo('ia', curto=True) }}{% endif %}.
+        Divididas pelo peso de cada matéria na prova (edital 2021), com pelo menos {{ previa.minimo }} por matéria.
+      </p>
+      <div class="ds-rolagem">
+        <table class="ds-tabela previa">
+          <tr><th>Matéria</th><th class="ds-n">Itens na prova</th><th class="ds-n">Nesta rodada</th>
+            <th class="ds-n">Novas</th><th class="ds-n">A rever</th><th class="ds-n">Repetidas</th>
+            <th class="ds-n">IA</th><th class="ds-n">Faltam</th></tr>
+          {% for l in previa.linhas %}
+            <tr>
+              <td>
+                <details><summary>{{ l.materia }}</summary>
+                  <span class="ds-suave ds-pequeno">{{ l.temas | join(' · ') }}</span></details>
+              </td>
+              <td class="ds-n">{{ l.peso }}</td>
+              <td class="ds-n">{{ l.entram }}</td>
+              <td class="ds-n">{{ l.novas }}</td>
+              <td class="ds-n">{{ l.a_rever }}</td>
+              <td class="ds-n">{{ l.repetidas }}</td>
+              <td class="ds-n">{{ l.de_ia or '—' }}</td>
+              <td class="ds-n {{ 'falta' if l.falta }}">{{ l.falta or '—' }}</td>
+            </tr>
+          {% endfor %}
+          <tr class="total">
+            <td>Total</td><td></td><td class="ds-n">{{ previa.total }}</td>
+            <td class="ds-n">{{ previa.novas }}</td><td class="ds-n">{{ previa.a_rever }}</td>
+            <td class="ds-n">{{ previa.repetidas }}</td><td class="ds-n">{{ previa.de_ia or '—' }}</td>
+            <td class="ds-n {{ 'falta' if previa.falta }}">{{ previa.falta or '—' }}</td>
+          </tr>
+        </table>
+      </div>
+      <p class="dica">A ordem em cada matéria: as reais que você nunca fez; depois as que errou,
+        deixou em branco ou chutou; só então as que já acertou, a de mais tempo primeiro.
+        As guardadas para o diagnóstico e o fechamento não entram.</p>
+      {% if previa.de_ia %}
+        <p class="dica">{{ selo('ia', curto=True) }} <b>{{ previa.de_ia }} de IA</b>: o tema não tem mais
+          questão real. Elas treinam e ficam fora da nota das reais, que é contada separada.</p>
+      {% endif %}
+      {% if previa.falta %}
+        <p class="dica"><b>Faltam {{ previa.falta }}</b>: nem o acervo nem a IA têm questão suficiente
+          nessas matérias. A rodada sai menor - passar para outra matéria desfiguraria o peso.</p>
+      {% endif %}
+      <form method="post" action="/simulado/estudado" class="acoes">
+        <input type="hidden" name="quantidade" value="{{ previa.pedidas }}">
+        <button class="ds-botao" type="submit">Começar com {{ previa.total }} questões{% if previa.de_ia %} ({{ previa.de_ia }} de IA){% endif %}</button>
+        <a href="/simulado">Voltar</a>
+      </form>
+      <p class="dica">A correção é no fim, como na prova. O sorteio das questões é refeito ao começar; os números acima são os mesmos.</p>
+    {% endif %}
+    <form method="get" action="/simulado/estudado" class="acoes">
+      <label>Outro tamanho
+        <input type="number" name="quantidade" value="{{ previa.pedidas }}" min="{{ minima }}" max="{{ maxima }}">
+      </label>
+      <button class="ds-botao ds-botao--secundario" type="submit">Ver de novo</button>
+    </form>
+  </section>
+
+  {% if previa.pendentes %}
+  <section class="ds-cartao" style="margin-top:var(--esp-4)">
+    <h2 class="ds-cartao__titulo">Pendentes: {{ previa.pendentes | length }} {{ 'tema' if previa.pendentes | length == 1 else 'temas' }} sem círculo</h2>
+    <p class="ds-cartao__meta">O dia passou e nenhum círculo do tema (teoria, Fixação ou Aprendizagem)
+      foi marcado: não entram no simulado. Fez e esqueceu de marcar? Marque na Hoje do dia, e ele entra.</p>
+    <ul>
+      {% for t in previa.pendentes %}<li><a href="/hoje?data={{ t.data.isoformat() }}">{{ t.data.strftime('%d/%m') }}</a> · {{ t.materia }}: {{ t.tema }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if previa.estudados %}
+  <section class="ds-cartao" style="margin-top:var(--esp-4)">
+    <h2 class="ds-cartao__titulo">Os {{ previa.estudados | length }} temas que entram</h2>
+    <ul>
+      {% for t in previa.estudados %}<li>{{ t.feito_em.strftime('%d/%m') }} · {{ t.materia }}: {{ t.tema }}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

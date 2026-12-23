@@ -87,6 +87,10 @@ class Minimos:
     #: precisa para dizer se chutar compensa para mim (PRF-28).
     chutes: int = 30
 
+    #: O piso de questoes de cada materia no Simulado do que ja estudei
+    #: (PRF-123): com uma questao so, a materia nao tem desempenho nenhum.
+    minimo_no_simulado_do_estudado: int = 5
+
     #: Estes dois falam da BANCA, e nao de mim (secao `acervo`): questoes com
     #: gabarito para falar de tendencia de letra nos Macetes, e provas abaixo
     #: das quais o que sai delas leva o aviso "base pequena".
@@ -166,6 +170,9 @@ def _ler(arquivo) -> Minimos:
         meta_padrao=int(secao.get("meta_padrao", PADRAO.meta_padrao)),
         evolucao=int(secao.get("evolucao", PADRAO.evolucao)),
         chutes=int(secao.get("chutes", PADRAO.chutes)),
+        minimo_no_simulado_do_estudado=int(
+            (secao.get("simulado_do_estudado") or {}).get(
+                "minimo_por_materia", PADRAO.minimo_no_simulado_do_estudado)),
         tendencia_de_gabarito=int(
             acervo.get("tendencia_de_gabarito", PADRAO.tendencia_de_gabarito)),
         provas_para_tendencia=int(

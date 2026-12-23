@@ -473,7 +473,9 @@ RODADAS_CORRIGIDAS_NO_FIM = RODADAS_QUE_MEDEM + ("simulado_da_semana",
                                                 # 60 questoes, corrigido no fim, como a prova.
                                                 "simulado_avulso",
                                                 # O Simulado real (PRF-55): so reais.
-                                                "simulado_real")
+                                                "simulado_real",
+                                                # O Simulado do que ja estudei (PRF-123).
+                                                "simulado_do_estudado")
 
 
 def corrige_na_hora(simulado: Simulado) -> bool:

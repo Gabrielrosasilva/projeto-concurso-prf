@@ -473,6 +473,11 @@ CORRECAO = {"tipo": "correcao", "duracao": 25, "titulo": "Correção",
             "detalhe": ("Na Revisão de cada rodada, leia a explicação dos erros e dos chutes; diga por que a certa é "
                         "certa antes de ler. No caderno de erros, uma regra por tema que você errou hoje.")}
 
+# PRF-123 (22/12/2026, pedido do Gabriel, Etapa 2 do plano de 22/12): a faixa "Correção" do fim
+# da noite e a "Correção do sábado" saem da Hoje a partir desta data - ele ja corrige questao por
+# questao, e a faixa no fim era repetida. Os dias de antes ficam como eram (os checks gravados batem).
+SEM_CORRECAO_DESDE = date(2026, 12, 23)
+
 PADRAO_2019 = "https://cdn.cebraspe.org.br/concursos/PRF_18/arquivos/PRF_18___PADRO_DE_RESPOSTAS_DEFINITIVO.PDF"
 PADRAO_2021 = "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/PRF_21_PADRAO_DE_RESPOSTA_DEFINITIVO.PDF"
 # Os temas da redacao de sabado: o titulo e IGUAL ao `tema` do PRF/config/redacao.yml
@@ -664,7 +669,9 @@ for semana in range(1, SEMANAS + 1):
             (ra, rea), _, rdata = por_indice[indice - 20]
             noite.append(faixa_revisao("R+30", rdata, ra, rea, 10))
         noite += [faixa_aprendizagem(ma, ea, RAMPA[min(semana, 2)]["aprendizagem"], rampa="aprendizagem"), PAUSA,
-                  faixa_aprendizagem(mb, eb, 10), PORTUGUES, CORRECAO]
+                  faixa_aprendizagem(mb, eb, 10), PORTUGUES]
+        if data < SEM_CORRECAO_DESDE:
+            noite.append(CORRECAO)
         dia = {"data": data.isoformat(), "semana": semana,
                "reduzida": ("As duas teorias com a fixação e a Aprendizagem da noite." if ciclo == 2
                             else "A manhã inteira e a Aprendizagem da noite."),
@@ -675,12 +682,14 @@ for semana in range(1, SEMANAS + 1):
         dias.append(dia)
         indice += 1
     sabado = segunda + timedelta(days=5)
-    dias.append({"data": sabado.isoformat(), "semana": semana,
-                 "manha": [faixa_sabado(semana, diagnostico.isoformat()), faixa_redacao(semana),
-                           {**CORRECAO, "duracao": 30, "titulo": "Correção do sábado",
-                            "detalhe": ("Na Revisão do simulado, passe pelos erros, chutes e em branco com a "
-                                        "explicação aberta. A redação vai para o Claude Code; depois da correção, o \"Me dá ideias\" "
-                                        "do tema abre, para ver o que faltou.")}]})
+    manha_do_sabado = [faixa_sabado(semana, diagnostico.isoformat()), faixa_redacao(semana)]
+    if sabado < SEM_CORRECAO_DESDE:
+        manha_do_sabado.append(
+            {**CORRECAO, "duracao": 30, "titulo": "Correção do sábado",
+             "detalhe": ("Na Revisão do simulado, passe pelos erros, chutes e em branco com a "
+                         "explicação aberta. A redação vai para o Claude Code; depois da correção, o \"Me dá ideias\" "
+                         "do tema abre, para ver o que faltou.")})
+    dias.append({"data": sabado.isoformat(), "semana": semana, "manha": manha_do_sabado})
 
 fim_do_1 = INICIO + timedelta(weeks=SEMANAS_DO_CICLO - 1, days=5)
 inicio_do_2 = fim_do_1 + timedelta(days=2)
@@ -759,7 +768,8 @@ CABECALHO = """# O cronograma da PRF, Ciclos 1 e 2, dia a dia, no formato do con
 #     fixacao em itens de Certo/Errado com a ficha aberta - testar-se, e nao reler;
 #   - noite: as revisoes espacadas (R+7 da semana 2 em diante, R+30 da semana 5: 4 semanas, o
 #     rotulo que o radar conhece; seguem de um ciclo para o outro), a Aprendizagem sem consulta
-#     dos temas da manha, o Portugues de todo dia e a correcao;
+#     dos temas da manha e o Portugues de todo dia (a correcao saiu em 23/12/2026, PRF-123:
+#     a correcao e questao por questao);
 #   - sabado: o diagnostico (semana 1), o simulado de treino ou o fechamento (semana 16, comparado
 #     com o diagnostico), cronometrados, e a redacao da semana (para valer, tema novo);
 #     domingo e folga;

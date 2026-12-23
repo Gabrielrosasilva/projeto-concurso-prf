@@ -141,6 +141,8 @@ from radar.servico import simulado_da_semana  # noqa: F401 - usado pela web e CL
 # O Simulado da tela Simulado: 60 questoes, os erros primeiro e a IA onde as
 # reais acabaram (PRF-53). `servico.simulado_avulso.criar(...)`.
 from radar.servico import simulado_avulso  # noqa: F401 - usado pela web
+# O Simulado do que ja estudei (PRF-123): so os temas com o circulo marcado.
+from radar.servico import simulado_do_estudado  # noqa: F401 - usado pela web
 # A amostra do lote das provas novas e o "Responder no radar" da conferencia
 # (decisao 173). `servico.conferencia_do_lote.criar_rodada_da_questao(...)`.
 from radar.servico import conferencia_do_lote  # noqa: F401 - usado pela web

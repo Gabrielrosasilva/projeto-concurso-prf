@@ -86,6 +86,40 @@
   {# ------------------------------------------------------ comecar ------ #}
   {% if not simulado %}
 
+    {# ------------------------------- o Simulado do que ja estudei ------ #}
+    {# PRF-123: so os temas com o circulo marcado na Hoje (teoria, Fixacao ou
+       Aprendizagem). A conta e do servico.simulado_do_estudado; aqui so se
+       desenha. O botao leva a previa: eu vejo o que vai entrar e confirmo. #}
+    {% set feitos, pendentes = do_estudado %}
+    <section class="ds-cartao cartao-simulado">
+      <h2 class="ds-cartao__titulo">Simulado do que já estudei {{ selo('prova', 'reais; IA só se faltar') }}</h2>
+      {% if feitos %}
+        <p class="ds-cartao__meta">
+          {{ feitos | length }} {{ 'tema feito' if feitos | length == 1 else 'temas feitos' }}
+          (com o círculo marcado na Hoje). As questões se dividem entre as matérias desses temas,
+          no peso que elas têm na prova. <b>Treina, não mede a prova inteira:</b> cobre só o que
+          você já estudou.
+        </p>
+        <form class="tamanhos" method="get" action="/simulado/estudado">
+          <label>Quantas questões
+            <input type="number" name="quantidade" value="{{ estudado_padrao }}" min="{{ estudado_minimo }}" max="{{ estudado_maximo }}">
+          </label>
+          <button class="ds-botao" type="submit">Ver o que vai entrar</button>
+        </form>
+      {% else %}
+        <p class="ds-cartao__meta">Nenhum tema com o círculo marcado na Hoje ainda. Marque a
+          teoria, a Fixação ou a Aprendizagem do tema que você fez, e ele entra aqui.</p>
+      {% endif %}
+      {% if pendentes %}
+        <details class="dica">
+          <summary>{{ pendentes | length }} {{ 'tema pendente' if pendentes | length == 1 else 'temas pendentes' }}: ficaram sem círculo e não entram</summary>
+          <ul>
+            {% for t in pendentes %}<li>{{ t.data.strftime('%d/%m') }} · {{ t.materia }}: {{ t.tema }}</li>{% endfor %}
+          </ul>
+        </details>
+      {% endif %}
+    </section>
+
     {# ------------------------------------------- os dois cadernos ------ #}
     {# Os dois so tem questao REAL. A tela diz isso no selo, porque a outra
        aba (Gerar questoes) monta rodada de IA - e as duas nunca se misturam. #}

@@ -93,6 +93,14 @@ desempenho:
   # em branco na duvida.
   chutes: 30
 
+  # O Simulado do que ja estudei (PRF-123, pedido do Gabriel de 22/12/2026): cada
+  # materia estudada entra com pelo menos isto de questoes - uma so nao e desempenho.
+  # Com 5, uma rodada de 30 cabe 6 materias; mais materias pedem uma rodada maior, e
+  # a tela diz quanto. Mesmo com o piso, a materia abaixo do `minimos.materia` sai no
+  # relatorio como "amostra pequena".
+  simulado_do_estudado:
+    minimo_por_materia: 5
+
   # O estado mais alto ("Bom desempenho com amostra suficiente") pede mais que
   # estar na meta: o dobro do minimo, respondido em dois dias diferentes ou
   # mais. Uma tarde boa num assunto fresco na cabeca nao e dominio.

@@ -70,7 +70,7 @@ So abra o arquivo que a tarefa pede.
   - `evidencia.py`: alvo, complementar e fora (uma regra, nunca somados).
   - `composicao.py`: o que vai numa rodada que mede (so questao real); a
     faixa sorteia uma vez e guarda em `data/sorteio_das_que_medem.json`.
-  - `simulado.py`, `simulado_da_semana.py`, `simulado_avulso.py` (a tela Simulado), `estudo.py` (a fila de revisao,
+  - `simulado.py`, `simulado_da_semana.py`, `simulado_avulso.py` (a tela Simulado), `simulado_do_estudado.py` (so os temas com o circulo marcado), `estudo.py` (a fila de revisao,
     uma so), `erros.py` (o motivo do erro), `cronograma.py` (a tela Hoje),
     `fichas.py`, `certo_errado.py` (a regra do chute, o Certo x Errado),
     `desempenho_por_conteudo.py`, `rendimento.py` (Analises > Meu rendimento),

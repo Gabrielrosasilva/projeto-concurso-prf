@@ -808,6 +808,12 @@ def _pagina_do_simulado(request: Request, simulado=None, **extra):
                         for n in servico.compilado.TAMANHOS) if p
         ],
         "tamanhos": servico.compilado.TAMANHOS,
+        # O Simulado do que ja estudei (PRF-123): os temas com o circulo
+        # marcado na Hoje e os pendentes.
+        "do_estudado": _temas_do_estudado(),
+        "estudado_padrao": servico.simulado_do_estudado.QUANTIDADE_PADRAO,
+        "estudado_minimo": servico.simulado_do_estudado.QUANTIDADE_MINIMA,
+        "estudado_maximo": servico.simulado_do_estudado.QUANTIDADE_MAXIMA,
     }
     contexto.update(extra)
     return templates.TemplateResponse(
@@ -815,10 +821,50 @@ def _pagina_do_simulado(request: Request, simulado=None, **extra):
     )
 
 
+def _temas_do_estudado():
+    """(feitos, pendentes); dois vazios quando o cronograma nao abre - a tela
+    Simulado nao cai por causa do cartao."""
+    try:
+        return servico.simulado_do_estudado.temas()
+    except (cronograma.ErroNoCronograma, OSError):
+        return [], []
+
+
 @app.get("/simulado", response_class=HTMLResponse)
 def simulado_inicio(request: Request):
     """A tela de comecar, com o acumulado de acertos por materia."""
     return _pagina_do_simulado(request)
+
+
+# As rotas do Simulado do que ja estudei vem antes de /simulado/{simulado_id}:
+# "estudado" nao e numero, e a rota de cima recusaria o endereco.
+@app.get("/simulado/estudado", response_class=HTMLResponse)
+def simulado_estudado_previa(request: Request, quantidade: str = ""):
+    """A previa (PRF-123): o que vai entrar, antes de eu confirmar - por
+    materia, quantas novas, a rever, repetidas e da IA, e os temas pendentes."""
+    estudado = servico.simulado_do_estudado
+    previa = estudado.montar(estudado.quantidade_valida(converter_valor(quantidade) or None))
+    return _tela_da_previa(request, previa)
+
+
+def _tela_da_previa(request: Request, previa):
+    estudado = servico.simulado_do_estudado
+    return templates.TemplateResponse(
+        request=request, name="simulado_estudado.html",
+        context={"previa": previa, "minima": estudado.QUANTIDADE_MINIMA,
+                 "maxima": estudado.QUANTIDADE_MAXIMA},
+    )
+
+
+@app.post("/simulado/estudado")
+def simulado_estudado_criar(request: Request, quantidade: str = Form("")):
+    """Monta a rodada confirmada e manda para a primeira questao. Recusada
+    (sem tema feito, minimo que nao cabe), volta para a previa com o motivo."""
+    estudado = servico.simulado_do_estudado
+    simulado, previa = estudado.criar(estudado.quantidade_valida(converter_valor(quantidade) or None))
+    if simulado is None:
+        return _tela_da_previa(request, previa)
+    return RedirectResponse(f"/simulado/{simulado.id}", status_code=303)
 
 
 @app.post("/simulado/{simulado_id}/descartar")
@@ -924,6 +970,13 @@ def simulado_questao(request: Request, simulado_id: int, ver: int | None = None)
                 "desempenho_da_rodada": da_rodada,
                 "notas_por_materia": notas_por_materia,
                 "notas_por_bloco": servico.aprovados.notas_por_bloco(notas_por_materia),
+                # A materia com menos itens que o minimo sai com "amostra
+                # pequena" (PRF-123): o numero fica, a conclusao nao.
+                "minimo_da_materia": amostra.carregar().do_nivel("materia"),
+                # O Simulado do que ja estudei (PRF-123): 1a vez x ja feitas e
+                # o historico de cada ja feita.
+                "estudado": (servico.simulado_do_estudado.resultado(simulado)
+                             if servico.simulado_do_estudado.do_estudado(simulado) else None),
                 # A Revisao do simulado (PRF-31): o placar por grupo e a
                 # trilha; cada questao, com o painel, na tela da revisao.
                 "revisao": revisao,
