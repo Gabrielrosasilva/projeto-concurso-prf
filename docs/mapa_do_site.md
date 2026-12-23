@@ -177,6 +177,7 @@ Botoes (POST): `/acompanhando/verificar`, `/acompanhando/visto`,
 | `/foco` | O antigo "Meu foco": o alvo, o que estudar e revisar agora |
 | `/mais` | Fontes e evidencias: de onde vem cada dado e onde mudar as regras |
 | `/auditoria` | O `docs/auditoria.md` como texto |
+| `/api/leitura/resumo.json` | O JSON so de leitura para o Jarvis (PRF-130): so GET, formato em `docs/api_leitura.md` |
 
 ---
 

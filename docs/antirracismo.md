@@ -1,4 +1,4 @@
-# Conteúdo antirracismo (PRF-126, 23/12/2026)
+# Conteúdo antirracismo (PRF-129, 23/12/2026)
 
 Etapa 4 do plano de 22/12/2026. Escrito pelo Claude Code (claude-opus-5-5) em
 23/12/2026. **O cronograma não mudou:** o encaixe abaixo espera a aprovação

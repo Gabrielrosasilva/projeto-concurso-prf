@@ -1844,3 +1844,228 @@ def motivos_dos_erros(desde: date | None = None,
         if da_faixa not in com_erros_no_fiz:
             fora.erros += 1
     return contas
+
+
+# --- a leitura pelo Jarvis (PRF-130): as contas que a rota JSON pede -------------
+#
+# A rota /api/leitura/resumo.json (servico/leitura.py) so junta o que as telas
+# ja contam. Estas quatro contas nao existiam em tela nenhuma, e moram aqui
+# porque toda contagem de questao, acerto e erro passa por este arquivo.
+
+
+@dataclass
+class PlacarPorOrigem:
+    """Um conjunto de respostas do radar, com cada origem na sua conta.
+
+    Nada aqui se soma: o Certo/Errado real mede (nota liquida); a multipla
+    escolha real treina o conteudo e fica a parte (PRF-92); a questao real que
+    nao mede (anulada, ou gabarito ainda sem conferir) so se conta; e a IA
+    treina e nunca mede (regra 1), com o C/E e a multipla dela a parte."""
+
+    reais_certo_errado: NotaLiquida = field(default_factory=NotaLiquida)
+    reais_multipla_escolha: Numeros = field(default_factory=Numeros)
+    reais_que_nao_medem: int = 0
+    ia_certo_errado: NotaLiquida = field(default_factory=NotaLiquida)
+    ia_multipla_escolha: Numeros = field(default_factory=Numeros)
+
+    @property
+    def tem_reais(self) -> bool:
+        return bool(self.reais_certo_errado.itens or self.reais_multipla_escolha.multipla
+                    or self.reais_que_nao_medem)
+
+    @property
+    def tem_ia(self) -> bool:
+        return bool(self.ia_certo_errado.itens or self.ia_multipla_escolha.multipla)
+
+
+def placar_por_origem(s, respostas) -> PlacarPorOrigem:
+    """O `PlacarPorOrigem` de respostas DADAS (a que falta responder fica fora).
+
+    A multipla escolha vai no `Numeros.de_multipla` (o em branco nao existe
+    nela); o chute dela conta em `chutes`, ao lado."""
+    dadas = [r for r in respostas if r.escolhida is not None]
+    reais = {q.id: q for q in s.scalars(select(QuestaoDeProva).where(
+        QuestaoDeProva.id.in_([r.questao_id for r in dadas if not r.gerada] or [0])))}
+    de_ia = {q.id: q for q in s.scalars(select(QuestaoGerada).where(
+        QuestaoGerada.id.in_([r.questao_id for r in dadas if r.gerada] or [0])))}
+    ce_real, ce_ia = [], []
+    placar_ = PlacarPorOrigem()
+    for r in dadas:
+        if r.gerada:
+            questao = de_ia.get(r.questao_id)
+            if questao is not None and e_certo_errado(questao.alternativas or {}):
+                ce_ia.append(r)
+            else:
+                placar_.ia_multipla_escolha.de_multipla(r)
+                placar_.ia_multipla_escolha.chutes += 1 if r.chutou else 0
+            continue
+        questao = reais.get(r.questao_id)
+        if questao is None or questao.anulada or so_treina(questao):
+            placar_.reais_que_nao_medem += 1
+        elif e_certo_errado(questao.alternativas or {}):
+            ce_real.append(r)
+        else:
+            placar_.reais_multipla_escolha.de_multipla(r)
+            placar_.reais_multipla_escolha.chutes += 1 if r.chutou else 0
+    placar_.reais_certo_errado = nota_liquida(ce_real)
+    placar_.ia_certo_errado = nota_liquida(ce_ia)
+    return placar_
+
+
+def radar_por_dia(inicio: date, fim: date) -> dict[date, PlacarPorOrigem]:
+    """{dia: PlacarPorOrigem} do que eu respondi no radar, dia a dia.
+
+    So a PRIMEIRA resposta de cada questao em cada dia (pedido do Gabriel para
+    a leitura, PRF-130): refazer a mesma questao no mesmo dia, depois do
+    gabarito, e lembranca e nao medida (a regra da PRF-92). A real conta pela
+    CHAVE (a mesma questao em dois cadernos e uma so); a gerada, pelo id.
+    Dia sem resposta nenhuma nao entra no dicionario."""
+    criar_tabelas()
+    comeco, termino = janela_do_dia(inicio, fim)
+    with sessao() as s:
+        respostas = list(s.scalars(
+            select(RespostaDeSimulado)
+            .where(RespostaDeSimulado.escolhida.is_not(None))
+            .where(RespostaDeSimulado.respondida_em.is_not(None))
+            .where(RespostaDeSimulado.respondida_em >= comeco)
+            .where(RespostaDeSimulado.respondida_em < termino)
+            .order_by(RespostaDeSimulado.respondida_em, RespostaDeSimulado.id)))
+        chaves = _chaves_das_questoes(s, {r.questao_id for r in respostas if not r.gerada})
+        por_dia: dict[date, list] = {}
+        vistas: set = set()
+        for r in respostas:
+            dia = para_local(r.respondida_em).date()
+            item = ("ia", r.questao_id) if r.gerada else ("real", chaves.get(r.questao_id, r.questao_id))
+            if (item, dia) in vistas:
+                continue
+            vistas.add((item, dia))
+            por_dia.setdefault(dia, []).append(r)
+        return {dia: placar_por_origem(s, lista) for dia, lista in por_dia.items()}
+
+
+@dataclass
+class ErroRepetido:
+    """Num no da arvore: as questoes reais que eu errei em mais de um dia."""
+
+    #: Questoes (pela chave) erradas em 2 dias ou mais.
+    questoes: int = 0
+    #: Quantas vezes o erro VOLTOU: cada dia de erro depois do primeiro.
+    vezes: int = 0
+
+
+def erros_repetidos_por_no() -> dict[str, ErroRepetido]:
+    """{caminho do no: ErroRepetido}, o no e todos os de cima dele (como o
+    `desempenho_por_conteudo.por_no` soma).
+
+    O erro conta como na revisao: questao real que mede, nao anulada, de
+    Certo/Errado ou multipla escolha, a PRIMEIRA resposta de cada dia, errada
+    e sem chute (`conta_no_acerto`, PRF-28). Dois erros no mesmo dia sao um
+    so: refazer logo depois do gabarito nao e o erro voltando."""
+    from radar.servico.desempenho_por_conteudo import _ancestrais, nos_das_questoes
+
+    criar_tabelas()
+    with sessao() as s:
+        respostas = respostas_reais(s, so_as_que_medem=True)
+        questoes = {q.id: q for q in s.scalars(select(QuestaoDeProva).where(
+            QuestaoDeProva.id.in_({r.questao_id for r in respostas} or {0})))}
+    dias_de_erro: dict[str, set] = {}
+    for r in respostas:
+        questao = questoes.get(r.questao_id)
+        if questao is None or questao.anulada or r.respondida_em is None:
+            continue
+        if r.acertou or not conta_no_acerto(r):
+            continue
+        chave = chave_da_questao(questao.enunciado, questao.alternativas)
+        dias_de_erro.setdefault(chave, set()).add(para_local(r.respondida_em).date())
+    de_quem = nos_das_questoes() if dias_de_erro else {}
+    saida: dict[str, ErroRepetido] = {}
+    for chave, dias in dias_de_erro.items():
+        if len(dias) < 2 or chave not in de_quem:
+            continue
+        for caminho in _ancestrais(de_quem[chave]):
+            linha = saida.setdefault(caminho, ErroRepetido())
+            linha.questoes += 1
+            linha.vezes += len(dias) - 1
+    return saida
+
+
+@dataclass
+class ErrosDoTema:
+    """Os erros de um tema por um motivo: quantas vezes e quando foi o ultimo."""
+
+    origem: str               # "radar" | "ia" | "anotado_nas_faixas"
+    materia: str | None
+    tema: str
+    motivo: str               # chave de erros.MOTIVOS, ou "sem_motivo"
+    vezes: int = 0
+    ultima: date | None = None
+
+
+def erros_por_tema_e_motivo() -> list[ErrosDoTema]:
+    """Os erros por (origem, materia, tema, motivo), o mais frequente primeiro.
+
+    A regra de contar e a do `motivos_dos_erros` (decisao 174): no radar, cada
+    resposta errada e um erro, e o chute errado fica fora (PRF-28). O tema da
+    real e o ASSUNTO da arvore (o 2o nivel, como em Meus erros); o da gerada,
+    o assunto gravado nela. Fora do radar, os motivos que eu dei na nota de
+    cada faixa ("como foi"), pelo tema da faixa; a nota cujos motivos passam
+    do "fiz" fica de fora, como no Historico. As tres origens nunca se somam."""
+    from radar import conteudos as arvore
+    from radar.servico import erros as caderno
+    from radar.servico import notas_da_faixa
+    from radar.servico.desempenho_por_conteudo import nos_das_questoes
+
+    criar_tabelas()
+    with sessao() as s:
+        erradas = list(s.scalars(
+            select(RespostaDeSimulado)
+            .where(RespostaDeSimulado.escolhida.is_not(None))
+            .where(RespostaDeSimulado.acertou.is_(False))
+            .where(RespostaDeSimulado.chutou.is_not(True))))
+        reais = {q.id: q for q in s.scalars(select(QuestaoDeProva).where(
+            QuestaoDeProva.id.in_({r.questao_id for r in erradas if not r.gerada} or {0})))}
+        de_ia = {q.id: q for q in s.scalars(select(QuestaoGerada).where(
+            QuestaoGerada.id.in_({r.questao_id for r in erradas if r.gerada} or {0})))}
+    nome = _nome_da_materia()
+    de_quem = nos_das_questoes() if reais else {}
+    grupos: dict[tuple, ErrosDoTema] = {}
+    SEM_ASSUNTO = "sem assunto na árvore"
+
+    def assunto_do(caminho: str | None) -> str | None:
+        """O ASSUNTO (2o nivel da arvore) do no, como em Meus erros."""
+        partes = arvore.partes(caminho) if caminho else []
+        return partes[1] if len(partes) >= 2 else None
+
+    def somar(origem, materia, tema, motivo, dia, quantos=1):
+        chave = (origem, materia, tema, motivo or "sem_motivo")
+        linha = grupos.setdefault(chave, ErrosDoTema(*chave))
+        linha.vezes += quantos
+        if dia is not None and (linha.ultima is None or dia > linha.ultima):
+            linha.ultima = dia
+
+    for r in erradas:
+        if r.respondida_em is None:
+            continue
+        dia = para_local(r.respondida_em).date()
+        if r.gerada:
+            questao = de_ia.get(r.questao_id)
+            if questao is None:
+                continue
+            somar("ia", nome(questao.materia),
+                  assunto_do(questao.conteudo) or questao.assunto or SEM_ASSUNTO,
+                  caderno.motivo_do_erro(r), dia)
+            continue
+        questao = reais.get(r.questao_id)
+        if questao is None or questao.anulada:
+            continue
+        caminho = de_quem.get(chave_da_questao(questao.enunciado, questao.alternativas))
+        somar("radar", nome(questao.materia), assunto_do(caminho) or SEM_ASSUNTO,
+              caderno.motivo_do_erro(r), dia)
+
+    for nota in notas_da_faixa.todas():
+        if nota.motivos_passam:
+            continue
+        for motivo, quantos in nota.motivos.items():
+            somar("anotado_nas_faixas", nota.materia, nota.tema, motivo, nota.data, quantos)
+
+    return sorted(grupos.values(), key=lambda l: (l.origem, -l.vezes, l.materia or "", l.tema))

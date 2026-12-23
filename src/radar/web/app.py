@@ -2809,6 +2809,25 @@ def analises_certo_errado(request: Request):
     )
 
 
+@app.get("/api/leitura/resumo.json")
+def leitura_resumo():
+    """A leitura do meu estudo pelo Jarvis (PRF-130): um JSON so de leitura.
+
+    So GET (outro metodo leva 405) e nada aqui grava. Quem entra e o mesmo de
+    toda tela: este PC e a Tailscale (`web/acesso.py`, PRF-126). O formato
+    esta em docs/api_leitura.md; a conta, no `servico.leitura`."""
+    from radar.servico import leitura
+
+    try:
+        dados = leitura.resumo()
+    except (FileNotFoundError, cronograma.ErroNoCronograma):
+        # Sem o caminho do arquivo na resposta: o JSON nao expoe configuracao.
+        return JSONResponse({"erro": "o cronograma não abriu; veja a tela Hoje no PC"},
+                            status_code=503)
+    # Sem cache: o Jarvis le o numero de agora, nao o de uma hora atras.
+    return JSONResponse(dados, headers={"Cache-Control": "no-store"})
+
+
 @app.get("/analises/incidencia", response_class=HTMLResponse)
 def analises_incidencia(request: Request, materia: str = ""):
     """O mapa de incidencia do alvo, por no da arvore, sempre com a amostra.
