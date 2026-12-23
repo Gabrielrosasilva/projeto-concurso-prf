@@ -121,6 +121,27 @@ def test_novas_depois_os_erros_depois_as_acertadas_e_a_ia_no_fim():
     # A guardada (6) e a de fora do tema (50, 901) nao entram.
 
 
+def test_acabando_o_cebraspe_entram_as_outras_bancas_antes_das_repetidas():
+    """Pedido de 23/12: sem Cebraspe novo, a de outra banca do tema vem antes
+    de repetir a que eu acertei e antes da IA."""
+    from radar.servico.outras_bancas import Candidata as DeOutra
+
+    estoque = {INTERPRETACAO: [_candidata(1), _candidata(2)]}
+    outras = [DeOutra(id=70, chave="o70", conteudo=INTERPRETACAO, banca="FGV", mesma="m70"),
+              DeOutra(id=71, chave="o71", conteudo=INTERPRETACAO, banca="FGV", mesma="m71"),
+              DeOutra(id=72, chave="o72", conteudo=CRASE, banca="FGV", mesma="m72")]  # fora
+    rever = ARever(impressoes=set(), mesmas={"m71"})
+    rever.geradas = set()
+    fila = se.fila_da_materia(
+        PORTUGUES, [INTERPRETACAO], estoque=estoque, reserva=composicao.Reserva(),
+        geradas=[(900, INTERPRETACAO)], feitas_reais={"imp1"}, feitas_geradas=set(),
+        rever=rever, quando={}, sorteio=random.Random(1),
+        outras=outras, feitas_outras={"m71"})
+    assert [e.questao_id for e in fila] == [2, 70, 71, 1, 900]
+    assert [e.origem for e in fila[1:3]] == [se.OUTRA_BANCA, se.OUTRA_BANCA]
+    assert fila[2].a_rever and fila[3].repetida
+
+
 # --- o historico ----------------------------------------------------------------------
 
 def _passou(*resultados):

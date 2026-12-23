@@ -46,6 +46,7 @@
       <p class="ds-cartao__meta">
         {{ previa.novas }} {{ 'nova' if previa.novas == 1 else 'novas' }},
         {{ previa.a_rever }} que você errou, deixou em branco ou chutou,
+        {% if previa.outras %}<b>{{ previa.outras }} de outras bancas</b>,{% endif %}
         {{ previa.repetidas }} {{ 'repetida' if previa.repetidas == 1 else 'repetidas' }} (você já tinha acertado)
         {% if previa.de_ia %} e <b>{{ previa.de_ia }} de IA</b> {{ selo('ia', curto=True) }}{% endif %}.
         Divididas pelo peso de cada matéria na prova (edital 2021), com pelo menos {{ previa.minimo }} por matéria.
@@ -53,8 +54,8 @@
       <div class="ds-rolagem">
         <table class="ds-tabela previa">
           <tr><th>Matéria</th><th class="ds-n">Itens na prova</th><th class="ds-n">Nesta rodada</th>
-            <th class="ds-n">Novas</th><th class="ds-n">A rever</th><th class="ds-n">Repetidas</th>
-            <th class="ds-n">IA</th><th class="ds-n">Faltam</th></tr>
+            <th class="ds-n">Novas</th><th class="ds-n">A rever</th><th class="ds-n">Outras bancas</th>
+            <th class="ds-n">Repetidas</th><th class="ds-n">IA</th><th class="ds-n">Faltam</th></tr>
           {% for l in previa.linhas %}
             <tr>
               <td>
@@ -65,6 +66,7 @@
               <td class="ds-n">{{ l.entram }}</td>
               <td class="ds-n">{{ l.novas }}</td>
               <td class="ds-n">{{ l.a_rever }}</td>
+              <td class="ds-n">{{ l.outras or '—' }}</td>
               <td class="ds-n">{{ l.repetidas }}</td>
               <td class="ds-n">{{ l.de_ia or '—' }}</td>
               <td class="ds-n {{ 'falta' if l.falta }}">{{ l.falta or '—' }}</td>
@@ -73,14 +75,19 @@
           <tr class="total">
             <td>Total</td><td></td><td class="ds-n">{{ previa.total }}</td>
             <td class="ds-n">{{ previa.novas }}</td><td class="ds-n">{{ previa.a_rever }}</td>
-            <td class="ds-n">{{ previa.repetidas }}</td><td class="ds-n">{{ previa.de_ia or '—' }}</td>
+            <td class="ds-n">{{ previa.outras or '—' }}</td><td class="ds-n">{{ previa.repetidas }}</td><td class="ds-n">{{ previa.de_ia or '—' }}</td>
             <td class="ds-n {{ 'falta' if previa.falta }}">{{ previa.falta or '—' }}</td>
           </tr>
         </table>
       </div>
-      <p class="dica">A ordem em cada matéria: as reais que você nunca fez; depois as que errou,
-        deixou em branco ou chutou; só então as que já acertou, a de mais tempo primeiro.
+      <p class="dica">A ordem em cada matéria: as do Cebraspe que você nunca fez; depois as que errou,
+        deixou em branco ou chutou; acabando o Cebraspe, as de outras bancas do tema; só então as
+        que já acertou, a de mais tempo primeiro; e a IA por último.
         As guardadas para o diagnóstico e o fechamento não entram.</p>
+      {% if previa.outras %}
+        <p class="dica"><b>{{ previa.outras }} de outras bancas</b> (múltipla escolha): treinam o conteúdo,
+          mas não o padrão do Cebraspe. O acerto delas aparece à parte, fora da nota líquida.</p>
+      {% endif %}
       {% if previa.de_ia %}
         <p class="dica">{{ selo('ia', curto=True) }} <b>{{ previa.de_ia }} de IA</b>: o tema não tem mais
           questão real. Elas treinam e ficam fora da nota das reais, que é contada separada.</p>

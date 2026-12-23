@@ -13,21 +13,26 @@ lista para eu rever depois. A lista nao e gravada: sai dos circulos, toda vez.
 
 A regra, em cada materia estudada:
 
-  1. as reais que eu nunca fiz;
-  2. as reais que eu errei, deixei em branco ou chutei da ultima vez;
-  3. as reais que eu acertei, a de mais tempo primeiro (repetir e o ultimo
+  1. as do Cebraspe que eu nunca fiz;
+  2. as do Cebraspe que eu errei, deixei em branco ou chutei da ultima vez;
+  3. acabando o Cebraspe, as de OUTRAS BANCAS do tema (pedido do Gabriel de
+     23/12): as que eu nunca fiz e depois as que eu errei. Treinam o
+     conteudo, mas nao o padrao do Cebraspe: o numero delas aparece a parte
+     e fica fora da nota liquida (multipla escolha nao tem a regra do item
+     errado anular um certo);
+  4. as reais que eu acertei, a de mais tempo primeiro (repetir e o ultimo
      recurso: mede em parte a memoria);
-  4. so quando as reais do tema acabaram, o Certo/Errado da IA (🟣, fora da
+  5. so quando as reais do tema acabaram, o Certo/Errado da IA (🟣, fora da
      nota): o que eu nunca fiz e, depois, o que eu errei.
 
-A real e so a que mede (Certo/Errado do Cebraspe, alvo e complementar aceito,
-uma por chave) e nunca a guardada para o diagnostico ou o fechamento.
+A do Cebraspe e a que mede (Certo/Errado, alvo e complementar aceito, uma
+por chave) e nunca a guardada para o diagnostico ou o fechamento.
 
 O tamanho e meu (30 a 120). As questoes se dividem entre as materias
 estudadas na proporcao dos itens da prova (o bloco `materias` do plano), com
 um minimo por materia (`config/amostra.yml`, `simulado_do_estudado`): uma
 questao so de uma materia nao e desempenho. A tela mostra ANTES quantas serao
-novas, a rever, repetidas e da IA, e eu confirmo. O que o acervo nao tem
+novas, a rever, de outras bancas, repetidas e da IA, e eu confirmo. O que o acervo nao tem
 fica faltando, dito na tela: nao passa para outra materia, que desfiguraria o
 peso.
 
@@ -49,8 +54,8 @@ from radar import cronograma as plano_de_estudo
 from radar import fichas
 from radar.db import criar_tabelas, sessao
 from radar.models import EstadoDoDia, QuestaoDeProva, RespostaDeSimulado, Simulado
-from radar.servico import (compilado, composicao, cronograma, metricas, reais_do_tema,
-                           simulado_avulso, simulado_da_semana)
+from radar.servico import (compilado, composicao, cronograma, metricas, outras_bancas,
+                           reais_do_tema, simulado_avulso, simulado_da_semana)
 from radar.servico import fichas as servico_fichas
 from radar.servico.faixa_no_radar import nos_da_faixa
 
@@ -65,7 +70,8 @@ QUANTIDADE_MINIMA, QUANTIDADE_PADRAO, QUANTIDADE_MAXIMA = 30, 60, 120
 #: (Fixacao, Aprendizagem). A revisao fica fora: revisa o que ja entrou.
 TIPOS_QUE_MARCAM = ("teoria", "portugues", "raciocinio", "questoes")
 
-CEBRASPE, GERADA = simulado_avulso.CEBRASPE, simulado_avulso.GERADA
+CEBRASPE, OUTRA_BANCA, GERADA = (simulado_avulso.CEBRASPE, simulado_avulso.OUTRA_BANCA,
+                                 simulado_avulso.GERADA)
 
 
 @dataclass(frozen=True)
@@ -195,26 +201,38 @@ def _dentro(conteudo: str | None, nos) -> bool:
 
 def fila_da_materia(materia: str, nos: list[str], *, estoque: dict, reserva, geradas: list,
                     feitas_reais: set[str], feitas_geradas: set[int], rever, quando: dict,
-                    sorteio: random.Random) -> list[simulado_avulso.Escolhida]:
+                    sorteio: random.Random, outras: list = (),
+                    feitas_outras: set[str] = frozenset()) -> list[simulado_avulso.Escolhida]:
     """As candidatas da materia, na ordem da regra (o docstring do modulo).
-    Cada grupo embaralhado; as repetidas, a de mais tempo primeiro."""
+    Cada grupo embaralhado; as repetidas, a de mais tempo primeiro. `outras`
+    sao as `outras_bancas.Candidata` (a mesma questao pela `mesma`)."""
     E = simulado_avulso.Escolhida
     reais = [c for c in reais_do_tema.do_tema(nos, estoque) if c.chave not in reserva.chaves]
     novas = [E(c.id, CEBRASPE, materia, False) for c in reais
              if c.impressao not in feitas_reais and c.impressao not in rever.impressoes]
     a_rever = [E(c.id, CEBRASPE, materia, True) for c in reais if c.impressao in rever.impressoes]
+    de_outras = [c for c in outras if _dentro(c.conteudo, nos)]
+    outras_novas = [E(c.id, OUTRA_BANCA, materia, False) for c in de_outras
+                    if c.mesma not in feitas_outras and c.mesma not in rever.mesmas]
+    outras_a_rever = [E(c.id, OUTRA_BANCA, materia, True) for c in de_outras
+                      if c.mesma in rever.mesmas]
     da_ia = [i for i, no in geradas if _dentro(no, nos)]
     ia_nova = [E(i, GERADA, materia, False) for i in da_ia
                if i not in feitas_geradas and i not in rever.geradas]
     ia_a_rever = [E(i, GERADA, materia, True) for i in da_ia if i in rever.geradas]
-    for grupo in (novas, a_rever, ia_nova, ia_a_rever):
+    for grupo in (novas, a_rever, outras_novas, outras_a_rever, ia_nova, ia_a_rever):
         sorteio.shuffle(grupo)
-    acertadas = [(quando.get(c.impressao), E(c.id, CEBRASPE, materia, False, True))
-                 for c in reais
-                 if c.impressao in feitas_reais and c.impressao not in rever.impressoes]
+    # As que eu acertei, o Cebraspe e as outras juntas, a de mais tempo primeiro.
+    acertadas = ([(quando.get(c.impressao), E(c.id, CEBRASPE, materia, False, True))
+                  for c in reais
+                  if c.impressao in feitas_reais and c.impressao not in rever.impressoes]
+                 + [(quando.get(c.mesma), E(c.id, OUTRA_BANCA, materia, False, True))
+                    for c in de_outras
+                    if c.mesma in feitas_outras and c.mesma not in rever.mesmas])
     sorteio.shuffle(acertadas)
     acertadas.sort(key=lambda par: (par[0] is None, par[0] or 0))
-    return novas + a_rever + [e for _q, e in acertadas] + ia_nova + ia_a_rever
+    return (novas + a_rever + outras_novas + outras_a_rever + [e for _q, e in acertadas]
+            + ia_nova + ia_a_rever)
 
 
 def _tirar(fila: list, quantas: int, vistas: set[int]) -> list:
@@ -242,11 +260,13 @@ class LinhaDaPrevia:
     novas: int = 0
     a_rever: int = 0
     repetidas: int = 0
+    #: As de outra banca (multipla escolha): treinam, fora da nota liquida.
+    outras: int = 0
     de_ia: int = 0
 
     @property
     def reais(self) -> int:
-        return self.novas + self.a_rever + self.repetidas
+        return self.novas + self.a_rever + self.repetidas + self.outras
 
     @property
     def entram(self) -> int:
@@ -286,6 +306,10 @@ class Previa:
     @property
     def repetidas(self) -> int:
         return self._soma("repetidas")
+
+    @property
+    def outras(self) -> int:
+        return self._soma("outras")
 
     @property
     def de_ia(self) -> int:
@@ -330,8 +354,10 @@ def montar(quantidade: int, *, hoje: date | None = None, plano=None,
 
     sorteio = sorteio or random.Random()
     rever = simulado_da_semana.a_rever()
+    todos_os_nos = [n for nos in nos_por_materia.values() for n in nos]
     contexto = dict(
         estoque=composicao.estoque_real(), reserva=composicao.reserva_das_que_medem(hoje),
+        outras=outras_bancas.estoque(todos_os_nos), feitas_outras=outras_bancas.respondidas(),
         geradas=simulado_avulso._geradas_de_certo_errado(),
         feitas_reais=composicao.ja_respondidas(),
         feitas_geradas=set(metricas.ultimas_das_geradas()), rever=rever,
@@ -346,6 +372,8 @@ def montar(quantidade: int, *, hoje: date | None = None, plano=None,
         for e in tiradas:
             if e.origem == GERADA:
                 linha.de_ia += 1
+            elif e.origem == OUTRA_BANCA:
+                linha.outras += 1
             elif e.repetida:
                 linha.repetidas += 1
             elif e.a_rever:
@@ -374,9 +402,12 @@ def criar(quantidade: int, *, hoje: date | None = None, plano=None,
         "pedidas": previa.pedidas,
         "por_materia": {linha.materia: linha.entram for linha in previa.linhas if linha.entram},
         "cebraspe": sum(1 for e in escolhidas if e.origem == CEBRASPE),
+        # A mesma chave do Simulado avulso: as de outra banca contam a parte.
+        "outras": previa.outras,
         # A mesma chave dos outros simulados: o relatorio mostra as reais e
         # as geradas lado a lado, nunca somadas.
         "geradas_na_rodada": previa.de_ia,
+        # So o Cebraspe nestes tres: a de outra banca esta em "outras".
         "novas": previa.novas,
         "a_rever": previa.a_rever,
         "repetidas": previa.repetidas,
