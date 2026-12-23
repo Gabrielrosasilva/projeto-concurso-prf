@@ -2153,3 +2153,29 @@ temas:
     disciplina: 198
     assuntos:
       24525: "3.6 Colisão"
+
+  # --- Antirracismo (PRF-129, encaixe de 23/12/2026) ------------------------------
+  # Os numeros sao das listas que o Gabriel copiou em 01/12 (qconcurso/Direito
+  # Penal.txt e qconcurso/Direitos Humanos.txt); o mapa e do Claude Code
+  # (claude-opus-5-5), em 23/12/2026: confira o primeiro clique.
+  - tema: "Racismo 1: CF, art. 5º, XLII, e os crimes da Lei 7.716/1989"
+    disciplina: 9
+    assuntos:
+      17466: "40.5 Crimes Resultantes de Preconceito de Raça ou Cor – Lei nº 7.716 de 1989"
+    aviso: "O site não separa a Lei 7.716 por artigo: o link traz a lei inteira; fique nos arts. 1º, 3º a 14, 16 e 18 (a injúria racial e o art. 20 são da aula Racismo 2). Item anterior a 2023 sobre injúria racial pode estar desatualizado (Lei 14.532/2023)."
+  - tema: "Racismo 2: injúria racial e o art. 20 (Lei 14.532/2023)"
+    disciplina: 9
+    assuntos:
+      17466: "40.5 Crimes Resultantes de Preconceito de Raça ou Cor – Lei nº 7.716 de 1989"
+    aviso: "O link traz a Lei 7.716 inteira; fique no art. 2º-A, no art. 20 e nos arts. 20-A a 20-D. Item anterior a 11/01/2023 que trate a injúria racial como art. 140, § 3º, do CP está desatualizado (Lei 14.532/2023)."
+  - tema: "Estatuto da Igualdade Racial 1: conceitos e ação afirmativa (Título I)"
+    disciplina: 214
+    assuntos:
+      18824: "9.4 Cotas Raciais no Serviço Público - Lei nº 12.288 de 2010 e Lei nº 15.142 de 2025"
+    aviso: "O site não tem assunto só do Título I do Estatuto: este traz as cotas no serviço público, que inclui a Lei 15.142/2025 (sem cópia em leis/); fique nos conceitos e na ação afirmativa."
+  - tema: "Estatuto da Igualdade Racial 2: direitos do Título II e o Sinapir (Título III)"
+    disciplina: 214
+    assuntos:
+      18848: "11.3 Sistema Nacional de Promoção de Igualdade Racial (SINAPIR)"
+      18824: "9.4 Cotas Raciais no Serviço Público - Lei nº 12.288 de 2010 e Lei nº 15.142 de 2025"
+    aviso: "O site não tem assunto para os direitos do Título II; o link traz o Sinapir e as cotas no serviço público (com a Lei 15.142/2025, sem cópia em leis/)."

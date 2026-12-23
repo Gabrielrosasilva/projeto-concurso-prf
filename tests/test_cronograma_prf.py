@@ -28,6 +28,11 @@ CICLO_1 = {TRANSITO, PORTUGUES} | DIREITOS
 CICLO_2 = {"Língua Estrangeira (Inglês ou Espanhol)", "Informática", "Raciocínio Lógico-Matemático",
            "Física", "Ética e Cidadania", "Geopolítica", PORTUGUES}
 RESOLUCOES = "Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações"
+# O encaixe do antirracismo (PRF-129, aprovado pelo Gabriel em 23/12): a aula da quinta
+# fica no lugar das duas Aprendizagens da noite, e o R+7 dela no lugar da 2a Aprendizagem
+# do dia do R+7 (o das aulas de 28/01 e 18/02 vai para a sexta: R+8). Dia da aula -> dia do R+7.
+ANTIRRACISMO = {"2027-01-28": "2027-02-05", "2027-02-04": "2027-02-11",
+                "2027-02-18": "2027-02-26", "2027-02-25": "2027-03-04"}
 
 
 @pytest.fixture
@@ -116,8 +121,12 @@ def test_a_aprendizagem_da_noite_e_sem_consulta_e_do_tema_da_manha(plano):
     for dia in _uteis(plano):
         temas = {f.titulo for f in dia.manha if f.tipo == "teoria"}
         aprendizagem = [f for f in dia.noite if f.titulo.startswith("Aprendizagem: ")]
-        assert len(aprendizagem) == 2 and not any(f.consulta for f in aprendizagem), dia.data
-        assert {f.titulo.removeprefix("Aprendizagem: ") for f in aprendizagem} == temas
+        # O encaixe do antirracismo tira as duas no dia da aula e a 2a no dia do R+7.
+        quantas = (0 if dia.data.isoformat() in ANTIRRACISMO
+                   else 1 if dia.data.isoformat() in ANTIRRACISMO.values() else 2)
+        assert len(aprendizagem) == quantas and not any(f.consulta for f in aprendizagem), dia.data
+        assert {f.titulo.removeprefix("Aprendizagem: ") for f in aprendizagem} <= temas
+        assert len({f.titulo for f in aprendizagem}) == quantas
 
 
 def test_as_revisoes_voltam_ao_tema_daquele_dia(plano):
@@ -129,11 +138,39 @@ def test_as_revisoes_voltam_ao_tema_daquele_dia(plano):
     for dia, faixa in revisoes:
         semanas = {"R+7": 1, "R+30": 4}[faixa.rotulo]
         origem = por_data[faixa.origem]
+        aulas_da_noite = {f.titulo for f in origem.noite if f.tipo == "teoria"}
+        if faixa.titulo.removeprefix("R+7: ") in aulas_da_noite:
+            # A aula do antirracismo e a noite, e o R+7 dela pode ser R+8 (a sexta).
+            assert ANTIRRACISMO[faixa.origem] == dia.data.isoformat()
+            assert (dia.data - origem.data).days in (7, 8)
+            continue
         assert faixa.origem == (dia.data - timedelta(weeks=semanas)).isoformat()
         temas = {f.titulo for f in origem.manha if f.tipo == "teoria"}
         assert faixa.titulo.removeprefix(f"{faixa.rotulo}: ") in temas
     na_semana_9 = {f.materia for dia, f in revisoes if dia.semana == 9}
     assert na_semana_9 <= CICLO_1
+
+
+def test_o_antirracismo_entra_no_lugar_da_aprendizagem_sem_aumentar_o_dia(plano):
+    # PRF-129: a condicao do Gabriel - nao aumentar a carga do dia nem tirar teoria
+    # do Ciclo 2. A manha do dia da aula tem as duas teorias; a noite, a aula de 30
+    # min com a fixacao, e nenhuma faixa nova alem das que ficaram no lugar.
+    por_data = {d.data.isoformat(): d for d in plano.dias}
+    for aula, r7 in ANTIRRACISMO.items():
+        dia = por_data[aula]
+        assert len([f for f in dia.manha if f.tipo == "teoria"]) == 2, aula
+        teoria = [f for f in dia.noite if f.tipo == "teoria"]
+        assert len(teoria) == 1 and teoria[0].duracao == 30, aula
+        fixacao = [f for f in dia.noite if f.titulo == f"Fixação: {teoria[0].titulo}"]
+        assert len(fixacao) == 1 and fixacao[0].questoes == 10 and fixacao[0].consulta, aula
+        revisao = [f for f in por_data[r7].noite if f.titulo == f"R+7: {teoria[0].titulo}"]
+        assert len(revisao) == 1 and revisao[0].questoes == 10 and revisao[0].origem == aula
+    # O dia da aula nao e mais longo que uma quinta igual sem a aula (a de 11/03).
+    for nivel in plano.rampa:
+        com_aula = plano_de_estudo.montar_dia(plano, por_data["2027-01-28"].data, nivel)
+        sem_aula = plano_de_estudo.montar_dia(plano, por_data["2027-03-11"].data, nivel)
+        assert (sum(f.duracao or 0 for f in com_aula.faixas())
+                <= sum(f.duracao or 0 for f in sem_aula.faixas()))
 
 
 def test_o_sabado_mede_na_semana_1_e_na_16_e_treina_no_meio(plano):

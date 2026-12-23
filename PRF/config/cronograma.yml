@@ -5813,7 +5813,7 @@ dias:
     detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-28'
   semana: 9
-  reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
+  reduzida: As duas teorias com a fixação e a aula de antirracismo da noite.
   minima: Só a teoria e a fixação de Porcentagem.
   manha:
   - tipo: teoria
@@ -5903,29 +5903,27 @@ dias:
     detalhe: 'Revisão espaçada: 10 itens do tema estudado em 31/12, sem consulta e sem reler antes - o teste é a
       revisão (docs/metodo.md).'
     onde: radar
-  - tipo: questoes
-    questoes: 20
-    rampa: aprendizagem
-    materia: Raciocínio Lógico-Matemático
-    conteudo: Raciocínio Lógico-Matemático > Porcentagem
-    titulo: 'Aprendizagem: Porcentagem'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
-    onde: radar
+  - tipo: teoria
+    duracao: 30
+    materia: Legislação Especial
+    conteudo: Legislação Especial > Racismo (Lei 7.716/1989)
+    titulo: 'Racismo 1: CF, art. 5º, XLII, e os crimes da Lei 7.716/1989'
+    detalhe: 'Teto de 30 min, uma fonte só: a ficha do radar (aba Fichas), escrita do texto oficial da lei. Conteúdo
+      fora do edital de 2021: entra pelo acordo da PRF com a Educafro (docs/antirracismo.md). Está no lugar da Aprendizagem
+      da noite; a teoria da manhã ficou como era.'
+    onde: videoaula
   - tipo: pausa
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
   - tipo: questoes
     questoes: 10
-    materia: Língua Estrangeira (Inglês ou Espanhol)
-    conteudo: Língua Estrangeira (Inglês ou Espanhol) > Língua Espanhola > Itens gramaticais relevantes para a compreensão
-      dos conteúdos semânticos
-    titulo: 'Aprendizagem: Espanhol 2: itens gramaticais do texto'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Legislação Especial
+    conteudo: Legislação Especial > Racismo (Lei 7.716/1989)
+    titulo: 'Fixação: Racismo 1: CF, art. 5º, XLII, e os crimes da Lei 7.716/1989'
+    detalhe: '10 itens de Certo/Errado do tema, com a ficha aberta: fixam, não medem. Leia o painel de explicação
+      de cada item, no acerto e no erro.'
+    consulta: true
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -5938,7 +5936,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-01-29'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6507,7 +6507,7 @@ dias:
     detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-04'
   semana: 10
-  reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
+  reduzida: As duas teorias com a fixação e a aula de antirracismo da noite.
   minima: Só a teoria e a fixação de Cinemática vetorial.
   manha:
   - tipo: teoria
@@ -6598,29 +6598,27 @@ dias:
     nos:
     - Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 619/2016
     - Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 723/2018
-  - tipo: questoes
-    questoes: 20
-    rampa: aprendizagem
-    materia: Física
-    conteudo: Física > Cinemática escalar, cinemática vetorial
-    titulo: 'Aprendizagem: Cinemática vetorial'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
-    onde: radar
+  - tipo: teoria
+    duracao: 30
+    materia: Legislação Especial
+    conteudo: Legislação Especial > Racismo (Lei 7.716/1989)
+    titulo: 'Racismo 2: injúria racial e o art. 20 (Lei 14.532/2023)'
+    detalhe: 'Teto de 30 min, uma fonte só: a ficha do radar (aba Fichas), escrita do texto oficial da lei. Conteúdo
+      fora do edital de 2021: entra pelo acordo da PRF com a Educafro (docs/antirracismo.md). Está no lugar da Aprendizagem
+      da noite; a teoria da manhã ficou como era.'
+    onde: videoaula
   - tipo: pausa
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
   - tipo: questoes
     questoes: 10
-    materia: Língua Estrangeira (Inglês ou Espanhol)
-    conteudo: Língua Estrangeira (Inglês ou Espanhol) > Língua Espanhola > Itens gramaticais relevantes para a compreensão
-      dos conteúdos semânticos
-    titulo: 'Aprendizagem: Espanhol 4: itens gramaticais do texto'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Legislação Especial
+    conteudo: Legislação Especial > Racismo (Lei 7.716/1989)
+    titulo: 'Fixação: Racismo 2: injúria racial e o art. 20 (Lei 14.532/2023)'
+    detalhe: '10 itens de Certo/Errado do tema, com a ficha aberta: fixam, não medem. Leia o painel de explicação
+      de cada item, no acerto e no erro.'
+    consulta: true
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -6633,7 +6631,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-02-05'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6750,14 +6750,15 @@ dias:
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
-  - tipo: questoes
+  - tipo: revisao
+    rotulo: R+7
+    origem: '2027-01-28'
     questoes: 10
-    materia: Informática
-    conteudo: Informática > Conceitos de proteção e segurança > Noções de vírus, worms, phishing e pragas virtuais
-    titulo: 'Aprendizagem: Noções de vírus, worms, phishing e pragas virtuais'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Legislação Especial
+    conteudo: Legislação Especial > Racismo (Lei 7.716/1989)
+    titulo: 'R+7: Racismo 1: CF, art. 5º, XLII, e os crimes da Lei 7.716/1989'
+    detalhe: 'Revisão espaçada: 10 itens do tema estudado em 28/01, sem consulta e sem reler antes - o teste é a
+      revisão (docs/metodo.md).'
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -6770,7 +6771,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-02-06'
   semana: 10
   manha:
@@ -7328,15 +7331,15 @@ dias:
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
-  - tipo: questoes
+  - tipo: revisao
+    rotulo: R+7
+    origem: '2027-02-04'
     questoes: 10
-    materia: Língua Estrangeira (Inglês ou Espanhol)
-    conteudo: Língua Estrangeira (Inglês ou Espanhol) > Língua Espanhola > Itens gramaticais relevantes para a compreensão
-      dos conteúdos semânticos
-    titulo: 'Aprendizagem: Espanhol 6: itens gramaticais do texto'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Legislação Especial
+    conteudo: Legislação Especial > Racismo (Lei 7.716/1989)
+    titulo: 'R+7: Racismo 2: injúria racial e o art. 20 (Lei 14.532/2023)'
+    detalhe: 'Revisão espaçada: 10 itens do tema estudado em 04/02, sem consulta e sem reler antes - o teste é a
+      revisão (docs/metodo.md).'
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -7349,7 +7352,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-02-12'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7919,7 +7924,7 @@ dias:
     detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-18'
   semana: 12
-  reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
+  reduzida: As duas teorias com a fixação e a aula de antirracismo da noite.
   minima: 'Só a teoria e a fixação de Espanhol 8: itens gramaticais do texto.'
   manha:
   - tipo: teoria
@@ -8010,29 +8015,27 @@ dias:
     nos:
     - Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 292/2008
     - Legislação de Trânsito > Resoluções do Conselho Nacional de Trânsito (CONTRAN) e suas alterações > 809/2020
-  - tipo: questoes
-    questoes: 20
-    rampa: aprendizagem
-    materia: Língua Estrangeira (Inglês ou Espanhol)
-    conteudo: Língua Estrangeira (Inglês ou Espanhol) > Língua Espanhola > Itens gramaticais relevantes para a compreensão
-      dos conteúdos semânticos
-    titulo: 'Aprendizagem: Espanhol 8: itens gramaticais do texto'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
-    onde: radar
+  - tipo: teoria
+    duracao: 30
+    materia: Direitos Humanos
+    conteudo: Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)
+    titulo: 'Estatuto da Igualdade Racial 1: conceitos e ação afirmativa (Título I)'
+    detalhe: 'Teto de 30 min, uma fonte só: a ficha do radar (aba Fichas), escrita do texto oficial da lei. Conteúdo
+      fora do edital de 2021: entra pelo acordo da PRF com a Educafro (docs/antirracismo.md). Está no lugar da Aprendizagem
+      da noite; a teoria da manhã ficou como era.'
+    onde: videoaula
   - tipo: pausa
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
   - tipo: questoes
     questoes: 10
-    materia: Geopolítica
-    conteudo: Geopolítica > Integração entre indústria e estrutura urbana e setor agrícola no Brasil
-    titulo: 'Aprendizagem: Integração entre indústria e estrutura urbana e setor agrícola no Brasil'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Direitos Humanos
+    conteudo: Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)
+    titulo: 'Fixação: Estatuto da Igualdade Racial 1: conceitos e ação afirmativa (Título I)'
+    detalhe: '10 itens de Certo/Errado do tema, com a ficha aberta: fixam, não medem. Leia o painel de explicação
+      de cada item, no acerto e no erro.'
+    consulta: true
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -8045,7 +8048,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-02-19'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8613,7 +8618,7 @@ dias:
     detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-25'
   semana: 13
-  reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
+  reduzida: As duas teorias com a fixação e a aula de antirracismo da noite.
   minima: Só a teoria e a fixação de Análise combinatória, parte 2.
   manha:
   - tipo: teoria
@@ -8701,29 +8706,27 @@ dias:
     detalhe: 'Revisão espaçada: 10 itens do tema estudado em 28/01, sem consulta e sem reler antes - o teste é a
       revisão (docs/metodo.md).'
     onde: radar
-  - tipo: questoes
-    questoes: 20
-    rampa: aprendizagem
-    materia: Raciocínio Lógico-Matemático
-    conteudo: Raciocínio Lógico-Matemático > Noções básicas de contagem, probabilidade e estatística > Análise combinatória
-    titulo: 'Aprendizagem: Análise combinatória, parte 2'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
-    onde: radar
+  - tipo: teoria
+    duracao: 30
+    materia: Direitos Humanos
+    conteudo: Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)
+    titulo: 'Estatuto da Igualdade Racial 2: direitos do Título II e o Sinapir (Título III)'
+    detalhe: 'Teto de 30 min, uma fonte só: a ficha do radar (aba Fichas), escrita do texto oficial da lei. Conteúdo
+      fora do edital de 2021: entra pelo acordo da PRF com a Educafro (docs/antirracismo.md). Está no lugar da Aprendizagem
+      da noite; a teoria da manhã ficou como era.'
+    onde: videoaula
   - tipo: pausa
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
   - tipo: questoes
     questoes: 10
-    materia: Língua Estrangeira (Inglês ou Espanhol)
-    conteudo: Língua Estrangeira (Inglês ou Espanhol) > Língua Espanhola > Itens gramaticais relevantes para a compreensão
-      dos conteúdos semânticos
-    titulo: 'Aprendizagem: Espanhol 10: itens gramaticais do texto'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Direitos Humanos
+    conteudo: Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)
+    titulo: 'Fixação: Estatuto da Igualdade Racial 2: direitos do Título II e o Sinapir (Título III)'
+    detalhe: '10 itens de Certo/Errado do tema, com a ficha aberta: fixam, não medem. Leia o painel de explicação
+      de cada item, no acerto e no erro.'
+    consulta: true
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -8736,7 +8739,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-02-26'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8838,14 +8843,15 @@ dias:
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
-  - tipo: questoes
+  - tipo: revisao
+    rotulo: R+7
+    origem: '2027-02-18'
     questoes: 10
-    materia: Física
-    conteudo: Física > Leis de Newton e suas aplicações
-    titulo: 'Aprendizagem: Leis de Newton, parte 2: atrito e plano inclinado'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Direitos Humanos
+    conteudo: Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)
+    titulo: 'R+7: Estatuto da Igualdade Racial 1: conceitos e ação afirmativa (Título I)'
+    detalhe: 'Revisão espaçada: 10 itens do tema estudado em 18/02, sem consulta e sem reler antes - o teste é a
+      revisão (docs/metodo.md).'
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -8858,7 +8864,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-02-27'
   semana: 13
   manha:
@@ -9389,15 +9397,15 @@ dias:
     duracao: 10
     titulo: Pausa
     detalhe: Levante, beba água, sem celular.
-  - tipo: questoes
+  - tipo: revisao
+    rotulo: R+7
+    origem: '2027-02-25'
     questoes: 10
-    materia: Língua Estrangeira (Inglês ou Espanhol)
-    conteudo: Língua Estrangeira (Inglês ou Espanhol) > Língua Espanhola > Itens gramaticais relevantes para a compreensão
-      dos conteúdos semânticos
-    titulo: 'Aprendizagem: Espanhol 12: itens gramaticais do texto'
-    detalhe: Os itens do tema da manhã, SEM consulta, como na prova. O que não souber, deixe em branco (a regra
-      do chute, Análises > Certo/Errado). É aqui que se vê o que ficou.
-    consulta: false
+    materia: Direitos Humanos
+    conteudo: Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)
+    titulo: 'R+7: Estatuto da Igualdade Racial 2: direitos do Título II e o Sinapir (Título III)'
+    detalhe: 'Revisão espaçada: 10 itens do tema estudado em 25/02, sem consulta e sem reler antes - o teste é a
+      revisão (docs/metodo.md).'
     onde: radar
   - tipo: questoes
     questoes: 10
@@ -9410,7 +9418,9 @@ dias:
   - tipo: revisao_por_item
     duracao: 20
     titulo: Revisão por item
-    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco
+      ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa
+      é certa antes de ler a explicação.'
 - data: '2027-03-05'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.

@@ -1,8 +1,9 @@
 # Conteúdo antirracismo (PRF-129, 23/12/2026)
 
 Etapa 4 do plano de 22/12/2026. Escrito pelo Claude Code (claude-opus-5-5) em
-23/12/2026. **O cronograma não mudou:** o encaixe abaixo espera a aprovação
-do Gabriel.
+23/12/2026. **O encaixe no Ciclo 2 foi aprovado pelo Gabriel em 23/12** e está
+feito: 4 aulas nas quintas 28/01, 04/02, 18/02 e 25/02/2027 (o fim deste
+arquivo).
 
 ## O que é fato e o que é projeção
 
@@ -38,17 +39,17 @@ https://www.gov.br/prf/pt-br/acesso-a-informacao/acoes-e-programas/acordo-extraj
 - **Quando o edital sair:** conferir as fichas e os nós contra o programa
   oficial, e trocar o que não bater.
 
-## As leis (texto vigente da Câmara, em `leis/`, fora do git)
+## As leis (texto oficial, em `leis/`, fora do git)
 
 | Norma | Arquivo | Como veio |
 |---|---|---|
 | CF, art. 5º, XLII | `leis/cf-1988-camara.html` | já estava |
 | Lei 7.716/1989 | `leis/lei-7716-1989-camara.html` | baixada em 23/12, link achado na página do LexML |
 | Lei 12.288/2010 | `leis/lei-12288-2010-camara.html` | baixada em 23/12, link achado na página do LexML |
-| Lei 14.532/2023 | sem cópia própria | é uma lei que só altera outras. O texto dela já está na 7.716 (art. 2º-A, § 2º, § 2º-A, § 2º-B e § 3º do art. 20, arts. 20-A a 20-D) e no CP (art. 140, § 3º), com a nota "acrescido pela Lei nº 14.532" |
+| Lei 14.532/2023 | `leis/lei-14532-2023-senado.html` | baixada em 23/12 no encaixe, do Senado (o LexML não lista link da Câmara para ela). É uma lei que só altera outras: o texto dela também está na 7.716 (art. 2º-A, § 2º, § 2º-A, § 2º-B e § 3º do art. 20, arts. 20-A a 20-D) e no CP (art. 140, § 3º), com a nota "acrescido pela Lei nº 14.532" |
 
 Os links estão em `leis/manifesto_ciclo2_antirracismo.json`. O `radar
-leis-conferir` passa a vigiar as duas leis novas.
+leis-conferir` passa a vigiar as leis novas.
 
 ## O que entrou no radar
 
@@ -60,52 +61,60 @@ leis-conferir` passa a vigiar as duas leis novas.
 
   Por estarem fora do edital, ficam fora da prioridade de estudo
   (`foco.py`).
-- **Duas fichas** (🟣, escritas pelo Claude a partir do texto da lei, ainda
-  não conferidas por você). O campo "por que estes nós" de cada uma diz o
-  que é fato e o que é projeção.
-  - "Racismo e injúria racial: CF, art. 5º, XLII, e Lei 7.716/1989 (com a
-    Lei 14.532/2023)";
-  - "Estatuto da Igualdade Racial (Lei 12.288/2010)".
+- **Quatro fichas, uma por aula** (🟣, escritas pelo Claude a partir do texto
+  oficial, ainda não conferidas por você). O campo "por que estes nós" de cada
+  uma diz o que é fato e o que é projeção. O tema de cada ficha é o título da
+  aula, e é assim que a faixa acha a ficha. Elas substituíram, no encaixe, as
+  duas fichas maiores da primeira entrega, que nenhuma faixa usava.
+  - "Racismo 1: CF, art. 5º, XLII, e os crimes da Lei 7.716/1989";
+  - "Racismo 2: injúria racial e o art. 20 (Lei 14.532/2023)";
+  - "Estatuto da Igualdade Racial 1: conceitos e ação afirmativa (Título I)";
+  - "Estatuto da Igualdade Racial 2: direitos do Título II e o Sinapir (Título III)".
 - **Ainda não há questão real nesses nós.** A PRF 2013 tem itens de racismo
   que ficaram pendentes, sem classificação, na PRF-68. Eles podem ser
   classificados agora que os nós existem.
 
-## A proposta de encaixe no Ciclo 2 (espera aprovação)
+## O encaixe no Ciclo 2 (aprovado em 23/12, feito)
 
 **A conta da ênfase.** No plano inteiro, a média é de 1,33 aula por item da
-prova (160 aulas para 120 itens). Legislação Especial tem 6 itens e 10 aulas;
-Direitos Humanos tem 5 itens e 3 aulas. Para uns 10 itens, a média daria umas
-13 aulas, mas o conteúdo oficial que temos (duas leis e um inciso da CF) cabe
-em 4. A proposta são **4 aulas**. Se o edital trouxer mais conteúdo, o número
-de aulas sobe.
+prova (160 aulas para 120 itens). Para uns 10 itens, a média daria umas 13
+aulas, mas o conteúdo oficial que temos (duas leis e um inciso da CF) cabe
+em 4.
 
-**Sem tirar nada.** Cada aula entra como uma 3ª teoria da manhã, com a fixação
-logo depois, sempre numa quinta-feira:
-- a quinta não tem o treino de redação, que é na terça;
-- nenhuma das datas é feriado;
-- as quatro ficam espaçadas, uma por semana.
+**A condição do Gabriel:** não aumentar a carga do dia e não tirar teoria do
+Ciclo 2. Se a troca fosse com faixa de Aprendizagem, podia executar. Por isso
+a primeira proposta (uma 3ª teoria de 40 min de manhã, uns 64 min a mais por
+dia) deu lugar a esta: a aula entra **à noite, no lugar das duas faixas de
+Aprendizagem**. A manhã, com as duas teorias, não muda.
 
-| Dia | Aula (teoria 40 min + fixação 12 itens) | A revisão R+7 (10 itens, à noite) |
+| Dia | Entra | Sai (Aprendizagem) |
 |---|---|---|
-| qui 28/01 | 1. Racismo na CF e na Lei 7.716: arts. 1º, 3º a 14, 16 e 18 | qui 04/02 |
-| qui 04/02 | 2. O art. 20 e a injúria racial (Lei 14.532/2023): art. 2º-A, arts. 20-A a 20-D, CP art. 140, § 3º | qui 11/02 |
-| qui 18/02 | 3. Estatuto da Igualdade Racial: Título I (os conceitos, a ação afirmativa) | qui 25/02 |
-| qui 25/02 | 4. Estatuto: Título III (Sinapir, ouvidorias, arts. 53 e 54) e os títulos do Título II | qui 04/03 |
+| qui 28/01 | Aula 1, Racismo 1: teoria 30 min + fixação 10 itens | Porcentagem (rampa, 15/20 itens) e Espanhol 2 (10) |
+| qui 04/02 | Aula 2, Racismo 2 | Cinemática vetorial (rampa) e Espanhol 4 (10) |
+| sex 05/02 | R+7 da aula 1 (10 itens) | Noções de vírus, worms, phishing (10) |
+| qui 11/02 | R+7 da aula 2 (10 itens) | Espanhol 6 (10) |
+| qui 18/02 | Aula 3, Estatuto 1 | Espanhol 8 (rampa) e Geopolítica, integração entre indústria (10) |
+| qui 25/02 | Aula 4, Estatuto 2 | Análise combinatória, parte 2 (rampa) e Espanhol 10 (10) |
+| sex 26/02 | R+7 da aula 3 (10 itens) | Leis de Newton, parte 2 (10) |
+| qui 04/03 | R+7 da aula 4 (10 itens) | Espanhol 12 (10) |
 
-- **Quanto custa:** uns 64 min a mais em cada um dos 4 dias de aula, e uns
-  20 min a mais em cada dia de R+7. No ciclo todo, umas 5 horas.
-- **O R+30** cairia depois de 20/03, já no ciclo contínuo. Lá os temas de
-  teoria dos dois ciclos voltam em rodízio, e estes entram junto.
-- **As questões:** como o nó ainda não tem questão real, a fixação começaria
-  com questões geradas pela IA (🟣, que treinam e não medem) e com as de
-  outras bancas que existirem. Depois da aprovação, dá para pedir a geração e
-  classificar os itens pendentes da PRF 2013.
-
-**As alternativas, se você preferir:**
-- **No lugar de 4 faixas de Manutenção do Ciclo 1:** não aumenta o dia, mas
-  tira itens que já existem, contra o pedido.
-- **Só 2 aulas,** uma por ficha: menos tempo, mas menos ênfase que os 10
-  itens pedem.
+- **A carga:** a aula ocupa 50 min (teoria 30, fixação 20), contra 50 min
+  (nível 1) ou 60 min (nível 2) das duas Aprendizagens que saem. Conferido
+  dia por dia com o `montar_dia`: 345 min no nível 1 e 345 ou 355 no nível 2,
+  nunca mais que antes. A teoria é de 30 min, e não de 40, para caber nisso.
+- **O R+8:** o R+7 das aulas 1 e 3 cairia em 04/02 e 25/02, que já são dias
+  de aula. Por isso foi para a sexta seguinte (05/02 e 26/02), 8 dias depois.
+- **O que se perde:** 8 Aprendizagens. Os temas da manhã continuam, mas sem
+  a rodada sem consulta da noite. Espanhol perde 6 delas.
+- **O R+30** cai depois de 20/03, já no ciclo contínuo, onde os temas de
+  teoria voltam em rodízio.
+- **As questões:** o nó ainda não tem questão real. A fixação começa com as
+  geradas pela IA (🟣, treinam e não medem) e com as de outras bancas que
+  existirem. Dá para pedir a geração e classificar os itens pendentes da PRF
+  2013.
+- **Onde está:** a lista `ANTIRRACISMO` e a função `com_antirracismo` em
+  `PRF/cronograma/gerar_cronograma.py`. No `PRF/config/cronograma.yml` só
+  mudaram os 8 dias: rodar o gerador inteiro só reformata linhas.
 
 **Fica para o edital novo:**
 - A Convenção Internacional sobre a Eliminação de Todas as Formas de

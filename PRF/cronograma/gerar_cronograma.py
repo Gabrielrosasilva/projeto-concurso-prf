@@ -485,6 +485,59 @@ REVISAO_POR_ITEM = {"tipo": "revisao_por_item", "duracao": 20, "titulo": "Revis�
                     "detalhe": ("O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 i"
                                 "tens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.")}
 
+# PRF-129 (23/12/2026, Etapa 4 do plano de 22/12, aprovada pelo Gabriel): as 4 aulas do conteudo
+# antirracismo (fora do edital de 2021; entra pelo acordo PRF/Educafro, docs/antirracismo.md) nas
+# quintas 28/01, 04/02, 18/02 e 25/02, e o R+7 de cada uma. A regra do Gabriel: nao aumentar a carga
+# do dia nem tirar teoria do Ciclo 2 - por isso a troca e SO com a Aprendizagem da noite:
+#   * no dia da aula, a Aprendizagem da rampa (15 itens = 30 min no nivel 1, 20 = 40 min no 2) vira a
+#     teoria de 30 min, e a 2a Aprendizagem (10 itens, 20 min) vira a fixacao de 10 itens: 50 min no
+#     lugar de 50 a 60, em nivel nenhum o dia cresce;
+#   * no dia do R+7, a 2a Aprendizagem (10 itens) vira o R+7 (10 itens). O R+7 das aulas de 28/01 e
+#     18/02 cairia em 04/02 e 25/02, que ja sao dias de aula sem Aprendizagem livre: vai para a sexta
+#     seguinte (R+8, 05/02 e 26/02).
+# A teoria da manha e a fixacao dela ficam intactas: o tema do dia so perde a pratica da noite.
+NO_RACISMO = "Legislação Especial > Racismo (Lei 7.716/1989)"
+NO_ESTATUTO = "Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)"
+ANTIRRACISMO = [  # (dia da aula, dia do R+7, materia, no, titulo = o tema da ficha)
+    (date(2027, 1, 28), date(2027, 2, 5), "Legislação Especial", NO_RACISMO,
+     "Racismo 1: CF, art. 5º, XLII, e os crimes da Lei 7.716/1989"),
+    (date(2027, 2, 4), date(2027, 2, 11), "Legislação Especial", NO_RACISMO,
+     "Racismo 2: injúria racial e o art. 20 (Lei 14.532/2023)"),
+    (date(2027, 2, 18), date(2027, 2, 26), "Direitos Humanos", NO_ESTATUTO,
+     "Estatuto da Igualdade Racial 1: conceitos e ação afirmativa (Título I)"),
+    (date(2027, 2, 25), date(2027, 3, 4), "Direitos Humanos", NO_ESTATUTO,
+     "Estatuto da Igualdade Racial 2: direitos do Título II e o Sinapir (Título III)"),
+]
+MINUTOS_DA_AULA_ANTIRRACISMO = 30
+
+
+def com_antirracismo(data: date, noite: list) -> list:
+    """A noite com a aula ou o R+7 do antirracismo no lugar da Aprendizagem (PRF-129)."""
+    aprendizagens = [i for i, f in enumerate(noite) if f["titulo"].startswith("Aprendizagem: ")]
+    for aula, r7, materia, conteudo, titulo in ANTIRRACISMO:
+        e = {"conteudo": conteudo, "titulo": titulo}
+        if data == aula:
+            noite[aprendizagens[0]] = {
+                "tipo": "teoria", "duracao": MINUTOS_DA_AULA_ANTIRRACISMO, "materia": materia,
+                "conteudo": conteudo, "titulo": titulo,
+                "detalhe": (f"Teto de {MINUTOS_DA_AULA_ANTIRRACISMO} min, uma fonte só: a ficha do radar (aba "
+                            "Fichas), escrita do texto oficial da lei. Conteúdo fora do edital de 2021: entra pelo "
+                            "acordo da PRF com a Educafro (docs/antirracismo.md). Está no lugar da Aprendizagem da "
+                            "noite; a teoria da manhã ficou como era."),
+                "onde": "videoaula"}
+            noite[aprendizagens[1]] = faixa_fixacao(materia, e, 10)
+        elif data == r7:
+            noite[aprendizagens[1]] = faixa_revisao("R+7", aula, materia, e, 10)
+    return noite
+
+
+def reduzida_do_dia(data: date, ciclo: int) -> str:
+    if any(data == aula for aula, *_ in ANTIRRACISMO):
+        return "As duas teorias com a fixação e a aula de antirracismo da noite."
+    return ("As duas teorias com a fixação e a Aprendizagem da noite." if ciclo == 2
+            else "A manhã inteira e a Aprendizagem da noite.")
+
+
 PADRAO_2019 = "https://cdn.cebraspe.org.br/concursos/PRF_18/arquivos/PRF_18___PADRO_DE_RESPOSTAS_DEFINITIVO.PDF"
 PADRAO_2021 = "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/PRF_21_PADRAO_DE_RESPOSTA_DEFINITIVO.PDF"
 # Os temas da redacao de sabado: o titulo e IGUAL ao `tema` do PRF/config/redacao.yml
@@ -678,9 +731,9 @@ for semana in range(1, SEMANAS + 1):
         noite += [faixa_aprendizagem(ma, ea, RAMPA[min(semana, 2)]["aprendizagem"], rampa="aprendizagem"), PAUSA,
                   faixa_aprendizagem(mb, eb, 10), PORTUGUES]
         noite.append(CORRECAO if data < SEM_CORRECAO_DESDE else REVISAO_POR_ITEM)
+        noite = com_antirracismo(data, noite)
         dia = {"data": data.isoformat(), "semana": semana,
-               "reduzida": ("As duas teorias com a fixação e a Aprendizagem da noite." if ciclo == 2
-                            else "A manhã inteira e a Aprendizagem da noite."),
+               "reduzida": reduzida_do_dia(data, ciclo),
                "minima": f"Só a teoria e a fixação de {ea['titulo']}."}
         if data in FERIADOS:
             dia["feriado"] = FERIADOS[data]
