@@ -51678,6 +51678,53 @@
     ]
   },
   {
+    "tema": "Estatuto da Igualdade Racial (Lei 12.288/2010)",
+    "materia": "Direitos Humanos",
+    "assunto": "Estatuto da Igualdade Racial (Lei 12.288/2010)",
+    "subassunto": null,
+    "elemento": "Lei 12.288/2010, arts. 1º a 5º (conceitos, diretrizes, ação afirmativa), 47 a 50 (Sinapir) e 51 a 55 (ouvidorias, acesso à justiça e segurança)",
+    "tipo_elemento": "artigo",
+    "nos": [
+      "Direitos Humanos > Estatuto da Igualdade Racial (Lei 12.288/2010)"
+    ],
+    "por_que_estes_nos": "FATO (a página oficial da PRF sobre o acordo, cláusula 2ª): pelo menos 8% das questões da prova objetiva de primeira fase dos concursos da PRF abordam o combate ao racismo estrutural e institucional - numa prova de 120 itens, como a de 2021, 8% são 9,6, ou seja, pelo menos 10 itens; cláusula 3ª: o curso de formação tem Direito Antidiscriminatório e Letramento Racial na disciplina de Direitos Humanos. PROJEÇÃO (até sair o edital novo): QUAIS leis e conteúdos entram. A página do acordo não lista lei nenhuma; estas são as normas federais do tema, escolhidas pelo Gabriel no plano de 22/12. Quando o edital sair, conferir esta ficha contra o programa oficial. O nó é novo e fica fora do edital de 2021: ainda não há questão real classificada nele (a PRF 2013 tem itens de racismo pendentes, PRF-68).",
+    "ler_exatamente": "Em 50 min, no texto vigente da Câmara (leis/lei-12288-2010-camara.html). 1) Título I, arts. 1º a 5º, 20 min, devagar no parágrafo único do art. 1º (os seis conceitos) e no art. 4º (os caminhos da participação, com as manifestações individuais, institucionais e estruturais do inciso IV). 2) Título III, arts. 47 a 55, 20 min: o Sinapir, os conselhos, as ouvidorias e os arts. 53 e 54 (violência policial e atos de servidores públicos). 3) Passe os olhos pelos títulos do Título II (saúde, educação, cultura, esporte, liberdade religiosa, terra, moradia, trabalho, comunicação), 10 min.",
+    "como_pesquisar": [
+      "estatuto da igualdade racial lei 12.288 conceitos art 1 população negra ação afirmativa",
+      "Sinapir estatuto da igualdade racial adesão estados municípios",
+      "estatuto da igualdade racial art 53 violência policial população negra"
+    ],
+    "entender": [
+      "O Estatuto (art. 1º) garante à população negra a igualdade de oportunidades, a defesa dos direitos étnicos individuais, coletivos e difusos e o combate à discriminação e às demais formas de intolerância étnica.",
+      "O parágrafo único do art. 1º define seis termos: discriminação racial ou étnico-racial, desigualdade racial, desigualdade de gênero e raça, população negra, políticas públicas e ações afirmativas.",
+      "População negra é o conjunto de pessoas que se autodeclaram pretas e pardas, pelo quesito cor ou raça do IBGE, ou que adotam autodefinição análoga (art. 1º, IV).",
+      "Ações afirmativas são programas e medidas especiais do Estado E da iniciativa privada para corrigir desigualdades raciais e promover a igualdade de oportunidades (art. 1º, VI); o art. 4º, parágrafo único, diz que elas reparam distorções da formação social do País.",
+      "O art. 4º fala em modificar as estruturas institucionais do Estado (III) e em combater a discriminação em todas as suas manifestações individuais, institucionais e estruturais (IV): é o vocabulário do racismo estrutural e institucional que o acordo da PRF usa.",
+      "O Sinapir (arts. 47 e 48) organiza as políticas do poder público federal para superar as desigualdades étnicas; Estados, DF e Municípios participam mediante adesão. Os conselhos estaduais e municipais são facultativos (\"poderão\"), permanentes e consultivos, com igual número de representantes do poder público e da sociedade civil (art. 50).",
+      "No Capítulo IV do Título III: as Ouvidorias Permanentes (art. 51), o acesso da vítima à Ouvidoria, à Defensoria, ao MP e ao Judiciário (art. 52), as medidas especiais contra a violência policial sobre a população negra (art. 53), contra atos de servidores públicos (art. 54, observada a Lei 7.716) e a ação civil pública (art. 55)."
+    ],
+    "memorizar": [
+      "Art. 1º, IV: população negra = pretos + pardos (autodeclaração, IBGE) ou autodefinição análoga.",
+      "Art. 1º, VI: ação afirmativa = Estado e iniciativa privada.",
+      "Art. 5º e 47: Sinapir; Estados, DF e Municípios entram por adesão.",
+      "Art. 50: conselhos estaduais e municipais - poderão; permanentes e consultivos; paritários.",
+      "Art. 53: medidas especiais para coibir a violência policial sobre a população negra.",
+      "Art. 54: atos de servidores públicos, observada a Lei 7.716.",
+      "Art. 55: a ação civil pública (Lei 7.347/1985) é instrumento para os interesses da população negra."
+    ],
+    "pegadinhas": [
+      "Restringir a ação afirmativa ao Estado: o art. 1º, VI, inclui a iniciativa privada.",
+      "Dizer que Estados e Municípios integram o Sinapir obrigatoriamente: participam mediante adesão (art. 47, § 1º).",
+      "Chamar os conselhos do art. 50 de deliberativos ou obrigatórios: são consultivos, e os Poderes Executivos locais poderão instituí-los.",
+      "Definir população negra só pela cor da pele vista por terceiro: o art. 1º, IV, fala em autodeclaração (pretas e pardas) ou autodefinição análoga.",
+      "Confundir o Estatuto com a Lei 7.716: o Estatuto traz políticas, conceitos e o Sinapir; os crimes estão na Lei 7.716 (que o próprio Estatuto alterou nos arts. 3º e 4º)."
+    ],
+    "fonte_sugerida": null,
+    "modelo": "Claude Code (claude-opus-5-5), escrito do texto vigente da Câmara, em 23/12/2026 (PRF-126)",
+    "criado_em": "2026-12-23T05:00:03.747347+00:00",
+    "conferida_em": null
+  },
+  {
     "tema": "Na Constituição e o status dos tratados",
     "materia": "Direitos Humanos",
     "assunto": null,
@@ -78827,6 +78874,54 @@
         }
       ]
     }
+  },
+  {
+    "tema": "Racismo e injúria racial: CF, art. 5º, XLII, e Lei 7.716/1989 (com a Lei 14.532/2023)",
+    "materia": "Legislação Especial",
+    "assunto": "Racismo (Lei 7.716/1989)",
+    "subassunto": null,
+    "elemento": "CF, art. 5º, XLII; Lei 7.716/1989, arts. 1º, 2º-A, 3º a 14, 16, 18, 20 e 20-A a 20-D; CP, art. 140, § 3º (o que ficou no CP depois da Lei 14.532/2023)",
+    "tipo_elemento": "artigo",
+    "nos": [
+      "Legislação Especial > Racismo (Lei 7.716/1989)"
+    ],
+    "por_que_estes_nos": "FATO (a página oficial da PRF sobre o acordo, cláusula 2ª): pelo menos 8% das questões da prova objetiva de primeira fase dos concursos da PRF abordam o combate ao racismo estrutural e institucional - numa prova de 120 itens, como a de 2021, 8% são 9,6, ou seja, pelo menos 10 itens; cláusula 3ª: o curso de formação tem Direito Antidiscriminatório e Letramento Racial na disciplina de Direitos Humanos. PROJEÇÃO (até sair o edital novo): QUAIS leis e conteúdos entram. A página do acordo não lista lei nenhuma; estas são as normas federais do tema, escolhidas pelo Gabriel no plano de 22/12. Quando o edital sair, conferir esta ficha contra o programa oficial. O nó é novo e fica fora do edital de 2021: ainda não há questão real classificada nele (a PRF 2013 tem itens de racismo pendentes, PRF-68).",
+    "ler_exatamente": "Em 50 min, no texto vigente da Câmara (cópias em leis/lei-7716-1989-camara.html, leis/cf-1988-camara.html e leis/cp-dl-2848-1940-camara.html). 1) CF, art. 5º, XLII, 2 min. 2) Lei 7.716 inteira (é curta), 35 min: devagar no art. 1º (as cinco causas), no art. 2º-A (a injúria racial, de 2023), nos arts. 16 e 18 (efeitos da condenação) e no art. 20 com os §§ 1º a 4º; depois os arts. 20-A a 20-D, todos da Lei 14.532/2023. 3) CP, art. 140, § 3º, 5 min: o que ficou no CP. A Lei 14.532/2023 não tem cópia própria: ela só altera a 7.716 e o CP, e as duas cópias já trazem o texto dela, com a nota \"acrescido pela Lei nº 14.532\".",
+    "como_pesquisar": [
+      "lei 7.716 racismo injúria racial art 2-A lei 14.532 2023",
+      "diferença racismo e injúria racial depois da lei 14.532",
+      "CF art 5 XLII racismo inafiançável imprescritível reclusão"
+    ],
+    "entender": [
+      "A CF, art. 5º, XLII, diz que a prática do racismo é crime inafiançável e imprescritível, sujeito à pena de reclusão, nos termos da lei. A lei é a 7.716/1989.",
+      "A Lei 7.716, art. 1º, pune os crimes resultantes de discriminação ou preconceito de raça, cor, etnia, religião ou procedência nacional: cinco causas.",
+      "A injúria racial era o § 3º do art. 140 do CP. A Lei 14.532/2023 a levou para a Lei 7.716, art. 2º-A: injuriar alguém, ofendendo-lhe a dignidade ou o decoro, em razão de raça, cor, etnia ou procedência nacional; reclusão de 2 a 5 anos e multa, aumentada de metade se cometida mediante concurso de 2 ou mais pessoas. No CP, o § 3º do art. 140 ficou só com religião, pessoa idosa ou com deficiência (reclusão de 1 a 3 anos e multa).",
+      "Os arts. 3º a 14 são condutas de impedir ou recusar acesso: cargo público e promoção (art. 3º), emprego privado (art. 4º), comércio (5º), escola (6º), hotel (7º), restaurante e bar (8º), esporte e diversão (9º), cabeleireiro (10), entrada social e elevador (11), transporte público (12), Forças Armadas (13), casamento ou convivência familiar e social (14).",
+      "O art. 20 é o crime de praticar, induzir ou incitar a discriminação ou o preconceito (reclusão de 1 a 3 anos e multa). Fica mais grave: com a suástica para divulgar o nazismo (§ 1º), por meios de comunicação, redes sociais ou internet (§ 2º) e em atividades esportivas, religiosas, artísticas ou culturais destinadas ao público (§ 2º-A, com proibição de frequência por 3 anos).",
+      "A Lei 14.532/2023 também criou: aumento de 1/3 até a metade em contexto de descontração, diversão ou recreação (art. 20-A, todos os crimes da lei) e quando o crime é praticado por funcionário público no exercício das funções ou a pretexto de exercê-las (art. 20-B, só os arts. 2º-A e 20); a regra de interpretação do art. 20-C; e o advogado ou defensor público da vítima em todos os atos processuais (art. 20-D)."
+    ],
+    "memorizar": [
+      "CF, art. 5º, XLII: racismo = inafiançável + imprescritível + reclusão.",
+      "Lei 7.716, art. 1º: raça, cor, etnia, religião ou procedência nacional.",
+      "Art. 2º-A (injúria racial): raça, cor, etnia ou procedência nacional (sem religião); 2 a 5 anos e multa; + metade com 2 ou mais pessoas.",
+      "CP, art. 140, § 3º: religião, pessoa idosa ou com deficiência; 1 a 3 anos e multa.",
+      "Penas maiores entre os arts. 3º a 14: escola (art. 6º) e hotel (art. 7º), 3 a 5 anos; a escola, contra menor de 18, agravada de 1/3.",
+      "Art. 20: 1 a 3 anos e multa; §§ 1º, 2º e 2º-A: 2 a 5 anos.",
+      "Art. 16: perda do cargo ou função pública e suspensão do estabelecimento por até 3 meses; art. 18: não são automáticos, a sentença declara motivadamente.",
+      "Art. 20-A: + 1/3 até metade (descontração, diversão, recreação). Art. 20-B: + 1/3 até metade (funcionário público), só nos arts. 2º-A e 20."
+    ],
+    "pegadinhas": [
+      "Pôr religião na injúria racial do art. 2º-A: ali são raça, cor, etnia ou procedência nacional. A injúria por religião ficou no CP, art. 140, § 3º.",
+      "Dizer que a injúria racial continua no CP depois de 2023: ela está na Lei 7.716, art. 2º-A.",
+      "Estender o aumento do funcionário público (art. 20-B) a todos os crimes da lei: ele vale só para os arts. 2º-A e 20. O aumento da descontração (art. 20-A) é que vale para todos.",
+      "Tratar a perda do cargo (art. 16) como automática: o art. 18 exige que a sentença a declare motivadamente.",
+      "Dar ao art. 20 a pena dos parágrafos: o caput é de 1 a 3 anos; os §§ 1º, 2º e 2º-A, de 2 a 5.",
+      "Trocar a CF: o XLII (racismo) é inafiançável e imprescritível; o XLIII (tortura, tráfico, terrorismo e hediondos) é inafiançável e insuscetível de graça ou anistia."
+    ],
+    "fonte_sugerida": null,
+    "modelo": "Claude Code (claude-opus-5-5), escrito do texto vigente da Câmara, em 23/12/2026 (PRF-126)",
+    "criado_em": "2026-12-23T05:00:03.747347+00:00",
+    "conferida_em": null
   },
   {
     "tema": "CTB 1: disposições preliminares, a PM no SNT e normas de circulação (arts. 1º a 4º, 23, 26 a 67)",
