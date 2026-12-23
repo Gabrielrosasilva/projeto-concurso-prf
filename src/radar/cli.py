@@ -24,7 +24,7 @@ from radar.util import (
     dias_ate,
     formatar_data,
     fuso_local,
-    ip_local,
+    ip_do_tailscale,
     para_local,
     porta_ocupada,
     primeira_porta_livre,
@@ -2404,7 +2404,7 @@ def web(
     ),
     rede: bool = typer.Option(
         False, "--rede",
-        help="Abre também no celular, na mesma rede Wi-Fi (escuta em 0.0.0.0)",
+        help="Abre também no celular pelo Tailscale (escuta em 0.0.0.0; só entra este PC e 100.x)",
     ),
     recarregar: bool = typer.Option(
         False, help="Reinicia sozinho ao salvar arquivo (só para desenvolver)"
@@ -2433,13 +2433,13 @@ def web(
 
     console.print(f"\nRadar no ar em [bold cyan]http://localhost:{porta}[/]")
     if host == TODAS_AS_PLACAS:
-        ip = ip_local()
+        ip = ip_do_tailscale()
         if ip:
-            console.print(f"Abra no celular (mesmo Wi-Fi): [bold cyan]http://{ip}:{porta}/hoje[/]")
+            console.print(f"Abra no celular (Tailscale ligado): [bold cyan]http://{ip}:{porta}/hoje[/]")
         else:
             console.print(
-                "Aberto na rede, mas não achei o IP deste PC. Rode [bold]ipconfig[/] "
-                f"e use o \"Endereço IPv4\" do Wi-Fi: http://<esse IP>:{porta}/hoje"
+                "Aberto, mas não achei o IP do Tailscale deste PC. Abra o Tailscale "
+                f"e use o IP 100.x dele: http://<esse IP>:{porta}/hoje"
             )
         console.print(f"[dim]{_frase_da_senha()}[/]")
     console.print("Ctrl+C para parar.\n")
@@ -2461,12 +2461,9 @@ def web(
 
 
 def _frase_da_senha() -> str:
-    from radar.web import acesso
-
-    if acesso.credenciais():
-        return "Pela rede, o navegador pede o usuário e a senha do radar."
-    return ("Pela rede está FECHADO até você definir a senha: rode "
-            "radar senha. Neste PC abre direto.")
+    # PRF-126: sem senha; quem decide e o endereco (acesso.py).
+    return ("Sem senha: abre neste PC e pelo Tailscale (100.x). "
+            "Qualquer outro endereço, como o Wi-Fi, é recusado.")
 
 
 @app.command()
@@ -2524,7 +2521,7 @@ def subir(
     ),
     rede: bool = typer.Option(
         False, "--rede",
-        help="Abre também no celular, na mesma rede Wi-Fi (sem login: qualquer aparelho da rede abre)",
+        help="Abre também no celular pelo Tailscale, sem senha (o Wi-Fi é recusado)",
     ),
 ) -> None:
     """Sobe a web em segundo plano, sem janela, e devolve o prompt.
@@ -2570,10 +2567,15 @@ def subir(
             f"[green]No ar[/] em [bold cyan]{servidor.endereco}[/] "
             f"(processo {servidor.pid}), sem janela."
         )
-        # PRF-96 (P-54): so neste PC, salvo com --rede (o celular no Wi-Fi).
-        ip = ip_local() if rede else None
+        # PRF-96 (P-54): so neste PC, salvo com --rede. PRF-126: o --rede e
+        # o celular pelo Tailscale (o acesso.py recusa o resto, inclusive o Wi-Fi).
+        ip = ip_do_tailscale() if rede else None
         if ip:
-            console.print(f"No celular (mesmo Wi-Fi): [bold cyan]http://{ip}:{porta}/hoje[/]")
+            console.print(f"No celular (Tailscale ligado): [bold cyan]http://{ip}:{porta}/hoje[/]")
+        elif rede:
+            console.print("[yellow]Não achei o IP do Tailscale deste PC[/]: confira se o "
+                          "Tailscale está ligado e use o IP 100.x dele, porta "
+                          f"{porta}.")
         elif not rede:
             console.print("[dim]Só neste computador. Para abrir no celular: "
                           "[bold]radar parar[/] e [bold]radar subir --rede[/].[/]")

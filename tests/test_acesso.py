@@ -1,13 +1,13 @@
-"""Usuario e senha para entrar pela rede (decisao 185).
+"""Quem entra pela rede (decisao 185; PRF-126).
 
 O que estes testes seguram:
 
   * neste PC (localhost) o radar abre direto, sem senha;
-  * pela rede, sem senha definida, o acesso fica fechado (403) e a pagina diz
-    como definir;
-  * pela rede, com senha, o navegador e pedido (401 + WWW-Authenticate), e so
-    o usuario e a senha certos entram;
-  * a senha nunca e guardada: o .env tem o resumo, e trocar vale na hora.
+  * PRF-126: pelo Tailscale (100.64.0.0/10) abre direto, sem senha; qualquer
+    outro endereco (o Wi-Fi) leva 403, mesmo com a senha certa;
+  * a conferencia da senha (desligada, comentada no `Protegido`) segue certa:
+    so o usuario e a senha certos passam, e trocar vale na hora;
+  * a senha nunca e guardada: o .env tem o resumo.
 
 Nada aqui depende do dia nem da internet.
 """
@@ -29,12 +29,16 @@ def _app():
     return app
 
 
-def _deste_pc(app):
-    """O TestClient chega como "testclient"; aqui ele vira o proprio PC."""
+def _de(ip, app):
+    """O TestClient chega como "testclient"; aqui ele chega deste `ip`."""
     async def embrulho(scope, receive, send):
-        scope = dict(scope, client=("127.0.0.1", 50000))
+        scope = dict(scope, client=(ip, 50000))
         await app(scope, receive, send)
     return embrulho
+
+
+def _deste_pc(app):
+    return _de("127.0.0.1", app)
 
 
 def _basic(usuario, senha):
@@ -66,39 +70,49 @@ def test_neste_pc_abre_direto_mesmo_sem_senha(tmp_path):
     assert resposta.status_code == 200
 
 
-def test_pela_rede_sem_senha_definida_fica_fechado(tmp_path):
+def test_pelo_tailscale_abre_direto_sem_senha(tmp_path):
     protegido = acesso.Protegido(_app(), caminho_do_env=tmp_path / ".env")
 
-    resposta = TestClient(protegido).get("/hoje")
+    for ip in ("100.115.242.9", "100.64.0.1", "100.127.255.254"):
+        resposta = TestClient(_de(ip, protegido)).get("/hoje")
+        assert resposta.status_code == 200, ip
 
-    assert resposta.status_code == 403
-    assert "radar senha" in resposta.text
 
-
-def test_pela_rede_pede_a_senha_e_so_a_certa_entra(tmp_path):
+def test_fora_do_tailscale_e_recusado_mesmo_com_a_senha_certa(tmp_path):
     protegido = acesso.Protegido(_app(), caminho_do_env=_env(tmp_path))
-    cliente = TestClient(protegido)
 
-    sem = cliente.get("/hoje")
-    errada = cliente.get("/hoje", headers=_basic("gabriel", "outra"))
-    outro_usuario = cliente.get("/hoje", headers=_basic("joao", "minha-senha"))
-    certa = cliente.get("/hoje", headers=_basic("gabriel", "minha-senha"))
+    # O Wi-Fi de casa, a beirada de fora da faixa e o nome que nao e IP.
+    for ip in ("192.168.15.50", "10.0.0.7", "100.63.255.255", "100.128.0.1", "testclient"):
+        resposta = TestClient(_de(ip, protegido)).get(
+            "/hoje", headers=_basic("gabriel", "minha-senha"))
+        assert resposta.status_code == 403, ip
+        assert "Tailscale" in resposta.text
 
-    assert sem.status_code == 401
-    assert sem.headers["www-authenticate"].startswith("Basic")
-    assert (errada.status_code, outro_usuario.status_code) == (401, 401)
-    assert certa.status_code == 200 and certa.json() == {"ok": True}
+
+def test_a_conferencia_da_senha_so_aceita_a_certa(tmp_path):
+    """Desligada na PRF-126, mas pronta para religar: a regra continua certa."""
+    arquivo = _env(tmp_path)
+    protegido = acesso.Protegido(_app(), caminho_do_env=arquivo)
+    guardado = acesso.credenciais(arquivo)
+    basic = lambda u, s: _basic(u, s)["Authorization"]  # noqa: E731
+
+    assert not protegido._vale(None, guardado)
+    assert not protegido._vale(basic("gabriel", "outra"), guardado)
+    assert not protegido._vale(basic("joao", "minha-senha"), guardado)
+    assert protegido._vale(basic("gabriel", "minha-senha"), guardado)
 
 
 def test_trocar_a_senha_vale_na_hora(tmp_path):
     arquivo = _env(tmp_path, senha="primeira1")
-    cliente = TestClient(acesso.Protegido(_app(), caminho_do_env=arquivo))
-    assert cliente.get("/hoje", headers=_basic("gabriel", "primeira1")).status_code == 200
+    protegido = acesso.Protegido(_app(), caminho_do_env=arquivo)
+    basic = lambda s: _basic("gabriel", s)["Authorization"]  # noqa: E731
+    assert protegido._vale(basic("primeira1"), acesso.credenciais(arquivo))
 
     _env(tmp_path, senha="segunda2")
 
-    assert cliente.get("/hoje", headers=_basic("gabriel", "primeira1")).status_code == 401
-    assert cliente.get("/hoje", headers=_basic("gabriel", "segunda2")).status_code == 200
+    novo = acesso.credenciais(arquivo)
+    assert not protegido._vale(basic("primeira1"), novo)
+    assert protegido._vale(basic("segunda2"), novo)
 
 
 def test_o_cabecalho_torto_nao_derruba_nada():

@@ -130,6 +130,31 @@ def ip_local() -> str | None:
     return None
 
 
+def ip_do_tailscale(enderecos: list[str] | None = None) -> str | None:
+    """O IP deste PC no Tailscale (100.64.0.0/10), ou None (PRF-126).
+
+    Os enderecos vem do nome da maquina (o Windows lista o do Wi-Fi e o do
+    Tailscale), sem chamar o `tailscale.exe`. `enderecos` existe para o teste
+    passar uma lista fixa.
+    """
+    import ipaddress
+    import socket
+
+    if enderecos is None:
+        try:
+            enderecos = socket.gethostbyname_ex(socket.gethostname())[2]
+        except OSError:
+            return None
+    faixa = ipaddress.ip_network("100.64.0.0/10")
+    for ip in enderecos:
+        try:
+            if ipaddress.ip_address(ip) in faixa:
+                return ip
+        except ValueError:
+            continue
+    return None
+
+
 def primeira_porta_livre(host: str, inicio: int, tentativas: int = 20) -> int | None:
     """A primeira porta livre a partir de `inicio`."""
     for porta in range(inicio, inicio + tentativas):

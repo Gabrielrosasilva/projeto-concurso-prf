@@ -1,4 +1,17 @@
-"""Usuario e senha para entrar pela rede (decisao 185, pedido de 22/10).
+"""Quem entra pela rede (decisao 185, pedido de 22/10; PRF-126, 23/12/2026).
+
+PRF-126, pedido do Gabriel: o celular entra pelo Tailscale (a rede privada
+entre o PC e o iPhone, de qualquer lugar) SEM usuario e senha. Agora:
+
+- **neste PC** (`localhost`) e **pelo Tailscale** (100.64.0.0/10): abre direto;
+- **qualquer outro endereco** (o Wi-Fi de casa, de hotel, de cafe): 403.
+
+A senha deixou de ser a barreira; a barreira e o endereco. Quem fala de um
+100.x e um aparelho que o Tailscale ja autenticou na conta do Gabriel, e o
+tunel e cifrado (WireGuard). A conferencia da senha ficou COMENTADA em
+`Protegido.__call__`, pronta para religar; o `radar senha` continua gravando.
+
+O texto abaixo e o da decisao 185, de quando a senha valia:
 
 Desde a decisao 184 o radar atende o celular no Wi-Fi de casa, sem senha:
 qualquer pessoa no Wi-Fi abria. Agora:
@@ -27,6 +40,7 @@ import base64
 import binascii
 import hashlib
 import hmac
+import ipaddress
 import secrets
 from pathlib import Path
 
@@ -42,6 +56,10 @@ ITERACOES = 200_000
 ALGORITMO = "pbkdf2_sha256"
 #: Quem e "este PC": o servidor atende o proprio PC pelo localhost.
 DESTE_PC = {"127.0.0.1", "::1", "localhost"}
+#: A faixa de enderecos que o Tailscale da aos aparelhos (a "CGNAT", RFC 6598).
+#: Nenhum Wi-Fi de casa usa esta faixa: e ela que separa o celular no
+#: Tailscale de um estranho no mesmo Wi-Fi do PC.
+DO_TAILSCALE = ipaddress.ip_network("100.64.0.0/10")
 
 
 def caminho_do_env() -> Path:
@@ -102,20 +120,37 @@ class Protegido:
         self._conferidos: dict[str, set[str]] = {}
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or self._deste_pc(scope):
+        if scope["type"] != "http" or self._deste_pc(scope) or self._do_tailscale(scope):
             return await self.app(scope, receive, send)
-        guardado = credenciais(self.caminho_do_env)
-        if guardado is None:
-            return await self._responder(send, 403, SEM_SENHA)
-        cabecalho = _cabecalho(scope, b"authorization")
-        if self._vale(cabecalho, guardado):
-            return await self.app(scope, receive, send)
-        return await self._responder(send, 401, PEDE_SENHA, pedir=True)
+        # PRF-126: fora deste PC e do Tailscale, ninguem entra - nem com senha.
+        return await self._responder(send, 403, FORA_DO_TAILSCALE)
+
+        # A SENHA (decisao 185), desligada na PRF-126 a pedido do Gabriel. Para
+        # religar: tire o `return` de cima e o `#` das linhas abaixo, e rode
+        # `radar senha`. Valeria para quem nao e deste PC nem do Tailscale.
+        # guardado = credenciais(self.caminho_do_env)
+        # if guardado is None:
+        #     return await self._responder(send, 403, SEM_SENHA)
+        # cabecalho = _cabecalho(scope, b"authorization")
+        # if self._vale(cabecalho, guardado):
+        #     return await self.app(scope, receive, send)
+        # return await self._responder(send, 401, PEDE_SENHA, pedir=True)
 
     @staticmethod
     def _deste_pc(scope) -> bool:
         cliente = scope.get("client")
         return bool(cliente) and cliente[0] in DESTE_PC
+
+    @staticmethod
+    def _do_tailscale(scope) -> bool:
+        """O cliente fala de um endereco 100.64.0.0/10, o do Tailscale?"""
+        cliente = scope.get("client")
+        if not cliente:
+            return False
+        try:
+            return ipaddress.ip_address(cliente[0]) in DO_TAILSCALE
+        except ValueError:          # "testclient" ou outro nome que nao e IP
+            return False
 
     def _vale(self, cabecalho: str | None, guardado: tuple[str, str]) -> bool:
         usuario, resumo = guardado
@@ -155,6 +190,9 @@ PEDE_SENHA = _PAGINA.format("<h1>Radar PRF</h1><p>Entre com o usuário e a senha
 SEM_SENHA = _PAGINA.format(
     "<h1>Radar PRF</h1><p>O acesso pela rede está fechado: ainda não há senha.</p>"
     "<p>No PC, rode <code>radar senha</code> e abra de novo.</p>")
+FORA_DO_TAILSCALE = _PAGINA.format(
+    "<h1>Radar PRF</h1><p>O radar só abre neste PC e pelo Tailscale.</p>"
+    "<p>No celular, ligue o Tailscale e abra pelo endereço 100.x do PC.</p>")
 
 
 def protegido():

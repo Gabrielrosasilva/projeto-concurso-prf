@@ -39,34 +39,29 @@ def test_sem_rede_continua_so_neste_pc(subiu):
     assert "celular" not in saida.output
 
 
-def test_com_rede_escuta_em_todas_as_placas_e_mostra_o_endereco(subiu, monkeypatch):
-    from radar.web import acesso
-
-    # Sem senha definida (decisao 185): a rede fica fechada, e a saida diz
-    # como abrir. O .env desta maquina nao entra no teste.
-    monkeypatch.setattr(acesso, "credenciais", lambda caminho=None: None)
-    monkeypatch.setattr(cli, "ip_local", lambda: "192.168.0.10")
+def test_com_rede_escuta_em_todas_as_placas_e_mostra_o_endereco_do_tailscale(subiu, monkeypatch):
+    # PRF-126: o --rede e o celular pelo Tailscale, sem senha.
+    monkeypatch.setattr(cli, "ip_do_tailscale", lambda: "100.99.0.1")
     saida = _rodar("--rede", "--porta", "8123")
     assert saida.exit_code == 0, saida.output
     assert subiu == [{"host": "0.0.0.0", "port": 8123}]
-    assert "Abra no celular (mesmo Wi-Fi): http://192.168.0.10:8123/hoje" in saida.output
-    assert "radar senha" in saida.output
+    assert "Abra no celular (Tailscale ligado): http://100.99.0.1:8123/hoje" in saida.output
+    assert "Sem senha" in saida.output
+    assert "Wi-Fi, é recusado" in saida.output
 
 
-def test_com_a_senha_definida_a_saida_diz_que_o_navegador_pede(subiu, monkeypatch):
-    from radar.web import acesso
-
-    monkeypatch.setattr(acesso, "credenciais", lambda caminho=None: ("eu", "resumo"))
-    monkeypatch.setattr(cli, "ip_local", lambda: "192.168.0.10")
-    saida = _rodar("--rede")
-    assert "pede o usuário e a senha" in saida.output
-
-
-def test_sem_achar_o_ip_manda_rodar_ipconfig(subiu, monkeypatch):
-    monkeypatch.setattr(cli, "ip_local", lambda: None)
+def test_sem_achar_o_ip_do_tailscale_diz_onde_procurar(subiu, monkeypatch):
+    monkeypatch.setattr(cli, "ip_do_tailscale", lambda: None)
     saida = _rodar("--rede")
     assert subiu[0]["host"] == "0.0.0.0"
-    assert "ipconfig" in saida.output
+    assert "IP do Tailscale" in saida.output
+
+
+def test_ip_do_tailscale_so_da_faixa_100_64():
+    # O Windows lista o Wi-Fi e o Tailscale; so o 100.64.0.0/10 serve.
+    assert util.ip_do_tailscale(["192.168.15.113", "100.99.118.44"]) == "100.99.118.44"
+    assert util.ip_do_tailscale(["192.168.15.113", "100.128.0.1", "100.63.255.255"]) is None
+    assert util.ip_do_tailscale([]) is None
 
 
 # --- descobrir o IP sem ir a internet ------------------------------------------
