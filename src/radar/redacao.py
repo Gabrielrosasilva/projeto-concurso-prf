@@ -32,7 +32,8 @@ import yaml
 
 from radar import cache, config
 
-#: O desconto de cada linha que falta para o minimo (edital, 11.5, g).
+#: O desconto de cada linha que falta para o minimo (o edital da AOCP, da copia
+#: da PMSC). A PRF nao tem minimo de linhas (`linhas_minimo: 0`): nao se aplica.
 DESCONTO_POR_LINHA = 0.20
 
 #: Os titulos de faixa que trazem o tema depois dos dois-pontos. A
@@ -379,11 +380,14 @@ def formato_da_correcao(regras: dict | None) -> dict:
     return FORMATO_DA_CORRECAO
 
 
-#: Os tipos de erro de portugues: os da avaliacao da modalidade escrita (edital,
-#: 11.5, b: ortografia, morfossintaxe e pontuacao) e os do caderno da AOCP
-#: (concordancia, regencia e grafia, inclusive legibilidade).
+#: Os tipos de erro de portugues (o NE). Na PRF (edital 2021, 10.6.4, b): grafia,
+#: morfossintaxe e propriedade vocabular, "aspectos tais como" - a lista nao e
+#: fechada. A "propriedade vocabular" (a palavra com o sentido errado) faltava ate
+#: a auditoria de 23/12/2026 (PRF-125) e caia em "outro". Os outros tipos detalham
+#: a grafia (ortografia, acentuacao, crase) e a morfossintaxe (concordancia,
+#: regencia, pontuacao que quebra a frase); vieram da copia da PMSC (AOCP).
 TIPOS_DE_ERRO = ("ortografia", "acentuação", "crase", "concordância", "regência",
-                 "pontuação", "morfossintaxe", "outro")
+                 "pontuação", "morfossintaxe", "propriedade vocabular", "outro")
 
 #: O formato da avaliacao da reescrita do paragrafo mais fraco (decisao PMSC-22).
 FORMATO_DA_REESCRITA = {

@@ -167,6 +167,70 @@ def test_a_correcao_importada_mostra_os_conceitos_e_o_fator(prf):
     assert "Apresentação e estrutura textual" in pagina and "AOCP" not in pagina
 
 
+
+# --- a auditoria de 23/12/2026 (PRF-125, Etapa 3 do plano de 22/12) ------------
+
+def _importar_uma(prf, conceitos=(1, 1, 1, 1), erros=None):
+    servico_redacao.escrever_pedido(servico_redacao.TIPO_CORRECAO, TEMA, SABADO,
+                                    "Haviam muitas infrações.", 27)
+    lote = json.loads(manual.caminho_do_pedido().read_text(encoding="utf-8"))
+    correcao = _com_apresentacao(*conceitos)
+    correcao["paragrafo_reescrito"] = "O paragrafo do corretor."
+    if erros is not None:
+        correcao["erros"] = erros
+    resposta = manual.caminho_do_pedido().with_name("resposta_ia.json")
+    resposta.write_text(json.dumps({"lote": lote["lote"], "modelo": "claude-opus-5-5",
+                                    "respostas": [{"id": "r1", "correcao": correcao}]},
+                                   ensure_ascii=False), encoding="utf-8")
+    manual.importar(resposta)
+    return servico_redacao.historico()[0]
+
+
+def test_a_conta_de_12_12_pela_formula_do_edital():
+    """A redacao de 12/12: conceitos 1, 1 e 1 nos valores 5, 5 e 9, apresentacao
+    0,5, 18 erros em 27 linhas. NC 6,83; NPD = 6,83 - 4 x 18 / 27 = 4,16."""
+    nc = regras.nc_pelos_conceitos([1, 1, 1], CEBRASPE, [5, 5, 9], apresentacao=0.5)
+    assert nc == 6.83
+    assert regras.nota(nc, 18, 27, CEBRASPE).final == 4.16
+    # Mesmo sem nenhum erro, a NC de 6,83 fica abaixo dos 10: o que derruba e o conteudo.
+    assert not regras.nota(nc, 0, 27, CEBRASPE).aprovada
+
+
+def test_a_propriedade_vocabular_e_tipo_de_erro_do_edital():
+    item = _com_apresentacao(1, 1, 1)
+    item["erros"] = [{"trecho": "infligir a lei", "correcao": "infringir a lei", "regra": "infligir é aplicar pena",
+                      "tipo": "Propriedade vocabular"}]
+    assert regras.conferir_correcao(item, {**CEBRASPE, "apresentacao_maxima": 1},
+                                    [5, 5, 9]).erros[0]["tipo"] == "propriedade vocabular"
+
+
+def test_o_historico_mostra_nc_ne_tl_e_os_quesitos(prf):
+    _importar_uma(prf)
+    pagina = TestClient(app).get("/redacao?data=2027-01-13").text            # quarta
+    historico = pagina[pagina.index('id="historico"'):]
+    assert "<th class=\"ds-n\">NC</th>" in historico and "<th class=\"ds-n\">TL</th>" in historico
+    assert "2.1: 1/3" in historico and "apres.: 1/1" in historico
+    assert "Terça: reescreva" not in pagina                                   # so na terca
+    assert "O que é quesito" in pagina and "Reescrita: o passo a passo" in pagina
+
+
+def test_na_terca_o_guia_de_reescrita_abre_no_topo(prf):
+    salva = _importar_uma(prf)
+    pagina = TestClient(app).get("/redacao?data=2027-01-12").text            # terca
+    assert pagina.index("Terça: reescreva") < pagina.index('id="tema"')
+    assert '<details class="guia-de-reescrita" open' in pagina and f"/redacao/{salva['id']}" in pagina
+    assert "Nunca copie o texto que a IA escreveu" in pagina
+
+
+def test_o_paragrafo_do_corretor_fica_fechado_ate_reescrever(prf):
+    salva = _importar_uma(prf)
+    pagina = TestClient(app).get(f"/redacao/{salva['id']}").text
+    trecho = pagina[pagina.index('id="reescrita"'):]
+    assert (trecho.index("<details>") < trecho.index("Como o corretor o escreveria")
+            < trecho.index("O paragrafo do corretor.") < trecho.index("</details>", trecho.index("Como o corretor")))
+    assert "O que é quesito" in pagina
+
+
 # --- as discursivas da PRF como cairam (PRF-69) --------------------------------
 
 #: A discursiva de 2021, na semana 2.

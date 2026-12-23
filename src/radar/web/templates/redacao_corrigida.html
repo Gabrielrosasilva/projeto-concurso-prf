@@ -31,6 +31,8 @@
     .melhorou-parte{color:var(--cor-ambar);font-weight:var(--peso-forte)}
     .passo{border-left:3px solid var(--cor-azul);padding-left:var(--esp-3)}
     .modelo p{text-indent:2em;line-height:1.7;margin:0 0 var(--esp-2)}
+    .guia-de-reescrita,.quesito-explicado{margin-top:var(--esp-3)}
+    .passos-da-reescrita li,.quesito-explicado li{margin-bottom:var(--esp-2);line-height:1.6}
   </style>
   {% include "_topo_estilo.html" %}
 </head>
@@ -39,6 +41,7 @@
 {% from "_topo.html" import barra with context %}
 {{ barra('redacao') }}
 {% from "_componentes.html" import selo %}
+{% from "_guia_de_reescrita.html" import guia, quesito %}
 
 <main class="ds-pagina">
   <p><a href="/redacao#historico">← Redação</a></p>
@@ -166,6 +169,7 @@
         o padrão de resposta dá a escala, não a conta.
       {% elif r.por_conceitos %}Estimada pelo radar: a média dos conceitos levada aos {{ e.nota_maxima or 20 }} pontos
         (correção de antes dos pesos do caderno).{% endif %}</p>
+    {% if r.por_conceitos %}{{ quesito(regras) }}{% endif %}
     {% if r.apresentacao and (r.apresentacao.comentario or r.apresentacao.problemas or r.apresentacao.maxima is defined) %}
       <h3>Apresentação e estrutura textual{% if r.apresentacao.maxima is defined %}: {{ '%g'|format(r.apresentacao.nota)|replace('.', ',') }} de {{ '%g'|format(r.apresentacao.maxima) }}{% endif %}</h3>
       {% if r.apresentacao.comentario %}<p>{{ r.apresentacao.comentario }}</p>{% endif %}
@@ -207,12 +211,16 @@
   {% if r.paragrafo_reescrito %}
   <section class="ds-cartao" id="reescrita">
     <h2 class="ds-cartao__titulo">O parágrafo mais fraco{% if r.paragrafo_mais_fraco %}: {{ r.paragrafo_mais_fraco }}{% endif %}</h2>
-    <p class="dica">Como o corretor o escreveria:</p>
-    <p class="reescrito">{{ r.paragrafo_reescrito }}</p>
     <div class="passo">
-      <p><b>Sua vez:</b> sem copiar o modelo, reescreva à mão esse parágrafo com o que a correção apontou.
-        Fotografe e mande no Claude Code: <i>"corrige a reescrita da redação de {{ r.data }}"</i>.</p>
+      <p><b>Sua vez:</b> reescreva à mão, com as suas palavras, esse parágrafo (ou os outros de conceito 0 ou 1)
+        com o que a correção apontou. Fotografe e mande no Claude Code: <i>"corrige a reescrita da redação de {{ r.data }}"</i>.</p>
     </div>
+    {{ guia(regras) }}
+    {#- PRF-125: o parágrafo do corretor fica fechado - copiar treina digitação, não redação. #}
+    <details>
+      <summary>Como o corretor o escreveria {{ selo('ia', curto=True) }} <span class="dica">· abra só depois de reescrever, para comparar</span></summary>
+      <p class="reescrito">{{ r.paragrafo_reescrito }}</p>
+    </details>
     {% for x in r.reescritas or [] %}
       <h3>Sua reescrita {{ loop.index }}
         {% if x.melhorou == 'sim' %}<span class="melhorou-sim">· melhorou</span>

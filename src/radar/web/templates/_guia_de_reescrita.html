@@ -1,0 +1,30 @@
+{# O guia de reescrita (PRF-125): os passos moram no `guia_de_reescrita` do
+   redacao.yml; aqui so se desenha. Usado na aba Redacao (abre sozinho na
+   terca) e na redacao corrigida. `aberto` diz se o <details> comeca aberto. #}
+{% macro guia(regras, aberto=False, ultima=None) %}
+  {% set g = (regras or {}).guia_de_reescrita or {} %}
+  {% if g.passos %}
+  <details class="guia-de-reescrita" {{ 'open' if aberto }}>
+    <summary><b>{{ g.titulo or 'Reescrita: o passo a passo' }}</b>{% if g.quando %} <span class="dica">· {{ g.quando }}</span>{% endif %}</summary>
+    {% if ultima %}
+      <p>A última corrigida: <a href="/redacao/{{ ultima.id }}">{{ ultima.data }} · {{ ultima.tema }}</a>
+        (nota {{ '%.2f'|format((ultima.nota or {}).final or 0)|replace('.', ',') }}).</p>
+    {% endif %}
+    <ol class="passos-da-reescrita">
+      {% for p in g.passos %}<li><b>{{ p.titulo }}.</b> {{ p.texto }}</li>{% endfor %}
+    </ol>
+  </details>
+  {% endif %}
+{% endmacro %}
+
+{# O "o que e quesito" (PRF-125), do `quesito_explicado` do redacao.yml. #}
+{% macro quesito(regras, aberto=False) %}
+  {% set q = (regras or {}).quesito_explicado or {} %}
+  {% if q.linhas %}
+  <details class="quesito-explicado" {{ 'open' if aberto }}>
+    <summary><b>{{ q.titulo or 'O que é quesito' }}</b></summary>
+    <ul>{% for l in q.linhas %}<li>{{ l }}</li>{% endfor %}</ul>
+    {% if q.conta %}<p class="dica">{{ q.conta }}</p>{% endif %}
+  </details>
+  {% endif %}
+{% endmacro %}

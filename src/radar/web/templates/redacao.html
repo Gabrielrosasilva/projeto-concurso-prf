@@ -39,6 +39,8 @@
     .proposta.comando{font-weight:var(--peso-forte);line-height:1.6}
     .motivador .titulo-do-texto{margin-bottom:var(--esp-1);text-align:center}
     .passos-da-foto li{margin-bottom:var(--esp-1)}
+    .guia-de-reescrita,.quesito-explicado{margin-top:var(--esp-3)}
+    .passos-da-reescrita li,.quesito-explicado li{margin-bottom:var(--esp-2);line-height:1.6}
   </style>
   {% include "_topo_estilo.html" %}
 </head>
@@ -47,6 +49,7 @@
 {% from "_topo.html" import barra with context %}
 {{ barra('redacao') }}
 {% from "_componentes.html" import selo %}
+{% from "_guia_de_reescrita.html" import guia, quesito %}
 
 <main class="ds-pagina">
 
@@ -81,6 +84,15 @@
         <ol start="2">{% for p in passos %}<li><code>{{ p }}</code></li>{% endfor %}</ol>
       {% endif %}
     </div>
+  {% endif %}
+
+  {# PRF-125: na terca, o passo a passo da reescrita vem antes de tudo, aberto. #}
+  {% set e_terca = dia is defined and dia and dia.weekday() == 1 %}
+  {% if e_terca and historico %}
+  <section class="ds-cartao" id="reescrita">
+    <h2 class="ds-cartao__titulo">Terça: reescreva a última redação</h2>
+    {{ guia(regras, aberto=True, ultima=historico[0]) }}
+  </section>
   {% endif %}
 
   {# --- o tema da vez --- #}
@@ -145,6 +157,7 @@
     {% else %}
       <p class="ds-vazio">Sem tema para este dia: confira a lista <code>temas</code> do redacao.yml.</p>
     {% endif %}
+    {{ quesito(regras) }}
   </section>
 
   {% if ideias %}
@@ -255,15 +268,21 @@
     <h2 class="ds-cartao__titulo">Histórico e evolução da nota</h2>
     {% if historico %}
       <table class="ds-tabela">
-        <thead><tr><th>Dia</th><th>Tema</th><th>Linhas</th><th>Nota</th><th></th></tr></thead>
+        <thead><tr><th>Dia</th><th>Tema</th><th>Nota</th><th class="ds-n">NC</th><th class="ds-n">NE</th>
+          <th class="ds-n">TL</th><th>Por quesito</th><th></th></tr></thead>
         <tbody>
           {% for r in historico %}
             <tr>
               <td>{{ r.data }}</td>
               <td><a href="/redacao/{{ r.id }}">{{ r.tema }}</a></td>
-              <td>{{ r.linhas }}</td>
               <td><meter min="0" max="20" low="10" optimum="20" value="{{ r.nota.final }}">{{ '%.2f'|format(r.nota.final) }}</meter>
                 <b>{{ '%.2f'|format(r.nota.final)|replace('.', ',') }}</b></td>
+              {#- PRF-125: a conta inteira, sem esconder nada: NC, NE e TL gravados com a nota. #}
+              <td class="ds-n">{{ '%.2f'|format(r.nota.nc)|replace('.', ',') }}</td>
+              <td class="ds-n">{{ r.nota.ne }}</td>
+              <td class="ds-n">{{ r.nota.tl }}{% if r.nota.linhas is defined and r.nota.linhas != r.nota.tl %} <span class="dica">de {{ r.nota.linhas }}</span>{% endif %}</td>
+              <td class="ds-pequeno">{% for c in r.criterios or [] %}{{ c.criterio.split(' ')[0] }}: {{ '%g'|format(c.nota) }}{% if r.por_conceitos %}/{{ e.conceito_maximo or 3 }}{% endif %}{% if c.pontos is defined %} ({{ '%.2f'|format(c.pontos)|replace('.', ',') }} de {{ '%g'|format(c.valor)|replace('.', ',') }}){% endif %}<br>{% endfor %}
+                {%- if r.apresentacao and r.apresentacao.nota is defined %}apres.: {{ '%g'|format(r.apresentacao.nota)|replace('.', ',') }}/{{ '%g'|format(r.apresentacao.maxima or 1) }}{% endif %}</td>
               <td>{% if r.motivo_zero %}<span class="ds-alerta">zero</span>{% elif r.nota.aprovada %}acima do mínimo{% else %}abaixo de 10{% endif %}
                 {#- PRF-95 (O-13): a reescrita e parte da correcao, nao um extra. #}
                 {%- if r.paragrafo_reescrito and not r.reescritas %} · <a href="/redacao/{{ r.id }}#reescrita">falta a reescrita</a>{% endif %}
@@ -272,8 +291,12 @@
           {% endfor %}
         </tbody>
       </table>
+      <p class="dica">NC: a nota de conteúdo (apresentação + quesitos, até 20). NE: os erros de português.
+        TL: as linhas que contam. Nota = NC − {{ fator|int }} × NE ÷ TL. Por quesito: o conceito (0 a 3) e os pontos.
+        O treino de terça não entra aqui: só a redação corrigida.</p>
       <p class="dica">{{ historico|length }} redação(ões). As notas, em ordem de data:
         {% for d, n in evolucao %}{{ '%.2f'|format(n)|replace('.', ',') }}{% if not loop.last %} → {% endif %}{% endfor %}.</p>
+      {% if not e_terca %}{{ guia(regras, ultima=historico[0]) }}{% endif %}
     {% else %}
       <p class="ds-vazio">Nenhuma redação corrigida ainda.</p>
     {% endif %}

@@ -142,6 +142,35 @@ treino:
   relogio_desde_a_semana: 9
   relogio: "Da semana 9 em diante, 40 min para escrever o texto (o tempo da prova), sem contar a espera dos comentários."
 
+
+# O QUESITO EXPLICADO e o GUIA DE REESCRITA (PRF-125, 23/12/2026, Etapa 3 do plano de 22/12;
+# escrito pelo Claude Code, claude-opus-5-5, em 23/12/2026). O "quesito" e a escala de 0 a 3
+# sao do padrao de resposta da PRF 2021; os valores 5, 5 e 9, do caderno (`valores` do tema).
+# O resto e metodo, nao regra da banca. A aba Redacao mostra os dois; o guia abre sozinho na terca.
+quesito_explicado:
+  titulo: "O que é quesito"
+  linhas:
+    - "Quesito é cada aspecto que o tema pede. Na PRF 2021 foram três: o impacto dos crimes de trânsito no CTB, o impacto da Lei Seca e as ações para reduzir os acidentes."
+    - "Cada quesito vale pontos separados, e o caderno diz quanto: em 2021, 5, 5 e 9 dos 20 pontos (o outro 1 é da apresentação e da estrutura). Errar um quesito não se compensa acertando outro."
+    - "O examinador dá a cada quesito um conceito de 0 a 3: 0 não abordou; 1 mencionou, mas não desenvolveu; 2 desenvolveu, mas de forma inconsistente ou solta; 3 explicou, ligado ao tema e aos outros aspectos, com causa ou exemplo."
+    - "Por isso: um parágrafo para cada quesito, na ordem do comando. Cada parágrafo responde o quê (a frase que afirma algo sobre o aspecto), por quê (a causa, o impacto) e um exemplo concreto da rodovia."
+    - "O quesito de maior valor recebe o parágrafo mais forte e mais longo: em 2021, as ações valiam 9, quase o dobro de cada um dos outros."
+  conta: "Os pontos de um quesito = o valor dele × o conceito ÷ 3. Conceito 1 num quesito de 9 vale 3; conceito 3, vale 9. A conversão é do radar: o padrão de resposta dá a escala, não a conta."
+guia_de_reescrita:
+  titulo: "Reescrita: o passo a passo"
+  quando: "Na terça, com a última redação corrigida. Escreva à mão, como no sábado."
+  passos:
+    - titulo: "Leia a correção e marque o que faltou, quesito por quesito"
+      texto: "Para cada quesito, anote uma destas: não respondeu o aspecto; faltou causa ou impacto; faltou exemplo; erro de português. Comece pelo quesito de maior valor."
+    - titulo: "Feche a correção e a sugestão da IA, e reescreva do zero"
+      texto: "Com as suas palavras, só os parágrafos fracos primeiro (conceito 0 ou 1). Se todos os quesitos ficaram fracos, reescreva a redação inteira."
+    - titulo: "Nunca copie o texto que a IA escreveu"
+      texto: "Copiar treina digitação, não redação. O parágrafo do corretor fica fechado na correção: abra só depois de reescrever, para comparar."
+    - titulo: "Releia antes de entregar"
+      texto: "Uma leitura só para acento, crase e frase sem verbo (\"Em primeiro lugar, crime de trânsito.\" não é frase). Cada erro tira 4 ÷ as linhas escritas."
+    - titulo: "Compare com a versão anterior e registre o que melhorou"
+      texto: "Mande a reescrita no Claude Code com \"corrige a reescrita da redação de DD/MM\": a correção diz, quesito por quesito, o que melhorou e o que ainda falta, e fica gravada na redação."
+
 temas:
   # Os temas dos Ciclos 1 e 2 (PRF/config/cronograma.yml): um por sabado, das semanas
   # 1 a 16, todos diferentes (PRF-117: as semanas 7 a 12 eram a 2a versao dos temas 1 a
@@ -967,7 +996,7 @@ pedido_de_correcao: |
   QUESITOS: o pedido traz os `quesitos`, um por aspecto da proposta. Para CADA um, um item em `criterios`, com o número e o aspecto em `criterio` (ex.: "2.1 Medidas da PRF") e, em `nota`, o CONCEITO inteiro de 0 a 3, pela escala dos padrões: 0 – não abordou o aspecto; 1 – mencionou, mas não desenvolveu; 2 – desenvolveu de forma inconsistente ou desconectada do texto como um todo; 3 – explicou consistentemente, articulando com o tema e com os demais aspectos, com causas ou exemplos. Em `comentario`, por que esse conceito; em positivos e negativos, o que está bom e o que falta para o próximo conceito. NÃO dê nota de conteúdo: a NC é conta do radar.
   APRESENTAÇÃO E ESTRUTURA TEXTUAL: vale até 1 ponto (o caderno da prova: legibilidade, respeito às margens e indicação de parágrafos, e a organização das ideias em texto estruturado). Em `apresentacao`, a `nota` de 0 a 1 (em passos de 0,25), um comentário e a lista de problemas (parágrafos, introdução, conclusão, progressão, coesão entre os parágrafos). No texto digitado, julgue os parágrafos e a estrutura; a letra e as margens, só na foto da folha.
   VALORES: o pedido traz `valores`, quanto vale cada quesito nos 20 pontos (o caderno da prova). Eles não mudam o conceito: o conceito é pela escala do padrão; o valor só pesa na conta do radar.
-  ERROS (o NE, 10.6.4, b): grafia, morfossintaxe e propriedade vocabular, um por ocorrência, com o trecho EXATAMENTE como está no texto (o radar o marca no lugar), a correção, a regra, o tipo (ortografia, acentuação, crase, concordância, regência, pontuação, morfossintaxe ou outro) e uma explicação simples, para quem não estuda gramática há anos. Pontuação entra quando quebra a estrutura da frase (vírgula entre sujeito e verbo, por exemplo); a de estilo vai para MELHORIAS. Na dúvida se algo é erro, ponha em MELHORIAS: erro a mais tira 4 ÷ TL do candidato.
+  ERROS (o NE, 10.6.4, b): grafia, morfossintaxe e propriedade vocabular, um por ocorrência, com o trecho EXATAMENTE como está no texto (o radar o marca no lugar), a correção, a regra, o tipo (ortografia, acentuação, crase, concordância, regência, pontuação, morfossintaxe, propriedade vocabular — a palavra usada com o sentido errado — ou outro) e uma explicação simples, para quem não estuda gramática há anos. Pontuação entra quando quebra a estrutura da frase (vírgula entre sujeito e verbo, por exemplo); a de estilo vai para MELHORIAS. Na dúvida se algo é erro, ponha em MELHORIAS: erro a mais tira 4 ÷ TL do candidato.
   MELHORIAS: o "você escreveu, como fica, por quê" do que não é erro de português, mas tira conceito: aspecto só citado, causa ou exemplo que faltou, parágrafo desligado dos outros, conectivo fraco, repetição, frase longa demais.
   Dê também: de 2 a 4 PONTOS POSITIVOS gerais; os 3 PONTOS que mais tiraram nota; 3 FOCOS para a próxima redação; e o PARÁGRAFO MAIS FRACO reescrito como o examinador o escreveria.
   Quando o texto vier da foto da folha (origem "foto"), avalie a LEGIBILIDADE da letra: "legível", "com trechos difíceis" ou "ilegível", e o que observar (o edital pede letra legível, 10.3).
@@ -978,7 +1007,7 @@ pedido_de_correcao: |
 
 pedido_de_reescrita: |
   Você é o mesmo examinador do Cebraspe. O candidato recebeu a correção da redação e reescreveu à mão o parágrafo mais fraco (campo "reescrita"). Compare com o parágrafo original (na "redacao"), com o que a correção apontou ("o_que_a_correcao_disse") e com o modelo do examinador ("paragrafo_reescrito_pelo_corretor").
-  Diga se melhorou ("sim", "em parte" ou "não"); num comentário direto, o que ficou melhor e o que não ficou (o aspecto agora está explicado, com causa e exemplo, e ligado ao tema?); o que ainda falta; e os erros de português da reescrita (trecho, correção, regra). Não reescreva de novo: o objetivo é ele aprender a fazer. Se ele só copiou o modelo do examinador, diga isso.
+  Diga se melhorou ("sim", "em parte" ou "não"); num comentário direto, o que ficou melhor e o que não ficou (o aspecto agora está explicado, com causa e exemplo, e ligado ao tema?); o que ainda falta; e os erros de português da reescrita (trecho, correção, regra). Se ele reescreveu mais de um parágrafo ou o texto inteiro, faça isso quesito por quesito: o que melhorou e o que ainda falta em cada um. Não reescreva de novo: o objetivo é ele aprender a fazer. Se ele só copiou o modelo do examinador, diga isso.
 
 pedido_de_ideias: |
   Para o tema abaixo, no formato das discursivas da PRF (três aspectos para abordar), dê: em "teses", uma por aspecto do comando, a frase-tópico do parágrafo; para cada uma, 2 argumentos com uma frase de fundamentação (a causa, o porquê) e 1 exemplo concreto do trânsito nas rodovias (sem números inventados); e, em "proposta", uma ação com agente, ação, meio e finalidade, que sirva ao aspecto que pede ações. Use só o repertório enviado junto. Devolva em JSON.
