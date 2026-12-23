@@ -478,6 +478,13 @@ CORRECAO = {"tipo": "correcao", "duracao": 25, "titulo": "Correção",
 # questao, e a faixa no fim era repetida. Os dias de antes ficam como eram (os checks gravados batem).
 SEM_CORRECAO_DESDE = date(2026, 12, 23)
 
+# PRF-124 (23/12/2026, pedido do Gabriel): no lugar da Correcao, de segunda a sexta, a faixa da
+# revisao por item (o cartao "Revisar hoje"). Ela estava dentro da Correcao; sem a faixa, a fila
+# de itens errados, em branco e chutados ficava sem horario no dia.
+REVISAO_POR_ITEM = {"tipo": "revisao_por_item", "duracao": 20, "titulo": "Revisão por item",
+                    "detalhe": ("O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 i"
+                                "tens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.")}
+
 PADRAO_2019 = "https://cdn.cebraspe.org.br/concursos/PRF_18/arquivos/PRF_18___PADRO_DE_RESPOSTAS_DEFINITIVO.PDF"
 PADRAO_2021 = "https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/PRF_21_PADRAO_DE_RESPOSTA_DEFINITIVO.PDF"
 # Os temas da redacao de sabado: o titulo e IGUAL ao `tema` do PRF/config/redacao.yml
@@ -670,8 +677,7 @@ for semana in range(1, SEMANAS + 1):
             noite.append(faixa_revisao("R+30", rdata, ra, rea, 10))
         noite += [faixa_aprendizagem(ma, ea, RAMPA[min(semana, 2)]["aprendizagem"], rampa="aprendizagem"), PAUSA,
                   faixa_aprendizagem(mb, eb, 10), PORTUGUES]
-        if data < SEM_CORRECAO_DESDE:
-            noite.append(CORRECAO)
+        noite.append(CORRECAO if data < SEM_CORRECAO_DESDE else REVISAO_POR_ITEM)
         dia = {"data": data.isoformat(), "semana": semana,
                "reduzida": ("As duas teorias com a fixação e a Aprendizagem da noite." if ciclo == 2
                             else "A manhã inteira e a Aprendizagem da noite."),

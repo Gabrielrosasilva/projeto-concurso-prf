@@ -11,7 +11,7 @@ sem banco, para o mesmo dia sair igual na tela e nos botoes:
     prova (Transito 30 itens volta mais que Fisica 5) - e intercalado: cada
     materia aparece espalhada, e nao em blocos (Rohrer & Taylor; docs/metodo.md);
   * segunda a sexta: tres temas em questoes (20, 15 e 15), o Portugues de todo
-    dia e a correcao com a revisao por item (o cartao "Revisar hoje", que faz
+    dia e a revisao por item (o cartao "Revisar hoje", que faz
     o espacamento de verdade: PRF-93);
   * sabado: o Simulado de 60 (aba Simulado) e a redacao da semana (aba
     Redacao, que ja tem os temas datados);
@@ -100,9 +100,11 @@ def _faixas_do_dia(plano, data: date) -> dict[str, list[dict]]:
                  "materia_inteira": True, "titulo": "Português Cebraspe: interpretação e gramática",
                  "detalhe": "10 itens de Português de toda a matéria, sem consulta.", "onde": "radar",
                  "rotulo": "Ciclo contínuo"}
-    correcao = {"tipo": "correcao", "duracao": 25, "titulo": "Correção e revisão por item",
-                "detalhe": ("Os itens vencidos do cartão Revisar hoje (no topo) e a explicação dos "
-                            "erros de hoje: diga por que a certa é certa antes de ler."),
+    # A revisao por item, sem a "correcao" (PRF-124, 23/12/2026: o radar ja corrige questao
+    # por questao, e a faixa so com a correcao saiu na PRF-123).
+    correcao = {"tipo": "revisao_por_item", "duracao": 25, "titulo": "Revisão por item",
+                "detalhe": ("O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 i"
+                            "tens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação."),
                 "rotulo": "Ciclo contínuo"}
     simulado = {"tipo": "bonus", "duracao": 105, "cronometrado": True,
                 "titulo": "Simulado de 60 (aba Simulado)",

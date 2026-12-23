@@ -2320,6 +2320,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2026-12-24'
   semana: 4
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2418,6 +2422,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2026-12-25'
   semana: 4
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2530,6 +2538,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2026-12-26'
   semana: 4
   manha:
@@ -2682,6 +2694,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2026-12-29'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2813,6 +2829,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2026-12-30'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -2947,6 +2967,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2026-12-31'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3074,6 +3098,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-01'
   semana: 5
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3200,6 +3228,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-02'
   semana: 5
   manha:
@@ -3361,6 +3393,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-05'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3492,6 +3528,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-06'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3612,6 +3652,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-07'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3746,6 +3790,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-08'
   semana: 6
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -3885,6 +3933,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-09'
   semana: 6
   manha:
@@ -4049,6 +4101,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-12'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4178,6 +4234,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-13'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4291,6 +4351,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-14'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4419,6 +4483,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-15'
   semana: 7
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4555,6 +4623,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-16'
   semana: 7
   manha:
@@ -4723,6 +4795,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-19'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -4891,6 +4967,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-20'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5003,6 +5083,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-21'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5126,6 +5210,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-22'
   semana: 8
   reduzida: A manhã inteira e a Aprendizagem da noite.
@@ -5278,6 +5366,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-23'
   semana: 8
   manha:
@@ -5439,6 +5531,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-26'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5588,6 +5684,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-27'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5707,6 +5807,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-28'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5831,6 +5935,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-29'
   semana: 9
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -5961,6 +6069,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-01-30'
   semana: 9
   manha:
@@ -6124,6 +6236,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-02'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6260,6 +6376,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-03'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6381,6 +6501,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-04'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6506,6 +6630,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-05'
   semana: 10
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6639,6 +6767,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-06'
   semana: 10
   manha:
@@ -6801,6 +6933,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-09'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -6925,6 +7061,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-10'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7076,6 +7216,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-11'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7202,6 +7346,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-12'
   semana: 11
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7325,6 +7473,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-13'
   semana: 11
   manha:
@@ -7485,6 +7637,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-16'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7630,6 +7786,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-17'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7753,6 +7913,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-18'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -7878,6 +8042,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-19'
   semana: 12
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8005,6 +8173,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-20'
   semana: 12
   manha:
@@ -8165,6 +8337,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-23'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8304,6 +8480,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-24'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8427,6 +8607,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-25'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8549,6 +8733,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-26'
   semana: 13
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8667,6 +8855,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-02-27'
   semana: 13
   manha:
@@ -8823,6 +9015,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-02'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -8959,6 +9155,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-03'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9081,6 +9281,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-04'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9203,6 +9407,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-05'
   semana: 14
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9328,6 +9536,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-06'
   semana: 14
   manha:
@@ -9489,6 +9701,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-09'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9623,6 +9839,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-10'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9744,6 +9964,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-11'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9866,6 +10090,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-12'
   semana: 15
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -9989,6 +10217,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-13'
   semana: 15
   manha:
@@ -10149,6 +10381,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-16'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10281,6 +10517,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-17'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10422,6 +10662,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-18'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10545,6 +10789,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-19'
   semana: 16
   reduzida: As duas teorias com a fixação e a Aprendizagem da noite.
@@ -10670,6 +10918,10 @@ dias:
     detalhe: '10 itens de Português de toda a matéria, sem consulta. Todo dia: o Bloco I é o que separa os aprovados
       (docs/aprovados_prf.md).'
     onde: radar
+  - tipo: revisao_por_item
+    duracao: 20
+    titulo: Revisão por item
+    detalhe: 'O cartão 🔁 Revisar hoje, no topo da tela: uma rodada de 20 itens que você errou, deixou em branco ou chutou e que chegaram ao dia de voltar (1, 3, 7, 21, 60 e 120 dias). Sem consulta; diga por que a certa é certa antes de ler a explicação.'
 - data: '2027-03-20'
   semana: 16
   manha:

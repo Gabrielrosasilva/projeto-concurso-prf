@@ -36,7 +36,7 @@ TODOS_OS_BLOCOS = BLOCOS + (BLOCO_DO_PLANO_B,)
 TIPOS = {
     "teoria", "lei_seca", "portugues", "raciocinio", "pausa", "questoes",
     "revisao", "revisao_semanal", "correcao", "simulado", "diagnostico",
-    "anki", "bonus", "essencial",
+    "anki", "bonus", "essencial", "revisao_por_item",
 }
 
 # O nome e o icone do tipo na tela, no terminal e na web. O cru (lei_seca) e
@@ -47,13 +47,13 @@ TIPO_LEGIVEL = {
     "revisao": "Revisão", "revisao_semanal": "Revisão semanal",
     "correcao": "Correção", "simulado": "Simulado",
     "diagnostico": "Diagnóstico", "anki": "Anki", "bonus": "Bônus",
-    "essencial": "Essencial",
+    "essencial": "Essencial", "revisao_por_item": "Revisão por item",
 }
 ICONE_DO_TIPO = {
     "teoria": "📖", "lei_seca": "⚖️", "portugues": "✍️", "raciocinio": "🧩",
     "pausa": "☕", "questoes": "🎯", "revisao": "🔁", "revisao_semanal": "🗂️",
     "correcao": "📝", "simulado": "🏁", "diagnostico": "🩺", "anki": "🃏",
-    "bonus": "⭐", "essencial": "📌",
+    "bonus": "⭐", "essencial": "📌", "revisao_por_item": "🔁",
 }
 
 # As faixas em que eu respondo questao, e portanto as que guardam "fiz X,

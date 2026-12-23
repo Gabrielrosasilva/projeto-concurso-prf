@@ -39,7 +39,7 @@ def test_o_rodizio_segue_o_peso_da_materia_e_intercala():
     assert min(b - a for a, b in zip(posicoes, posicoes[1:])) > 1
 
 
-def test_o_dia_continuo_tem_tres_temas_portugues_e_correcao():
+def test_o_dia_continuo_tem_tres_temas_portugues_e_revisao_por_item():
     segunda = FIM + timedelta(days=2)
 
     dia = continuo.dia(_plano(), segunda)
@@ -47,7 +47,7 @@ def test_o_dia_continuo_tem_tres_temas_portugues_e_correcao():
     assert dia.continuo and dia.semana == 16
     titulos = [f.titulo for f in dia.manha + dia.noite]
     assert titulos[0] == "CTB 1" and "Português Cebraspe: interpretação e gramática" in titulos
-    assert titulos[-1] == "Correção e revisão por item"
+    assert titulos[-1] == "Revisão por item"   # PRF-124: sem a "correcao"
     assert [f.questoes for f in dia.manha + dia.noite if f.conteudo] == [20, 15, 15]
     # O dia seguinte continua o rodizio de onde este parou.
     terca = continuo.dia(_plano(), segunda + timedelta(days=1))
