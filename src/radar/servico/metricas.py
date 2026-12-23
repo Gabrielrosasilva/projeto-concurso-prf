@@ -118,6 +118,9 @@ class Numeros:
     ia: int = 0
     #: O acerto nessas de IA - o segundo numero, que nunca entra no primeiro.
     ia_acertos: int = 0
+    #: Itens de IA deixados em branco: volume sim, acerto e erro nao - como o
+    #: em branco das reais. Antes caiam em `ia` como erro (achado na PRF-130).
+    ia_em_branco: int = 0
     #: Itens de Certo/Errado deixados em branco no radar (PRF-28): volume
     #: sim, acerto e erro nao.
     em_branco: int = 0
@@ -137,7 +140,8 @@ class Numeros:
 
     @property
     def questoes(self) -> int:
-        return self.acertos + self.erros + self.sem_resultado + self.em_branco + self.ia
+        return (self.acertos + self.erros + self.sem_resultado + self.em_branco + self.ia
+                + self.ia_em_branco)
 
     @property
     def medidas(self) -> int:
@@ -163,6 +167,7 @@ class Numeros:
             sem_resultado=self.sem_resultado + outro.sem_resultado,
             ia=self.ia + outro.ia,
             ia_acertos=self.ia_acertos + outro.ia_acertos,
+            ia_em_branco=self.ia_em_branco + outro.ia_em_branco,
             em_branco=self.em_branco + outro.em_branco,
             minutos=self.minutos + outro.minutos,
             chutes=self.chutes + outro.chutes,
@@ -216,8 +221,12 @@ class Numeros:
                   em_branco: bool = False) -> None:
         """Soma uma resposta dada dentro do radar."""
         if em_branco:
-            # O item em branco (PRF-28) e volume, sem acerto nem erro.
-            self.em_branco += 1
+            # O item em branco (PRF-28) e volume, sem acerto nem erro. O da IA
+            # fica no contador dela, para nao se misturar com o das reais.
+            if gerada:
+                self.ia_em_branco += 1
+            else:
+                self.em_branco += 1
             return
         self.chutes += 1 if chutou else 0
         if gerada:
@@ -255,8 +264,8 @@ def frase_da_conta(numeros: Numeros) -> str:
         partes.append(f"{numeros.sem_resultado} sem acerto anotado")
     if numeros.em_branco:
         partes.append(f"{numeros.em_branco} em branco")
-    if numeros.ia:
-        partes.append(f"{numeros.ia} de treino de IA")
+    if numeros.ia or numeros.ia_em_branco:
+        partes.append(f"{numeros.ia + numeros.ia_em_branco} de treino de IA")
     return _contado(numeros.questoes, "questão", "questões") + " = " + " + ".join(partes)
 
 
@@ -273,13 +282,17 @@ def frase_da_ia(numeros: Numeros) -> str | None:
     deixava a conta dos erros para quem le. "No radar" porque e o unico lugar
     em que se responde questao gerada.
     """
-    if not numeros.ia:
+    if not (numeros.ia or numeros.ia_em_branco):
         return None
     erros = numeros.ia - numeros.ia_acertos
-    return (f"Treino de IA no radar: {_contado(numeros.ia, 'questão', 'questões')} = "
+    # O em branco so aparece quando existe, como na linha das reais.
+    em_branco = (f" + {numeros.ia_em_branco} em branco" if numeros.ia_em_branco else "")
+    porcentagem = (f" ({numeros.porcentagem_ia}%)" if numeros.ia else "")
+    total = numeros.ia + numeros.ia_em_branco
+    return (f"Treino de IA no radar: {_contado(total, 'questão', 'questões')} = "
             f"{_contado(numeros.ia_acertos, 'acerto', 'acertos')} + "
-            f"{_contado(erros, 'erro', 'erros')} "
-            f"({numeros.porcentagem_ia}%), não entra no acerto")
+            f"{_contado(erros, 'erro', 'erros')}{em_branco}"
+            f"{porcentagem}, não entra no acerto")
 
 
 def frase_das_reais(numeros: Numeros) -> str:
@@ -495,7 +508,7 @@ class Conta:
         if linha.origem == RADAR:
             acertou = bool(linha.acertos)
             if linha.gerada:
-                self.treino_ia.responder(acertou, gerada=True)
+                self.treino_ia.responder(acertou, gerada=True, em_branco=linha.em_branco)
                 return
             self.radar.responder(acertou, outra_banca=linha.de_outra_banca,
                                  em_branco=linha.em_branco)

@@ -1975,7 +1975,7 @@
           anotado: {{ tt.anotado.porcentagem }}% em {{ tt.anotado.medidas }}
         </p>
       {% endif %}
-      {% if tt.total.ia %}
+      {% if tt.total.ia or tt.total.ia_em_branco %}
         {# Do tamanho do "Fiz hoje", e nao miudo: e o resultado do treino do
            dia, so que num numero a parte. #}
         <p class="fiz-hoje fiz-ia">{{ selo(tt.origens.treino_ia) }} {{ frase_da_ia(tt.total) }}.</p>

@@ -3447,7 +3447,7 @@ def _totais_legiveis(conta) -> str:
         linha += (f"\n  medido no radar: {conta.radar.porcentagem}% em "
                   f"{conta.radar.medidas} · anotado: "
                   f"{conta.anotado.porcentagem}% em {conta.anotado.medidas}")
-    if conta.total.ia:
+    if conta.total.ia or conta.total.ia_em_branco:
         linha += f"\n{servico.metricas.frase_da_ia(conta.total)}"
     questoes = conta.total.questoes
     partes = [f"Total do dia: {questoes} {'questão' if questoes == 1 else 'questões'}"]

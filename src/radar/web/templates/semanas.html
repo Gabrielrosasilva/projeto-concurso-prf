@@ -149,7 +149,7 @@
   {# A mesma frase do "Fiz hoje", da mesma fonte: a semana e a soma dos dias. #}
   {% if s.numeros.questoes %}
     <p class="ds-pequeno ds-suave">{{ selo(s.numeros.origem) }} Total: {{ frase_da_conta(s.numeros) }}.
-      {%- if s.numeros.ia %} {{ frase_da_ia(s.numeros) }}.{% endif %}</p>
+      {%- if s.numeros.ia or s.numeros.ia_em_branco %} {{ frase_da_ia(s.numeros) }}.{% endif %}</p>
   {% endif %}
 
   {% if s.nivel %}

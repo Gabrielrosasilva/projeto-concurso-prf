@@ -495,3 +495,20 @@ def test_nenhum_template_soma_contagem():
                for n, linha in enumerate(arquivo.read_text(encoding="utf-8").splitlines(), 1)
                if any(p.search(linha) for p in proibido)]
     assert achados == []
+
+
+def test_o_item_de_ia_em_branco_e_volume_e_nao_erro():
+    """Achado na conferencia da PRF-130: a tela Hoje contava o item de IA em
+    branco como erro ("16 acertos + 8 erros" eram 16 + 7 + 1 em branco)."""
+    conta = metricas.Conta()
+    dia = date(2026, 12, 23)
+    for acertos, em_branco in ((1, False), (0, False), (0, True)):
+        conta.somar(metricas.Lancamento(data=dia, origem=metricas.RADAR, questoes=1,
+                                        acertos=acertos, gerada=True, em_branco=em_branco))
+
+    ia = conta.treino_ia
+    assert (ia.ia, ia.ia_acertos, ia.ia_em_branco, ia.questoes) == (2, 1, 1, 3)
+    assert ia.em_branco == 0
+    assert metricas.frase_da_ia(conta.total) == (
+        "Treino de IA no radar: 3 questões = 1 acerto + 1 erro + 1 em branco (50%), "
+        "não entra no acerto")
