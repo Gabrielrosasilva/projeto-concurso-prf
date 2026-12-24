@@ -2,7 +2,7 @@
 
 O JSON de leitura (PRF-130) ja da os numeros de cada materia e tema. Este
 arquivo DECIDE em cima deles: a distancia de cada materia e de cada bloco para
-a meta, a amostra pequena separada, a materia esquecida e a recomendacao de
+a meta, a amostra insuficiente separada, a materia esquecida e a recomendacao de
 enfase para o Ciclo 2 e para depois dele. So propoe: nada aqui grava, e o
 cronograma nunca e tocado.
 

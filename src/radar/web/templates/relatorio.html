@@ -145,7 +145,7 @@
       <tr><th>Matéria</th><th class="n">Nota líquida</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Em branco</th><th class="n">Chutes</th><th class="n">Acerto bruto</th><th class="n">Itens</th></tr>
       {% for materia, n in notas_por_materia %}
         <tr class="{{ 'abaixo' if n.porcentagem < da_rodada.porcentagem }}">
-          <td>{{ materia }}{% if n.itens < minimo_da_materia %} <span class="ds-suave ds-pequeno">· amostra pequena</span>{% endif %}</td>
+          <td>{{ materia }}{% if n.itens < minimo_da_materia %} <span class="ds-suave ds-pequeno">· amostra insuficiente</span>{% endif %}</td>
           <td class="n">{{ n.nota }} ({{ n.porcentagem }}%)</td>
           <td class="n">{{ n.certos }}</td>
           <td class="n">{{ n.errados }}</td>
@@ -158,7 +158,7 @@
     </table>
     </div>
     {% if notas_por_materia | selectattr('1.itens', 'lt', minimo_da_materia) | list %}
-      <p class="ds-pequeno" style="margin-bottom:0">"Amostra pequena": menos de {{ minimo_da_materia }} itens na matéria (o mínimo do <code>amostra.yml</code>). O número está aí, mas não diz como você está na matéria.</p>
+      <p class="ds-pequeno" style="margin-bottom:0">"Amostra insuficiente": menos de {{ minimo_da_materia }} itens na matéria (o mínimo do <code>amostra.yml</code>). O número está aí, mas não diz como você está na matéria.</p>
     {% endif %}
     {% if notas_por_bloco %}
       <h3 style="margin-top:var(--esp-4)">Por bloco, contra o mínimo do edital</h3>

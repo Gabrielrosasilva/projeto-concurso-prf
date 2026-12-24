@@ -3,7 +3,7 @@
 O que estes testes seguram:
 
   * o ranking e pelos pontos que faltam NA PROVA (a distancia x o peso), e
-    so com amostra: a amostra pequena nao ordena, vai para "medir primeiro";
+    so com amostra: a amostra insuficiente nao ordena, vai para "medir primeiro";
   * o bloco completo que cruza o minimo vem antes de tudo; o incompleto
     pede "medir", nao "reforcar";
   * esquecida = comecou no cronograma e passou de 14 dias sem pratica; a

@@ -273,4 +273,4 @@ def test_a_previa_a_rodada_e_o_relatorio_pela_tela(estudado):
     relatorio = cliente.get(f"/simulado/{rodada_id}")
     assert relatorio.status_code == 200
     assert "1ª vez x já feitas" in relatorio.text and "Chutes" in relatorio.text
-    assert "amostra pequena" in relatorio.text            # menos de 20 itens na materia
+    assert "amostra insuficiente" in relatorio.text            # menos de 20 itens na materia
