@@ -38,12 +38,12 @@ from radar.models import EstadoDoDia, Simulado, RespostaDeSimulado
 from radar.servico import aprovados, calibracao, metricas, notas_da_faixa
 from radar.servico import cronograma as diario
 from radar.servico import desempenho_por_conteudo as por_conteudo
-from radar.servico import estudo, materias, prontidao, redacao, rendimento
+from radar.servico import enfase, estudo, materias, prontidao, redacao, rendimento
 from radar.servico.materias import _achar
 from radar.util import para_local
 
 #: Muda quando um campo muda de nome ou de sentido (o Jarvis confere).
-VERSAO_SCHEMA = "1.0"
+VERSAO_SCHEMA = "1.1"   # 1.1: a `decisao` (PRF-131), so acrescenta
 
 #: Os dias de antes de hoje que a leitura traz (mais o de hoje).
 DIAS_PARA_TRAS = 60
@@ -474,19 +474,25 @@ def resumo(plano=None, hoje: date | None = None, gerado_em: datetime | None = No
     plano = plano or plano_de_estudo.carregar()
     hoje = hoje or diario.hoje_local()
     gerado_em = gerado_em or diario.agora_local()
+    das_materias, dos_blocos = materias_(plano, hoje), blocos(plano)
+    dos_temas, dos_erros = temas(plano, hoje), erros()
+    comeca_em, aulas_no_ciclo_2 = enfase.datas_do_plano(plano)
     return {
         "versao_schema": VERSAO_SCHEMA,
         "gerado_em": gerado_em.isoformat(timespec="seconds"),
         "hoje": hoje.isoformat(),
         "dias": dias(plano, hoje),
-        "materias": materias_(plano, hoje),
-        "blocos": blocos(plano),
-        "temas": temas(plano, hoje),
+        "materias": das_materias,
+        "blocos": dos_blocos,
+        "temas": dos_temas,
         "fila_de_revisao": fila_de_revisao(plano, hoje),
         "anotacoes_por_tema": anotacoes_por_tema(plano),
         "calibracao": calibracao_(),
         "redacoes": redacoes(),
-        "erros": erros(),
+        "erros": dos_erros,
         "simulados": simulados(),
+        # A decisao (PRF-131): das MESMAS linhas de cima, sem conta nova.
+        "decisao": enfase.decidir(das_materias, dos_blocos, dos_temas, dos_erros, hoje,
+                                  comeca_em, aulas_no_ciclo_2, plano.fim),
         "faltando": FALTANDO,
     }

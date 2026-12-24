@@ -180,6 +180,8 @@ from radar.servico import professor     # noqa: F401 - usado pela web
 from radar.servico import preparacao_fisica  # noqa: F401 - usado pela web
 # Analises > Meu rendimento (PRF-63). `servico.rendimento.montar()`.
 from radar.servico import rendimento   # noqa: F401 - usado pela web
+# Onde por enfase (PRF-131, Etapa 5): a decisao em cima do rendimento.
+from radar.servico import enfase   # noqa: F401 - usado pela web
 # Revisao > Meus erros, automatico (PRF-64). `servico.meus_erros.montar()`.
 from radar.servico import meus_erros   # noqa: F401 - usado pela web
 # O estudo extra, fora das faixas do plano. Tambem diario, tambem nao mede.

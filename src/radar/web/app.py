@@ -2588,12 +2588,14 @@ def analises(request: Request):
         rendimento = servico.rendimento.montar()
         # A prontidao para a prova (PRF-94, O-01): a nota projetada na objetiva.
         prontidao = servico.prontidao.montar()
+        # Onde por enfase (PRF-131): a mesma decisao do JSON de leitura.
+        enfase = servico.enfase.montar()
         mensagem = None
     except (FileNotFoundError, cronograma.ErroNoCronograma) as problema:
-        rendimento, prontidao, mensagem = None, None, str(problema)
+        rendimento, prontidao, enfase, mensagem = None, None, None, str(problema)
     return templates.TemplateResponse(
         request=request, name="rendimento.html",
-        context={"r": rendimento, "p": prontidao, "mensagem": mensagem},
+        context={"r": rendimento, "p": prontidao, "e": enfase, "mensagem": mensagem},
     )
 
 

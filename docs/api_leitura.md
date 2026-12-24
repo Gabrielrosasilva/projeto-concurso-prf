@@ -46,12 +46,12 @@ e o meu desempenho, sem raspar o HTML das telas e sem acesso ao banco.
    no lugar. A múltipla escolha treina o conteúdo e não mede o padrão do
    Cebraspe, por isso vem em `multipla_escolha`, à parte.
 
-## O formato (`versao_schema` 1.0)
+## O formato (`versao_schema` 1.1)
 
 O `versao_schema` muda quando um campo muda de nome ou de sentido.
 
 ```text
-versao_schema   "1.0"
+versao_schema   "1.1" (a 1.1 só acrescentou a `decisao`)
 gerado_em       "2026-12-23T11:24:18-03:00" (horário daqui)
 hoje            "2026-12-23"
 dias[]          os últimos 60 dias e hoje (61), todos, do mais velho ao mais novo
@@ -65,6 +65,7 @@ redacoes[]      as redações corrigidas
 erros[]         os erros por tema e motivo
 simulados[]     as rodadas
 faltando[]      o que o radar não guarda hoje (veja o fim deste arquivo)
+decisao         onde pôr ênfase (PRF-131): ranking, amostra pequena, esquecidas, recomendações
 ```
 
 ### `dias[]`
@@ -210,6 +211,25 @@ Os tipos são estes:
 As rodadas antigas não gravam o tipo. Ele sai da marca que cada uma deixou:
 `revisao_espacada`, `refazer_erradas`, `compilado`, `simulado_do_alvo`,
 `treino_de_ia` ou `rodada_comum`.
+
+### `decisao` (PRF-131, desde a 1.1)
+
+Onde pôr ênfase: a decisão em cima de `materias[]`, `blocos[]`, `temas[]` e
+`erros[]` deste mesmo JSON, sem conta nova (`servico/enfase.py`). Só propõe:
+o cronograma não muda. A mesma decisão aparece no topo de Análises > Meu
+rendimento.
+
+| campo | o que é |
+|---|---|
+| `so_propoe` | sempre `true` |
+| `regras` | a regra de ordem, a conta dos pontos, os 14 dias da esquecida, o contato que conta |
+| `blocos[]` | cada bloco: `pontos_hoje`, `margem_95`, `pontos_primeira_vez`, `minimo_do_edital_2021`, `meta`, `falta_para_o_minimo`, `falta_para_a_meta`, `situacao`, `materias_sem_amostra`; o que elimina primeiro, o total no fim |
+| `ranking_das_materias[]` | só as com amostra e Certo/Errado, de quem mais falta para quem menos: `pontos_que_faltam` = (meta líquida do bloco − nota líquida de hoje) × itens na prova ÷ 100, com a primeira vez, a amostra, a tendência, o anotado e a IA ao lado (fora da conta) |
+| `amostra_pequena[]` | as outras, pelo peso na prova: não ordenam nada |
+| `esquecidas[]` | começaram no cronograma e passaram de 14 dias sem questão real ou anotada |
+| `ainda_nao_comecaram[]` | `materia` e `comeca_em` (o primeiro dia dela no cronograma) |
+| `recomendacoes.ciclo_2[]` | `acao` (`reforcar_bloco`, `reforcar`, `retomar`, `medir_bloco`, `medir_primeiro`, `manter`), `materia` ou `bloco`, `motivo` (o texto com os números) e `numeros`; o `reforcar` traz `assuntos_mais_fracos` (acerto, não nota líquida, só com amostra) |
+| `recomendacoes.depois_do_ciclo_2` | `aviso` (o Ciclo 3 não existe) e `lista[]`: reforçar e medir, com `temas_com_mais_erros` (só erros reais) |
 
 ## Texto livre
 

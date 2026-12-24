@@ -48,6 +48,47 @@
     <p class="ds-alerta">{{ mensagem }}</p>
   {% else %}
 
+  {# PRF-131 (Etapa 5): onde por enfase. A decisao e do servico.enfase (a mesma
+     que sai no JSON de leitura, chave `decisao`); aqui so se desenha. So
+     propoe: o cronograma nao muda. #}
+  {% if e %}
+  {% set acoes = {'reforcar_bloco': 'Reforçar o bloco', 'reforcar': 'Reforçar', 'retomar': 'Retomar',
+                  'medir_bloco': 'Medir o bloco', 'medir_primeiro': 'Medir primeiro', 'manter': 'Manter'} %}
+  <section class="ds-cartao" aria-labelledby="t-enfase">
+    <div class="ds-cartao__cabeca">
+      <h2 class="ds-cartao__titulo" id="t-enfase">Onde pôr ênfase (proposta)</h2>
+      {{ selo('automatico', 'Medido no radar') }}
+    </div>
+    <p class="ds-cartao__meta">A distância de cada matéria para a meta, em pontos da prova: (meta líquida do bloco − nota líquida de hoje) × itens na prova. Matéria com menos de {{ e.amostra_pequena[0].minimo if e.amostra_pequena else 20 }} itens não entra na ordem: vai para "medir primeiro". Esquecida: começou no cronograma e está há mais de {{ e.regras.dias_para_esquecer }} dias sem questão real ou anotada (a IA não conta). Só propõe: o cronograma não muda.</p>
+    <ol class="primeiro">
+      {% for r in e.recomendacoes.ciclo_2 %}
+        <li>
+          <div>
+            <div class="nome">{{ acoes[r.acao] }}</div>
+            <div class="ds-pequeno">{{ r.motivo }}</div>
+            {% if r.assuntos_mais_fracos %}<div class="ds-suave ds-pequeno">Assuntos mais fracos (acerto, só com amostra): {% for a in r.assuntos_mais_fracos %}{{ a.tema }} ({{ a.acerto_pct }}% em {{ a.amostra }}){{ '; ' if not loop.last }}{% endfor %}</div>{% endif %}
+          </div>
+        </li>
+      {% else %}
+        <li class="ds-vazio">Nada a propor ainda.</li>
+      {% endfor %}
+    </ol>
+    <details style="margin-top:var(--esp-3)">
+      <summary>Depois do Ciclo 2</summary>
+      <p class="ds-pequeno ds-suave">{{ e.recomendacoes.depois_do_ciclo_2.aviso }}</p>
+      <ol class="primeiro">
+        {% for r in e.recomendacoes.depois_do_ciclo_2.lista %}
+          <li><div>
+            <div class="nome">{{ acoes[r.acao] }}</div>
+            <div class="ds-pequeno">{{ r.motivo }}</div>
+            {% if r.temas_com_mais_erros %}<div class="ds-suave ds-pequeno">Assuntos com mais erros reais: {% for t in r.temas_com_mais_erros %}{{ t.tema }} ({{ t.erros }}){{ '; ' if not loop.last }}{% endfor %}</div>{% endif %}
+          </div></li>
+        {% endfor %}
+      </ol>
+    </details>
+  </section>
+  {% endif %}
+
   {# PRF-94 (O-01): a prontidao para a prova. A conta e do servico.prontidao
      (a projecao, a margem e a situacao); aqui so se desenha. #}
   {% if p %}

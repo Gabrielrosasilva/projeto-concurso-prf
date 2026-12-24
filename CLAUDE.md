@@ -73,7 +73,7 @@ So abra o arquivo que a tarefa pede.
   - `simulado.py`, `simulado_da_semana.py`, `simulado_avulso.py` (a tela Simulado), `simulado_do_estudado.py` (so os temas com o circulo marcado), `estudo.py` (a fila de revisao,
     uma so), `erros.py` (o motivo do erro), `cronograma.py` (a tela Hoje),
     `fichas.py`, `certo_errado.py` (a regra do chute, o Certo x Errado),
-    `desempenho_por_conteudo.py`, `rendimento.py` (Analises > Meu rendimento),
+    `desempenho_por_conteudo.py`, `rendimento.py` (Analises > Meu rendimento), `enfase.py` (onde por enfase: so propoe),
     `meus_erros.py` (Revisao > Meus erros, automatico), `revisao_por_item.py`
     (erro/branco/chute em 1-3-7-21-60-120 dias), `calibracao.py` (sei/acho/chute),
     `confundi.py`, `prontidao.py` (a nota projetada), `qualidade_das_geradas.py`,

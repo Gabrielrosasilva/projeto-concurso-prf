@@ -142,7 +142,7 @@ desempenho** · **Certo/Errado** · **Incidencia** · **Conferencia**.
 
 | Caminho | O que e |
 |---|---|
-| `/analises` | Meu rendimento: nota liquida por materia, bruto ao lado, meta dos aprovados, prontidao |
+| `/analises` | Meu rendimento: onde por enfase (PRF-131, `servico/enfase.py`, so propoe), nota liquida por materia, bruto ao lado, meta dos aprovados, prontidao |
 | `/analises/edital` | O edital contra as provas, acerto por materia, onde estudar primeiro |
 | `/analises/materias` | Progresso em cada materia do edital e a projecao da prova |
 | `/analises/desempenho` | Desempenho por tema da arvore, com amostra (`?materia=`, `?recorte=`) |
